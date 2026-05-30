@@ -1,0 +1,481 @@
+# design.md — Feature Detail Design
+
+> **Cách dùng file này:**
+> 
+> - **Input:** `requirements.md` (đã approved) + steering files (`product.md`, `tech.md`, `structure.md`).
+> - **AI generating this file:** Đọc theo thứ tự sau trước khi viết:
+>   1. `requirements.md` — hiểu WHAT cần build
+>   2. `product.md` Section 5 (Entity Map) — đối chiếu entity/attribute trước khi thiết kế schema, không tự đặt tên mới
+>   3. `product.md` Section 6 (Business Rules) — enforce đúng BR trong business logic flow
+>   4. `structure.md` Section 6 (File Placement Rules) — đặt file đúng vị trí theo project type
+>   5. `tech.md` Section 1 (Tech Stack) — dùng đúng DB, ORM, framework khi viết schema và API
+> - **AI generating this file:** Mọi design decision phải trace về FR-XXX hoặc BR-XXX. Không thêm scope không có trong requirements.
+> - **AI reading this file (khi execute tasks):** Đây là source of truth cho HOW. Implement đúng theo spec — không tự sáng tạo solution khác trừ khi spec không feasible, và phải note lại.
+> - **Sections `[REQUIRED]`:** Phải có trước khi tạo `tasks.md`.
+> - **Sections `[OPTIONAL]`:** Bỏ nếu không applicable.
+
+---
+
+## Meta `[OPTIONAL]`
+
+```
+Feature name:   [Phải match requirements.md]
+Feature ID:     [FEAT-XXX — phải match requirements.md]
+Requirements:   [Link / path đến requirements.md]
+Created:        [YYYY-MM-DD]
+Status:         [ ] Draft  [ ] Reviewed  [ ] Approved
+```
+
+---
+
+## 1. Design Overview `[REQUIRED]`
+
+<!--
+Mô tả ngắn approach kỹ thuật tổng thể.
+Agent đọc section này đầu tiên để hiểu "big picture" trước khi đọc detail.
+Phải trả lời: implement cái gì, theo pattern nào, tại sao chọn approach này.
+-->
+
+**Approach:** <!-- 3–5 câu mô tả giải pháp kỹ thuật tổng thể -->
+
+**Modules / files chính sẽ thay đổi:**
+| File / Module | Loại thay đổi | Lý do |
+|---------------|---------------|-------|
+| | New / Modified / Deleted | |
+
+**Decisions & trade-offs:**
+
+<!-- Ghi lại các quyết định design quan trọng và lý do — agent không được tự thay đổi những quyết định này -->
+
+| Quyết định | Lý do | Alternatives đã bỏ qua |
+| ---------- | ----- | ---------------------- |
+|            |       |                        |
+
+---
+
+## 2. Data Design `[REQUIRED nếu feature có Database]`
+
+<!--
+Schema cụ thể — agent implement theo đúng spec này.
+Trước khi viết schema: đối chiếu với product.md Section 5 (Entity Map) — dùng đúng tên entity và attribute đã định nghĩa.
+Đặt tên file migration theo convention trong structure.md Section 6 (File Placement Rules).
+-->
+
+### Database Changes
+
+#### New Tables
+
+```sql
+-- [table_name]
+-- Refs: FR-XXX, BR-XXX
+CREATE TABLE [table_name] (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  -- [column]  [type]  [constraints]  -- [mô tả]
+  created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at  TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_[table]_[column] ON [table_name]([column]);
+```
+
+#### Modified Tables
+
+```sql
+-- Thêm/sửa columns vào existing table
+-- Refs: FR-XXX
+ALTER TABLE [table_name]
+  ADD COLUMN [column] [type] [constraints];
+```
+
+#### Migration File
+
+```
+Location:  src/database/migrations/[timestamp]_[description].ts
+Rollback:  [Mô tả cách rollback nếu migration fail]
+```
+
+### Data Validation (Technical)
+
+<!--
+Technical-level validation — implement trong DTO/schema.
+Business-level validation đã có trong requirements.md Section 5.
+-->
+
+| Field | Schema rule | Error code | HTTP status |
+| ----- | ----------- | ---------- | ----------- |
+|       |             |            |             |
+
+---
+
+## 3. API Design `[REQUIRED nếu feature có API]`
+
+<!--
+Spec đầy đủ để agent implement không cần đoán.
+Dùng đúng naming convention từ structure.md Section 7.
+-->
+
+### Endpoints
+
+---
+
+#### `[METHOD] /[resource]`
+
+**Refs:** FR-XXX  
+**Auth:** [Required / Public / Role-based: admin]  
+**Description:** [Mô tả ngắn]
+
+**Request:**
+
+```typescript
+// Headers
+Authorization: Bearer <token>    // nếu required
+Content-Type: application/json
+
+// Params (nếu có)
+:id  string  UUID
+
+// Query (nếu có)
+page?     number   default: 1
+pageSize? number   default: 20, max: 100
+
+// Body (nếu có)
+{
+  field:    type    // [required/optional] — mô tả
+}
+```
+
+**Response:**
+
+```typescript
+// 200 OK / 201 Created
+{
+  "success": true,
+  "data": {
+    // fields trả về
+  }
+}
+
+// 400 Bad Request
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "...",
+    "details": [{ "field": "...", "message": "..." }]
+  }
+}
+```
+
+**Error Cases:**
+| Condition | HTTP Status | Error Code |
+|-----------|-------------|------------|
+| | | |
+
+---
+
+<!-- Lặp lại block trên cho mỗi endpoint -->
+
+---
+
+## 4. Business Logic `[REQUIRED]`
+
+<!--
+Đây là section quan trọng nhất cho agent.
+Mô tả đủ chi tiết để agent implement đúng — không quá abstract.
+Dùng pseudo-code hoặc step-by-step flow, không phải prose.
+-->
+
+### Flow: [Tên flow chính]
+
+**Refs:** US-XXX, FR-XXX
+
+```
+INPUT: [params]
+
+STEP 1: [Validate input]
+  - Check [rule] → nếu fail: throw [ErrorCode]
+  - Check [rule] → nếu fail: throw [ErrorCode]
+
+STEP 2: [Business logic chính]
+  - IF [condition] THEN [action]
+  - ELSE [action]
+
+STEP 3: [Persist data]
+  - [DB operation]
+  - [Side effects: emit event, send notification, v.v.]
+
+STEP 4: [Return]
+  - Map sang ResponseDto
+  - Return
+
+EXCEPTION PATHS:
+  - [Condition] → [Error code] → [HTTP status]
+  - [Condition] → [Error code] → [HTTP status]
+```
+
+---
+
+<!-- Thêm flow khác nếu có -->
+
+### Decision Logic
+
+<!--
+Các quyết định có nhiều nhánh — ghi rõ để agent không tự quyết định.
+-->
+
+**[Tên decision]:**
+
+```
+IF [condition A]
+  → [result A]
+ELSE IF [condition B]
+  → [result B]
+ELSE
+  → [default result]
+```
+
+---
+
+## 5. Module / Component Design `[REQUIRED]`
+
+<!--
+Ghi rõ module/class/component nào cần tạo hoặc sửa, method/prop nào, signature như thế nào.
+Agent dùng section này để biết implement ở đâu — không tự sáng tạo structure.
+Đặt file theo structure.md (File Placement Rules).
+
+Điền theo loại dự án thực tế, xóa các block không applicable:
+  Backend/API  → Service Interface + Repository Interface
+  Frontend SPA → Component Tree + Hook/Store Interface
+  SSR          → Page/Layout + Server Action/Loader Interface
+  Mobile       → Screen/Widget + ViewModel/Store Interface
+  Desktop      → View/Panel + Controller/ViewModel Interface
+-->
+
+### Files cần tạo / sửa
+
+#### New Files
+
+```
+[Liệt kê đường dẫn file mới — theo cấu trúc trong structure.md]
+
+Ví dụ Backend:
+  src/modules/[domain]/
+  ├── [name].service.ts        ← Mới
+  ├── [name].repository.ts     ← Mới
+  └── dto/[action]-[name].dto.ts
+
+Ví dụ Frontend:
+  src/features/[domain]/
+  ├── components/[Name].tsx    ← Mới
+  ├── hooks/use[Name].ts       ← Mới
+  └── [name].store.ts          ← Mới / Sửa
+
+Ví dụ Mobile:
+  src/screens/[Domain]/
+  ├── [Name]Screen.tsx         ← Mới
+  ├── [Name]ViewModel.ts       ← Mới
+  └── components/[Name]Card.tsx
+```
+
+#### Modified Files
+
+```
+[Liệt kê file hiện có cần sửa và lý do]
+[path/to/file]  ← [Mô tả thay đổi: thêm method / thêm prop / sửa logic]
+```
+
+---
+
+### Service / Use Case Interface
+
+<!--
+Backend: Service class xử lý business logic
+Frontend/Mobile: Custom hook, store action, use case, view model method
+SSR: Server action, loader function
+Điền theo ngôn ngữ thực tế của dự án.
+-->
+
+```
+// [Name]Service / use[Name] / [Name]ViewModel
+// Location: [path theo structure.md]
+
+// Refs: FR-XXX
+methodName(input):
+  - Input:  [mô tả params]
+  - Output: [mô tả return value / state change]
+  - Side effects: [emit event / update store / navigate / v.v.]
+
+// Refs: FR-XXX
+anotherMethod(id):
+  - Input:  [mô tả]
+  - Output: [mô tả]
+```
+
+---
+
+### Data Access Interface
+
+<!--
+Backend: Repository / DAO pattern
+Frontend/Mobile: API client method, local DB query, cache layer
+SSR: Data fetching function (getServerSideProps / loader / server component)
+Bỏ block này nếu feature không có data access layer riêng.
+-->
+
+```
+// [Name]Repository / [name]Api / [name]Query
+// Location: [path theo structure.md]
+
+findById(id)      → [Entity | null]
+findMany(filter)  → [[Entity], totalCount]
+create(data)      → [Entity]
+update(id, data)  → [Entity]
+// Thêm / bỏ methods theo nhu cầu thực tế
+```
+
+---
+
+### UI Component Tree
+
+<!--
+Chỉ điền cho Frontend / Mobile / Desktop / SSR.
+Bỏ block này cho Backend/API thuần.
+-->
+
+```
+[ParentScreen / PageComponent]
+├── [ChildComponent A]          ← Props: [list props chính]
+│   └── [GrandchildComponent]  ← Props: [list props chính]
+├── [ChildComponent B]          ← Props: [list props chính]
+└── [SharedComponent]           ← Reused từ [path]
+```
+
+**State & Props:**
+
+| Component | Props (input) | Local state | Emits / Callbacks |
+| --------- | ------------- | ----------- | ----------------- |
+|           |               |             |                   |
+
+---
+
+## 6. Error Handling `[REQUIRED]`
+
+<!--
+Liệt kê tất cả error cases feature này có thể throw.
+Agent implement đúng error code và HTTP status.
+Dùng error format từ tech.md Section 5 (API Response Format).
+-->
+
+| Error Code                | HTTP Status | Nguyên nhân                        | Xử lý          |
+| ------------------------- | ----------- | ---------------------------------- | -------------- |
+| `[ENTITY]_NOT_FOUND`      | 404         | Entity không tồn tại với ID đã cho | Throw AppError |
+| `[ENTITY]_ALREADY_EXISTS` | 409         | Duplicate theo unique constraint   | Throw AppError |
+| `UNAUTHORIZED`            | 401         | Token missing/invalid              | Guard xử lý    |
+| `FORBIDDEN`               | 403         | Đủ auth nhưng không có quyền       | Throw AppError |
+| `VALIDATION_ERROR`        | 400         | Input không hợp lệ                 | Pipe xử lý     |
+|                           |             |                                    |                |
+
+---
+
+## 7. Security Considerations `[REQUIRED]`
+
+<!--
+Ghi rõ để agent không bỏ sót security implementation.
+Nếu feature không có security concern đặc biệt, ghi "No additional security requirements beyond tech.md standards."
+-->
+
+### Authentication & Authorization
+
+- **Auth required:** Yes / No
+- **Roles allowed:** [list roles]
+- **Data ownership rule:** [e.g. User chỉ truy cập data của chính mình]
+
+### Input Security
+
+- [ ] All inputs validated bằng DTO schema
+- [ ] No raw SQL — dùng ORM parameterized queries
+- [ ] File upload validation (nếu có): allowed types, max size
+- [ ] Rate limiting required: Yes / No — [limit nếu Yes]
+
+### Sensitive Data
+
+<!-- Có field nào cần encrypt / mask không? -->
+
+- Fields cần encrypt: [list hoặc "None"]
+- Fields không được log: [list hoặc "None"]
+
+---
+
+## 8. Performance Considerations `[OPTIONAL]`
+
+<!--
+Bỏ section này nếu feature không có performance concern đặc biệt.
+Chỉ ghi nếu cần xử lý đặc biệt so với standard.
+-->
+
+### Bottlenecks dự kiến
+
+-
+
+### Caching Strategy
+
+```
+Cache key:    [pattern]
+Cache TTL:    [seconds]
+Invalidate:   [khi nào invalidate cache]
+```
+
+### Query Optimization
+
+<!-- Các query cần chú ý optimize — index đã có trong Section 2 -->
+
+-
+
+---
+
+## 9. Testing Strategy `[OPTIONAL]`
+
+<!--
+Ghi rõ test cases cần viết để agent (hoặc dev) implement đúng.
+Unit test là optional theo workflow, nhưng design vẫn phải ghi để dev biết cần test gì.
+-->
+
+### Unit Test Cases (cho Service layer)
+
+| Test case           | Input | Expected output  | Refs   |
+| ------------------- | ----- | ---------------- | ------ |
+| Happy path: [mô tả] |       |                  | FR-XXX |
+| Error: [condition]  |       | AppError([code]) | BR-XXX |
+| Edge case: [mô tả]  |       |                  |        |
+
+### E2E Test Cases (cho API)
+
+| Endpoint              | Scenario               | Expected HTTP        | Refs   |
+| --------------------- | ---------------------- | -------------------- | ------ |
+| `POST /[resource]`    | Valid input            | 201 + created object | US-XXX |
+| `POST /[resource]`    | Missing required field | 400 VALIDATION_ERROR | FR-XXX |
+| `GET /[resource]/:id` | Non-existent ID        | 404 NOT_FOUND        |        |
+| `GET /[resource]/:id` | Unauthorized           | 401                  |        |
+
+---
+
+## 10. Integration Points `[OPTIONAL]`
+
+<!--
+Bỏ section này nếu feature không integrate với external system.
+-->
+
+### External Systems
+
+| System | Endpoint | Method | Retry strategy | Timeout |
+| ------ | -------- | ------ | -------------- | ------- |
+|        |          |        |                |         |
+
+### Events / Queues
+
+<!-- Nếu feature emit hoặc consume events -->
+
+| Event | Direction      | Payload | Trigger |
+| ----- | -------------- | ------- | ------- |
+|       | Emit / Consume |         |         |
