@@ -1,28 +1,27 @@
 ---
-name: kiro-spec-workflow
+name: aidlc-spec-workflow
 description: >-
-  End-to-end Kiro workflow: creates and maintains specs in
-  .kiro/specs (requirements.md, design.md, tasks.md, .config.kiro) with
-  gated review at each step, then implements from tasks.md following .kiro/steering.
-  Use when the user wants to create a new Kiro spec, continue the spec pipeline, mentions
-  Kiro or .kiro/specs, or asks to run/implement/complete tasks for a feature slug.
+  End-to-end AI-DLC workflow: creates and maintains specs in
+  context/specs (requirements.md, design.md, tasks.md) with
+  gated review at each step, then implements from tasks.md following context/steering.
+  Use when the user wants to create a new AI-DLC spec, continue the spec pipeline, mentions
+  AI-DLC or context/specs, or asks to run/implement/complete tasks for a feature slug.
 ---
 
-# Kiro spec workflow (authoring → implementation)
+# AI-DLC spec workflow (authoring → implementation)
 
 ## Scope
 
 Each feature lives in:
 
 ```
-.kiro/specs/<feature-slug>/
-├── .config.kiro
+context/specs/<feature-slug>/
 ├── requirements.md
 ├── design.md
 └── tasks.md
 ```
 
-**Repo dialect:** If `.kiro/specs/` already has specs, mirror **language**, **headings**, **numbering**, and **traceability** from sibling folders. Do **not** assume a specific stack — adapt depth to the work.
+**Repo dialect:** If `context/specs/` already has specs, mirror **language**, **headings**, **numbering**, and **traceability** from sibling folders. Do **not** assume a specific stack — adapt depth to the work.
 
 ## Spec templates
 
@@ -33,23 +32,6 @@ When creating or regenerating spec files, use the bundled templates as the prefe
 - `tasks-template.md` for `tasks.md`
 
 Preserve the template intent: `[REQUIRED]` / `[OPTIONAL]` sections, stable IDs (`US-XXX`, `FR-XXX`, `BR-XXX`), `GIVEN/WHEN/THEN` acceptance criteria, and explicit traceability from requirements to design to tasks. Drop optional sections only when not applicable; do not leave empty noise.
-
-## .config.kiro
-
-Single JSON object (one line or pretty-printed):
-
-```json
-{
-  "specId": "<new-uuid-v4>",
-  "workflowType": "requirements-first",
-  "specType": "feature"
-}
-```
-
-- Fresh `specId` for **new** specs; never reuse another spec's id.
-- If the user supplies an existing Kiro `specId`, keep it.
-
----
 
 ## Phase A — Authoring (strict gating)
 
@@ -104,7 +86,7 @@ If the user skips ahead (e.g. `tasks.md` without confirmed design), warn briefly
 
 ### Feature slug
 
-Lowercase hyphenated: `user-auth`, `dynamic-response-templating`. Match existing `.kiro/specs/` names.
+Lowercase hyphenated: `user-auth`, `dynamic-response-templating`. Match existing `context/specs/` names.
 
 ---
 
@@ -114,14 +96,14 @@ Use this phase when the goal is **carrying out** the checklist, not drafting spe
 
 ### Paths
 
-- Spec folder: `.kiro/specs/<slug>/` (leading dot).
-- Project rules: **all** Markdown under `.kiro/steering/` for the workspace root that owns `.kiro/`.
+- Spec folder: `context/specs/<slug>/` (leading dot).
+- Project rules: **all** Markdown under `context/steering/` for the workspace root that owns `context/`.
 
 ### 1. Resolve context
 
 1. Identify the **workspace root** for this work.
-2. Read **every** `.kiro/steering/*.md` **before** writing code. Steering is authoritative for stack, layout, and conventions.
-3. Open `.kiro/specs/<slug>/` (ask for `slug` if missing).
+2. Read **every** `context/steering/*.md` **before** writing code. Steering is authoritative for stack, layout, and conventions.
+3. Open `context/specs/<slug>/` (ask for `slug` if missing).
 
 ### 2. Read the spec (order)
 
@@ -147,7 +129,6 @@ Use this phase when the goal is **carrying out** the checklist, not drafting spe
 
 **Authoring**
 
-- [ ] Directory and four files; `.config.kiro` with unique `specId` for new specs.
 - [ ] Requirements numbered and testable; design traces to requirements; tasks trace and are ordered.
 - [ ] User confirmed before each next artifact.
 

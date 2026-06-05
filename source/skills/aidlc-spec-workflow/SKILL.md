@@ -1,29 +1,28 @@
 ---
-name: kiro-spec-workflow
+name: aidlc-spec-workflow
 description: >-
-  Quy trình Kiro đầu-cuối: tạo và duy trì spec trong
-  .kiro/specs (requirements.md, design.md, tasks.md, .config.kiro) với
-  kiểm duyệt từng bước, sau đó triển khai từ tasks.md theo .kiro/steering.
-  Dùng khi người dùng muốn tạo Kiro spec mới, tiếp tục pipeline spec, đề cập
-  Kiro hoặc .kiro/specs, hoặc yêu cầu chạy/triển khai/hoàn thành tasks của
+  Quy trình aidlc đầu-cuối: tạo và duy trì spec trong
+  context/specs (requirements.md, design.md, tasks.md) với
+  kiểm duyệt từng bước, sau đó triển khai từ tasks.md theo context/steering.
+  Dùng khi người dùng muốn tạo aidlc spec mới, tiếp tục pipeline spec, đề cập
+  aidlc hoặc context/specs, hoặc yêu cầu chạy/triển khai/hoàn thành tasks của
   một feature slug.
 ---
 
-# Kiro spec workflow (soạn thảo → triển khai)
+# aidlc spec workflow (soạn thảo → triển khai)
 
 ## Phạm vi
 
 Mỗi tính năng nằm trong:
 
 ```
-.kiro/specs/<feature-slug>/
-├── .config.kiro
+context/specs/<feature-slug>/
 ├── requirements.md
 ├── design.md
 └── tasks.md
 ```
 
-**Ngôn ngữ của repo:** Nếu `.kiro/specs/` đã có sẵn spec, hãy theo **ngôn ngữ**, **tiêu đề**, **đánh số**, và **truy vết** từ các thư mục cùng cấp. **Không** giả định stack cụ thể—điều chỉnh độ sâu theo từng công việc.
+**Ngôn ngữ của repo:** Nếu `context/specs/` đã có sẵn spec, hãy theo **ngôn ngữ**, **tiêu đề**, **đánh số**, và **truy vết** từ các thư mục cùng cấp. **Không** giả định stack cụ thể—điều chỉnh độ sâu theo từng công việc.
 
 ## Template spec
 
@@ -34,23 +33,6 @@ Khi tạo mới hoặc tái tạo file spec, ưu tiên dùng các template có s
 - `tasks-template.md` cho `tasks.md`
 
 Giữ nguyên ý định của template: hướng dẫn bằng tiếng Việt, các mục `[BẮT BUỘC]` / `[TÙY CHỌN]`, ID ổn định (`US-XXX`, `FR-XXX`, `BR-XXX`), tiêu chí chấp nhận `GIVEN/WHEN/THEN`, và truy vết rõ ràng từ requirements → design → tasks. Bỏ các mục tùy chọn khi không áp dụng; không để trống vô nghĩa.
-
-## .config.kiro
-
-Một JSON object (một dòng hoặc pretty-print):
-
-```json
-{
-  "specId": "<uuid-v4-mới>",
-  "workflowType": "requirements-first",
-  "specType": "feature"
-}
-```
-
-- `specId` mới cho **spec mới**; không tái dùng id của spec khác.
-- Nếu người dùng cung cấp `specId` Kiro có sẵn, giữ nguyên.
-
----
 
 ## Giai đoạn A — Soạn thảo (kiểm duyệt nghiêm ngặt)
 
@@ -105,7 +87,7 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 ### Feature slug
 
-Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. Khớp với tên trong `.kiro/specs/` hiện có.
+Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. Khớp với tên trong `context/specs/` hiện có.
 
 ---
 
@@ -115,14 +97,14 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 
 ### Đường dẫn
 
-- Thư mục spec: `.kiro/specs/<slug>/` (có dấu chấm đầu).
-- Project rules: **tất cả** Markdown trong `.kiro/steering/` tại workspace root chứa `.kiro/`.
+- Thư mục spec: `context/specs/<slug>/` (có dấu chấm đầu).
+- Project rules: **tất cả** Markdown trong `context/steering/` tại workspace root chứa `context/`.
 
 ### 1. Xác định ngữ cảnh
 
 1. Xác định **workspace root** cho công việc này.
-2. Đọc **tất cả** `.kiro/steering/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
-3. Mở `.kiro/specs/<slug>/` (hỏi `slug` nếu thiếu).
+2. Đọc **tất cả** `context/steering/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
+3. Mở `context/specs/<slug>/` (hỏi `slug` nếu thiếu).
 
 ### 2. Đọc spec (theo thứ tự)
 
@@ -148,7 +130,6 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 
 **Soạn thảo**
 
-- [ ] Thư mục và bốn file; `.config.kiro` với `specId` duy nhất cho spec mới.
 - [ ] Requirements được đánh số và có thể kiểm tra; design truy vết đến requirements; tasks truy vết và được sắp thứ tự.
 - [ ] Người dùng xác nhận trước mỗi artifact tiếp theo.
 

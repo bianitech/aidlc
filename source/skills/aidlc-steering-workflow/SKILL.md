@@ -1,27 +1,27 @@
 ---
-name: kiro-steering-workflow
+name: aidlc-steering-workflow
 description: >-
-  Quy trình Kiro steering đầu cuối: tạo và duy trì các file steering của dự án
-  trong .kiro/steering (product.md, tech.md, structure.md) định nghĩa kiến thức
+  Quy trình aidlc steering đầu cuối: tạo và duy trì các file steering của dự án
+  trong context/steering (product.md, tech.md, structure.md) định nghĩa kiến thức
   domain, tech stack và kiến trúc để hướng dẫn AI agent. Dùng khi người dùng
   muốn tạo hoặc cập nhật steering files, khởi tạo tài liệu steering cho dự án
   mới, hoặc quản lý các hướng dẫn AI toàn dự án.
 ---
 
-# Kiro steering workflow (khởi tạo → bảo trì)
+# aidlc steering workflow (khởi tạo → bảo trì)
 
 ## Phạm vi
 
 Steering files ghi lại kiến thức toàn dự án giúp định hướng hành vi AI trên tất cả các tính năng:
 
 ```
-.kiro/steering/
+context/steering/
 ├── product.md    # Kiến thức domain & nghiệp vụ
 ├── tech.md       # Tech stack & tiêu chuẩn coding
 └── structure.md  # Kiến trúc & cấu trúc thư mục
 ```
 
-**Dialect của repo:** Nếu `.kiro/steering/` đã có file, hãy bắt chước **ngôn ngữ**, **độ sâu section**, **cách đặt tên**, và **cấu trúc** từ các file hiện có. Thích nghi với độ phức tạp thực tế của dự án; **không** áp đặt template một cách cứng nhắc.
+**Dialect của repo:** Nếu `context/steering/` đã có file, hãy bắt chước **ngôn ngữ**, **độ sâu section**, **cách đặt tên**, và **cấu trúc** từ các file hiện có. Thích nghi với độ phức tạp thực tế của dự án; **không** áp đặt template một cách cứng nhắc.
 
 ## Template cho steering files
 
@@ -139,7 +139,7 @@ Dùng phase này khi steering files đã tồn tại và cần cập nhật do r
 
 **Soạn thảo**
 
-- [ ] Thư mục `.kiro/steering/` đã được tạo với ba file: `product.md`, `tech.md`, `structure.md`.
+- [ ] Thư mục `context/steering/` đã được tạo với ba file: `product.md`, `tech.md`, `structure.md`.
 - [ ] Mỗi file bắt đầu bằng hướng dẫn agent trong blockquote.
 - [ ] Các section `[REQUIRED]` đã được điền; các section `[OPTIONAL]` được bỏ nếu không áp dụng.
 - [ ] Người dùng đã xác nhận trước khi sang file tiếp theo.

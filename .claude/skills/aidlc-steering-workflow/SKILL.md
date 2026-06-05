@@ -1,27 +1,27 @@
 ---
-name: kiro-steering-workflow
+name: aidlc-steering-workflow
 description: >-
-  End-to-end Kiro steering workflow: creates and maintains project steering
-  files in .kiro/steering (product.md, tech.md, structure.md) defining
+  End-to-end AI-DLC steering workflow: creates and maintains project steering
+  files in context/steering (product.md, tech.md, structure.md) defining
   domain knowledge, tech stack, and architecture for AI agent guidance.
   Use when the user wants to create or update steering files, initialize
   a new project's steering documentation, or manage project-wide AI guidelines.
 ---
 
-# Kiro steering workflow (initialization → maintenance)
+# AI-DLC steering workflow (initialization → maintenance)
 
 ## Scope
 
 Steering files document project-wide knowledge that guides AI behavior across all features:
 
 ```
-.kiro/steering/
+context/steering/
 ├── product.md    # Domain & business knowledge
 ├── tech.md       # Tech stack & coding standards
 └── structure.md  # Architecture & directory structure
 ```
 
-**Repo dialect:** If `.kiro/steering/` already has files, mirror **language**, **section depth**, **naming**, and **structure** from existing files. Adapt to actual project complexity; do **not** impose templates rigidly.
+**Repo dialect:** If `context/steering/` already has files, mirror **language**, **section depth**, **naming**, and **structure** from existing files. Adapt to actual project complexity; do **not** impose templates rigidly.
 
 ## Steering file templates
 
@@ -139,7 +139,7 @@ Use this phase when steering files exist and need updates due to refactors, new 
 
 **Authoring**
 
-- [ ] Directory `.kiro/steering/` created with three files: `product.md`, `tech.md`, `structure.md`.
+- [ ] Directory `context/steering/` created with three files: `product.md`, `tech.md`, `structure.md`.
 - [ ] Each file starts with agent instructions in a blockquote.
 - [ ] `[REQUIRED]` sections are filled; `[OPTIONAL]` sections are dropped if not applicable.
 - [ ] User confirmed before each next file.
