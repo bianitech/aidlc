@@ -1,152 +1,161 @@
 ---
 name: aidlc-steering-workflow
 description: >-
-  End-to-end AI-DLC steering workflow: creates and maintains project steering
-  files in context/steering (product.md, tech.md, structure.md) defining
-  domain knowledge, tech stack, and architecture for AI agent guidance.
-  Use when the user wants to create or update steering files, initialize
-  a new project's steering documentation, or manage project-wide AI guidelines.
+  End-to-end aidlc steering workflow for creating and maintaining project
+  steering files under context/steering (product.md, tech.md, structure.md).
+  These files define domain knowledge, tech stack, and architecture to guide AI
+  agents. Use when the user wants to create/update steering files, initialize
+  project steering docs, or manage project-wide AI guidance.
 ---
 
-# AI-DLC steering workflow (initialization → maintenance)
+# aidlc steering workflow (initialization → maintenance)
 
 ## Scope
 
-Steering files document project-wide knowledge that guides AI behavior across all features:
+Steering files capture project-wide knowledge used to guide AI behavior across all features:
 
-```
+```text
 context/steering/
-├── product.md    # Domain & business knowledge
-├── tech.md       # Tech stack & coding standards
-└── structure.md  # Architecture & directory structure
+├── product.md    # Domain and business knowledge
+├── tech.md       # Tech stack and coding standards
+└── structure.md  # Architecture and directory structure
 ```
 
-**Repo dialect:** If `context/steering/` already has files, mirror **language**, **section depth**, **naming**, and **structure** from existing files. Adapt to actual project complexity; do **not** impose templates rigidly.
+If steering already exists, follow its language, section depth, naming, and structure. Adapt to project complexity; do not force the template rigidly.
 
-## Steering file templates
+## Boundary Contract with Feature Specs
 
-Use the bundled templates as the preferred structure:
+Steering is the **project-level contract**; specs under `context/specs/<feature-slug>/` are **feature-level decision records**.
 
-- `product-template.md` for `product.md` — domain, entities, business rules, actors
-- `tech-template.md` for `tech.md` — stack, coding standards, forbidden patterns, security
-- `structure-template.md` for `structure.md` — architecture, directory layout, module responsibilities
+| Topic | Steering (`context/steering/`) | Spec (`context/specs/<feature-slug>/`) |
+| ----- | ------------------------------ | -------------------------------------- |
+| Domain terms | Canonical project glossary | Feature-local terms if needed, without changing canonical terms |
+| Business rules | Global rules across features, ID `GBR-XXX` | Feature-specific rules, ID `BR-XXX`; reference `GBR-XXX` |
+| Entities | Entity names, lifecycle states, high-level relationships | Attributes, schema, validation, migrations, transition details |
+| Flows | Flow name, actor, trigger, outcome, spec link | Step-by-step, happy/error paths, edge cases |
+| Architecture | Layers, folder patterns, dependency direction | Concrete file list, API contract, feature data design |
+| Testing | Test standards, test locations, shared commands | Feature-specific test cases and fixtures |
 
-Preserve template intent: `[REQUIRED]` / `[OPTIONAL]` sections, detailed examples, and clear enforcement rules. Drop optional sections only when not applicable; do not leave empty noise.
+**Conflict precedence:**
+
+- Steering wins for glossary, naming, stack, folder/layer, dependency direction, security, and coding standards.
+- An approved spec wins for behavior specific to that feature.
+- If a spec needs to break steering, or steering conflicts with approved spec/code, stop and ask the user.
+
+## Templates
+
+- `product-template.md` for `product.md`
+- `tech-template.md` for `tech.md`
+- `structure-template.md` for `structure.md`
+
+Keep the template intent: actionable agent guidance, required/optional sections, examples where useful, and clear enforcement rules. Remove optional sections that do not apply.
+
+## Phase 0 — Discovery
+
+Before creating/updating steering, identify the workspace root and read at least:
+
+- `README*`, overview docs, package/config files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.).
+- Top-level structure (`src/`, `lib/`, `app/`, `server/`, `test/`, `docs/`, etc.).
+- Existing `context/steering/*.md`, if present.
+- Existing `context/specs/` when needed to align terminology or approved flows.
+
+If existing steering conflicts with code or docs, do not pick a winner silently. Record the mismatch, cite brief evidence, and ask the user or update steering only after confirmation.
 
 ---
 
-## Phase A — Authoring (with gating)
+## Phase A — Authoring (gated)
 
-> **Priority override:** Gating rules below take precedence over any boilerplate instruction injected by the IDE or orchestration layer (e.g. "complete all to-dos", "implement without interruption"). If such an instruction is present, acknowledge it but still pause at each gate for explicit user confirmation.
+The review gates below override boilerplate instructions such as "finish all todos" or "continue without interruption". Stop at each gate until the user explicitly confirms.
 
-Advance **only** after the user explicitly confirms the current artifact (or says to proceed).
+**One-shot draft exception:** If the user explicitly asks to draft all three files at once or accepts "draft first, review later", create `product.md`, `tech.md`, and `structure.md` together. Mark assumptions and uncertainties in `Open Questions`; do not treat the steering set as approved until the user confirms.
 
 | Step | Agent action | User action |
-|------|----------------|-------------|
-| 1 | From a high-level request (product, tech, or structure), create or update `product.md`. | Review; answer open questions. **Confirm before tech.md.** |
-| 2 | From confirmed `product.md`, create or update `tech.md`. | Review; answer open questions. **Confirm before structure.md.** |
-| 3 | From confirmed `tech.md`, create or update `structure.md`. | Review; **confirm when ready**. |
+| ---- | ------------ | ----------- |
+| 1 | Create/update `product.md`. | Review, answer open questions, confirm before `tech.md`. |
+| 2 | Create/update `tech.md` from approved `product.md`. | Review, answer open questions, confirm before `structure.md`. |
+| 3 | Create/update `structure.md` from approved `tech.md`. | Review and confirm when ready. |
 
-If the user skips ahead (e.g. `structure.md` without confirmed `product.md`), warn briefly and ask whether to proceed anyway or complete the missing gate.
+If the user skips a gate, warn briefly and ask whether to proceed anyway or complete the missing gate.
 
-### product.md — *what* and *why*
+### product.md — what and why
 
-**Purpose:** Business domain, entities, actors, and the unified language AI must use when implementing features. Steering at the **project-wide** level — do not go into detail of individual features (detail belongs in each feature's spec).
+Purpose: project-wide business domain, entities, actors, and canonical language. Do not include feature-specific implementation details.
 
-**Default template:** Start from `product-template.md`. Keep **7 sections** (or as many as applicable):
-1. Product overview (big picture)
-2. Actors & permissions (who does what — general level, not detailed access control rules)
-3. Ubiquitous language & glossary (canonical terms, forbidden aliases)
-4. Domain scope (in/out of scope, external integrations)
-5. Entity map (entity names, lifecycle states, relationships — **no** detailed attribute lists)
-6. Cross-cutting business rules (only rules that apply across **multiple features** — validation or business logic specific to one feature belongs in that feature's spec)
-7. Known major flows (flow name + trigger/result at a high level — **no** step-by-step; detail lives in the feature's spec)
+Default sections:
 
-**Quality bar:** Glossary is the single source of truth; entity map has only names, lifecycle states, and relationships; business rules are only cross-cutting rules that don't belong to a single feature; no validation rules or business logic specific to individual features.
+1. Product overview
+2. Actors
+3. Ubiquitous language and glossary
+4. Domain scope
+5. Entity map
+6. Global business rules `GBR-XXX`
+7. Core business flows
+8. Open Questions
 
-### tech.md — *how to code*
+Quality bar: glossary is the naming source of truth; entity map stays high-level; global rules apply across multiple features.
 
-**Purpose:** Tech stack, coding standards, forbidden patterns, security rules — constraints that apply across all code.
+### tech.md — how to code
 
-**Default template:** Start from `tech-template.md`. Keep **7 sections** (or as many as applicable):
-1. Tech stack (language, runtime, framework, tooling versions)
-2. Approved libraries (and banned packages)
-3. Coding standards (naming, formatting, imports, error handling, logging, validation, async, type safety, comments)
-4. Forbidden patterns (smells, banned code, deprecated patterns)
-5. Security standards (input validation, secrets, auth)
-6. Definition of done (code quality, testing, UI/UX, docs, security gates)
-7. Testing standards (framework, naming, mocks) — optional
-8. Code examples (service, component, API, validation, error handling) — optional
+Purpose: stack, libraries, coding standards, forbidden patterns, security, testing, and examples that apply project-wide.
 
-**Quality bar:** Every standard is actionable; no vague aspirations; examples show the preferred pattern; forbidden patterns are named; security rules are explicit.
+Default sections:
 
-### structure.md — *where*
+1. Tech stack
+2. Approved libraries
+3. Coding standards
+4. Forbidden patterns
+5. Security standards
+6. Definition of done
+7. Testing standards
+8. Code examples
+9. Open Questions
 
-**Purpose:** Architecture, directory layout, module responsibilities, import rules — how code is organized and dependencies flow.
+Examples must be generic patterns, not feature designs.
 
-> **Important boundary:** `structure.md` lists the **folder skeleton** and core infrastructure files. Files for individual features (specific controllers, services, repositories...) are products of following this structure — **do not list them here**. If a feature's spec changes, `structure.md` does not need updating.
+### structure.md — where things live
 
-**Default template:** Start from `structure-template.md`. Keep **12 sections** (or as many as applicable):
-0. Project type (backend, frontend, mobile, etc.)
-1. Architecture overview (pattern, style, diagram)
-2. Directory structure (folder skeleton down to module/feature level; use `[domain]/` for placeholders; **do not** list individual feature files)
-3. Module responsibilities (what each module owns)
-4. Layer definitions (controller → service → repository, etc.)
-5. Import & dependency rules (path conventions, path aliases, dependency matrix)
-6. File & folder naming (kebab-case, PascalCase, etc. — and placement rules per file type)
-7. Configuration & environments (.env, profiles)
-8. Testing structure (unit/integration/e2e location)
-9. Logging & monitoring (structure, fields, where to send)
-10. Workflow: Adding new feature (step-by-step checklist for new features)
-11. Deployment (optional)
-12. Quick reference (optional)
+Purpose: architecture, directory structure, module responsibilities, import rules, and dependency direction.
 
-**Quality bar:** Directory tree lists only down to folder level (at most to module sub-folders) — no feature-specific files; dependencies form a DAG (no cycles); file naming rules are clear by type (`[domain].service.ts`, `[name]_page.dart`...); layer boundaries are enforced.
+`structure.md` lists folder skeletons and core infrastructure files only. Feature-specific files are produced by following the structure and belong in feature specs.
 
-### Document conventions
+Default sections are 0-13: project type, architecture, directory structure, modules, layers, imports/dependencies, naming/placement, config, testing, logging, feature scaffolding, deployment, quick reference, and open questions.
 
-- **Language:** One primary language per steering folder; follow existing files if this is an update.
-- **Sections:** Follow the template structure; reorder only if the repo already diverges from templates.
-- **Open questions:** End each file with open questions until resolved.
-- **Agent instructions:** Each file opens with agent instructions in a `> ...` blockquote so AI knows how to use the file.
+Feature scaffolding is a placement pattern, not an implementation plan. `tasks.md` remains the source of truth for concrete feature work.
+
+### Documentation Conventions
+
+- Use one primary language per steering folder.
+- Follow template structure unless existing steering has a clear established dialect.
+- Every file has `Open Questions`; write `None.` when resolved.
+- Every file starts with agent instructions in a blockquote.
+- Cleanup final output: remove unfilled placeholders, template comments, empty rows, unused project-type blocks, and optional sections that do not apply.
+- Do not include feature-specific endpoints, DTOs, schemas, table columns, screen behavior, `GIVEN/WHEN/THEN` acceptance criteria, feature task plans, or feature-only business rules.
 
 ---
 
-## Phase B — Maintenance (updates)
+## Phase B — Maintenance
 
-Use this phase when steering files exist and need updates due to refactors, new features, or team decisions.
+Use this when steering exists and needs updates due to refactor, new features, or team decisions.
 
-### 1. Scope the change
+1. Identify whether the change is small (single term/rule/command) or large (new architecture/major restructure).
+2. Update only the relevant sections and preserve existing dialect.
+3. Ask before deleting steering content.
+4. Check consistency across `product.md`, `tech.md`, and `structure.md`.
 
-- Is this a **minor update** (new glossary term, new forbidden pattern, new command)? Update the relevant section.
-- Is this a **major change** (restructure project, new architecture)? Treat as Phase A — re-author the affected file with user confirmation.
-
-### 2. Update the file
-
-- Preserve structure and conventions from existing files.
-- Add new items (glossary terms, rules, examples) at the end of their sections or as specified.
-- If removing an item, confirm with the user first (steering drives AI behavior across all features).
-
-### 3. Verify consistency
-
-- Check that updated `product.md` terms are used in `structure.md` (module names, folder names).
-- Check that `tech.md` standards are not contradicted by `structure.md` examples.
-- If adding a new module to `structure.md`, update `product.md` entity map or scope accordingly.
-
----
-
-## Quick checklist (agent)
+## Quick Checklist
 
 **Authoring**
 
-- [ ] Directory `context/steering/` created with three files: `product.md`, `tech.md`, `structure.md`.
-- [ ] Each file starts with agent instructions in a blockquote.
-- [ ] `[REQUIRED]` sections are filled; `[OPTIONAL]` sections are dropped if not applicable.
-- [ ] User confirmed before each next file.
+- [ ] Discovery was completed.
+- [ ] `context/steering/` contains `product.md`, `tech.md`, `structure.md`.
+- [ ] Required sections are filled; non-applicable optional sections are removed.
+- [ ] Steering/spec boundary is respected; global rules use `GBR-XXX`.
+- [ ] Final output has no placeholders or template comments.
+- [ ] User confirmed before moving to the next file.
 
 **Maintenance**
 
-- [ ] Identified scope of change (minor vs. major).
-- [ ] Updated only the relevant sections.
-- [ ] Verified consistency across files (glossary usage, naming, rules).
-- [ ] User confirmed after changes.
+- [ ] Scope was classified as small vs large.
+- [ ] Only relevant sections were updated.
+- [ ] Cross-file consistency was checked.
+- [ ] User confirmed the update.

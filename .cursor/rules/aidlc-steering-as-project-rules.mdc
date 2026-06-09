@@ -5,16 +5,16 @@ alwaysApply: true
 
 # context/steering → Project Rules
 
-If the workspace has a `context/steering/` directory, read and follow the files in it **as if they were project rules**:
+If the workspace has a `context/steering/` directory, read and follow its Markdown files as project rules:
 
-- Automatically read all `.md` files in `context/steering/` at the start of a session or when working on the project.
-- Apply the rules, conventions, and context from steering files to all code generation, architecture, and response decisions.
-- Treat steering files with the same priority as project rules with `alwaysApply: true`.
+- Automatically read all `.md` files in `context/steering/` when starting a session or when working on project-related tasks.
+- Apply the rules, conventions, and context from steering files to code generation, architecture decisions, and answers.
+- Treat steering files as having the same priority as project rules with `alwaysApply: true`.
 
-## Conflict Resolution
+## Conflict Handling
 
-If a project rule and a steering file (in `context/steering/`) **both address the same criterion but have different requirements**:
+If a project rule and a steering file in `context/steering/` both address the same criterion but disagree:
 
-> **Project rule takes priority** — apply the Project rule, ignore the conflicting requirement in the steering file.
+> **Project rules win** — apply the project rule and ignore the conflicting steering requirement.
 
-Non-conflicting parts of the steering file remain in effect normally.
+Non-conflicting parts of steering files remain in effect.

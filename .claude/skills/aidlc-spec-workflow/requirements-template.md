@@ -2,46 +2,35 @@
 
 > **How to use this file:**
 >
-> - **Dev:** Write a short brief (Section 1), then prompt AI to generate the full file from that brief.
-> - **AI generating this file:** Read steering files before writing anything:
->   - `product.md` Section 2 (Actors) → use the correct persona in User Stories
->   - `product.md` Section 3 (Glossary) → use the correct terms in all descriptions, entity names, field names
->   - `product.md` Section 6 (Business Rules) → cross-check feature BRs against system-wide BRs; no duplicates, no contradictions
->   - `structure.md` Section 0 (Project Type) → identify project type to fill in correct Interface Requirements
-> - **AI generating this file:** Fill in all `[REQUIRED]` sections completely. Use `GIVEN/WHEN/THEN` format for Acceptance Criteria. Every feature-specific business rule must have an ID (`BR-XXX`).
-> - **AI reading this file (when executing tasks):** This is the source of truth for WHAT and WHY. When there is ambiguity in tasks.md, come back to this file.
-> - **`[REQUIRED]` sections:** Must be completed before creating `design.md`.
-> - **`[OPTIONAL]` sections:** Skip if not applicable — do not leave them empty as noise.
+> - **Developer:** Write a short brief in Section 1, then ask AI to expand the full file.
+> - **AI generating this file:** Read steering before writing:
+>   - `product.md` Section 2 (Actors): use approved personas.
+>   - `product.md` Section 3 (Glossary): use canonical terms.
+>   - `product.md` Section 6 (Global Business Rules): reference `GBR-XXX`, do not duplicate.
+>   - `structure.md` Section 0 (Project Type): fill interface requirements appropriately.
+> - Feature-specific business rules use `BR-XXX`; global steering rules are referenced as `GBR-XXX`.
+> - Scale to feature complexity; do not create data/API/NFR content when the feature does not touch those areas.
+> - Required sections must be complete before creating `design.md`.
 
 ---
 
 ## Meta `[OPTIONAL]`
 
-```
-Feature name:   [Short feature name]
+```text
+Feature name:   [short feature name]
 Feature ID:     [FEAT-XXX]
 Created:        [YYYY-MM-DD]
 Status:         [ ] Draft  [ ] Reviewed  [ ] Approved
-Refs:           [Link to ticket / Notion / Jira if available]
+Refs:           [ticket / Notion / Jira link]
 ```
 
 ---
 
-## 1. Brief (Dev input) `[OPTIONAL]`
-
-<!--
-THIS SECTION IS WRITTEN BY DEV — keep it short, it doesn't need to be complete.
-AI will expand from this section into the full file.
-
-Write in bullets or natural prose. Include:
-- What does the user want to do?
-- What problem is being solved?
-- Are there any constraints or edge cases the dev already knows about?
--->
+## 1. Brief (Developer Input) `[OPTIONAL]`
 
 **Goal:**
 
-**Related users:**
+**Users involved:**
 
 **Short description:**
 
@@ -51,133 +40,86 @@ Write in bullets or natural prose. Include:
 
 ## 2. Scope `[REQUIRED]`
 
-<!--
-In-scope / Out-of-scope must be clear so the agent doesn't add features on its own.
-Out-of-scope is especially important — list things that "seem related but are NOT in scope".
--->
-
 ### In-scope
 
--
 -
 
 ### Out-of-scope
 
-<!-- Important: State clearly so the agent doesn't implement extras -->
-
--
 -
 
 ---
 
 ## 3. User Stories `[REQUIRED]`
 
-<!--
-Format: As a [persona], I want to [action], so that [value].
-Each story has an ID for tasks.md to reference.
-Acceptance Criteria use GIVEN/WHEN/THEN — the agent uses these to verify after implementation.
--->
-
----
-
 ### US-001: [Story name]
 
 **As a** [persona from product.md]
 **I want to** [specific action]
-**So that** [value delivered]
+**So that** [value]
 
 **Acceptance Criteria:**
 
 ```gherkin
 GIVEN [initial state]
-WHEN  [action occurs]
-THEN  [expected result]
-
-GIVEN [different initial state]
 WHEN  [action]
-THEN  [different result / error case]
+THEN  [expected result]
 ```
-
----
-
-<!-- Repeat US-XXX block for each user story -->
 
 ---
 
 ## 4. Functional Requirements `[REQUIRED]`
 
-<!--
-List of specific functions the agent must implement.
-Each FR has an ID for traceability with tasks.md.
-Format: FR-XXX | Description | Input → Output | Applied business rules
--->
-
-| FR ID  | Description | Input | Output | Business Rules |
-| ------ | ----------- | ----- | ------ | -------------- |
-| FR-001 |             |       |        |                |
-| FR-002 |             |       |        |                |
+| FR ID | Description | Input | Output | Rules |
+| ----- | ----------- | ----- | ------ | ----- |
+| FR-001 |             |       |        | BR-XXX, GBR-XXX |
 
 ---
 
 ## 5. Business Rules `[REQUIRED]`
 
-<!--
-Every rule has an ID (BR-XXX).
-Classify as HARD (must not be violated) vs SOFT (warning, can be overridden).
-Agent uses this section when implementing validation and decision logic.
--->
+### Feature-specific Rules
 
-| Rule ID | Description | Type        | Applies to |
-| ------- | ----------- | ----------- | ---------- |
-| BR-001  |             | HARD / SOFT |            |
-| BR-002  |             | HARD / SOFT |            |
+| Rule ID | Description | Type | Applies to |
+| ------- | ----------- | ---- | ---------- |
+| BR-001 |             | HARD / SOFT | |
+
+### Global Rule References
+
+| GBR ID | How it applies in this feature | Refs |
+| ------ | ------------------------------ | ---- |
+| GBR-001 |                                | FR-XXX |
 
 ---
 
 ## 6. Data Requirements `[REQUIRED]`
 
-<!--
-Describe data at the business level — not the DB schema (schema belongs in design.md).
-Agent uses this section to understand data semantics before designing the schema.
--->
+If the feature does not read/write/change data, write: `No data requirement changes.`
 
 ### Related Entities
 
-<!-- List entities from product.md that are involved, or new entities if the feature creates them -->
+| Entity | New / Existing | Change |
+| ------ | -------------- | ------ |
+|        |                |        |
 
-| Entity | New / Existing | What changes |
-| ------ | -------------- | ------------ |
-|        |                |              |
+### Business-level Data Validation
 
-### Data Validation Rules
-
-<!-- Business-level validation — not technical -->
-
-| Field | Rule | Error message shown to user |
-| ----- | ---- | --------------------------- |
-|       |      |                             |
+| Field | Rule | User-facing error message |
+| ----- | ---- | ------------------------- |
+|       |      |                           |
 
 ### Data Lifecycle
 
-<!-- If the feature creates/deletes/archives data — describe the lifecycle clearly -->
-
 - Created when:
-- Expires / archived when:
-- Hard deleted when:
+- Expires / archives when:
+- Hard-deleted when:
 
 ---
 
 ## 7. Interface Requirements `[OPTIONAL]`
 
-<!--
-Skip this section if the feature has no new UI or external system integration.
--->
-
 ### UI Requirements
 
-<!-- Describe behavior-level, not visual design -->
-
--
 -
 
 ### External API / Integrations
@@ -190,13 +132,24 @@ Skip this section if the feature has no new UI or external system integration.
 
 ## 8. Non-Functional Requirements `[OPTIONAL]`
 
-<!--
-Only record NFRs specific to this feature.
-Project-wide NFRs are already in tech.md and product.md.
-Skip this section if the feature has no special NFRs.
--->
+Only include NFRs specific to this feature. Project-wide NFRs belong in steering.
 
-| NFR         | Requirement | How to measure |
-| ----------- | ----------- | -------------- |
-| Performance |             |                |
-| Security    |             |                |
+| NFR | Requirement | Measurement |
+| --- | ----------- | ----------- |
+|     |             |             |
+
+---
+
+## 9. Acceptance Criteria Summary `[REQUIRED]`
+
+| Story | Acceptance criterion | Verify |
+| ----- | -------------------- | ------ |
+| US-001 |                      |        |
+
+---
+
+## 10. Open Questions `[REQUIRED]`
+
+Write `None.` when resolved.
+
+-
