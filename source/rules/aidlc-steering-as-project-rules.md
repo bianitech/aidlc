@@ -9,7 +9,7 @@ Nếu workspace có thư mục `context/steering/`, hãy đọc và tuân thủ 
 
 - Tự động đọc toàn bộ file `.md` trong `context/steering/` khi bắt đầu phiên hoặc khi làm việc liên quan đến dự án.
 - Áp dụng các quy định, conventions, và ngữ cảnh từ steering files vào mọi quyết định sinh code, kiến trúc, và trả lời.
-- Coi steering files có cùng mức độ ưu tiên như project rules với `alwaysApply: true`**.
+- Coi steering files có cùng mức độ ưu tiên như project rules với `alwaysApply: true`.
 
 ## Xử lý xung đột
 

@@ -1,13 +1,22 @@
 ---
 description: >-
   Prioritizes the aidlc end-to-end workflow (spec authoring + tasks.md
-  implementation) for context/specs and context/steering. Use with alwaysApply so the
-  agent prefers this process for aidlc-related work.
+  implementation) for context/specs. Use with alwaysApply so the agent prefers
+  this process for feature-spec work without hijacking project steering work.
 alwaysApply: true
 ---
 
 # aidlc — ưu tiên workflow
 
-Với mọi việc liên quan **aidlc** hoặc thư mục **`context/`** (specs, steering), soạn / cập nhật `requirements.md`, `design.md`, `tasks.md`, hoặc triển khai theo checklist trong `tasks.md`: **ưu tiên đọc và làm theo** skill aidlc-spec-workflow trước khi tự suy diễn quy trình khác.
+Với mọi việc liên quan **feature spec** hoặc thư mục **`context/specs/`**:
+
+- Soạn / cập nhật `requirements.md`, `design.md`, `tasks.md`.
+- Tạo spec cho một feature/chức năng cụ thể.
+- Tiếp tục pipeline requirements → design → tasks.
+- Triển khai theo checklist trong `tasks.md`.
+
+Hãy **đọc và làm theo** skill `aidlc-spec-workflow` trước khi tự suy diễn quy trình khác.
+
+Không dùng rule này cho `context/steering/`, `product.md`, `tech.md`, `structure.md`, project overview, hoặc project-wide rules; các việc đó thuộc skill `aidlc-steering-workflow`.
 
 Nếu người dùng chỉ định rõ quy trình khác, làm theo chỉ định đó.
