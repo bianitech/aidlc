@@ -6,7 +6,7 @@
 > - Mọi code output phải conform **Section 3 (Coding Standards)** và **Section 4 (Forbidden Patterns)**.
 > - Cần thêm package → kiểm tra **Section 2 (Approved Libraries)** trước. Nếu chưa có → hỏi, không tự ý thêm.
 > - Không chắc về pattern → xem **Section 8 (Code Examples)** trước khi tự quyết định.
-> - Trước khi implement business logic → đọc `product.md` Section 6 (Business Rules) để biết validation cần enforce.
+> - Trước khi implement business logic → đọc `product.md` Section 6 (Global Business Rules) và feature spec để biết rule cần enforce.
 > - Trước khi tạo file mới → đọc `structure.md` Section 6 (File Placement Rules) để đặt đúng chỗ.
 > - File này định nghĩa **HOW TO CODE** — business domain và feature spec nằm trong `product.md` và spec files.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền nếu applicable.
@@ -162,7 +162,7 @@ Blank line giữa mỗi group. KHÔNG mix groups.
 ✅ Re-throw error không xử lý được
 ✅ Hiển thị lỗi thân thiện với user ở UI layer, log chi tiết ở service layer
 ❌ KHÔNG swallow errors silently (empty catch block)
-❌ KHÔNG dùng null/undefined để biểu thị lỗi — dùng Result type hoặc throw
+❌ KHÔNG dùng null/undefined để biểu thị lỗi trong boundary nội bộ — dùng Result type, typed error, hoặc throw theo convention của project
 ```
 
 ### Logging
@@ -249,9 +249,9 @@ Bổ sung thêm pattern đặc thù của ngôn ngữ / framework.
 
 ## 5. Security Standards `[REQUIRED]`
 
-- Validate ALL external input tại entry point
-- Parameterized queries cho tất cả DB operations
-- Rate limiting trên tất cả public endpoints (backend/API)
+- Validate ALL external input tại entry point (API handler, form submit, CLI args, deep link, background job payload)
+- Parameterized queries cho tất cả DB operations khi project có database
+- Rate limiting trên public endpoints khi project có backend/API
 - Sanitize output khi render dynamic HTML / deep link content
 
 **Secrets:**
@@ -356,6 +356,8 @@ describe('<Unit/Component/Screen name>', () => {
 Thêm example khi phát hiện agent hay generate sai pattern.
 Đây là "show don't tell" cho agent.
 Điền example phù hợp với ngôn ngữ / framework thực tế của dự án.
+Chỉ dùng ví dụ tối giản hoặc generic để minh họa coding pattern.
+Không dùng endpoint/entity/DTO/schema/flow cụ thể của một feature; các chi tiết đó thuộc design.md của feature spec.
 -->
 
 ### Service / Business Logic
@@ -387,3 +389,14 @@ Thêm example khi phát hiện agent hay generate sai pattern.
 ```typescript
 // [Thêm ví dụ error handling chuẩn của project]
 ```
+
+---
+
+## 9. Open Questions `[REQUIRED]`
+
+<!--
+Ghi các câu hỏi cần người dùng xác nhận trước khi coi tech.md là approved.
+Nếu không còn câu hỏi: ghi "Không có."
+-->
+
+-

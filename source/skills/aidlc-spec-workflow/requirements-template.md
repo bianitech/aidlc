@@ -6,9 +6,10 @@
 > - **AI generating this file:** Đọc steering files trước khi viết bất cứ thứ gì:
 >   - `product.md` Section 2 (Actors) → dùng đúng persona trong User Stories
 >   - `product.md` Section 3 (Glossary) → dùng đúng term trong mọi mô tả, entity, field name
->   - `product.md` Section 6 (Business Rules) → đối chiếu BR của feature với BR toàn hệ thống, không duplicate, không contradict
+>   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate, không contradict
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án để điền đúng Interface Requirements
-> - **AI generating this file:** Điền đầy đủ tất cả sections `[REQUIRED]`. Dùng Acceptance Criteria dạng `GIVEN/WHEN/THEN`. Mọi business rule feature-specific phải có ID (`BR-XXX`).
+> - **AI generating this file:** Điền đầy đủ tất cả sections `[REQUIRED]`. Dùng Acceptance Criteria dạng `GIVEN/WHEN/THEN`. Mọi business rule feature-specific phải có ID `BR-XXX`; global rule từ steering chỉ được reference bằng `GBR-XXX`.
+> - **AI generating this file:** Scale theo complexity. Feature nhỏ có thể dùng ít stories/rules và bỏ sections optional; không tạo data/API/NFR nếu feature không chạm tới.
 > - **AI reading this file (khi execute tasks):** Đây là source of truth cho WHAT và WHY. Khi có ambiguity trong tasks.md, quay lại file này.
 > - **Sections `[REQUIRED]`:** Phải có trước khi tạo `design.md`.
 > - **Sections `[OPTIONAL]`:** Bỏ qua nếu không applicable — đừng để trống gây noise.
@@ -114,7 +115,7 @@ Format: FR-XXX | Mô tả | Input → Output | Business rules áp dụng
 
 | FR ID  | Mô tả | Input | Output | Business Rules |
 | ------ | ----- | ----- | ------ | -------------- |
-| FR-001 |       |       |        |                |
+| FR-001 |       |       |        | BR-XXX, GBR-XXX |
 | FR-002 |       |       |        |                |
 
 ---
@@ -122,15 +123,24 @@ Format: FR-XXX | Mô tả | Input → Output | Business rules áp dụng
 ## 5. Business Rules `[REQUIRED]`
 
 <!--
-Mọi rule đều có ID (BR-XXX).
+Rule riêng của feature dùng ID `BR-XXX`.
+Global rule từ product.md dùng ID `GBR-XXX` và chỉ được reference ở bảng Global Rule References, không copy lại nội dung rule.
 Phân loại HARD (không được vi phạm) vs SOFT (cảnh báo, có thể override).
 Agent dùng section này khi implement validation và decision logic.
 -->
+
+### Feature-specific Rules
 
 | Rule ID | Mô tả | Loại        | Áp dụng cho |
 | ------- | ----- | ----------- | ----------- |
 | BR-001  |       | HARD / SOFT |             |
 | BR-002  |       | HARD / SOFT |             |
+
+### Global Rule References
+
+| GBR ID | Áp dụng thế nào trong feature này | Refs |
+| ------ | --------------------------------- | ---- |
+| GBR-001 |                                   | FR-XXX |
 
 ---
 
@@ -139,6 +149,7 @@ Agent dùng section này khi implement validation và decision logic.
 <!--
 Mô tả data ở business level — không phải DB schema (schema thuộc design.md).
 Agent dùng section này để hiểu data semantics trước khi thiết kế schema.
+Nếu feature không đọc/ghi/thay đổi data model, ghi "Không thay đổi data requirements." và bỏ các subsection không áp dụng.
 -->
 
 ### Entities liên quan
@@ -200,3 +211,27 @@ Bỏ section này nếu feature không có NFR đặc biệt.
 | ----------- | ------- | ------------ |
 | Performance |         |              |
 | Security    |         |              |
+
+---
+
+## 9. Acceptance Criteria Summary `[REQUIRED]`
+
+<!--
+Copy/tóm tắt tất cả acceptance criteria từ User Stories để tasks.md dùng làm Final Verification Checklist.
+Mỗi item phải trace về US-XXX và có thể verify được.
+-->
+
+| Story | Acceptance criterion | Verify |
+| ----- | -------------------- | ------ |
+| US-001 |                      |        |
+
+---
+
+## 10. Open Questions `[REQUIRED]`
+
+<!--
+Ghi các câu hỏi cần người dùng xác nhận trước khi coi requirements.md là approved.
+Nếu không còn câu hỏi: ghi "Không có."
+-->
+
+-

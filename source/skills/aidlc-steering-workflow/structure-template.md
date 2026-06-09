@@ -5,7 +5,7 @@
 > - Khi tạo file mới → tra **Section 6 (File Placement Rules)**.
 > - Khi import module → tra **Section 5 (Import & Dependency Rules)** để tránh circular dependency.
 > - Khi đặt tên file/folder → tra **Section 6 (Naming Conventions)**.
-> - Khi thêm feature mới → follow **Section 10 (Workflow)** step-by-step.
+> - Khi thêm feature mới → dùng **Section 10 (Feature Scaffolding)** để đặt khung file đúng pattern; thứ tự triển khai chi tiết nằm trong `tasks.md` của feature spec.
 > - Khi đặt tên module/folder → dùng đúng term từ `product.md` Section 3 (Glossary) — không tự đặt tên.
 > - Khi viết code trong file → tuân theo coding standards trong `tech.md` Section 3.
 > - File này định nghĩa **WHERE** (cấu trúc, vị trí file, dependency) — business domain nằm trong `product.md`, coding standards nằm trong `tech.md`.
@@ -441,6 +441,10 @@ test/features/[feat]/domain/usecases/get_user_test.dart  ← Mirror cấu trúc 
 
 ## 9. Logging & Monitoring `[REQUIRED]`
 
+<!--
+Điều chỉnh theo project type. Backend/API cần request tracing; frontend/mobile/desktop cần screen/action context, crash reporting hoặc telemetry phù hợp.
+-->
+
 ```json
 {
   "timestamp": "2024-01-01T00:00:00.000Z",
@@ -453,8 +457,9 @@ test/features/[feat]/domain/usecases/get_user_test.dart  ← Mirror cấu trúc 
 }
 ```
 
-- Mỗi HTTP request phải có `requestId` (UUID) tại entry, pass qua toàn bộ lifecycle
-- Response header: `X-Request-Id`
+- Backend/API: mỗi HTTP request phải có `requestId` (UUID) tại entry, pass qua toàn bộ lifecycle; response header `X-Request-Id`
+- Frontend/mobile/desktop: log phải có screen/route/action context và correlation id khi gọi backend
+- Background jobs/workers: log phải có job id, queue/topic, retry count, và correlation id nếu có
 
 ```
 Development:  stdout / console
@@ -463,11 +468,13 @@ Production:   [CloudWatch | Datadog | ELK | Firebase Crashlytics | Sentry]
 
 ---
 
-## 10. Workflow: Adding New Feature `[REQUIRED]`
+## 10. Feature Scaffolding `[REQUIRED]`
 
 <!--
 Sau khi điền Section 0 (Project Type), uncomment đúng checklist bên dưới và xóa các loại không dùng.
-Checklist này AI sẽ follow mỗi khi thêm feature mới — PHẢI ở dạng plain text, không comment.
+Checklist này chỉ mô tả scaffolding/pattern đặt file theo project type.
+Nó KHÔNG thay thế implementation plan; thứ tự task, file list cụ thể, API/data design, test cases và acceptance criteria thuộc `context/specs/<feature-slug>/tasks.md` + `design.md`.
+Checklist phải ở dạng plain text, không comment.
 -->
 
 <!--
@@ -479,71 +486,50 @@ Checklist này AI sẽ follow mỗi khi thêm feature mới — PHẢI ở dạn
 -->
 
 <!-- ─── Backend API ─────────────────────────────────────────────────
-### Thêm feature mới — Backend API
+### Scaffold feature mới — Backend API
 
 - [ ] 1. Xác định thuộc module nào (`product.md` Section 5 — Entity Map)
-- [ ] 2. Tạo/update DTO (input validation theo `product.md` Section 6)
-- [ ] 3. Update entity nếu cần
-- [ ] 4. Tạo DB migration nếu schema thay đổi
-- [ ] 5. Implement Repository method
-- [ ] 6. Implement Service logic (enforce business rules từ `product.md` Section 6)
-- [ ] 7. Implement Controller endpoint
-- [ ] 8. Register trong Module file
-- [ ] 9. Unit tests + E2E tests (nếu project yêu cầu — xem `tech.md` Section 7)
-- [ ] 10. Update `.env.example` nếu thêm env var
-- [ ] 11. Chạy lint + typecheck + tests (`tech.md` Section 1 — Commands)
+- [ ] 2. Tạo folder/layer shell theo Section 2 và Section 4
+- [ ] 3. Đặt DTO/entity/repository/service/controller theo Section 6 khi `design.md` yêu cầu
+- [ ] 4. Register module/barrel theo convention của project
+- [ ] 5. Đặt test files theo Section 8 khi `tasks.md` yêu cầu
+- [ ] 6. Update `.env.example` nếu feature spec thêm env var
 -->
 
 <!-- ─── Frontend SPA ──────────────────────────────────────────────
-### Thêm feature mới — Frontend SPA
+### Scaffold feature mới — Frontend SPA
 
 - [ ] 1. Xác định feature folder (Section 2 — Directory Structure)
-- [ ] 2. Định nghĩa types/interfaces (dùng term từ `product.md` Section 3)
-- [ ] 3. Viết API call function
-- [ ] 4. Implement state (store / hook)
-- [ ] 5. Tạo components
-- [ ] 6. Tạo Page, kết nối vào router
-- [ ] 7. Export qua feature `index.ts`
-- [ ] 8. Unit tests + E2E tests (nếu project yêu cầu — xem `tech.md` Section 7)
-- [ ] 9. Chạy lint + typecheck + tests (`tech.md` Section 1 — Commands)
+- [ ] 2. Tạo shell folders cho components/hooks/store/api/types theo Section 2 nếu feature spec cần
+- [ ] 3. Đặt page/component/hook/store/api files theo Section 6
+- [ ] 4. Export qua feature `index.ts` nếu project dùng barrel
+- [ ] 5. Đặt test files theo Section 8 khi `tasks.md` yêu cầu
 -->
 
 <!-- ─── SSR Web App (Next.js / Nuxt / Remix) ─────────────────────
-### Thêm feature mới — SSR Web App
+### Scaffold feature mới — SSR Web App
 
 - [ ] 1. Tạo feature module (Section 2 — Directory Structure)
-- [ ] 2. Server-side logic (`server/services/`)
-- [ ] 3. Server Components (data fetching)
-- [ ] 4. Client Components (interactivity)
-- [ ] 5. Page (`app/[route]/page.tsx`)
-- [ ] 6. API Route / Server Action nếu cần
-- [ ] 7. Tests (nếu project yêu cầu — xem `tech.md` Section 7)
-- [ ] 8. Chạy lint + typecheck + tests (`tech.md` Section 1 — Commands)
+- [ ] 2. Đặt server-side/client-side files theo layer và route convention
+- [ ] 3. Tạo API route/server action shell khi `design.md` yêu cầu
+- [ ] 4. Đặt test files theo Section 8 khi `tasks.md` yêu cầu
 -->
 
 <!-- ─── Mobile App (Flutter / React Native) ──────────────────────
-### Thêm feature mới — Mobile App
+### Scaffold feature mới — Mobile App
 
-- [ ] 1. Domain layer: Entity, Repository interface, UseCase
-- [ ] 2. Data layer: Model, DataSource, Repository implementation
-- [ ] 3. Presentation: BLoC/ViewModel, Widgets, Page
-- [ ] 4. Register DI (get_it / injectable / provider)
-- [ ] 5. Add routes
-- [ ] 6. Unit tests (domain & data) + Widget tests (nếu project yêu cầu)
-- [ ] 7. Chạy analyze + tests (`tech.md` Section 1 — Commands)
+- [ ] 1. Tạo shell folders domain/data/presentation theo Section 2
+- [ ] 2. Đặt Entity/UseCase/Repository/Model/BLoC/Page/Widget theo Section 6 khi `design.md` yêu cầu
+- [ ] 3. Register DI/routes theo convention của project nếu feature spec yêu cầu
+- [ ] 4. Đặt unit/widget tests theo Section 8 khi `tasks.md` yêu cầu
 -->
 
 <!-- ─── Mobile App (Swift / Kotlin / Java / Objective-C) ─────────
-### Thêm feature mới — Native Mobile
+### Scaffold feature mới — Native Mobile
 
-- [ ] 1. Định nghĩa Model / Entity
-- [ ] 2. Implement Repository / DataSource
-- [ ] 3. Implement ViewModel / Presenter
-- [ ] 4. Tạo View / ViewController / Fragment
-- [ ] 5. Register trong DI container / AppDelegate / Application
-- [ ] 6. Add navigation
-- [ ] 7. Unit tests + UI tests (nếu project yêu cầu)
-- [ ] 8. Chạy build + lint + tests (`tech.md` Section 1 — Commands)
+- [ ] 1. Đặt Model/Entity/Repository/ViewModel/View theo convention của project khi `design.md` yêu cầu
+- [ ] 2. Register DI/navigation theo convention nếu feature spec yêu cầu
+- [ ] 3. Đặt unit/UI tests theo Section 8 khi `tasks.md` yêu cầu
 -->
 
 ### Thêm module mới
@@ -551,7 +537,7 @@ Checklist này AI sẽ follow mỗi khi thêm feature mới — PHẢI ở dạn
 - [ ] 1. Tạo folder theo cấu trúc Section 2
 - [ ] 2. Xác định dependencies với modules khác (cập nhật Section 3 & 5)
 - [ ] 3. Tạo barrel file / module definition
-- [ ] 4. Follow checklist "Thêm feature mới" cho item đầu tiên
+- [ ] 4. Follow checklist "Scaffold feature mới" cho item đầu tiên
 
 ### Refactor
 
@@ -586,7 +572,7 @@ project-root/
 
 | Tôi muốn...           | Làm gì                                   |
 | --------------------- | ---------------------------------------- |
-| Thêm feature mới      | Follow Section 10 checklist              |
+| Thêm feature mới      | Dùng Section 10 để scaffold; làm theo `tasks.md` để implement |
 | Biết đặt file X ở đâu | Section 6 File Placement Rules           |
 | Import từ module khác | Section 5 Dependency Matrix              |
 | Thêm env var          | Thêm vào `.env.example` + tech.md        |
@@ -599,3 +585,14 @@ project-root/
 | ---------------- | ----------------------------------- |
 | `auth`           | Authentication & Session Management |
 |                  |                                     |
+
+---
+
+## 13. Open Questions `[REQUIRED]`
+
+<!--
+Ghi các câu hỏi cần người dùng xác nhận trước khi coi structure.md là approved.
+Nếu không còn câu hỏi: ghi "Không có."
+-->
+
+-

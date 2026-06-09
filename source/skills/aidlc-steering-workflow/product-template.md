@@ -3,10 +3,11 @@
 > **Agent Instructions:**
 >
 > - Đọc file này **trước tiên**, trước khi viết business logic, đặt tên entity, hoặc implement flow.
-> - Đây là **source of truth** cho domain language. Khi conflict giữa file này và code — file này thắng.
+> - Đây là **source of truth** cho domain language đã được duyệt. Khi conflict với code/tài liệu hiện hữu → dừng lại, báo mismatch, không tự chọn bên thắng.
 > - Gặp thuật ngữ không có trong **Section 3 (Glossary)** → dừng lại và hỏi, không tự suy diễn.
 > - Khi đặt tên module, folder, class → dùng đúng term từ **Section 3 (Glossary)**, đối chiếu với `structure.md`.
 > - File này mô tả **WHAT** (domain, entities, rules tổng quát) — **HOW** implement từng feature nằm trong spec (`requirements.md` → `design.md` → `tasks.md`). Không tìm step-by-step ở đây.
+> - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs dùng `BR-XXX` riêng và chỉ reference `GBR-XXX`, không duplicate.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền khi applicable.
 
 ---
@@ -121,10 +122,12 @@ Dùng ký hiệu ERD ngắn gọn hoặc bảng.
 
 ---
 
-## 6. Cross-cutting Business Rules `[OPTIONAL]`
+## 6. Global Business Rules `[OPTIONAL]`
 
 <!--
 Chỉ ghi ở đây các rule áp dụng XUYÊN SUỐT nhiều feature — rule mà AI cần nhớ ở MỌI context.
+Mỗi rule phải có ID ổn định `GBR-XXX`.
+Feature specs trong context/specs dùng `BR-XXX` cho rule riêng của feature và reference `GBR-XXX` khi cần.
 
 Ví dụ đúng: "Mọi entity đều phải có createdBy và updatedBy", "Soft delete áp dụng toàn hệ thống"
 Ví dụ sai: "Email phải unique khi đăng ký" (thuộc auth spec), "Order không thể hủy sau khi SHIPPED" (thuộc order spec)
@@ -132,7 +135,9 @@ Ví dụ sai: "Email phải unique khi đăng ký" (thuộc auth spec), "Order k
 Nếu rule chỉ áp dụng cho 1 feature → ghi trong spec của feature đó, không ghi ở đây.
 -->
 
--
+| ID | Rule | Applies to | Feature specs reference |
+| -- | ---- | ---------- | ----------------------- |
+| GBR-001 |      |            |                         |
 
 ---
 
@@ -156,3 +161,14 @@ Cột "Spec" trỏ đến file spec nơi detail của flow được mô tả đ�
 | Flow | Actor | Trigger | Kết quả | Spec |
 | ---- | ----- | ------- | ------- | ---- |
 |      |       |         |         |      |
+
+---
+
+## 8. Open Questions `[REQUIRED]`
+
+<!--
+Ghi các câu hỏi cần người dùng xác nhận trước khi coi product.md là approved.
+Nếu không còn câu hỏi: ghi "Không có."
+-->
+
+-

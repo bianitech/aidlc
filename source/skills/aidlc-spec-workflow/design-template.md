@@ -5,11 +5,13 @@
 > - **Input:** `requirements.md` (đã approved) + steering files (`product.md`, `tech.md`, `structure.md`).
 > - **AI generating this file:** Đọc theo thứ tự sau trước khi viết:
 >   1. `requirements.md` — hiểu WHAT cần build
->   2. `product.md` Section 5 (Entity Map) — đối chiếu entity/attribute trước khi thiết kế schema, không tự đặt tên mới
->   3. `product.md` Section 6 (Business Rules) — enforce đúng BR trong business logic flow
+>   2. `product.md` Section 5 (Entity Map) — đối chiếu tên entity, lifecycle state, relationship trước khi thiết kế schema; attribute chi tiết lấy từ requirements/design của feature
+>   3. `product.md` Section 6 (Global Business Rules) — enforce đúng `GBR-XXX` được requirements reference
 >   4. `structure.md` Section 6 (File Placement Rules) — đặt file đúng vị trí theo project type
 >   5. `tech.md` Section 1 (Tech Stack) — dùng đúng DB, ORM, framework khi viết schema và API
-> - **AI generating this file:** Mọi design decision phải trace về FR-XXX hoặc BR-XXX. Không thêm scope không có trong requirements.
+> - **AI generating this file:** Mọi design decision phải trace về FR-XXX, BR-XXX, hoặc GBR-XXX. Không thêm scope không có trong requirements.
+> - **AI generating this file:** Nếu design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
+> - **AI generating this file:** Scale theo complexity. Feature nhỏ dùng design tối giản; chỉ giữ sections có bằng chứng từ requirements hoặc steering.
 > - **AI reading this file (khi execute tasks):** Đây là source of truth cho HOW. Implement đúng theo spec — không tự sáng tạo solution khác trừ khi spec không feasible, và phải note lại.
 > - **Sections `[REQUIRED]`:** Phải có trước khi tạo `tasks.md`.
 > - **Sections `[OPTIONAL]`:** Bỏ nếu không applicable.
@@ -57,7 +59,7 @@ Phải trả lời: implement cái gì, theo pattern nào, tại sao chọn appr
 
 <!--
 Schema cụ thể — agent implement theo đúng spec này.
-Trước khi viết schema: đối chiếu với product.md Section 5 (Entity Map) — dùng đúng tên entity và attribute đã định nghĩa.
+Trước khi viết schema: đối chiếu với product.md Section 5 (Entity Map) — dùng đúng tên entity, lifecycle state và relationship; attribute chi tiết thuộc requirements/design của feature.
 Đặt tên file migration theo convention trong structure.md Section 6 (File Placement Rules).
 -->
 
@@ -67,7 +69,7 @@ Trước khi viết schema: đối chiếu với product.md Section 5 (Entity Ma
 
 ```sql
 -- [table_name]
--- Refs: FR-XXX, BR-XXX
+-- Refs: FR-XXX, BR-XXX, GBR-XXX
 CREATE TABLE [table_name] (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   -- [column]  [type]  [constraints]  -- [mô tả]
@@ -112,7 +114,7 @@ Business-level validation đã có trong requirements.md Section 5.
 
 <!--
 Spec đầy đủ để agent implement không cần đoán.
-Dùng đúng naming convention từ structure.md Section 7.
+Dùng đúng naming convention từ structure.md Section 6.
 -->
 
 ### Endpoints
@@ -194,8 +196,8 @@ Dùng pseudo-code hoặc step-by-step flow, không phải prose.
 INPUT: [params]
 
 STEP 1: [Validate input]
-  - Check [rule] → nếu fail: throw [ErrorCode]
-  - Check [rule] → nếu fail: throw [ErrorCode]
+  - Check [BR-XXX hoặc GBR-XXX] → nếu fail: throw [ErrorCode]
+  - Check [BR-XXX hoặc GBR-XXX] → nếu fail: throw [ErrorCode]
 
 STEP 2: [Business logic chính]
   - IF [condition] THEN [action]
@@ -364,7 +366,7 @@ Bỏ block này cho Backend/API thuần.
 <!--
 Liệt kê tất cả error cases feature này có thể throw.
 Agent implement đúng error code và HTTP status.
-Dùng error format từ tech.md Section 5 (API Response Format).
+Dùng error format chuẩn của project nếu đã có trong tech.md hoặc codebase; nếu chưa có, dùng format trong Section 3 của file này và ghi rõ trong design.
 -->
 
 | Error Code                | HTTP Status | Nguyên nhân                        | Xử lý          |
@@ -446,7 +448,7 @@ Unit test là optional theo workflow, nhưng design vẫn phải ghi để dev b
 | Test case           | Input | Expected output  | Refs   |
 | ------------------- | ----- | ---------------- | ------ |
 | Happy path: [mô tả] |       |                  | FR-XXX |
-| Error: [condition]  |       | AppError([code]) | BR-XXX |
+| Error: [condition]  |       | AppError([code]) | BR-XXX, GBR-XXX |
 | Edge case: [mô tả]  |       |                  |        |
 
 ### E2E Test Cases (cho API)
@@ -479,3 +481,14 @@ Bỏ section này nếu feature không integrate với external system.
 | Event | Direction      | Payload | Trigger |
 | ----- | -------------- | ------- | ------- |
 |       | Emit / Consume |         |         |
+
+---
+
+## 11. Open Questions `[REQUIRED]`
+
+<!--
+Ghi các câu hỏi cần người dùng xác nhận trước khi coi design.md là approved.
+Nếu không còn câu hỏi: ghi "Không có."
+-->
+
+-

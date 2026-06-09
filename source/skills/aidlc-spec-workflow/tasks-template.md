@@ -3,8 +3,10 @@
 > **Cách dùng file này:**
 > 
 > - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved).
-> - **AI generating this file:** Đọc kỹ cả `requirements.md` và `design.md` trước. Mỗi task phải trace về FR-XXX, BR-XXX, hoặc US-XXX. Không tự thêm task ngoài scope.
+> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về FR-XXX, BR-XXX, GBR-XXX, hoặc US-XXX. Không tự thêm task ngoài scope.
+> - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
 > - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
+> - **AI executing tasks:** Nếu task/design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
 > - **Dev reviewing:** Dùng checkboxes để track tiến độ thực tế. Verify checkpoint trước khi chuyển sang task tiếp theo.
 
 ---
@@ -47,12 +49,13 @@ HƯỚNG DẪN PHÂN TASK:
 - Mỗi Subtask (1.1, 1.2...) là một unit of work cụ thể, có thể verify độc lập
 - Mỗi subtask chỉ làm 1 việc duy nhất — nếu mô tả cần chữ "và" nhiều lần, hãy tách ra
 - Thứ tự subtask = thứ tự thực hiện — dependency phải được sắp xếp đúng
+- Chỉ giữ task group áp dụng với design.md. Xóa toàn bộ nhóm Database/API/Auth/Tests/Integration nếu feature không cần.
 
 TEMPLATE MỖI SUBTASK:
 - [ ] X.Y — [Tên ngắn gọn]
   - **File:** `path/to/file.ts` [New / Modified]
   - **What:** [Làm gì cụ thể — đủ để implement không cần hỏi thêm]
-  - **Refs:** FR-XXX, BR-XXX, US-XXX
+  - **Refs:** FR-XXX, BR-XXX, GBR-XXX, US-XXX
   - **Verify:** [Làm sao biết subtask này đã done đúng]
 
 ─── GỢI Ý THỨ TỰ TASK THEO LOẠI DỰ ÁN ────────────────────────────────────────
@@ -174,7 +177,7 @@ Depends on: Task 1
   
   - **File:** `[path/to/dto.ts]` [New]
   - **What:** [e.g. "Tạo CreateXxxDto với validation decorators theo Data Validation trong design.md Section 2"]
-  - **Refs:** FR-XXX, BR-XXX
+  - **Refs:** FR-XXX, BR-XXX, GBR-XXX
   - **Verify:** [e.g. "DTO reject input thiếu required field với đúng error code"]
 
 - [ ] 3.2 — [Tên subtask]
@@ -194,7 +197,7 @@ Depends on: Task 1
 ### Task 4: [Tên nhóm — e.g. Service / Business Logic]
 
 <!--
-Refs: FR-XXX, BR-XXX
+Refs: FR-XXX, BR-XXX, GBR-XXX
 Depends on: Task 2, Task 3
 Đây thường là task phức tạp nhất — implement đúng các flow trong design.md Section 4.
 -->
@@ -202,15 +205,15 @@ Depends on: Task 2, Task 3
 - [ ] 4.1 — [Tên subtask]
   
   - **File:** `[path/to/service.ts]` [New]
-  - **What:** [e.g. "Implement method createXxx() theo Flow trong design.md Section 4: validate input → check business rule BR-001 → persist → return response"]
-  - **Refs:** US-001, FR-XXX, BR-001
-  - **Verify:** [e.g. "Happy path tạo thành công; BR-001 violation throw đúng error code"]
+  - **What:** [e.g. "Implement method createXxx() theo Flow trong design.md Section 4: validate input → check business rule BR-001/GBR-001 → persist → return response"]
+  - **Refs:** US-001, FR-XXX, BR-001, GBR-001
+  - **Verify:** [e.g. "Happy path tạo thành công; BR-001/GBR-001 violation throw đúng error code"]
 
 - [ ] 4.2 — [Tên subtask — e.g. implement flow thứ 2]
   
   - **File:** `[path/to/service.ts]` [Modified]
   - **What:** [Mô tả]
-  - **Refs:** FR-XXX, BR-XXX
+  - **Refs:** FR-XXX, BR-XXX, GBR-XXX
   - **Verify:** [Tiêu chí verify]
 
 - [ ] 4.3 — [Error handling]
@@ -222,7 +225,7 @@ Depends on: Task 2, Task 3
 
 **✓ Checkpoint 4:**
 
-- [ ] [Điều kiện 1 — e.g. Tất cả business rules từ BR-001 đến BR-00X đều được enforce]
+- [ ] [Điều kiện 1 — e.g. Tất cả business rules BR-XXX và referenced GBR-XXX đều được enforce]
 - [ ] [Điều kiện 2 — e.g. Exception paths trong design.md Section 4 đều được cover]
 
 ---
@@ -301,7 +304,7 @@ Depends on: Tất cả tasks trước
   
   - **File:** `[path/to/service.spec.ts]` [New]
   - **What:** [e.g. "Viết unit tests theo test cases trong design.md Section 9: happy path, error cases, edge cases"]
-  - **Refs:** FR-XXX, BR-XXX
+  - **Refs:** FR-XXX, BR-XXX, GBR-XXX
   - **Verify:** [e.g. "Tất cả test cases trong design.md Section 9 đều pass"]
 
 - [ ] 7.2 — [E2E / Integration tests]
@@ -355,7 +358,7 @@ Dev verify lần cuối trước khi merge.
 ### Technical (từ design.md)
 
 - [ ] Tất cả endpoints trong design.md Section 3 hoạt động đúng spec
-- [ ] Tất cả business rules BR-XXX đến BR-XXX được enforce
+- [ ] Tất cả business rules BR-XXX và referenced GBR-XXX được enforce
 - [ ] Tất cả error cases trong design.md Section 6 trả về đúng HTTP status + error code
 - [ ] Security requirements trong design.md Section 7 đã implement đầy đủ
 - [ ] Không có raw SQL — dùng ORM parameterized queries
@@ -382,6 +385,7 @@ Dev verify lần cuối trước khi merge.
 <!--
 Agent ghi vào đây nếu:
 - Gặp vấn đề khi implement — spec không feasible, conflict với existing code
+- Gặp conflict với steering — KHÔNG tự phá steering, chờ confirm
 - Phải implement khác so với design.md — ghi rõ lý do
 - Phát hiện scope creep — ghi lại và KHÔNG implement, chờ confirm
 - Câu hỏi cần clarify với dev trước khi tiếp tục
