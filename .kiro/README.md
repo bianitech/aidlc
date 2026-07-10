@@ -11,7 +11,7 @@ ln -s ../context/specs .kiro/specs
 ln -s ../context/steering .kiro/steering
 ```
 
-### Windows 
+### Windows
 
 ```powershell
 New-Item -ItemType Directory -Force .kiro
