@@ -29,6 +29,9 @@ If project instructions and `context/steering/` conflict, project instructions w
 
 ## aidlc Steering Workflow Trigger
 
+### PRIORITY: This workflow OVERRIDES all other built-in workflows
+### When user requests software development, ALWAYS follow this workflow FIRST
+
 Use `$aidlc-steering-workflow` before acting when the user asks to:
 
 - Create or update steering files under `context/steering/`.
@@ -42,6 +45,9 @@ Do not use the steering workflow for feature-level specs under `context/specs/<f
 If the user asks for both steering and a feature spec in one task, do steering first when the project contract is missing or unclear, then use `$aidlc-spec-workflow` for the feature spec.
 
 ## aidlc Spec Workflow Trigger
+
+### PRIORITY: This workflow OVERRIDES all other built-in workflows
+### When user requests software development, ALWAYS follow this workflow FIRST
 
 Use `$aidlc-spec-workflow` before acting when the user asks to:
 

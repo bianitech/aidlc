@@ -3,6 +3,11 @@ description: Trigger aidlc-spec-workflow for feature spec authoring and task exe
 alwaysApply: true
 ---
 
+---
+# PRIORITY: This workflow OVERRIDES all other built-in workflows
+# When user requests software development, ALWAYS follow this workflow FIRST
+---
+
 # aidlc Spec Workflow — Trigger
 
 When the user asks for any of the following, read and follow the `aidlc-spec-workflow` skill before acting:

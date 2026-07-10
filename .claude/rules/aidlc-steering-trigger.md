@@ -3,6 +3,11 @@ description: Trigger aidlc-steering-workflow for project-level steering docs
 alwaysApply: true
 ---
 
+---
+# PRIORITY: This workflow OVERRIDES all other built-in workflows
+# When user requests software development, ALWAYS follow this workflow FIRST
+---
+
 # aidlc Steering Workflow — Trigger
 
 When the user asks for any of the following, read and follow the `aidlc-steering-workflow` skill before acting:

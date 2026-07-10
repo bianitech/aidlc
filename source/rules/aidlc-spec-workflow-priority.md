@@ -6,6 +6,11 @@ description: >-
 alwaysApply: true
 ---
 
+---
+# PRIORITY: This workflow OVERRIDES all other built-in workflows
+# When user requests software development, ALWAYS follow this workflow FIRST
+---
+
 # aidlc — ưu tiên workflow
 
 Với mọi việc liên quan **feature spec** hoặc thư mục **`context/specs/`**:
