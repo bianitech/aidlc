@@ -39,7 +39,12 @@ checklists/
 
 2. **Một file checklist cho mỗi lần thực hiện trong ngày.** Nếu cùng ngày chạy lại cho cùng feature, ghi đè file cũ (cùng tên).
 
-3. **Dùng template có sẵn.** Copy nội dung từ template tương ứng. Không tự sáng tạo thêm mục checklist.
+3. **Copy nguyên văn từ template — không chỉnh sửa nội dung.** Đọc file template tương ứng trong cùng thư mục với file SKILL.md này (đường dẫn tương đối từ SKILL.md):
+   - `./steering-{YYMMDD}.md`
+   - `./spec-{name}-{YYMMDD}.md`
+   - `./code-{name}-{YYMMDD}.md`
+
+   Copy toàn bộ nội dung template vào file output. Không thêm, bớt, hoặc sửa bất kỳ mục nào.
 
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.
 

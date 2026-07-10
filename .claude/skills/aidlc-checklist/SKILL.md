@@ -39,7 +39,12 @@ checklists/
 
 2. **One checklist file per execution per day.** If the same feature is re-run on the same day, overwrite the existing file (same name).
 
-3. **Use the provided templates.** Copy content from the corresponding template. Do not invent additional checklist items.
+3. **Copy verbatim from template — do not modify content.** Read the corresponding template file located in the same directory as this SKILL.md (relative paths from SKILL.md):
+   - `./steering-{YYMMDD}.md`
+   - `./spec-{name}-{YYMMDD}.md`
+   - `./code-{name}-{YYMMDD}.md`
+
+   Copy the entire template content into the output file. Do not add, remove, or edit any items.
 
 4. **Keep all checkboxes in unchecked state `- [ ]`.** The developer will tick them during review.
 
