@@ -1,5 +1,8 @@
 ---
 name: aidlc-spec-workflow
+version: 1.0.1
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Quy trình aidlc đầu-cuối: tạo và duy trì spec trong
   context/specs (requirements.md, design.md, tasks.md) với

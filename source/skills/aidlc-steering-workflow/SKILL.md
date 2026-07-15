@@ -1,5 +1,8 @@
 ---
 name: aidlc-steering-workflow
+version: 1.0.1
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Quy trình aidlc steering đầu cuối: tạo và duy trì các file steering của dự án
   trong context/steering (product.md, tech.md, structure.md) định nghĩa kiến thức

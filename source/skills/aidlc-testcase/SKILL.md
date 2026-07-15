@@ -1,5 +1,8 @@
 ---
 name: aidlc-testcase
+version: 1.0.1
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Sinh test case chuyên nghiệp từ requirement/spec. Áp dụng 4 phương pháp thiết kế
   (EP/BVA/ST/EG), truy xuất ngược 2 chiều requirement ↔ test case, quality gate tự kiểm,
@@ -405,6 +408,31 @@ File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
 1. Sinh file `docs/test/cases/{spec_name}.md` theo Output Structure
 2. Nếu fix bug: append case mới vào file cũ
 3. Hiển thị summary cho user
+4. **Nếu có "Missing/Unclear Requirements"** → thông báo user review:
+   - Liệt kê danh sách missing/unclear items
+   - Hỏi: _"Có {N} requirements chưa rõ. Bạn muốn review/trả lời ngay hay để sau?"_
+   - Nếu user trả lời → cập nhật test case tương ứng
+   - Nếu user bỏ qua → giữ nguyên section, ghi note "Pending clarification"
+
+### Phase 7: Excel Export (khi user yêu cầu)
+
+Khi user yêu cầu tạo file Excel (bao gồm cả trường hợp export cho test case đã có sẵn trong `docs/test/cases/`):
+
+1. Xác định file markdown nguồn: `docs/test/cases/{spec_name}.md`
+2. Chạy script:
+   ```bash
+   python3 scripts/generate_excel.py \
+     --input "docs/test/cases/{spec_name}.md" \
+     --output "docs/test/cases/{spec_name}.xlsx"
+   ```
+3. File Excel gồm **2 sheets**:
+   - **Overview**: Chứa toàn bộ nội dung NGOẠI TRỪ danh sách test case (Requirement Summary, Gap Analysis, Assumptions, Clarifications, Coverage Strategy, Traceability Matrix, Quality Gate Results, Missing/Unclear Requirements, Suggested Improvements)
+   - **Testcases**: Bảng test case với đầy đủ columns
+4. Định dạng đặc biệt:
+   - Title "Missing/Unclear Requirements" trong sheet overview được **bôi đỏ (red font)**
+   - Cột "Status" trong sheet testcases có **dropdown** với các giá trị: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
+   - Text có markdown bold (`**text**`) sẽ được render thành **bold trong Excel** thay vì hiển thị dấu `**`
+   - Các mục dạng bảng (Traceability Matrix, Quality Gate Results) được render thành **table có border**, header bold + center
 
 ## Perspective File
 
@@ -429,3 +457,4 @@ Skill này hoạt động trên mọi nền tảng AI coding assistant:
 - `references/boundary-edge-case-checklist.md` — Checklist boundary/edge case
 - `references/deduplication-rules.md` — Quy tắc loại bỏ trùng lặp
 - `references/coverage-checklist.md` — QA coverage checklist
+- `scripts/generate_excel.py` — Script sinh file Excel từ test case markdown
