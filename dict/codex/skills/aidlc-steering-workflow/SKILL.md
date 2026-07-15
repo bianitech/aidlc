@@ -1,5 +1,8 @@
 ---
 name: aidlc-steering-workflow
+version: 1.0.1
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   End-to-end aidlc steering workflow for creating and maintaining project
   steering files under context/steering (product.md, tech.md, structure.md).

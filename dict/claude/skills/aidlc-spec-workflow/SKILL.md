@@ -1,5 +1,8 @@
 ---
 name: aidlc-spec-workflow
+version: 1.0.1
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   End-to-end aidlc workflow for creating, maintaining, and implementing feature
   specs under context/specs (requirements.md, design.md, tasks.md). Use when the

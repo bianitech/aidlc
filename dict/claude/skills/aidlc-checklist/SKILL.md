@@ -1,5 +1,8 @@
 ---
 name: aidlc-checklist
+version: 1.0.1
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Create review checklist files in the checklists directory when the AI agent
   generates steering files, spec files, or implements code. Checklists help
