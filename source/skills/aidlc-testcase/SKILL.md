@@ -431,7 +431,7 @@ Khi user yêu cầu tạo file Excel (bao gồm cả trường hợp export cho 
 4. Định dạng đặc biệt:
    - Title "Missing/Unclear Requirements" trong sheet overview được **bôi đỏ (red font)**
    - Cột "Status" trong sheet testcases có **dropdown** với các giá trị: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
-   - Text có markdown bold (`**text**`) sẽ được render thành **bold trong Excel** thay vì hiển thị dấu `**`
+   - Markdown styles được convert sang font style tương ứng trong Excel: `**bold**` → **bold**, `*italic*` → *italic*, `__underline__` → underline, `~~strikethrough~~` → strikethrough
    - Các mục dạng bảng (Traceability Matrix, Quality Gate Results) được render thành **table có border**, header bold + center
 
 ## Perspective File

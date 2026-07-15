@@ -67,30 +67,71 @@ CENTER_ALIGNMENT = Alignment(horizontal="center", vertical="center")
 
 def parse_markdown_bold(text: str):
     """
-    Parse markdown **bold** syntax and return a CellRichText object
-    with bold formatting applied. If no bold markers found, return plain string.
+    Parse markdown **bold**, *italic*, __underline__ syntax and return
+    a CellRichText object with corresponding font styles applied.
+    If no markdown markers found, return plain string.
+
+    Supported syntax:
+      - **text** or __text__ → bold
+      - *text* or _text_ → italic
+      - ~~text~~ → strikethrough (as underline alternative isn't standard md)
+      - ***text*** → bold + italic
     """
-    # Check if text contains **bold** markers
-    if "**" not in text:
+    if not text:
         return text
 
-    parts = re.split(r'(\*\*.*?\*\*)', text)
+    # Check if text contains any markdown formatting markers
+    if not re.search(r'\*{1,3}[^*]+\*{1,3}|__[^_]+__|_[^_]+_|~~[^~]+~~', text):
+        return text
+
+    # Split by formatting markers, preserving delimiters
+    # Order matters: *** before ** before *; __ before _
+    pattern = r'(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*[^*]+?\*|__.*?__|_[^_]+?_|~~.*?~~)'
+    parts = re.split(pattern, text)
+
     if len(parts) == 1:
         return text
 
     blocks = []
-    bold_inline = InlineFont(b=True)
     normal_inline = InlineFont()
 
     for part in parts:
-        if part.startswith("**") and part.endswith("**"):
-            # Bold text - strip markers
-            bold_text = part[2:-2]
-            if bold_text:
-                blocks.append(TextBlock(bold_inline, bold_text))
+        if not part:
+            continue
+
+        if part.startswith("***") and part.endswith("***"):
+            # Bold + Italic
+            inner = part[3:-3]
+            if inner:
+                blocks.append(TextBlock(InlineFont(b=True, i=True), inner))
+        elif part.startswith("**") and part.endswith("**"):
+            # Bold
+            inner = part[2:-2]
+            if inner:
+                blocks.append(TextBlock(InlineFont(b=True), inner))
+        elif part.startswith("__") and part.endswith("__"):
+            # Underline
+            inner = part[2:-2]
+            if inner:
+                blocks.append(TextBlock(InlineFont(u="single"), inner))
+        elif part.startswith("~~") and part.endswith("~~"):
+            # Strikethrough
+            inner = part[2:-2]
+            if inner:
+                blocks.append(TextBlock(InlineFont(strike=True), inner))
+        elif part.startswith("*") and part.endswith("*") and not part.startswith("**"):
+            # Italic (single *)
+            inner = part[1:-1]
+            if inner:
+                blocks.append(TextBlock(InlineFont(i=True), inner))
+        elif part.startswith("_") and part.endswith("_") and not part.startswith("__"):
+            # Italic (single _)
+            inner = part[1:-1]
+            if inner:
+                blocks.append(TextBlock(InlineFont(i=True), inner))
         else:
-            if part:
-                blocks.append(TextBlock(normal_inline, part))
+            # Normal text
+            blocks.append(TextBlock(normal_inline, part))
 
     if not blocks:
         return text
@@ -98,8 +139,8 @@ def parse_markdown_bold(text: str):
     return CellRichText(*blocks)
 
 
-def write_cell_with_bold(ws, row, col, text, base_font=None, alignment=None):
-    """Write a cell, converting **bold** markdown to Excel bold formatting."""
+def write_cell_with_rich_text(ws, row, col, text, base_font=None, alignment=None):
+    """Write a cell, converting markdown styles (**bold**, *italic*, __underline__) to Excel formatting."""
     if not text:
         cell = ws.cell(row=row, column=col, value="")
         if alignment:
@@ -374,7 +415,7 @@ def create_overview_sheet(wb: Workbook, doc_title: str, sections: list):
             if re.match(r'^[\s|:-]+$', stripped):
                 continue
 
-            write_cell_with_bold(ws, row, 1, stripped, alignment=WRAP_ALIGNMENT)
+            write_cell_with_rich_text(ws, row, 1, stripped, alignment=WRAP_ALIGNMENT)
             row += 1
 
         row += 1  # Blank line between sections

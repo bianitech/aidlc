@@ -35,16 +35,24 @@ Khi agent vừa implement code xong (thực thi tasks trong `tasks.md`, đánh d
 
 Khi user yêu cầu tạo test case (nhận diện qua keyword: `test case`, `tạo test`, `gen test`, `viết test case`, `sinh test case`, `test plan`, `QA`):
 
-- **Không cần hỏi xác nhận** — thực hiện ngay theo skill `aidlc-test-case`
+- **Không cần hỏi xác nhận** — thực hiện ngay theo skill `aidlc-testcase`
 - Xác định spec/feature từ context hoặc hỏi nếu không rõ
+
+### 5. User yêu cầu export Excel
+
+Khi user yêu cầu tạo file Excel cho test case (nhận diện qua keyword: `excel`, `export excel`, `xuất excel`, `tạo excel`, `xlsx`):
+
+- Xác định file test case nguồn trong `docs/test/cases/`
+- Nếu file `.md` tồn tại → chạy `scripts/generate_excel.py` của skill `aidlc-testcase` để convert
+- Nếu file `.md` chưa có → hỏi user muốn tạo test case trước hay chỉ cần export file có sẵn
 
 ## Quy tắc thực hiện
 
 - **Trigger 1, 2, 3**: Chỉ hỏi 1 lần cho mỗi event — không lặp lại nếu user đã từ chối.
-- **Trigger 4**: Thực hiện ngay, không cần hỏi xác nhận.
-- Nếu user đồng ý (trigger 1/2/3) hoặc yêu cầu trực tiếp (trigger 4) → **đọc và thực hiện theo skill `aidlc-test-case`**.
+- **Trigger 4, 5**: Thực hiện ngay, không cần hỏi xác nhận.
+- Nếu user đồng ý (trigger 1/2/3) hoặc yêu cầu trực tiếp (trigger 4/5) → **đọc và thực hiện theo skill `aidlc-testcase`**.
 - Nếu user từ chối → tiếp tục quy trình bình thường, không hỏi lại.
-- Không tự động tạo test case mà không hỏi (trừ trigger 4 — user đã yêu cầu rõ).
+- Không tự động tạo test case mà không hỏi (trừ trigger 4/5 — user đã yêu cầu rõ).
 - Hỏi ngắn gọn, 1 câu, không giải thích dài dòng.
 
 ## Áp dụng cho mọi IDE/agent
