@@ -369,7 +369,7 @@ def write_table_to_sheet(ws, start_row: int, headers: list, rows: list) -> int:
 def create_overview_sheet(wb: Workbook, doc_title: str, sections: list):
     """Create the 'overview' sheet with all non-testcase content."""
     ws = wb.active
-    ws.title = "overview"
+    ws.title = "Overview"
 
     # Title row
     title_cell = ws.cell(row=1, column=1, value=doc_title)
@@ -404,7 +404,8 @@ def create_overview_sheet(wb: Workbook, doc_title: str, sections: list):
                 row += 1
                 continue
 
-        # Regular text content — render with bold support
+        # Regular text content — render with bold support, no wrap text
+        no_wrap_alignment = Alignment(wrap_text=False, vertical="top")
         for line in body.split('\n'):
             stripped = line.strip()
             if not stripped:
@@ -415,21 +416,23 @@ def create_overview_sheet(wb: Workbook, doc_title: str, sections: list):
             if re.match(r'^[\s|:-]+$', stripped):
                 continue
 
-            write_cell_with_rich_text(ws, row, 1, stripped, alignment=WRAP_ALIGNMENT)
+            write_cell_with_rich_text(ws, row, 1, stripped, alignment=no_wrap_alignment)
             row += 1
 
         row += 1  # Blank line between sections
 
-    # Default column width for non-table content
-    if "A" not in [get_column_letter(i) for i in range(2, 20)]:
-        current_width = ws.column_dimensions["A"].width or 0
-        if current_width < 100:
-            ws.column_dimensions["A"].width = 100
+    # Auto-size column A based on the first column content of tables
+    # (Traceability Matrix, Quality Gate Results, etc.)
+    # The width is already set by write_table_to_sheet for table sections.
+    # Only set a minimum fallback if no table has set it.
+    current_width = ws.column_dimensions["A"].width
+    if not current_width or current_width < 12:
+        ws.column_dimensions["A"].width = 30
 
 
 def create_testcases_sheet(wb: Workbook, test_cases: list):
     """Create the 'testcases' sheet with test case table."""
-    ws = wb.create_sheet(title="testcases")
+    ws = wb.create_sheet(title="Testcases")
 
     # Headers
     for col, header in enumerate(TC_HEADERS, 1):
