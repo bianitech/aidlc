@@ -1,0 +1,54 @@
+---
+description: Trigger aidlc-test-case skill to generate test cases after spec completion, fix bug, code generation, or user request
+alwaysApply: true
+---
+
+# aidlc Test Case — Trigger
+
+## Khi nào kích hoạt
+
+### 1. Hoàn thành tasks.md trong spec workflow
+
+Khi vừa tạo xong `tasks.md` trong `context/specs/<slug>/` (bước cuối của Giai đoạn A — skill `aidlc-spec-workflow`):
+
+- Kiểm tra `docs/test/cases/<slug>.md` đã tồn tại chưa
+- Nếu **chưa có** → hỏi: _"Spec đã hoàn thành. Bạn có muốn tạo test case cho `<slug>` không?"_
+- Nếu **đã có** → không hỏi (test case đã tồn tại)
+
+### 2. Fix bug
+
+Khi user yêu cầu fix bug (nhận diện qua keyword: `fix`, `bug`, `hotfix`, `patch`, `lỗi`, `sửa lỗi`, `defect`, `issue`):
+
+- Xác định bug thuộc spec/feature nào
+- Hỏi: _"Bạn có muốn bổ sung test case cho bug này vào `docs/test/cases/<slug>.md` không?"_
+- Nếu user đồng ý → dùng skill `aidlc-test-case` với fix bug flow (append case mới vào file cũ)
+
+### 3. Hoàn thành code generation
+
+Khi agent vừa implement code xong (thực thi tasks trong `tasks.md`, đánh dấu checkbox hoàn thành):
+
+- Kiểm tra `docs/test/cases/<slug>.md` đã tồn tại chưa
+- Nếu **chưa có** → hỏi: _"Code đã implement xong. Bạn có muốn tạo test case cho `<slug>` không?"_
+- Nếu **đã có** → không hỏi
+
+### 4. User yêu cầu trực tiếp
+
+Khi user yêu cầu tạo test case (nhận diện qua keyword: `test case`, `tạo test`, `gen test`, `viết test case`, `sinh test case`, `test plan`, `QA`):
+
+- **Không cần hỏi xác nhận** — thực hiện ngay theo skill `aidlc-test-case`
+- Xác định spec/feature từ context hoặc hỏi nếu không rõ
+
+## Quy tắc thực hiện
+
+- **Trigger 1, 2, 3**: Chỉ hỏi 1 lần cho mỗi event — không lặp lại nếu user đã từ chối.
+- **Trigger 4**: Thực hiện ngay, không cần hỏi xác nhận.
+- Nếu user đồng ý (trigger 1/2/3) hoặc yêu cầu trực tiếp (trigger 4) → **đọc và thực hiện theo skill `aidlc-test-case`**.
+- Nếu user từ chối → tiếp tục quy trình bình thường, không hỏi lại.
+- Không tự động tạo test case mà không hỏi (trừ trigger 4 — user đã yêu cầu rõ).
+- Hỏi ngắn gọn, 1 câu, không giải thích dài dòng.
+
+## Áp dụng cho mọi IDE/agent
+
+Rule này áp dụng bất kể quy trình spec/code được thực hiện qua skill riêng hay tích hợp sẵn trong IDE:
+- Các IDE dùng skill (Claude, Cursor, Codex): `context/specs/`, `docs/test/cases/`
+- Kiro (tích hợp sẵn): `.kiro/specs/`, `docs/test/cases/`

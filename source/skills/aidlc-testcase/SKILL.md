@@ -1,0 +1,431 @@
+---
+name: aidlc-testcase
+description: >-
+  Sinh test case chuyên nghiệp từ requirement/spec. Áp dụng 4 phương pháp thiết kế
+  (EP/BVA/ST/EG), truy xuất ngược 2 chiều requirement ↔ test case, quality gate tự kiểm,
+  deduplication, và đa dạng đầu vào (markdown, spreadsheet, mockup URL, screenshot, wireframe).
+  Dùng khi người dùng muốn tạo test case mới, bổ sung test case cho fix bug, hoặc đề cập
+  đến testing/QA cho một spec/feature.
+---
+
+# aidlc test case
+
+## Phạm vi
+
+Sinh test case cho từng spec/feature, output tại:
+
+```
+docs/test/cases/{spec_name}.md
+```
+
+## Đầu vào
+
+### Bắt buộc
+
+- Tên spec/feature cần gen test case. **Nếu không có → hỏi lại user.**
+- Nguồn requirement (ít nhất 1 trong các dạng sau):
+  - `context/specs/{spec_name}/requirements.md` (ưu tiên cao nhất nếu tồn tại)
+  - BRD, user story, acceptance criteria, ticket text
+  - Spreadsheet (.xlsx, .csv)
+  - File markdown/docx/pdf
+
+### Tuỳ chọn
+
+- `docs/test/perspective.md` — quan điểm test chung của dự án (nếu tồn tại, áp dụng bổ sung cho spec hiện tại)
+- Live mockup/prototype URL
+- Screenshot, wireframe, UI mockup (ảnh)
+- Test case template có sẵn
+- Test case cũ (`docs/test/cases/{spec_name}.md`) — khi bổ sung case cho fix bug
+
+### Fix bug flow
+
+Khi user yêu cầu gen test case cho fix bug:
+1. Xác định bug thuộc spec/feature nào
+2. Đọc test case cũ tại `docs/test/cases/{spec_name}.md`
+3. Bổ sung case mới vào cuối file, không xoá/sửa case cũ
+4. Đánh dấu case mới bằng comment `<!-- Added for bug fix: {mô tả ngắn} -->`
+
+## Nguyên tắc cốt lõi
+
+### Độc lập với code
+
+Quan điểm test **phải độc lập với implementation**. Test case dựa trên requirement và expected behavior, không dựa trên cách code được viết. Code có thể sai — test case là thước đo đúng/sai dựa trên spec.
+
+### Conflict resolution
+
+Khi requirement, mockup/prototype, và các nguồn khác conflict với nhau:
+- **Hỏi user để làm rõ** — ghi vào section `Clarifications Needed`
+- Chỉ hỏi khi conflict ảnh hưởng đến test case P0/P1
+- Conflict nhỏ (P2/P3): tự đưa ra assumption, ghi rõ trong `Assumptions`
+- Không hỏi khi không cần — tự động tiếp tục khi OK
+
+### Kiểm soát tương tác
+
+- Chỉ hỏi khi: thiếu thông tin bắt buộc, conflict nghiêm trọng, hoặc ambiguity ảnh hưởng P0/P1
+- Không hỏi khi: đủ thông tin để tự quyết, chỉ là P2/P3 edge case
+- Mỗi lần hỏi gộp nhiều câu hỏi, tránh hỏi từng cái một
+
+## 4 phương pháp thiết kế test (áp dụng có hệ thống)
+
+Áp dụng tuần tự, mỗi phương pháp bổ sung cho phương pháp trước:
+
+```
+EP (Equivalence Partitioning) → Phân lớp tương đương
+    ↓
+BVA (Boundary Value Analysis) → Phân tích giá trị biên
+    ↓
+ST (Scenario Testing) → Phương pháp kịch bản
+    ↓
+EG (Error Guessing) → Suy đoán lỗi
+```
+
+Chi tiết từng phương pháp xem `references/test-design-methods.md`.
+
+## Mandatory Test Coverage Areas
+
+Tuỳ thuộc tính năng/màn hình, **phải** cover tối thiểu các nhóm sau (bỏ qua nhóm nào không áp dụng nhưng phải ghi lý do):
+
+| Nhóm | Mô tả | Khi nào áp dụng |
+|------|--------|-----------------|
+| **Navigation** | Điều hướng, routing, breadcrumb, menu, tab, deep link | Có UI navigation |
+| **UI** | Style, type, điều kiện hiển thị, value, hint, label/text, placeholder, tooltip, validate, events | Có giao diện |
+| **Response (API)** | Status code, response body, error response, timeout, retry | Có API call |
+| **Data Flow** | User input → API request → DB storage → Hiển thị trên màn kết quả | Có luồng dữ liệu |
+| **Performance** | Load time, response time, concurrent users, large dataset | Feature có yêu cầu performance hoặc high traffic |
+| **Security** | Authentication, authorization, injection, XSS, CSRF, data exposure | Có xử lý dữ liệu nhạy cảm hoặc access control |
+| **Impact** | Ảnh hưởng đến module/feature khác khi thay đổi | Feature có dependency với module khác |
+
+### Test data cho mỗi case
+
+Với mỗi input field/parameter, test các trường hợp:
+
+| Loại | Mô tả |
+|------|--------|
+| **Đúng** | Dữ liệu hợp lệ, happy path |
+| **Sai** | Dữ liệu không hợp lệ (format, type, logic) |
+| **Biên** | Giá trị tại boundary (min, max, min-1, max+1) |
+| **Đặc biệt** | Null, empty, special chars, unicode, emoji, SQL injection, XSS, extremely long, concurrent |
+
+Chi tiết boundary/edge case xem `references/boundary-edge-case-checklist.md`.
+
+## Test Type
+
+Mỗi test case phải được gán 1 trong 12 loại:
+
+- Functional
+- Negative
+- Boundary
+- Validation
+- UI
+- Permission
+- Workflow
+- Security
+- Performance
+- Compatibility
+- Usability
+- Data Persistence
+
+## Priority & Distribution
+
+### Tỷ lệ phân bổ mục tiêu
+
+| Priority | Tỷ lệ | Nguồn chính |
+|----------|--------|-------------|
+| **P0** | 10–15% | Basic flow (ST) + core valid class (EP) |
+| **P1** | 30–40% | Alternate flow + BVA + main invalid class |
+| **P2** | 30–40% | Exception flow + common EG + negative cases |
+| **P3** | 10–15% | Edge EG + compatibility + minor UX |
+
+### Quy tắc gán priority
+
+1. Xác định loại case → gán priority mặc định
+2. Điều kiện tăng (+1): liên quan tiền, bảo mật, cao tần, history defect
+3. Điều kiện giảm (-1): ít dùng, có fallback, chỉ UX
+4. Clamp trong [P0, P3]
+
+Chi tiết xem `references/test-priority.md`.
+
+## Quality Gate (tự kiểm trước khi output)
+
+Trước khi xuất kết quả, **bắt buộc** pass tất cả tiêu chí:
+
+```
+□ Coverage ≥ 95% — mỗi requirement có ≥1 test case
+□ P0 trong khoảng 10–15%
+□ P1 trong khoảng 30–40%
+□ Mỗi requirement được cover bởi ≥1 phương pháp thiết kế
+□ 7 mandatory coverage areas đã được xem xét (có hoặc ghi lý do bỏ qua)
+□ Không có test case "bịa" ngoài requirement
+□ Không có test case trùng lặp semantic
+□ Không có placeholder ({username}, {password}, ...) — phải dùng dữ liệu cụ thể
+□ Số bước (Test Steps) = Số expected result
+□ Mỗi case có đúng 1 mục đích rõ ràng
+```
+
+Nếu fail bất kỳ tiêu chí → tự sửa → kiểm lại → chỉ xuất khi pass hết.
+
+## Deduplication Rules
+
+Áp dụng trước khi output. Chi tiết xem `references/deduplication-rules.md`.
+
+### Phát hiện trùng lặp
+
+Hai case được coi là trùng khi **tất cả** các yếu tố sau giống nhau:
+- Module/feature
+- Role/permission context
+- Preconditions
+- Action under test
+- Input category (không phải giá trị cụ thể)
+- Expected result
+
+### Xử lý
+
+- **Merge**: gộp test data vào 1 case khi chỉ khác giá trị cụ thể
+- **Giữ riêng**: khi khác role, workflow stage, validation rule, error message, severity, hoặc UI vs backend behavior
+
+### State variant dedup
+
+- Nếu 1 rule đã được verify bởi 1 case cụ thể, **không** tạo thêm variant chỉ khác data state
+- Bỏ case thêm "khi đồng thời", "khi hỗn hợp", "khi cùng tồn tại" nếu verify cùng mục tiêu
+
+## Requirement ↔ Test Case Traceability
+
+### Truy xuất 2 chiều
+
+- **Requirement → Test Cases**: mỗi requirement ID mapping đến list test case IDs
+- **Test Case → Requirement**: mỗi test case ghi rõ cover requirement nào
+
+### Requirement ID
+
+- Tự động nhận diện: `REQ-xxx`, `FR-xxx`, `US-xxx`, `BR-xxx`, `GBR-xxx`
+- Không có ID → sinh: `REQ_{MODULE}_{số thứ tự}`
+
+### Coverage target: ≥ 95%
+
+- Requirement không được cover → cảnh báo trong output
+- Ghi Traceability Matrix ở cuối file output
+
+## Live Mockup / Prototype URL Review
+
+Khi user cung cấp URL:
+
+1. Mở URL, ghi nhận page title, trạng thái load
+2. Navigate qua pages/tabs/menus/buttons
+3. Mở dropdown, modal, filter (non-destructive only)
+4. Ghi nhận mọi UI element, states, fields, controls
+5. So sánh với requirements → Gap Analysis
+6. Không submit destructive actions trừ khi user cho phép rõ ràng
+
+Khi không truy cập được (login required, broken, blank) → ghi limitation, tiếp tục với requirement + screenshot.
+
+## Gap Analysis (Requirement vs Mockup)
+
+Khi có cả requirement và mockup/screenshot/URL:
+
+| Loại gap | Mô tả |
+|----------|--------|
+| ✅ Requirement có trong mockup | UI đã implement đúng |
+| ⚠️ Requirement thiếu trong mockup | UI chưa implement |
+| 🆕 Mockup có thừa | UI có tính năng ngoài spec |
+| ❌ Xung đột | Requirement nói khác mockup |
+| ❓ Cần clarification | Không đủ thông tin kết luận |
+
+## Test Case Contract
+
+Mỗi test case phải tuân theo format:
+
+```markdown
+### [P{0-3}] TC-{MODULE}-{NNN}: {Title}
+
+- **Test Type:** {1 trong 12 loại}
+- **Design Method:** {EP|BVA|ST|EG hoặc kết hợp}
+- **Requirement:** {REQ-ID hoặc list}
+- **Precondition:** {điều kiện tiên quyết, hoặc "None"}
+- **Test Steps:**
+  1. {Bước 1}
+  2. {Bước 2}
+  ...
+- **Test Data:** {dữ liệu cụ thể, không placeholder}
+- **Expected Results:**
+  1. {Kết quả tương ứng bước 1}
+  2. {Kết quả tương ứng bước 2}
+  ...
+- **Notes:** {Source tag, assumption, dependency}
+- **Status:** Not Run
+- **Actual Result:**
+- **Tester:**
+```
+
+### Execution Fields (tester điền khi thực hiện test)
+
+| Field | Mặc định khi gen | Tester điền |
+|-------|-------------------|-------------|
+| **Status** | `Not Run` | Cập nhật theo kết quả thực tế |
+| **Actual Result** | _(trống)_ | Ghi kết quả thực tế quan sát được |
+| **Tester** | _(trống)_ | Tên/ID người thực hiện test |
+
+### Status values
+
+| Status | Ý nghĩa | Khi nào dùng |
+|--------|----------|--------------|
+| `Not Run` | Chưa thực hiện | Mặc định khi gen test case |
+| `Passed` | Đạt | Actual result đúng expected |
+| `Failed` | Không đạt | Actual result khác expected |
+| `Blocked` | Bị chặn | Không thể execute (dependency/environment chưa sẵn sàng) |
+| `Skipped` | Bỏ qua | Không cần test lần này (out of scope, deprioritized) |
+| `In Progress` | Đang thực hiện | Tester đang test, chưa kết luận |
+
+### Quy tắc viết
+
+- **Title**: Hành vi cụ thể. Cấm từ mơ hồ: "đúng", "bình thường", "hợp lệ" không kèm chi tiết
+- **Test Steps**: Mỗi bước chỉ 1 action. Cấm gộp ("nhập username và click login" → tách 2 bước). Bước chỉ chứa thao tác, không chứa "verify/kiểm tra"
+- **Expected Results**: Phải observable + verifiable. Cấm "hệ thống xử lý đúng", "hiển thị bình thường"
+- **Test Data**: Dữ liệu cụ thể (ví dụ: `email: test@example.com`). Cấm `{email}`, `{username}`
+- **Numbering**: Steps và Expected Results đánh số từ 1, liên tiếp, số lượng bằng nhau
+
+## Output Structure
+
+File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
+
+```markdown
+# Test Cases: {Spec Name}
+
+## Requirement Summary
+{Tóm tắt requirement 3-6 bullets}
+
+## Live Mockup Observation Summary
+{Chỉ khi có URL — pages observed, elements, states, limitations}
+
+## Requirement vs Mockup Gap Analysis
+{Chỉ khi có mockup — 5 loại gap}
+
+## Assumptions
+{Giả định khi requirement không rõ}
+
+## Clarifications Needed
+{Câu hỏi cần user trả lời — hoặc "None"}
+
+## Test Coverage Strategy
+{Coverage areas, methods used, priority distribution plan}
+
+## Test Cases
+
+### Navigation
+{Cases navigation — hoặc ghi "Not applicable: {lý do}"}
+
+### UI
+{Cases UI}
+
+### Response (API)
+{Cases API response}
+
+### Data Flow
+{Cases data flow}
+
+### Performance
+{Cases performance}
+
+### Security
+{Cases security}
+
+### Impact
+{Cases impact}
+
+## Traceability Matrix
+
+| Requirement ID | Test Case IDs | Coverage |
+|---|---|---|
+| REQ-001 | TC-XXX-001, TC-XXX-002 | ✅ |
+| REQ-002 | TC-XXX-003 | ✅ |
+| REQ-003 | — | ⚠️ Not covered |
+
+## Quality Gate Results
+
+| Criteria | Status |
+|----------|--------|
+| Coverage ≥ 95% | ✅ 98% |
+| P0: 10-15% | ✅ 12% |
+| P1: 30-40% | ✅ 35% |
+| No placeholders | ✅ |
+| Steps = Expected count | ✅ |
+| No duplicates | ✅ |
+
+## Missing/Unclear Requirements
+{Requirements không rõ hoặc thiếu}
+
+## Suggested Improvements
+{Đề xuất cải thiện cho requirement/feature}
+```
+
+## Workflow
+
+### Phase 1: Intake & Context
+
+1. Xác định spec/feature name (hỏi nếu thiếu)
+2. Đọc `context/specs/{spec_name}/requirements.md` nếu tồn tại
+3. Đọc `docs/test/perspective.md` nếu tồn tại (quan điểm test chung)
+4. Đọc test case cũ `docs/test/cases/{spec_name}.md` nếu tồn tại (cho fix bug)
+5. Nhận các input bổ sung: spreadsheet, mockup, URL, screenshot
+
+### Phase 2: Requirement Analysis
+
+1. Extract features, modules, screens, fields, actions, business rules
+2. Gán requirement IDs (nhận diện hoặc sinh mới)
+3. Phân loại requirement theo module/area
+4. Nhận diện ambiguity → chỉ hỏi P0/P1 critical, còn lại self-decide
+
+### Phase 3: Mockup/Prototype Review (nếu có)
+
+1. Mở URL hoặc đọc screenshot/wireframe
+2. Ghi nhận UI elements, states, flows
+3. So sánh với requirements → Gap Analysis
+4. Ghi conflicts cần clarification
+
+### Phase 4: Test Design
+
+Áp dụng tuần tự EP → BVA → ST → EG cho mỗi requirement:
+
+1. **EP**: Phân lớp tương đương cho mọi input (valid/invalid)
+2. **BVA**: Test biên cho mỗi lớp tương đương
+3. **ST**: Xây kịch bản basic/alternate/exception flow
+4. **EG**: Bổ sung case theo kinh nghiệm + risk
+
+Đảm bảo cover 7 mandatory areas (Navigation, UI, Response, Data Flow, Performance, Security, Impact).
+
+### Phase 5: Quality Gate
+
+1. Kiểm coverage ≥ 95%
+2. Kiểm priority distribution
+3. Kiểm deduplication
+4. Kiểm format contract (no placeholder, steps = expected count)
+5. Nếu fail → tự sửa → kiểm lại
+
+### Phase 6: Output
+
+1. Sinh file `docs/test/cases/{spec_name}.md` theo Output Structure
+2. Nếu fix bug: append case mới vào file cũ
+3. Hiển thị summary cho user
+
+## Perspective File
+
+Nếu `docs/test/perspective.md` tồn tại, nó chứa quan điểm test chung của dự án. Áp dụng bổ sung nhưng **phải cá nhân hoá cho spec hiện tại**:
+
+- Không copy nguyên xi — điều chỉnh theo context của feature đang test
+- Perspective chung + requirement cụ thể = test case cụ thể
+- Nếu perspective conflict với requirement → requirement thắng
+
+## Compatibility
+
+Skill này hoạt động trên mọi nền tảng AI coding assistant:
+- **Claude Code**: đặt tại `.claude/skills/aidlc-test-case/`
+- **Cursor**: đặt tại `.cursor/skills/aidlc-test-case/` hoặc `.cursorrules`
+- **Kiro**: đặt tại `.kiro/skills/aidlc-test-case/`
+- **Codex**: đặt tại `.codex/skills/aidlc-test-case/`
+
+## Tài liệu tham khảo
+
+- `references/test-design-methods.md` — 4 phương pháp thiết kế test chi tiết
+- `references/test-priority.md` — Quy tắc priority và distribution
+- `references/boundary-edge-case-checklist.md` — Checklist boundary/edge case
+- `references/deduplication-rules.md` — Quy tắc loại bỏ trùng lặp
+- `references/coverage-checklist.md` — QA coverage checklist
