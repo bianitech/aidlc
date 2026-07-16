@@ -1,5 +1,10 @@
 # product.md — Domain & Business Knowledge
 
+> Generated: {YYYY-MM-DD}
+> Author: {username}
+> Reviewed:
+> Reviewer:
+
 > **Agent Instructions:**
 >
 > - Đọc file này **trước tiên**, trước khi viết business logic, đặt tên entity, hoặc implement flow.

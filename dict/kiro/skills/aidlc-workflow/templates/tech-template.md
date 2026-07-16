@@ -1,5 +1,10 @@
 # tech.md — Tech Stack & Coding Standards
 
+> Generated: {YYYY-MM-DD}
+> Author: {username}
+> Reviewed:
+> Reviewer:
+
 > **Agent Instructions:**
 >
 > - Đọc file này **trước khi generate bất kỳ code nào**.

@@ -217,17 +217,38 @@ def is_table_section(body: str) -> bool:
 
 # --- Parsing ---
 
+def parse_metadata(text: str):
+    """
+    Parse metadata blockquote lines (> Generated:, > Author:, > Reviewed:, > Reviewer:)
+    from text between the title and first ## section.
+    Returns a list of metadata lines (without '> ' prefix).
+    """
+    metadata = []
+    for line in text.strip().split('\n'):
+        line = line.strip()
+        if line.startswith('>'):
+            # Remove leading '> ' or '>'
+            meta_line = line[1:].strip() if len(line) > 1 else ""
+            if meta_line:
+                metadata.append(meta_line)
+    return metadata
+
+
 def parse_markdown(content: str):
     """Parse the markdown test case file into overview sections and test cases."""
     overview_sections = []
     test_cases = []
+    metadata_lines = []
 
     # Split into major sections by ## headers
     sections = re.split(r'^## ', content, flags=re.MULTILINE)
 
-    # First section is the title (# Test Cases: ...)
+    # First section is the title (# Test Cases: ...) and optional metadata
     title_match = re.match(r'#\s+(.+)', sections[0].strip())
     doc_title = title_match.group(1) if title_match else "Test Cases"
+
+    # Extract metadata from the title section (blockquote lines below title)
+    metadata_lines = parse_metadata(sections[0])
 
     test_case_section_started = False
 
@@ -255,7 +276,7 @@ def parse_markdown(content: str):
                 "body": section_body
             })
 
-    return doc_title, overview_sections, test_cases
+    return doc_title, metadata_lines, overview_sections, test_cases
 
 
 def parse_test_cases(content: str):
@@ -366,7 +387,7 @@ def write_table_to_sheet(ws, start_row: int, headers: list, rows: list) -> int:
     return current_row
 
 
-def create_overview_sheet(wb: Workbook, doc_title: str, sections: list):
+def create_overview_sheet(wb: Workbook, doc_title: str, metadata: list, sections: list):
     """Create the 'overview' sheet with all non-testcase content."""
     ws = wb.active
     ws.title = "Overview"
@@ -375,7 +396,19 @@ def create_overview_sheet(wb: Workbook, doc_title: str, sections: list):
     title_cell = ws.cell(row=1, column=1, value=doc_title)
     title_cell.font = Font(bold=True, size=14)
 
-    row = 3
+    row = 2
+
+    # Metadata lines (Generated, Author, Reviewed, Reviewer)
+    if metadata:
+        row += 1
+        metadata_font = Font(italic=True, size=10, color="555555")
+        for meta_line in metadata:
+            cell = ws.cell(row=row, column=1, value=meta_line)
+            cell.font = metadata_font
+            row += 1
+        row += 1  # Blank line after metadata
+    else:
+        row = 3
     for section in sections:
         # Section title
         section_title = section["title"]
@@ -524,7 +557,7 @@ def generate_excel(input_path: str, output_path: str):
         sys.exit(1)
 
     content = input_file.read_text(encoding="utf-8")
-    doc_title, overview_sections, test_cases = parse_markdown(content)
+    doc_title, metadata, overview_sections, test_cases = parse_markdown(content)
 
     if not test_cases:
         print(f"WARNING: No test cases found in {input_path}")
@@ -534,7 +567,7 @@ def generate_excel(input_path: str, output_path: str):
     wb = Workbook()
 
     # Sheet 1: overview
-    create_overview_sheet(wb, doc_title, overview_sections)
+    create_overview_sheet(wb, doc_title, metadata, overview_sections)
 
     # Sheet 2: testcases
     create_testcases_sheet(wb, test_cases)

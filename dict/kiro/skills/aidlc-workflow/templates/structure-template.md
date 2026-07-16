@@ -1,5 +1,10 @@
 # structure.md — Architecture & Directory Structure
 
+> Generated: {YYYY-MM-DD}
+> Author: {username}
+> Reviewed:
+> Reviewer:
+
 > **Agent Instructions:**
 >
 > - Khi tạo file mới → tra **Section 6 (File Placement Rules)**.

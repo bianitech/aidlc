@@ -290,6 +290,24 @@ Each test case must follow this format:
 | `Skipped` | Skipped | Not needed this round (out of scope, deprioritized) |
 | `In Progress` | In progress | Tester is testing, not yet concluded |
 
+### Metadata Header
+
+Every test case file (markdown) must have a metadata block immediately below the title (before the first section):
+
+```markdown
+> Generated: {YYYY-MM-DD}   ← AI auto-fills creation date
+> Author: {username}         ← AI auto-fills from user prompt context
+> Reviewed:                  ← blank for reviewer to fill
+> Reviewer:                  ← blank for reviewer to fill
+```
+
+- **Generated**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
+- **Author**: name of user requesting test case generation (from user prompt context)
+- **Reviewed**: left blank, reviewer fills in review date
+- **Reviewer**: left blank, reviewer fills in their name
+
+For Excel files: metadata header only appears in the **Overview sheet**, immediately below the doc title.
+
 ### Writing rules
 
 - **Title**: Specific behavior. Forbidden vague words: "correct", "normal", "valid" without details
@@ -304,6 +322,11 @@ Output file (`docs/test/cases/{spec_name}.md`) structure:
 
 ```markdown
 # Test Cases: {Spec Name}
+
+> Generated: {YYYY-MM-DD}
+> Author: {username from user prompt}
+> Reviewed:
+> Reviewer:
 
 ## Requirement Summary
 {Summarize requirements in 3-6 bullets}

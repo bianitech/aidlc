@@ -86,6 +86,20 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 - Giữ ID ổn định (`US-XXX`, `FR-XXX`, `BR-XXX`, `GBR-XXX`); tránh đánh số lại.
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
+- Mỗi file phải có **metadata header** ngay dưới title (trước blockquote hướng dẫn agent):
+
+  ```markdown
+  > Generated: {YYYY-MM-DD}   ← AI tự fill ngày tạo
+  > Author: {username}         ← AI tự fill theo user của user prompt
+  > Reviewed:                  ← blank để reviewer điền
+  > Reviewer:                  ← blank để reviewer điền
+  ```
+
+  - **Generated**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
+  - **Author**: tên user yêu cầu tạo file (lấy từ context user prompt)
+  - **Reviewed**: để trống, reviewer sẽ tự điền ngày review
+  - **Reviewer**: để trống, reviewer sẽ tự điền tên
+
 - Trước khi trình review, xóa placeholder chưa điền, comment template, block không dùng, row trống, và section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
 - **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria `GIVEN/WHEN/THEN`, task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
 - **Truy vết (spec):** Design ↔ requirements; tasks trích dẫn requirements và chủ đề design.

@@ -86,6 +86,20 @@ The gating rules in both flows **take priority over** any boilerplate instructio
 - Keep IDs stable (`US-XXX`, `FR-XXX`, `BR-XXX`, `GBR-XXX`); avoid renumbering.
 - Every file has `Open Questions`; write `None.` when resolved.
 - Every file starts with agent instructions in a blockquote.
+- Every file must have a **metadata header** immediately below the title (before the agent instructions blockquote):
+
+  ```markdown
+  > Generated: {YYYY-MM-DD}   ← AI auto-fills creation date
+  > Author: {username}         ← AI auto-fills from user prompt context
+  > Reviewed:                  ← blank for reviewer to fill
+  > Reviewer:                  ← blank for reviewer to fill
+  ```
+
+  - **Generated**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
+  - **Author**: name of user requesting file creation (from user prompt context)
+  - **Reviewed**: left blank, reviewer fills in review date
+  - **Reviewer**: left blank, reviewer fills in their name
+
 - Before review, remove unfilled placeholders, template comments, unused project-type blocks, empty rows, and non-applicable optional sections. Final output must not contain `[path/to/file]`, `[Fill ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
 - **Steering only:** Must not contain feature-specific endpoints, DTOs/schemas/table columns, UI behavior of screens, `GIVEN/WHEN/THEN` acceptance criteria, feature task plans, or business rules that apply to only one feature.
 - **Traceability (spec):** Design ↔ requirements; tasks cite requirements and design topics.

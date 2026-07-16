@@ -21,6 +21,6 @@ rad.json
 *.flf
 #Test results file
 TestResults.xml
-examples
+tmp
 .kiro
 .DS_Store

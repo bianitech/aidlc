@@ -1,5 +1,10 @@
 # design.md — Feature Detail Design
 
+> Generated: {YYYY-MM-DD}
+> Author: {username}
+> Reviewed:
+> Reviewer:
+
 > **Cách dùng file này:**
 > 
 > - **Input:** `requirements.md` (đã approved) + steering files (`product.md`, `tech.md`, `structure.md`).

@@ -289,6 +289,24 @@ Mỗi test case phải tuân theo format:
 | `Skipped` | Bỏ qua | Không cần test lần này (out of scope, deprioritized) |
 | `In Progress` | Đang thực hiện | Tester đang test, chưa kết luận |
 
+### Metadata Header
+
+Mỗi file test case (markdown) phải có metadata block ngay dưới title (trước section đầu tiên):
+
+```markdown
+> Generated: {YYYY-MM-DD}   ← AI tự fill ngày tạo
+> Author: {username}         ← AI tự fill theo user của user prompt
+> Reviewed:                  ← blank để reviewer điền
+> Reviewer:                  ← blank để reviewer điền
+```
+
+- **Generated**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
+- **Author**: tên user yêu cầu gen test case (lấy từ context user prompt)
+- **Reviewed**: để trống, reviewer sẽ tự điền ngày review
+- **Reviewer**: để trống, reviewer sẽ tự điền tên
+
+Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ngay dưới doc title.
+
 ### Quy tắc viết
 
 - **Title**: Hành vi cụ thể. Cấm từ mơ hồ: "đúng", "bình thường", "hợp lệ" không kèm chi tiết
@@ -303,6 +321,11 @@ File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
 
 ```markdown
 # Test Cases: {Spec Name}
+
+> Generated: {YYYY-MM-DD}
+> Author: {username từ user prompt}
+> Reviewed:
+> Reviewer:
 
 ## Requirement Summary
 {Tóm tắt requirement 3-6 bullets}

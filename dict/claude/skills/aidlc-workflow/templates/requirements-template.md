@@ -1,5 +1,10 @@
 # requirements.md — Feature Requirements
 
+> Generated: {YYYY-MM-DD}
+> Author: {username}
+> Reviewed:
+> Reviewer:
+
 > **Cách dùng file này:**
 > 
 > - **Dev:** Viết brief ngắn (Section 1), sau đó prompt AI generate toàn bộ file từ brief đó.
