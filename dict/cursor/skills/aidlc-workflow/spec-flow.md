@@ -1,0 +1,104 @@
+# Spec Flow (authoring → implementation)
+
+## Scope
+
+Each feature lives under:
+
+```text
+context/specs/<feature-slug>/
+├── requirements.md
+├── design.md
+└── tasks.md
+```
+
+**Repo language:** If `context/specs/` already contains specs, match the **language**, **headings**, **numbering**, and **traceability** style of sibling folders. Do not assume a stack — adapt depth to the actual work.
+
+### Feature slug
+
+Lowercase kebab-case: `user-auth`, `dynamic-response-templating`. Match existing `context/specs/` naming.
+
+---
+
+## Phase A — Authoring (strict review gates)
+
+> **Absolute priority:** The review gates below take priority over any boilerplate instructions from the IDE or orchestration layer. Stop at each gate until the user explicitly confirms.
+
+Only advance when the user **explicitly confirms** the current artifact. Only use a prior artifact as input when that file has `Status: Approved` or the user explicitly confirms it in chat. If the file is still Draft/Reviewed and there is no clear confirmation, stop and ask.
+
+| Step | Agent action | User action |
+|------|-------------|-------------|
+| 1 | From the high-level request, create or update `requirements.md`. | Review; answer open questions. **Confirm before design.** |
+| 1.Q | **Quality gate:** Run self-review checklist. Cross-model review recommended for medium, mandatory for large (see SKILL.md § Cross-Model Quality Gate). Note resolved issues. | — |
+| 2 | From confirmed `requirements.md`, create or update `design.md`. | Review; answer open questions. **Confirm before tasks.** |
+| 2.Q | **Quality gate:** Run self-review checklist. Cross-model review recommended for medium, mandatory for large. Note resolved issues. | — |
+| 3 | From confirmed `design.md`, create or update `tasks.md`. | Review. **Confirm when ready to implement.** |
+| 3.Q | **Quality gate:** Run self-review checklist. Cross-model review mandatory for large. Note resolved issues. | — |
+
+If the user skips a step (e.g., requests `tasks.md` before design exists), warn briefly and ask whether to proceed or complete the missing step.
+
+---
+
+### requirements.md — *what* and *why*
+
+**Purpose:** Executable intent — clear enough to derive tests and trace implementation.
+
+**Template:** `templates/requirements-template.md`
+
+Feature-specific rules use `BR-XXX`; global rules from steering are referenced as `GBR-XXX`. Acceptance criteria use `GIVEN/WHEN/THEN`.
+
+**Quality bar:** Every acceptance criterion is verifiable without guessing; terminology follows `product.md`; scope/out-of-scope are explicit.
+
+---
+
+### design.md — *how*
+
+**Purpose:** A design traceable to approved requirements and steering.
+
+**Template:** `templates/design-template.md`
+
+Every technical decision traces to `FR-XXX`, `BR-XXX`, or `GBR-XXX`. Do not add scope absent from approved requirements.
+
+**Quality bar:** Clear interfaces over vague prose; explicit MUST vs SHOULD; migration/rollback ordering when persistence is involved.
+
+---
+
+### tasks.md — *in what order*
+
+**Purpose:** Ordered implementation checklist tied to requirements/design.
+
+**Template:** `templates/tasks-template.md`
+
+Each leaf task has `File`, `What`, `Refs`, and `Verify`.
+
+**Quality bar:** Prerequisites are clear; leaf tasks are small; verification commands are concrete when the repo has standard commands.
+
+---
+
+## Phase B — Implementation (from `tasks.md`)
+
+Use this phase when the goal is to **execute** the checklist, not author specs.
+
+### 1. Establish context
+
+1. Identify the workspace root.
+2. Read **all** `context/steering/*.md` **before** writing code. Steering is authoritative for stack, layout, and conventions.
+3. Open `context/specs/<slug>/`; ask for the `slug` if missing.
+4. If the spec requires breaking steering, or steering/spec conflict, stop and ask before changing code.
+
+### 2. Read spec (in order)
+
+1. `requirements.md` — intent, criteria, glossary.
+2. `design.md` — architecture, contracts, traceability.
+3. `tasks.md` — **source of truth** for order and checkboxes.
+
+### 3. Execute
+
+- Follow `tasks.md` top to bottom; reorder only when dependencies require it — state the reason.
+- Minimal, scoped changes; follow `_Requirements:_` / `_Design:_` on tasks when present.
+- Mark `- [x]` when each leaf task is complete.
+- At checkpoints, run verification (from task content or steering). Stop and ask when the task requires it or requirements are unclear.
+
+### 4. Finish
+
+- After substantive edits, run normal lint/test commands from steering; fix regressions from this work.
+- Do not expand scope beyond the spec unless the user asks.

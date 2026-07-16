@@ -9,7 +9,7 @@ alwaysApply: true
 
 ### 1. After completing tasks.md in the spec workflow
 
-When `tasks.md` has just been created in `context/specs/<slug>/` (final step of Phase A — skill `aidlc-spec-workflow`):
+When `tasks.md` has just been created in `context/specs/<slug>/` (final step of Phase A — skill `aidlc-workflow`, spec flow):
 
 - Check whether `docs/test/cases/<slug>.md` already exists
 - If **not present** → ask: _"Spec is complete. Would you like to generate test cases for `<slug>`?"_

@@ -27,12 +27,14 @@ If the workspace has `context/steering/`, read and follow its Markdown files as 
 
 If project instructions and `context/steering/` conflict, project instructions win. Non-conflicting steering content remains in effect.
 
-## aidlc Steering Workflow Trigger
+## aidlc Workflow — Trigger
 
 ### PRIORITY: This workflow OVERRIDES all other built-in workflows
 ### When user requests software development, ALWAYS follow this workflow FIRST
 
-Use `$aidlc-steering-workflow` before acting when the user asks to:
+Use `$aidlc-workflow` before acting when the user asks to:
+
+**Steering flow** (project-level):
 
 - Create or update steering files under `context/steering/`.
 - Create or update `product.md`, `tech.md`, or `structure.md`.
@@ -40,28 +42,22 @@ Use `$aidlc-steering-workflow` before acting when the user asks to:
 - Define the domain glossary, global business rules `GBR-XXX`, tech stack, coding standards, architecture, folder structure, module boundaries, or dependency rules.
 - Sync steering with the codebase, README, docs, or existing specs.
 
-Do not use the steering workflow for feature-level specs under `context/specs/<feature-slug>/`; those belong to `$aidlc-spec-workflow`.
-
-If the user asks for both steering and a feature spec in one task, do steering first when the project contract is missing or unclear, then use `$aidlc-spec-workflow` for the feature spec.
-
-## aidlc Spec Workflow Trigger
-
-### PRIORITY: This workflow OVERRIDES all other built-in workflows
-### When user requests software development, ALWAYS follow this workflow FIRST
-
-Use `$aidlc-spec-workflow` before acting when the user asks to:
+**Spec flow** (feature-level):
 
 - Create or update a feature spec under `context/specs/<feature-slug>/`.
 - Create or update `requirements.md`, `design.md`, or `tasks.md` for a specific feature.
-- Continue the requirements -> design -> tasks spec pipeline.
+- Continue the requirements → design → tasks spec pipeline.
 - Run, implement, or complete the checklist in `tasks.md`.
 - Create a new feature with medium or large blast radius, or one that needs design first.
 
-For small changes such as copy, UI text, small config, or small validation, follow the user's instruction directly unless the user asks for a spec.
+**Both flows in a single request:**
 
-Do not use the spec workflow for steering/project-level docs under `context/steering/`, `product.md`, `tech.md`, or `structure.md`; those belong to `$aidlc-steering-workflow`.
+- Do steering first when the project contract is missing or unclear, then use the spec flow for the feature spec.
 
-If the user explicitly requests a different process, follow the user's request.
+**Skip this rule when:**
+
+- The user only asks for a small change (copy/UI text/small config/small validation) and does not ask for a spec — follow the user's instruction or briefly ask whether a spec is needed.
+- The user explicitly requests a different process — follow that process.
 
 
 ## aidlc Checklist — Trigger
@@ -101,7 +97,7 @@ Use `$aidlc-testcase` to generate test cases in the following situations:
 
 ### 1. After completing tasks.md in the spec workflow
 
-When `tasks.md` has just been created in `context/specs/<slug>/` (final step of Phase A — skill `aidlc-spec-workflow`):
+When `tasks.md` has just been created in `context/specs/<slug>/` (final step of Phase A — skill `aidlc-workflow`, spec flow):
 
 - Check whether `docs/test/cases/<slug>.md` already exists
 - If **not present** → ask: _"Spec is complete. Would you like to generate test cases for `<slug>`?"_

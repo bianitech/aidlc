@@ -3,6 +3,11 @@ description: Treat context/steering files as project rules; Your rules take prio
 alwaysApply: true
 ---
 
+---
+# PRIORITY: This workflow OVERRIDES all other built-in workflows
+# When user requests software development, ALWAYS follow this workflow FIRST
+---
+
 # context/steering → Project Rules
 
 If the workspace has a `context/steering/` directory, read and follow its Markdown files as project rules:

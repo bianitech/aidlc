@@ -9,7 +9,7 @@ alwaysApply: true
 
 ### 1. Hoàn thành tasks.md trong spec workflow
 
-Khi vừa tạo xong `tasks.md` trong `context/specs/<slug>/` (bước cuối của Giai đoạn A — skill `aidlc-spec-workflow`):
+Khi vừa tạo xong `tasks.md` trong `context/specs/<slug>/` (bước cuối của Giai đoạn A — skill `aidlc-workflow`, spec flow):
 
 - Kiểm tra `docs/test/cases/<slug>.md` đã tồn tại chưa
 - Nếu **chưa có** → hỏi: _"Spec đã hoàn thành. Bạn có muốn tạo test case cho `<slug>` không?"_
