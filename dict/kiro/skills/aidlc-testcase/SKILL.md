@@ -201,8 +201,19 @@ Two cases are considered duplicates when **all** of the following are identical:
 
 ### Requirement ID
 
-- Auto-detect: `REQ-xxx`, `FR-xxx`, `US-xxx`, `BR-xxx`, `GBR-xxx`
-- No ID present → generate: `REQ_{MODULE}_{sequence number}`
+Determine the requirement reference based on the source document:
+
+1. **Source has explicit requirement IDs** → use them directly
+   - Examples: `FR-001`, `BR-001`, `GBR-001`, `REQ-001`, `US-001`
+2. **Source has NO explicit IDs** → use format: `"Document short name" > "Category"`
+   - Examples: `"Payment Spec" > "Checkout Rules"`, `"User Story #42" > "Validation"`
+3. **Category is too large (many requirements under same category)** → append line/row reference
+   - Examples: `"Payment Spec" > "Checkout Rules" > Line 45`, `"BRD v2" > "Security" > Row 12`
+4. **User provides requirement directly in prompt** (no source document) → use format: `[Prompt] > "Brief summary of the requirement"`
+   - Examples: `[Prompt] > "Login must support 2FA"`, `[Prompt] > "Cart max 99 items"`
+5. **User provides only high-level requirement** (general description, not detailed) → AI decomposes into sub-requirements, use format: `[High-level] > "Feature" > "Sub-requirement"`
+   - Examples: `[High-level] > "Checkout" > "Validate payment method"`, `[High-level] > "Checkout" > "Calculate shipping fee"`
+   - Document in the **Assumptions** section that these are AI-decomposed sub-requirements, not yet confirmed by user
 
 ### Coverage target: ≥ 95%
 
@@ -243,7 +254,7 @@ Each test case must follow this format:
 
 - **Test Type:** {1 of 12 types}
 - **Design Method:** {EP|BVA|ST|EG or combination}
-- **Requirement:** {REQ-ID or list}
+- **Requirement:** {Source requirement reference — see Requirement ID rules}
 - **Precondition:** {precondition, or "None"}
 - **Test Steps:**
   1. {Step 1}
@@ -339,9 +350,11 @@ Output file (`docs/test/cases/{spec_name}.md`) structure:
 
 | Requirement ID | Test Case IDs | Coverage |
 |---|---|---|
-| REQ-001 | TC-XXX-001, TC-XXX-002 | ✅ |
-| REQ-002 | TC-XXX-003 | ✅ |
-| REQ-003 | — | ⚠️ Not covered |
+| FR-001 | TC-XXX-001, TC-XXX-002 | ✅ |
+| "Payment Spec" > "Checkout Rules" | TC-XXX-003 | ✅ |
+| [Prompt] > "Login must support 2FA" | TC-XXX-004, TC-XXX-005 | ✅ |
+| [High-level] > "Checkout" > "Validate payment method" | TC-XXX-006 | ✅ |
+| "BRD v2" > "Security" > Line 45 | — | ⚠️ Not covered |
 
 ## Quality Gate Results
 
@@ -374,7 +387,12 @@ Output file (`docs/test/cases/{spec_name}.md`) structure:
 ### Phase 2: Requirement Analysis
 
 1. Extract features, modules, screens, fields, actions, business rules
-2. Assign requirement IDs (detect or generate new ones)
+2. Assign requirement references:
+   - If source has explicit IDs (FR-xxx, BR-xxx, etc.) → use them
+   - If no IDs → use `"Document short name" > "Category"`
+   - If category too large → add line/row: `"Doc" > "Category" > Line N`
+   - If user provides requirement directly in prompt → `[Prompt] > "Brief summary"`
+   - If user provides only high-level requirement → AI decomposes: `[High-level] > "Feature" > "Sub-requirement"`
 3. Classify requirements by module/area
 4. Identify ambiguity → only ask for P0/P1 critical issues, self-decide the rest
 

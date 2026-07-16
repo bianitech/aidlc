@@ -200,8 +200,19 @@ Hai case được coi là trùng khi **tất cả** các yếu tố sau giống 
 
 ### Requirement ID
 
-- Tự động nhận diện: `REQ-xxx`, `FR-xxx`, `US-xxx`, `BR-xxx`, `GBR-xxx`
-- Không có ID → sinh: `REQ_{MODULE}_{số thứ tự}`
+Xác định tham chiếu requirement dựa trên tài liệu nguồn:
+
+1. **Tài liệu nguồn CÓ mã requirement rõ ràng** → sử dụng trực tiếp
+   - Ví dụ: `FR-001`, `BR-001`, `GBR-001`, `REQ-001`, `US-001`
+2. **Tài liệu nguồn KHÔNG có mã** → dùng format: `"Tên vắn tắt tài liệu" > "Danh mục"`
+   - Ví dụ: `"Payment Spec" > "Checkout Rules"`, `"User Story #42" > "Validation"`
+3. **Danh mục quá lớn (nhiều requirement cùng danh mục)** → thêm chỉ dẫn dòng/hàng
+   - Ví dụ: `"Payment Spec" > "Checkout Rules" > Line 45`, `"BRD v2" > "Security" > Row 12`
+4. **User nhập requirement trực tiếp trong prompt** (không có tài liệu) → dùng format: `[Prompt] > "Tóm tắt ngắn gọn yêu cầu"`
+   - Ví dụ: `[Prompt] > "Login phải hỗ trợ 2FA"`, `[Prompt] > "Giỏ hàng tối đa 99 items"`
+5. **User chỉ cung cấp high-level requirement** (mô tả tổng quát, chưa chi tiết) → AI tự phân rã thành các sub-requirement, dùng format: `[High-level] > "Feature" > "Sub-requirement"`
+   - Ví dụ: `[High-level] > "Checkout" > "Validate payment method"`, `[High-level] > "Checkout" > "Calculate shipping fee"`
+   - Ghi rõ trong section **Assumptions** rằng đây là sub-requirement do AI phân rã, chưa được user confirm
 
 ### Coverage target: ≥ 95%
 
@@ -242,7 +253,7 @@ Mỗi test case phải tuân theo format:
 
 - **Test Type:** {1 trong 12 loại}
 - **Design Method:** {EP|BVA|ST|EG hoặc kết hợp}
-- **Requirement:** {REQ-ID hoặc list}
+- **Requirement:** {Tham chiếu requirement nguồn — xem quy tắc Requirement ID}
 - **Precondition:** {điều kiện tiên quyết, hoặc "None"}
 - **Test Steps:**
   1. {Bước 1}
@@ -338,9 +349,11 @@ File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
 
 | Requirement ID | Test Case IDs | Coverage |
 |---|---|---|
-| REQ-001 | TC-XXX-001, TC-XXX-002 | ✅ |
-| REQ-002 | TC-XXX-003 | ✅ |
-| REQ-003 | — | ⚠️ Not covered |
+| FR-001 | TC-XXX-001, TC-XXX-002 | ✅ |
+| "Payment Spec" > "Checkout Rules" | TC-XXX-003 | ✅ |
+| [Prompt] > "Login must support 2FA" | TC-XXX-004, TC-XXX-005 | ✅ |
+| [High-level] > "Checkout" > "Validate payment method" | TC-XXX-006 | ✅ |
+| "BRD v2" > "Security" > Line 45 | — | ⚠️ Not covered |
 
 ## Quality Gate Results
 
@@ -373,7 +386,12 @@ File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
 ### Phase 2: Requirement Analysis
 
 1. Extract features, modules, screens, fields, actions, business rules
-2. Gán requirement IDs (nhận diện hoặc sinh mới)
+2. Gán tham chiếu requirement:
+   - Nếu nguồn có mã rõ ràng (FR-xxx, BR-xxx, ...) → dùng trực tiếp
+   - Nếu không có mã → dùng `"Tên vắn tắt tài liệu" > "Danh mục"`
+   - Nếu danh mục quá lớn → thêm chỉ dẫn dòng/hàng: `"Doc" > "Category" > Line N`
+   - Nếu user nhập trực tiếp trong prompt → `[Prompt] > "Tóm tắt yêu cầu"`
+   - Nếu user chỉ cung cấp high-level → AI phân rã: `[High-level] > "Feature" > "Sub-requirement"`
 3. Phân loại requirement theo module/area
 4. Nhận diện ambiguity → chỉ hỏi P0/P1 critical, còn lại self-decide
 
