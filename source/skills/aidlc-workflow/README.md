@@ -1,0 +1,107 @@
+# aidlc-workflow
+
+Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự án) và **spec** (thiết kế cấp tính năng). AI tự nhận diện ý định của bạn và chạy đúng flow.
+
+---
+
+## Input (Đầu vào)
+
+| Bạn muốn làm gì | Input cần cung cấp |
+|---|---|
+| Tạo/cập nhật steering (product, tech, structure) | Mô tả dự án, stack, kiến trúc — hoặc repo có sẵn code để AI tự phân tích |
+| Tạo/cập nhật spec cho feature | Mô tả tính năng cần xây dựng |
+| Triển khai code từ spec | Tên feature-slug (thư mục spec đã có sẵn) |
+
+---
+
+## Output (Đầu ra)
+
+### Steering (cấp dự án)
+
+```
+context/steering/
+├── product.md      # Domain, entity, business rules, thuật ngữ
+├── tech.md         # Stack, coding standards, forbidden patterns
+└── structure.md    # Kiến trúc, thư mục, dependency rules
+```
+
+### Spec (cấp tính năng)
+
+```
+context/specs/<feature-slug>/
+├── requirements.md   # Cái gì & tại sao
+├── design.md         # Làm thế nào
+└── tasks.md          # Thứ tự triển khai
+```
+
+### Triển khai
+
+Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn thành từng task.
+
+---
+
+## Cách kích hoạt & sử dụng
+
+### Kích hoạt
+
+Gửi prompt mô tả ý định kèm thông tin đầu vào đủ để AI bắt đầu. AI tự nhận diện flow phù hợp.
+
+### Steering Flow
+
+**Input tối thiểu:** Overview dự án + tech stack (hoặc repo có sẵn code để AI tự phân tích).
+
+```text
+Tạo steering cho dự án này.
+- Sản phẩm: Hệ thống quản lý đơn hàng cho chuỗi F&B
+- Actors: Admin, Staff, Customer
+- Stack: NestJS, PostgreSQL, React, Redis
+...
+```
+
+Hoặc attach tài liệu PRD/overview nếu có, kèm câu: "Tạo steering dựa trên tài liệu này."
+
+**Pipeline:** `product.md` → `tech.md` → `structure.md` (mỗi bước dừng chờ bạn xác nhận)
+
+### Spec Flow
+
+**Input tối thiểu:** High-level requirement của tính năng — mô tả cái gì cần làm, cho ai, kết quả mong muốn.
+
+```text
+Tạo spec cho tính năng user-auth.
+- User có thể đăng ký bằng email/password
+- Xác thực email qua OTP
+- Đăng nhập trả về JWT, refresh token
+- Quên mật khẩu qua email reset link
+- Admin có thể khóa/mở tài khoản
+```
+
+Hoặc attach file requirement/brief có sẵn, kèm câu: "Tạo spec dựa trên tài liệu này."
+
+**Pipeline:** `requirements.md` → `design.md` → `tasks.md` (mỗi bước dừng chờ bạn xác nhận)
+
+### Triển khai từ spec có sẵn
+
+**Input tối thiểu:** Tên feature-slug đã có spec.
+
+```text
+Triển khai tasks của feature user-auth.
+```
+
+AI đọc steering + spec rồi code theo `tasks.md` từ trên xuống.
+
+### Quy trình chung
+
+1. Gửi prompt với đủ context (mô tả hoặc tài liệu đính kèm)
+2. AI tạo draft → bạn review
+3. Xác nhận hoặc yêu cầu chỉnh sửa
+4. AI tiến sang bước tiếp theo (cổng kiểm duyệt mỗi bước)
+5. Lặp lại cho đến khi hoàn thành
+
+---
+
+## Mẹo sử dụng
+
+- Steering nên làm trước Spec — steering là "hợp đồng" giúp AI nhất quán xuyên suốt dự án
+- Thay đổi nhỏ (copy/config/validation) không cần spec — AI sẽ hỏi bạn xác nhận
+- Có thể yêu cầu AI tạo cả 3 file steering cùng lúc (one-shot draft) rồi review sau
+- Templates sẵn trong `templates/` — AI tự dùng, bạn không cần quan tâm
