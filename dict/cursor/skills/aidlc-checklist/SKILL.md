@@ -49,6 +49,11 @@ checklists/
 
    Copy the entire template content into the output file. Do not add, remove, or edit any items.
 
+   **Only exception:** Replace metadata header with actual values:
+   - `{YYYY-MM-DD}` in `> Generated:` → current date (format `YYYY-MM-DD`)
+   - `{username}` in `> Author:` → user name from user prompt
+   - `> Reviewed:` and `> Reviewer:` → leave blank (reviewer will fill in)
+
 4. **Keep all checkboxes in unchecked state `- [ ]`.** The developer will tick them during review.
 
 5. **Replace placeholders in the file name:**

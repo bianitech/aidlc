@@ -1,5 +1,10 @@
 # AI-Generated Content Review Checklist
 
+> Generated: {YYYY-MM-DD}
+> Author: {username}
+> Reviewed:
+> Reviewer:
+
 Checklist này dùng để developer tự kiểm tra trước khi chấp nhận bất kỳ nội dung nào do AI sinh ra (steering, spec, code). Áp dụng cho mọi dự án.
 
 ---

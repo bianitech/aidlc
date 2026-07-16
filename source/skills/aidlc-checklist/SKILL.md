@@ -49,6 +49,11 @@ checklists/
 
    Copy toàn bộ nội dung template vào file output. Không thêm, bớt, hoặc sửa bất kỳ mục nào.
 
+   **Ngoại lệ duy nhất:** Thay thế metadata header bằng giá trị thực:
+   - `{YYYY-MM-DD}` trong `> Generated:` → ngày hiện tại (format `YYYY-MM-DD`)
+   - `{username}` trong `> Author:` → tên user từ user prompt
+   - `> Reviewed:` và `> Reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
+
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.
 
 5. **Thay thế placeholder trong tên file:**
