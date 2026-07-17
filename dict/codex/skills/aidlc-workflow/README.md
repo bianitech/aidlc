@@ -44,7 +44,14 @@ Code is written following `tasks.md`, checkboxes are ticked `[x]` as each task i
 
 ### Activation
 
-Send a prompt describing your intent along with enough input for the AI to begin. The AI automatically identifies the appropriate flow.
+**Method 1 (primary):** Type `/aidlc-workflow` to activate the skill directly, then describe your request:
+
+```text
+/aidlc-workflow
+Create steering for this project. Stack: NestJS, PostgreSQL, React.
+```
+
+**Method 2:** Prompt directly — if the content contains trigger keywords (like "create steering", "create spec", "implement"), the `aidlc-workflow-trigger` rule will automatically detect and invoke the skill. The AI identifies the appropriate flow.
 
 ### Steering Flow
 

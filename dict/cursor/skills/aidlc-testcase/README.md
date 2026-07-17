@@ -42,6 +42,23 @@ Additionally, an **Excel (.xlsx)** file can be exported on request.
 
 ## Activation & Usage
 
+### Activation
+
+**Method 1 (primary):** Type `/aidlc-testcase` to activate the skill directly, then describe your request:
+
+```text
+/aidlc-testcase
+Write test cases for the login feature, detail requirements in these files: {path to files}, ...
+```
+
+**Method 2:** Prompt directly — if the content contains trigger keywords (like "write test cases", "generate test cases", "add test cases"), the `aidlc-testcase-trigger` rule will automatically detect and invoke the skill:
+
+```
+Write test cases for the login feature
+Create test cases for spec user-management
+Add test cases for bug fix: email validation not working
+```
+
 ### Step 1: Prepare
 
 Place requirement documents in the correct location:
@@ -50,19 +67,7 @@ Place requirement documents in the correct location:
 
 ### Step 2: Prompt the AI
 
-Type one of these in chat:
-
-```
-Write test cases for the login feature
-```
-
-```
-Create test cases for spec user-management
-```
-
-```
-Add test cases for bug fix: email validation not working
-```
+Use one of the two activation methods above.
 
 ### Step 3: Answer questions (if any)
 

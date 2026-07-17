@@ -44,7 +44,14 @@ Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn th�
 
 ### Kích hoạt
 
-Gửi prompt mô tả ý định kèm thông tin đầu vào đủ để AI bắt đầu. AI tự nhận diện flow phù hợp.
+**Cách 1 (chính):** Gõ `/aidlc-workflow` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
+
+```text
+/aidlc-workflow
+Tạo steering cho dự án này. Stack: NestJS, PostgreSQL, React.
+```
+
+**Cách 2:** Prompt trực tiếp — nếu nội dung chứa từ khoá kích hoạt (như "tạo steering", "tạo spec", "triển khai"), rule `aidlc-workflow-trigger` sẽ tự động nhận diện và gọi skill. AI tự nhận diện flow phù hợp.
 
 ### Steering Flow
 

@@ -42,6 +42,23 @@ Ngoài ra, có thể xuất file **Excel (.xlsx)** khi bạn yêu cầu.
 
 ## Cách kích hoạt & sử dụng
 
+### Kích hoạt
+
+**Cách 1 (chính):** Gõ `/aidlc-testcase` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
+
+```text
+/aidlc-testcase
+Viết test case cho feature đăng nhập, detail requirement ở các files: {đường dẫn đến file}, ... 
+```
+
+**Cách 2:** Prompt trực tiếp — nếu nội dung chứa từ khoá kích hoạt (như "viết test case", "sinh test case", "bổ sung test case"), rule `aidlc-testcase-trigger` sẽ tự động nhận diện và gọi skill:
+
+```
+Viết test case cho feature đăng nhập
+Tạo test case cho spec user-management
+Bổ sung test case cho bug fix: lỗi không validate email
+```
+
 ### Bước 1: Chuẩn bị
 
 Đặt tài liệu yêu cầu vào đúng nơi:
@@ -50,19 +67,7 @@ Ngoài ra, có thể xuất file **Excel (.xlsx)** khi bạn yêu cầu.
 
 ### Bước 2: Gọi AI
 
-Gõ vào chat một trong các câu sau:
-
-```
-Viết test case cho feature đăng nhập
-```
-
-```
-Tạo test case cho spec user-management
-```
-
-```
-Bổ sung test case cho bug fix: lỗi không validate email
-```
+Dùng một trong hai cách kích hoạt ở trên.
 
 ### Bước 3: Trả lời câu hỏi (nếu có)
 
