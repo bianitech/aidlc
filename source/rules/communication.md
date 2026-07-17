@@ -1,5 +1,6 @@
 ---
 inclusion: always
+alwaysApply: true
 ---
 # Quy tắc giao tiếp & ngôn ngữ
 
