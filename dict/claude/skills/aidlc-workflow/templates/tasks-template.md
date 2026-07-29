@@ -1,9 +1,12 @@
-# tasks.md — Implementation Plan
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Generated: {YYYY-MM-DD}
-> Author: {username}
-> Reviewed:
-> Reviewer:
+# tasks.md — Implementation Plan
 
 > **Cách dùng file này:**
 > 

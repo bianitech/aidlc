@@ -86,19 +86,28 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 - Giữ ID ổn định (`US-XXX`, `FR-XXX`, `BR-XXX`, `GBR-XXX`); tránh đánh số lại.
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
-- Mỗi file phải có **metadata header** ngay dưới title (trước blockquote hướng dẫn agent):
+- Mỗi file phải có **YAML frontmatter** ở đầu file (trước title):
 
   ```markdown
-  > Generated: {YYYY-MM-DD}   ← AI tự fill ngày tạo
-  > Author: {username}         ← AI tự fill theo user của user prompt
-  > Reviewed:                  ← blank để reviewer điền
-  > Reviewer:                  ← blank để reviewer điền
+  ---
+  artifact: {Đường dẫn tài liệu / URL}
+  author: {username}
+  created at: {YYYY-MM-DD}
+  reviewer:
+  reviewed at:
+  ---
+
+  # {Tên file}
   ```
 
-  - **Generated**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
-  - **Author**: tên user yêu cầu tạo file (lấy từ context user prompt)
-  - **Reviewed**: để trống, reviewer sẽ tự điền ngày review
-  - **Reviewer**: để trống, reviewer sẽ tự điền tên
+  - **artifact**: đường dẫn đến tài liệu nguồn hoặc URL liên quan. Nếu user viết yêu cầu trực tiếp trong prompt → dùng giá trị `user prompt`
+  - **author**: tên user, xác định theo thứ tự ưu tiên:
+    1. `git config user.name` (nếu có trong workspace)
+    2. OS username (`whoami` / `$USER`)
+    3. Tên user từ context/prompt của AI assistant (fallback cuối)
+  - **created at**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
+  - **reviewer**: để trống, reviewer sẽ tự điền tên
+  - **reviewed at**: để trống, reviewer sẽ tự điền ngày review
 
 - Trước khi trình review, xóa placeholder chưa điền, comment template, block không dùng, row trống, và section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
 - **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria `GIVEN/WHEN/THEN`, task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.

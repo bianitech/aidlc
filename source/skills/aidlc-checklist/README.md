@@ -1,6 +1,6 @@
 # aidlc-checklist
 
-Skill giúp AI tự động tạo file checklist review mỗi khi AI sinh ra steering, spec, hoặc code. Checklist giúp bạn kiểm tra chất lượng output trước khi chấp nhận.
+Skill giúp AI tự động tạo file checklist review mỗi khi AI sinh ra steering, spec, code, hoặc test case. Checklist giúp bạn kiểm tra chất lượng output trước khi chấp nhận.
 
 ---
 
@@ -11,8 +11,9 @@ Skill này **không cần bạn cung cấp input**. Nó tự kích hoạt khi AI
 | Công việc AI vừa làm | Checklist được tạo |
 |---|---|
 | Tạo/cập nhật steering files | `checklists/steering-{YYMMDD}.md` |
-| Tạo/cập nhật spec files | `checklists/spec-{tên_feature}-{YYMMDD}.md` |
-| Implement code từ tasks | `checklists/code-{tên_feature}-{YYMMDD}.md` |
+| Tạo/cập nhật spec files | `checklists/{tên_feature}/spec-{YYMMDD}.md` |
+| Implement code từ tasks | `checklists/{tên_feature}/code-{YYMMDD}.md` |
+| Tạo/cập nhật test case | `checklists/{tên_feature}/test-{YYMMDD}.md` |
 
 ---
 
@@ -25,8 +26,10 @@ Mỗi file chứa danh sách checkbox `- [ ]` để bạn tự tick khi review. 
 ```
 checklists/
 ├── steering-260710.md
-├── spec-user-auth-260710.md
-└── code-user-auth-260710.md
+├── user-auth/
+│  ├── spec-260710.md
+│  ├── code-260710.md
+└──├── test-260710.md
 ```
 
 Bạn mở file → đọc từng mục → tick `[x]` nếu đạt.
@@ -37,7 +40,7 @@ Bạn mở file → đọc từng mục → tick `[x]` nếu đạt.
 
 ### Tự động (không cần làm gì)
 
-Skill này chạy tự động sau khi AI hoàn thành steering, spec, hoặc code. Bạn sẽ thấy file checklist xuất hiện trong thư mục `checklists/`.
+Skill này chạy tự động sau khi AI hoàn thành steering, spec, code hoặc test case. Bạn sẽ thấy file checklist xuất hiện trong thư mục `checklists/`.
 
 ### Sử dụng checklist
 

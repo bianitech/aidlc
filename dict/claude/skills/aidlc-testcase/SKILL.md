@@ -292,19 +292,28 @@ Each test case must follow this format:
 
 ### Metadata Header
 
-Every test case file (markdown) must have a metadata block immediately below the title (before the first section):
+Every test case file (markdown) must have YAML frontmatter at the start of the file (before the title):
 
 ```markdown
-> Generated: {YYYY-MM-DD}   ← AI auto-fills creation date
-> Author: {username}         ← AI auto-fills from user prompt context
-> Reviewed:                  ← blank for reviewer to fill
-> Reviewer:                  ← blank for reviewer to fill
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
+
+# Test Cases: {Spec Name}
 ```
 
-- **Generated**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
-- **Author**: name of user requesting test case generation (from user prompt context)
-- **Reviewed**: left blank, reviewer fills in review date
-- **Reviewer**: left blank, reviewer fills in their name
+- **artifact**: path to the source requirement file (e.g., `context/specs/payment/requirements.md`) or URL. If the user writes requirements directly in the prompt (no document) → use value `user prompt`
+- **author**: user name, determined by priority:
+  1. `git config user.name` (if available in workspace)
+  2. OS username (`whoami` / `$USER`)
+  3. User name from AI assistant context/prompt (last fallback)
+- **created at**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
+- **reviewer**: left blank, reviewer fills in their name
+- **reviewed at**: left blank, reviewer fills in review date
 
 For Excel files: metadata header only appears in the **Overview sheet**, immediately below the doc title.
 
@@ -321,12 +330,15 @@ For Excel files: metadata header only appears in the **Overview sheet**, immedia
 Output file (`docs/test/cases/{spec_name}.md`) structure:
 
 ```markdown
-# Test Cases: {Spec Name}
+---
+artifact: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
+author: {username từ user prompt}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Generated: {YYYY-MM-DD}
-> Author: {username from user prompt}
-> Reviewed:
-> Reviewer:
+# Test Cases: {Spec Name}
 
 ## Requirement Summary
 {Summarize requirements in 3-6 bullets}

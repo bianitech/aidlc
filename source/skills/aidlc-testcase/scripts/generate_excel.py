@@ -219,18 +219,34 @@ def is_table_section(body: str) -> bool:
 
 def parse_metadata(text: str):
     """
-    Parse metadata blockquote lines (> Generated:, > Author:, > Reviewed:, > Reviewer:)
-    from text between the title and first ## section.
-    Returns a list of metadata lines (without '> ' prefix).
+    Parse YAML frontmatter metadata (artifact, author, created at, reviewer, reviewed at)
+    from text between --- delimiters at the start of the document.
+    Returns a list of metadata lines for display.
     """
     metadata = []
-    for line in text.strip().split('\n'):
-        line = line.strip()
-        if line.startswith('>'):
-            # Remove leading '> ' or '>'
-            meta_line = line[1:].strip() if len(line) > 1 else ""
-            if meta_line:
-                metadata.append(meta_line)
+    # Check for YAML frontmatter (--- ... ---)
+    frontmatter_match = re.match(r'^---\s*\n(.*?)\n---\s*\n', text, re.DOTALL)
+    if frontmatter_match:
+        frontmatter_text = frontmatter_match.group(1)
+        for line in frontmatter_text.strip().split('\n'):
+            line = line.strip()
+            if line and ':' in line:
+                # Parse key: value pairs
+                key, _, value = line.partition(':')
+                key = key.strip()
+                value = value.strip()
+                if value:
+                    metadata.append(f"{key}: {value}")
+                else:
+                    metadata.append(f"{key}:")
+    else:
+        # Legacy fallback: blockquote format (> Generated:, > Author:, etc.)
+        for line in text.strip().split('\n'):
+            line = line.strip()
+            if line.startswith('>'):
+                meta_line = line[1:].strip() if len(line) > 1 else ""
+                if meta_line:
+                    metadata.append(meta_line)
     return metadata
 
 
@@ -240,6 +256,16 @@ def parse_markdown(content: str):
     test_cases = []
     metadata_lines = []
 
+    # Extract YAML frontmatter if present
+    frontmatter_match = re.match(r'^---\s*\n(.*?)\n---\s*\n', content, re.DOTALL)
+    if frontmatter_match:
+        metadata_lines = parse_metadata(content)
+        # Remove frontmatter from content for further parsing
+        content = content[frontmatter_match.end():]
+    else:
+        # Legacy: metadata will be parsed from blockquotes in title section
+        pass
+
     # Split into major sections by ## headers
     sections = re.split(r'^## ', content, flags=re.MULTILINE)
 
@@ -247,8 +273,9 @@ def parse_markdown(content: str):
     title_match = re.match(r'#\s+(.+)', sections[0].strip())
     doc_title = title_match.group(1) if title_match else "Test Cases"
 
-    # Extract metadata from the title section (blockquote lines below title)
-    metadata_lines = parse_metadata(sections[0])
+    # Extract metadata from the title section (blockquote lines below title) — legacy fallback
+    if not metadata_lines:
+        metadata_lines = parse_metadata(sections[0])
 
     test_case_section_started = False
 

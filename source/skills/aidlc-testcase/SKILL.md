@@ -291,19 +291,28 @@ Mỗi test case phải tuân theo format:
 
 ### Metadata Header
 
-Mỗi file test case (markdown) phải có metadata block ngay dưới title (trước section đầu tiên):
+Mỗi file test case (markdown) phải có YAML frontmatter ngay đầu file (trước title):
 
 ```markdown
-> Generated: {YYYY-MM-DD}   ← AI tự fill ngày tạo
-> Author: {username}         ← AI tự fill theo user của user prompt
-> Reviewed:                  ← blank để reviewer điền
-> Reviewer:                  ← blank để reviewer điền
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
+
+# Test Cases: {Spec Name}
 ```
 
-- **Generated**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
-- **Author**: tên user yêu cầu gen test case (lấy từ context user prompt)
-- **Reviewed**: để trống, reviewer sẽ tự điền ngày review
-- **Reviewer**: để trống, reviewer sẽ tự điền tên
+- **artifact**: đường dẫn đến file requirement nguồn (ví dụ: `context/specs/payment/requirements.md`) hoặc URL. Nếu user viết requirement trực tiếp trong prompt (không có tài liệu) → dùng giá trị `user prompt`
+- **author**: tên user, xác định theo thứ tự ưu tiên:
+  1. `git config user.name` (nếu có trong workspace)
+  2. OS username (`whoami` / `$USER`)
+  3. Tên user từ context/prompt của AI assistant (fallback cuối)
+- **created at**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
+- **reviewer**: để trống, reviewer sẽ tự điền tên
+- **reviewed at**: để trống, reviewer sẽ tự điền ngày review
 
 Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ngay dưới doc title.
 
@@ -320,12 +329,15 @@ Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ng
 File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
 
 ```markdown
-# Test Cases: {Spec Name}
+---
+artifact: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
+author: {username từ user prompt}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Generated: {YYYY-MM-DD}
-> Author: {username từ user prompt}
-> Reviewed:
-> Reviewer:
+# Test Cases: {Spec Name}
 
 ## Requirement Summary
 {Tóm tắt requirement 3-6 bullets}

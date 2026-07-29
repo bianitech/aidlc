@@ -43,7 +43,9 @@ checklists/
 
 ## Execution rules
 
-1. **Create the checklist after completing the main output.** The checklist is the final step before presenting results for user review.
+1. **Checklist creation timing:**
+   - **Steering, Spec:** Create the checklist **as soon as the first file** of that type is created. Do not wait for all output to complete.
+   - **Code, Test:** Create the checklist **after completing** the main output. The checklist is the final step before presenting results for user review.
 
 2. **One checklist file per execution per day.** If the same feature is re-run on the same day, overwrite the existing file (same name).
 
@@ -55,12 +57,15 @@ checklists/
 
    Copy the entire template content into the output file. Do not add, remove, or edit any items.
 
-   **Only exception:** Replace metadata header with actual values:
+   **Only exception:** Replace metadata in frontmatter with actual values:
    - `{tên chức năng}` in title → name of the feature/function being implemented
-   - `{Đường dẫn tài liệu / URL}` in `> Artifact:` → path to the main output file or related URL
-   - `{YYYY-MM-DD}` in `> Generated at:` → current date (format `YYYY-MM-DD`)
-   - `{username}` in `> Author:` → user name from user prompt
-   - `> Reviewed at:` and `> Reviewer:` → leave blank (reviewer will fill in)
+   - `{Đường dẫn tài liệu / URL}` in `artifact:` → path to the main output file or related URL
+   - `{YYYY-MM-DD}` in `created at:` → current date (format `YYYY-MM-DD`)
+   - `{username}` in `author:` → user name, determined by priority:
+     1. `git config user.name` (if available in workspace)
+     2. OS username (`whoami` / `$USER`)
+     3. User name from AI assistant context/prompt (last fallback)
+   - `reviewed at:` and `reviewer:` → leave blank (reviewer will fill in)
 
 4. **Keep all checkboxes in unchecked state `- [ ]`.** The developer will tick them during review.
 

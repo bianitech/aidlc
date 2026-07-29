@@ -86,19 +86,28 @@ The gating rules in both flows **take priority over** any boilerplate instructio
 - Keep IDs stable (`US-XXX`, `FR-XXX`, `BR-XXX`, `GBR-XXX`); avoid renumbering.
 - Every file has `Open Questions`; write `None.` when resolved.
 - Every file starts with agent instructions in a blockquote.
-- Every file must have a **metadata header** immediately below the title (before the agent instructions blockquote):
+- Every file must have **YAML frontmatter** at the start of the file (before the title):
 
   ```markdown
-  > Generated: {YYYY-MM-DD}   ← AI auto-fills creation date
-  > Author: {username}         ← AI auto-fills from user prompt context
-  > Reviewed:                  ← blank for reviewer to fill
-  > Reviewer:                  ← blank for reviewer to fill
+  ---
+  artifact: {Đường dẫn tài liệu / URL}
+  author: {username}
+  created at: {YYYY-MM-DD}
+  reviewer:
+  reviewed at:
+  ---
+
+  # {File name}
   ```
 
-  - **Generated**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
-  - **Author**: name of user requesting file creation (from user prompt context)
-  - **Reviewed**: left blank, reviewer fills in review date
-  - **Reviewer**: left blank, reviewer fills in their name
+  - **artifact**: path to the source document or related URL. If the user writes requirements directly in the prompt → use value `user prompt`
+  - **author**: user name, determined by priority:
+    1. `git config user.name` (if available in workspace)
+    2. OS username (`whoami` / `$USER`)
+    3. User name from AI assistant context/prompt (last fallback)
+  - **created at**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
+  - **reviewer**: left blank, reviewer fills in their name
+  - **reviewed at**: left blank, reviewer fills in review date
 
 - Before review, remove unfilled placeholders, template comments, unused project-type blocks, empty rows, and non-applicable optional sections. Final output must not contain `[path/to/file]`, `[Fill ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
 - **Steering only:** Must not contain feature-specific endpoints, DTOs/schemas/table columns, UI behavior of screens, `GIVEN/WHEN/THEN` acceptance criteria, feature task plans, or business rules that apply to only one feature.

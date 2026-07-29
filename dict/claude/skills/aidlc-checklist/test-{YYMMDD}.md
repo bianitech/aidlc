@@ -1,16 +1,16 @@
-# Checklist review Test case cho {tên chức năng}
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Artifact: {Đường dẫn tài liệu / URL}
-> Generated at: {YYYY-MM-DD}
-> Author: {username}
-> Reviewed at:
-> Reviewer:
+# Checklist review Test case cho {tên chức năng}
 
 Checklist này dùng để developer / tester tự kiểm tra trước khi chấp nhận test cases do AI sinh ra.
 
----
-
-## A. Checklist bắt buộc (Must-have)
+## I. Checklist bắt buộc (Must-have)
 
 ### 1. Requirement Coverage
 
@@ -19,8 +19,6 @@ Checklist này dùng để developer / tester tự kiểm tra trước khi chấ
 - [ ] Đã cover các Alternate/Error Flow theo yêu cầu.
 - [ ] Các Edge Case liên quan đã được xem xét
 
----
-
 ### 2. Test Case Design
 
 - [ ] Tiêu đề mô tả đúng mục đích test.
@@ -28,14 +26,10 @@ Checklist này dùng để developer / tester tự kiểm tra trước khi chấ
 - [ ] Test case không bị trùng lặp với test case khác.
 - [ ] Test case có thể chạy độc lập, không phụ thuộc vào thứ tự thực thi.
 
----
-
 ### 3. Test Steps
 
 - [ ] Các bước thực hiện rõ ràng, đầy đủ và đúng thứ tự.
 - [ ] Có mô tả đầy đủ điều kiện tiên quyết (Pre-condition) nếu cần.
-
----
 
 ### 4. Test Data
 
@@ -43,24 +37,19 @@ Checklist này dùng để developer / tester tự kiểm tra trước khi chấ
 - [ ] Test data phù hợp với mục tiêu của test case.
 - [ ] Các trường hợp dữ liệu đặc biệt (nếu có) đã được cover thông qua mục F.
 
----
-
 ### 5. Expected Result
 
 - [ ] Expected Result rõ ràng, có thể kiểm chứng được.
 - [ ] Expected Result phản ánh đúng Requirement.
 - [ ] Bao gồm đầy đủ các kết quả cần xác minh (UI/API/DB/Log nếu liên quan).
 
----
-
 ### 6. Traceability & Priority
 
 - [ ] Test case có liên kết tới Requirement.
 - [ ] Priority phản ánh đúng mức độ rủi ro và tầm quan trọng của nghiệp vụ.
 
----
 
-## B. Checklist mở rộng (Review sâu hoặc Critical Feature)
+## II. Checklist mở rộng (Review sâu hoặc Critical Feature)
 
 ### 7. Edge Case Coverage
 
@@ -78,8 +67,6 @@ Reviewer cần xác nhận rằng các trường hợp dưới đây **đã đư
 
 > **Lưu ý:*- Nếu chức năng không có các case này thì vẫn checked để phản ánh rằng bạn đã đánh giá case này.
 
----
-
 ### 8. Security Review *(nếu cần)*
 
 - [ ] Đã xem xét kiểm thử SQL Injection nếu có input truy vấn dữ liệu.
@@ -87,7 +74,6 @@ Reviewer cần xác nhận rằng các trường hợp dưới đây **đã đư
 - [ ] Đã xem xét phân quyền (Role/Permission).
 - [ ] Đã xem xét Authentication/Authorization nếu tính năng yêu cầu.
 
----
 
 ### 9. Non-functional Review *(nếu cần)*
 

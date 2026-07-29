@@ -1,6 +1,6 @@
 # aidlc-checklist
 
-A skill that automatically creates review checklist files whenever the AI generates steering, spec, or code. Checklists help you verify output quality before accepting.
+A skill that automatically creates review checklist files whenever the AI generates steering, spec, code, or test cases. Checklists help you verify output quality before accepting.
 
 ---
 
@@ -11,8 +11,9 @@ This skill **does not require any input from you**. It activates automatically w
 | AI task just completed | Checklist created |
 |---|---|
 | Create/update steering files | `checklists/steering-{YYMMDD}.md` |
-| Create/update spec files | `checklists/spec-{feature_name}-{YYMMDD}.md` |
-| Implement code from tasks | `checklists/code-{feature_name}-{YYMMDD}.md` |
+| Create/update spec files | `checklists/{feature_name}/spec-{YYMMDD}.md` |
+| Implement code from tasks | `checklists/{feature_name}/code-{YYMMDD}.md` |
+| Create/update test cases | `checklists/{feature_name}/test-{YYMMDD}.md` |
 
 ---
 
@@ -25,8 +26,10 @@ Each file contains a checkbox list `- [ ]` for you to tick during review. Exampl
 ```
 checklists/
 ├── steering-260710.md
-├── spec-user-auth-260710.md
-└── code-user-auth-260710.md
+├── user-auth/
+│  ├── spec-260710.md
+│  ├── code-260710.md
+└──├── test-260710.md
 ```
 
 Open the file → read each item → tick `[x]` if it passes.
@@ -37,7 +40,7 @@ Open the file → read each item → tick `[x]` if it passes.
 
 ### Automatic (no action needed)
 
-This skill runs automatically after the AI completes steering, spec, or code. You will see the checklist file appear in the `checklists/` directory.
+This skill runs automatically after the AI completes steering, spec, code, or test cases. You will see the checklist file appear in the `checklists/` directory.
 
 ### Using the checklist
 

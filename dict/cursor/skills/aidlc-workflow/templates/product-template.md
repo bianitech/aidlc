@@ -1,9 +1,12 @@
-# product.md — Domain & Business Knowledge
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Generated: {YYYY-MM-DD}
-> Author: {username}
-> Reviewed:
-> Reviewer:
+# product.md — Domain & Business Knowledge
 
 > **Agent Instructions:**
 >

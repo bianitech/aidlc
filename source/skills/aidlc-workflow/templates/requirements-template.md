@@ -1,9 +1,12 @@
-# requirements.md — Feature Requirements
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Generated: {YYYY-MM-DD}
-> Author: {username}
-> Reviewed:
-> Reviewer:
+# requirements.md — Feature Requirements
 
 > **Cách dùng file này:**
 > 

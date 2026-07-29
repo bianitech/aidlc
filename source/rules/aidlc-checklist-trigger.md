@@ -9,21 +9,22 @@ Sau khi hoàn thành một trong các hành động sau, hãy **đọc skill `ai
 
 ## Khi nào tạo checklist
 
-1. **Steering** — Sau khi tạo hoặc cập nhật bất kỳ file nào trong `context/steering/`
+1. **Steering** — **Ngay khi file steering đầu tiên** trong `context/steering/` được tạo
    → Tạo `checklists/steering-{YYMMDD}.md`
 
-2. **Spec** — Sau khi tạo hoặc cập nhật bất kỳ file nào trong `context/specs/<slug>/`
+2. **Spec** — **Ngay khi file spec đầu tiên** trong `context/specs/<slug>/` được tạo
    → Tạo `checklists/{slug}/spec-{YYMMDD}.md`
 
-3. **Code** — Sau khi implement code theo `context/specs/<slug>/tasks.md`
+3. **Code** — Sau khi hoàn thành implement code theo `context/specs/<slug>/tasks.md`
    → Tạo `checklists/{slug}/code-{YYMMDD}.md`
 
-4. **Test** — Sau khi test cases được sinh ra bởi skill `aidlc-testcase` hoặc file test case được tạo ở docs/test/cases/
+4. **Test** — Sau khi hoàn thành sinh test cases bởi skill `aidlc-testcase` hoặc file test case được tạo ở docs/test/cases/
    → Tạo `checklists/{slug}/test-{YYMMDD}.md`
 
 ## Quy tắc thực hiện
 
-- Tạo checklist là **bước cuối cùng** trước khi trình kết quả cho user review.
+- **Steering, Spec:** Tạo checklist **ngay khi file đầu tiên** của loại đó được tạo. Không đợi hoàn thành toàn bộ output.
+- **Code, Test:** Tạo checklist là **bước cuối cùng** trước khi trình kết quả cho user review.
 - Dùng template từ skill `aidlc-checklist` — không tự sáng tạo thêm mục.
 - `{YYMMDD}` = ngày hiện tại (ví dụ: `260710` cho 10/07/2026).
 - `{slug}` = feature slug từ tên thư mục spec.

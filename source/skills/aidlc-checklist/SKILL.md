@@ -43,7 +43,9 @@ checklists/
 
 ## Quy tắc thực hiện
 
-1. **Tạo checklist sau khi hoàn thành output chính.** Checklist là bước cuối cùng trước khi trình kết quả cho người dùng review.
+1. **Thời điểm tạo checklist:**
+   - **Steering, Spec:** Tạo checklist **ngay khi file đầu tiên** của loại đó được tạo. Không đợi hoàn thành toàn bộ output.
+   - **Code, Test:** Tạo checklist **sau khi hoàn thành** toàn bộ output chính. Checklist là bước cuối cùng trước khi trình kết quả cho người dùng review.
 
 2. **Một file checklist cho mỗi lần thực hiện trong ngày.** Nếu cùng ngày chạy lại cho cùng feature, ghi đè file cũ (cùng tên).
 
@@ -55,12 +57,15 @@ checklists/
 
    Copy toàn bộ nội dung template vào file output. Không thêm, bớt, hoặc sửa bất kỳ mục nào.
 
-   **Ngoại lệ duy nhất:** Thay thế metadata header bằng giá trị thực:
+   **Ngoại lệ duy nhất:** Thay thế metadata trong frontmatter bằng giá trị thực:
    - `{tên chức năng}` trong title → tên feature/chức năng đang thực hiện
-   - `{Đường dẫn tài liệu / URL}` trong `> Artifact:` → đường dẫn file output chính hoặc URL liên quan
-   - `{YYYY-MM-DD}` trong `> Generated at:` → ngày hiện tại (format `YYYY-MM-DD`)
-   - `{username}` trong `> Author:` → tên user từ user prompt
-   - `> Reviewed at:` và `> Reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
+   - `{Đường dẫn tài liệu / URL}` trong `artifact:` → đường dẫn file output chính hoặc URL liên quan
+   - `{YYYY-MM-DD}` trong `created at:` → ngày hiện tại (format `YYYY-MM-DD`)
+   - `{username}` trong `author:` → tên user, xác định theo thứ tự ưu tiên:
+     1. `git config user.name` (nếu có trong workspace)
+     2. OS username (`whoami` / `$USER`)
+     3. Tên user từ context/prompt của AI assistant (fallback cuối)
+   - `reviewed at:` và `reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
 
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.
 

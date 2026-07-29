@@ -1,17 +1,16 @@
-# Checklist review Spec cho {tên chức năng}
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Artifact: {Đường dẫn tài liệu / URL}
-> Generated at: {YYYY-MM-DD}
-> Author: {username}
-> Reviewed at:
-> Reviewer:
+# Checklist review Spec cho {tên chức năng}
 
 Checklist này dùng để developer tự kiểm tra trước khi chấp nhận spec do AI sinh ra.
 
----
-
-
-### 1 `requirements.md`
+## 1 `requirements.md`
 
 > Mục tiêu: đảm bảo AI đã hiểu đúng yêu cầu nghiệp vụ từ khách hàng / BRSE trước khi thiết kế.
 
@@ -23,7 +22,7 @@ Checklist này dùng để developer tự kiểm tra trước khi chấp nhận 
 - [ ] Các ràng buộc nghiệp vụ (business rules, constraints) được ghi rõ, không bị bỏ sót
 - [ ] Acceptance criteria đủ cụ thể để có thể verify sau khi implement
 
-### 2 `design.md`
+## 2 `design.md`
 
 > Mục tiêu: đảm bảo giải pháp kỹ thuật phù hợp, tối ưu và không gây ảnh hưởng ngoài ý muốn.
 
@@ -38,7 +37,7 @@ Checklist này dùng để developer tự kiểm tra trước khi chấp nhận 
 - [ ] Design không mâu thuẫn với kiến trúc tổng thể đã có của dự án
 - [ ] Các edge case và error scenario đã được đề cập trong design
 
-### 3 `tasks.md`
+## 3 `tasks.md`
 
 > Mục tiêu: đảm bảo task list đủ rõ, đúng thứ tự và có thể thực thi được.
 
@@ -49,11 +48,7 @@ Checklist này dùng để developer tự kiểm tra trước khi chấp nhận 
 - [ ] Mỗi task có tiêu chí hoàn thành (definition of done) đủ rõ để verify
 - [ ] Tổng các task khi hoàn thành sẽ cover toàn bộ phạm vi của feature
 
----
-
 ## 4. Tổng thể
 
 - [ ] Toàn bộ thay đổi đã được đọc qua ít nhất một lần (không chỉ nhìn summary của AI)
 - [ ] Không có file nào bị AI sửa ngoài phạm vi yêu cầu
-
----

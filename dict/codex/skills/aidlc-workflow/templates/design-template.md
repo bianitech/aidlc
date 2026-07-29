@@ -1,9 +1,12 @@
-# design.md — Feature Detail Design
+---
+artifact: {Đường dẫn tài liệu / URL}
+author: {username}
+created at: {YYYY-MM-DD}
+reviewer:
+reviewed at:
+---
 
-> Generated: {YYYY-MM-DD}
-> Author: {username}
-> Reviewed:
-> Reviewer:
+# design.md — Feature Detail Design
 
 > **Cách dùng file này:**
 > 
