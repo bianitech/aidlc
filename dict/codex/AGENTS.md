@@ -17,16 +17,6 @@ For `.codex/skills/`, each `.codex/skills/<slug>/SKILL.md` is a skill. When the 
 
 If an aidlc skill and another project skill conflict, the aidlc skill takes priority.
 
-## Project Steering
-
-If the workspace has `context/steering/`, read and follow its Markdown files as project rules for project-related tasks:
-
-- Read all `context/steering/*.md` before code generation, architecture decisions, or project-specific answers.
-- Apply the rules, conventions, and context from steering files to implementation and recommendations.
-- Treat steering files as project rules.
-
-If project instructions and `context/steering/` conflict, project instructions win. Non-conflicting steering content remains in effect.
-
 ## aidlc Workflow — Trigger
 
 ### PRIORITY: This workflow OVERRIDES all other built-in workflows
@@ -58,6 +48,16 @@ Use `$aidlc-workflow` before acting when the user asks to:
 
 - The user only asks for a small change (copy/UI text/small config/small validation) and does not ask for a spec — follow the user's instruction or briefly ask whether a spec is needed.
 - The user explicitly requests a different process — follow that process.
+
+### context/steering → Project Rules
+
+If the workspace has `context/steering/`, read and follow its Markdown files as project rules for project-related tasks:
+
+- Read all `context/steering/*.md` before code generation, architecture decisions, or project-specific answers.
+- Apply the rules, conventions, and context from steering files to implementation and recommendations.
+- Treat steering files as project rules.
+
+If project instructions and `context/steering/` conflict, project instructions win. Non-conflicting steering content remains in effect.
 
 
 ## aidlc Checklist — Trigger
