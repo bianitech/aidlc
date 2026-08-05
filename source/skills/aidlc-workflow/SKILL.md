@@ -1,6 +1,6 @@
 ---
 name: aidlc-workflow
-version: 1.0.0
+version: 1.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -90,6 +90,7 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 
   ```markdown
   ---
+  version: {version từ template}
   artifact: {Đường dẫn tài liệu / URL}
   author: {username}
   created at: {YYYY-MM-DD}
@@ -100,6 +101,7 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
   # {Tên file}
   ```
 
+  - **version**: kế thừa từ template tại thời điểm sinh file (giúp truy vết template version đã dùng)
   - **artifact**: đường dẫn đến tài liệu nguồn hoặc URL liên quan. Nếu user viết yêu cầu trực tiếp trong prompt → dùng giá trị `user prompt`
   - **author**: tên user, xác định theo thứ tự ưu tiên:
     1. `git config user.name` (nếu có trong workspace)
@@ -189,15 +191,37 @@ Nếu cross-model review không khả thi, dùng **session mới** của cùng m
 
 ### Steering templates (trong `templates/`)
 
-- `product-template.md` → `context/steering/product.md`
-- `tech-template.md` → `context/steering/tech.md`
-- `structure-template.md` → `context/steering/structure.md`
+- `product.md` → `context/steering/product.md`
+- `tech.md` → `context/steering/tech.md`
+- `structure.md` → `context/steering/structure.md`
 
 ### Spec templates (trong `templates/`)
 
-- `requirements-template.md` → `context/specs/<slug>/requirements.md`
-- `design-template.md` → `context/specs/<slug>/design.md`
-- `tasks-template.md` → `context/specs/<slug>/tasks.md`
+- `requirements.md` → `context/specs/<slug>/requirements.md`
+- `design.md` → `context/specs/<slug>/design.md`
+- `tasks.md` → `context/specs/<slug>/tasks.md`
+
+### Template Versioning
+
+Mỗi template có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+
+```
+version: MAJOR.MINOR.PATCH
+```
+
+**Quy tắc tăng version khi update template:**
+
+| Loại thay đổi | Tăng | Ví dụ |
+| --- | --- | --- |
+| Sửa lỗi chính tả, typo, formatting nhỏ | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Thêm/sửa section, thay đổi logic hướng dẫn, thêm tính năng mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Thay đổi cấu trúc lớn, đổi format output, breaking change khiến file đã gen từ version cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+
+**Quy tắc áp dụng:**
+
+- Khi update nội dung template, **bắt buộc** tăng version tương ứng.
+- File output được sinh từ template sẽ kế thừa `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng).
+- Version chỉ tăng, không giảm.
 
 ---
 

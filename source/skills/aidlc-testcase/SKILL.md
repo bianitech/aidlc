@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 1.0.1
+version: 1.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -295,6 +295,7 @@ Mỗi file test case (markdown) phải có YAML frontmatter ngay đầu file (tr
 
 ```markdown
 ---
+version: {version từ template}
 artifact: {Đường dẫn tài liệu / URL}
 author: {username}
 created at: {YYYY-MM-DD}
@@ -305,6 +306,7 @@ reviewed at:
 # Test Cases: {Spec Name}
 ```
 
+- **version**: kế thừa từ template tại thời điểm sinh file (giúp truy vết template version đã dùng)
 - **artifact**: đường dẫn đến file requirement nguồn (ví dụ: `context/specs/payment/requirements.md`) hoặc URL. Nếu user viết requirement trực tiếp trong prompt (không có tài liệu) → dùng giá trị `user prompt`
 - **author**: tên user, xác định theo thứ tự ưu tiên:
   1. `git config user.name` (nếu có trong workspace)
@@ -324,89 +326,31 @@ Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ng
 - **Test Data**: Dữ liệu cụ thể (ví dụ: `email: test@example.com`). Cấm `{email}`, `{username}`
 - **Numbering**: Steps và Expected Results đánh số từ 1, liên tiếp, số lượng bằng nhau
 
+## Template Versioning
+
+Template `templates/test.md` có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+
+```
+version: MAJOR.MINOR.PATCH
+```
+
+**Quy tắc tăng version khi update template:**
+
+| Loại thay đổi | Tăng | Ví dụ |
+| --- | --- | --- |
+| Sửa lỗi chính tả, typo, formatting nhỏ | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Thêm/sửa section, thay đổi logic output, thêm coverage area mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Thay đổi cấu trúc lớn, đổi format output, breaking change khiến file test case cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+
+**Quy tắc áp dụng:**
+
+- Khi update nội dung template, **bắt buộc** tăng version tương ứng.
+- File output được sinh từ template sẽ kế thừa `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng).
+- Version chỉ tăng, không giảm.
+
 ## Output Structure
 
-File output (`docs/test/cases/{spec_name}.md`) có cấu trúc:
-
-```markdown
----
-artifact: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
-author: {username từ user prompt}
-created at: {YYYY-MM-DD}
-reviewer:
-reviewed at:
----
-
-# Test Cases: {Spec Name}
-
-## Requirement Summary
-{Tóm tắt requirement 3-6 bullets}
-
-## Live Mockup Observation Summary
-{Chỉ khi có URL — pages observed, elements, states, limitations}
-
-## Requirement vs Mockup Gap Analysis
-{Chỉ khi có mockup — 5 loại gap}
-
-## Assumptions
-{Giả định khi requirement không rõ}
-
-## Clarifications Needed
-{Câu hỏi cần user trả lời — hoặc "None"}
-
-## Test Coverage Strategy
-{Coverage areas, methods used, priority distribution plan}
-
-## Test Cases
-
-### Navigation
-{Cases navigation — hoặc ghi "Not applicable: {lý do}"}
-
-### UI
-{Cases UI}
-
-### Response (API)
-{Cases API response}
-
-### Data Flow
-{Cases data flow}
-
-### Performance
-{Cases performance}
-
-### Security
-{Cases security}
-
-### Impact
-{Cases impact}
-
-## Traceability Matrix
-
-| Requirement ID | Test Case IDs | Coverage |
-|---|---|---|
-| FR-001 | TC-XXX-001, TC-XXX-002 | ✅ |
-| "Payment Spec" > "Checkout Rules" | TC-XXX-003 | ✅ |
-| [Prompt] > "Login must support 2FA" | TC-XXX-004, TC-XXX-005 | ✅ |
-| [High-level] > "Checkout" > "Validate payment method" | TC-XXX-006 | ✅ |
-| "BRD v2" > "Security" > Line 45 | — | ⚠️ Not covered |
-
-## Quality Gate Results
-
-| Criteria | Status |
-|----------|--------|
-| Coverage ≥ 95% | ✅ 98% |
-| P0: 10-15% | ✅ 12% |
-| P1: 30-40% | ✅ 35% |
-| No placeholders | ✅ |
-| Steps = Expected count | ✅ |
-| No duplicates | ✅ |
-
-## Missing/Unclear Requirements
-{Requirements không rõ hoặc thiếu}
-
-## Suggested Improvements
-{Đề xuất cải thiện cho requirement/feature}
-```
+Xem template đầy đủ tại `templates/test.md`.
 
 ## Workflow
 
@@ -510,4 +454,5 @@ Skill này hoạt động trên mọi nền tảng AI coding assistant:
 - `references/boundary-edge-case-checklist.md` — Checklist boundary/edge case
 - `references/deduplication-rules.md` — Quy tắc loại bỏ trùng lặp
 - `references/coverage-checklist.md` — QA coverage checklist
+- `templates/test.md` — Template output file test case
 - `scripts/generate_excel.py` — Script sinh file Excel từ test case markdown

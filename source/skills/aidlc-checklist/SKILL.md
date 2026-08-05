@@ -1,6 +1,6 @@
 ---
 name: aidlc-checklist
-version: 1.0.1
+version: 1.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -36,10 +36,32 @@ checklists/
 
 | Loại | File output | Template dùng |
 |------|-------------|---------------|
-| Steering | `checklists/steering-{YYMMDD}.md` | `steering-{YYMMDD}.md` trong thư mục skill này |
-| Spec | `checklists/{feature}/spec-{YYMMDD}.md` | `spec-{YYMMDD}.md` trong thư mục skill này |
-| Code | `checklists/{feature}/code-{YYMMDD}.md` | `code-{YYMMDD}.md` trong thư mục skill này |
-| Test | `checklists/{feature}/test-{YYMMDD}.md` | `test-{YYMMDD}.md` trong thư mục skill này |
+| Steering | `checklists/steering-{YYMMDD}.md` | `templates/steering-{YYMMDD}.md` trong thư mục skill này |
+| Spec | `checklists/{feature}/spec-{YYMMDD}.md` | `templates/spec-{YYMMDD}.md` trong thư mục skill này |
+| Code | `checklists/{feature}/code-{YYMMDD}.md` | `templates/code-{YYMMDD}.md` trong thư mục skill này |
+| Test | `checklists/{feature}/test-{YYMMDD}.md` | `templates/test-{YYMMDD}.md` trong thư mục skill này |
+
+## Template Versioning
+
+Mỗi template có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+
+```
+version: MAJOR.MINOR.PATCH
+```
+
+**Quy tắc tăng version khi update template:**
+
+| Loại thay đổi | Tăng | Ví dụ |
+| --- | --- | --- |
+| Sửa lỗi chính tả, typo, formatting nhỏ | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Thêm/sửa mục checklist, thay đổi logic kiểm tra, thêm section mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Thay đổi cấu trúc lớn, đổi format output, breaking change khiến checklist cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+
+**Quy tắc áp dụng:**
+
+- Khi update nội dung template, **bắt buộc** tăng version tương ứng.
+- File output được sinh từ template sẽ kế thừa `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng).
+- Version chỉ tăng, không giảm.
 
 ## Quy tắc thực hiện
 
@@ -49,11 +71,11 @@ checklists/
 
 2. **Một file checklist cho mỗi lần thực hiện trong ngày.** Nếu cùng ngày chạy lại cho cùng feature, ghi đè file cũ (cùng tên).
 
-3. **Copy nguyên văn từ template — không chỉnh sửa nội dung.** Đọc file template tương ứng trong cùng thư mục với file SKILL.md này (đường dẫn tương đối từ SKILL.md):
-   - `./steering-{YYMMDD}.md`
-   - `./spec-{YYMMDD}.md`
-   - `./code-{YYMMDD}.md`
-   - `./test-{YYMMDD}.md`
+3. **Copy nguyên văn từ template — không chỉnh sửa nội dung.** Đọc file template tương ứng trong thư mục `templates/` (đường dẫn tương đối từ SKILL.md):
+   - `./templates/steering-{YYMMDD}.md`
+   - `./templates/spec-{YYMMDD}.md`
+   - `./templates/code-{YYMMDD}.md`
+   - `./templates/test-{YYMMDD}.md`
 
    Copy toàn bộ nội dung template vào file output. Không thêm, bớt, hoặc sửa bất kỳ mục nào.
 
@@ -65,6 +87,7 @@ checklists/
      1. `git config user.name` (nếu có trong workspace)
      2. OS username (`whoami` / `$USER`)
      3. Tên user từ context/prompt của AI assistant (fallback cuối)
+   - `version:` → giữ nguyên giá trị từ template (không thay đổi)
    - `reviewed at:` và `reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
 
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.

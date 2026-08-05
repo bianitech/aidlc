@@ -51,7 +51,7 @@ Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muố
 
 **Mục đích:** Business domain, entities, actors và ngôn ngữ thống nhất mà AI phải dùng. Steering ở mức toàn dự án — không đi vào detail của từng tính năng.
 
-**Template:** `templates/product-template.md`
+**Template:** `templates/product.md`
 
 **Sections mặc định:**
 1. Tổng quan sản phẩm
@@ -71,7 +71,7 @@ Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muố
 
 **Mục đích:** Stack, tiêu chuẩn coding, forbidden patterns, quy tắc security — ràng buộc cho toàn bộ code.
 
-**Template:** `templates/tech-template.md`
+**Template:** `templates/tech.md`
 
 **Sections mặc định:**
 1. Tech stack
@@ -92,7 +92,7 @@ Ví dụ phải là pattern tổng quát, không phải thiết kế của featu
 
 **Mục đích:** Kiến trúc, cấu trúc thư mục, trách nhiệm module, quy tắc import và dependency direction.
 
-**Template:** `templates/structure-template.md`
+**Template:** `templates/structure.md`
 
 `structure.md` liệt kê folder skeleton và file infrastructure cốt lõi. File của từng feature là sản phẩm của việc tuân theo cấu trúc — không liệt kê ở đây.
 

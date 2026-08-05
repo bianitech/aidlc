@@ -42,7 +42,7 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Mục đích:** Ý định có thể thực thi — đủ rõ để suy ra test và truy vết triển khai.
 
-**Template:** `templates/requirements-template.md`
+**Template:** `templates/requirements.md`
 
 Rule riêng feature dùng `BR-XXX`; global rule từ steering reference bằng `GBR-XXX`. Tiêu chí chấp nhận dùng `GIVEN/WHEN/THEN`.
 
@@ -54,7 +54,7 @@ Rule riêng feature dùng `BR-XXX`; global rule từ steering reference bằng `
 
 **Mục đích:** Bản thiết kế có thể truy vết đến requirements đã approved và steering.
 
-**Template:** `templates/design-template.md`
+**Template:** `templates/design.md`
 
 Mọi quyết định kỹ thuật truy vết đến `FR-XXX`, `BR-XXX`, hoặc `GBR-XXX`. Không thêm scope mà requirements chưa phê duyệt.
 
@@ -66,7 +66,7 @@ Mọi quyết định kỹ thuật truy vết đến `FR-XXX`, `BR-XXX`, hoặc 
 
 **Mục đích:** Checklist sắp thứ tự công việc gắn với requirements/design.
 
-**Template:** `templates/tasks-template.md`
+**Template:** `templates/tasks.md`
 
 Mỗi leaf task có `File`, `What`, `Refs`, và `Verify`.
 
