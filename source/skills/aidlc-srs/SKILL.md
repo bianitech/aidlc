@@ -69,8 +69,9 @@ LUÔN HỎI. Không suy đoán. Không bỏ qua.
 
 Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay lại bước đã bỏ.**
 
-- Viết SRS content mà chưa qua STEP 0 + STEP 1 (chưa confirm context, chưa brainstorm)
-- Generate SRS từ 1 câu mô tả mơ hồ mà không hỏi clarification
+- Viết SRS content mà chưa qua STEP 0 + STEP 1 (chưa xác định tên MH/chức năng, chưa brainstorm)
+- Hỏi user về domain hoặc scope — 2 mục này luôn tự xác định bằng detect/default/assumption, không hỏi
+- Hỏi user từng điểm chưa rõ ở STEP 1 thay vì đưa vào Open Questions — chỉ hỏi khi input thiếu đến mức không thể suy luận bất kỳ business logic nào
 - Bỏ qua brainstorm vì "input đã đủ rõ"
 - Tự điền thông tin user chưa cung cấp mà không đánh dấu `[ASSUMPTION]`
 - Viết FR chỉ có 1 dòng mô tả, không có Main Flow numbered steps
@@ -101,35 +102,40 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 ---
 
-### STEP 0: Nhận input & Xác nhận context
+### STEP 0: Nhận input & Xác định context
 
-> **BẮT BUỘC.** Không được chuyển sang STEP 1 khi chưa pass GATE 0.
+> **BẮT BUỘC.** Không được chuyển sang STEP 1 khi tên màn hình/chức năng chưa xác định.
+> **Nguyên tắc:** Chỉ hỏi user khi thực sự cần (tên MH/chức năng không xác định được). Domain và scope tự xác định bằng detect/default/assumption — không hỏi.
 
 1. Đọc tài liệu input (URD, mockup, user story, ticket...).
-2. Xác nhận với user:
-   - **Tên màn hình / chức năng** cần viết SRS
-   - **Domain** (finance, healthcare, retail, education, logistics, general...)
-   - **Scope** — ranh giới: chức năng này bắt đầu và kết thúc ở đâu?
-3. Nếu detect được domain → thông báo: "Tôi nhận diện domain là [X], sẽ áp dụng NFR defaults tương ứng. OK?"
-4. Nếu không detect được → hỏi user.
+2. **Tên màn hình / chức năng:**
+   - Nếu xác định được rõ từ input → dùng luôn, chỉ cần thông báo cho user, không cần hỏi xác nhận.
+   - Nếu **không** xác định được (input không cho biết tên, hoặc quá mơ hồ để suy luận) → đây là **câu hỏi DUY NHẤT** bắt buộc phải hỏi trước khi tiếp tục.
+3. **Domain:**
+   - Cố gắng detect domain từ input (finance, healthcare, retail, education, logistics, agriculture, automotive, government, productivity).
+   - Nếu detect được → thông báo: "Tôi nhận diện domain là [X], áp dụng NFR defaults tương ứng." (chỉ thông báo, KHÔNG hỏi xác nhận)
+   - Nếu **không** detect được hoặc không khớp domain nào trong danh sách → **tự động dùng domain `general`**. KHÔNG HỎI user về domain trong bất kỳ trường hợp nào.
+4. **Scope:**
+   - Suy luận ranh giới (bắt đầu/kết thúc chức năng) từ input.
+   - Nếu rõ → dùng luôn. Nếu có điểm mơ hồ → đánh dấu `[ASSUMPTION]`, đưa vào mục Open Questions (STEP 2 mục 7) để user review sau. KHÔNG hỏi user ở bước này.
 
-**GATE 0:** Tên MH/chức năng + Domain + Scope đã confirmed. → Nếu chưa đủ, KHÔNG tiếp tục.
+**GATE 0:** Tên MH/chức năng đã xác định (rõ từ input, hoặc user đã trả lời câu hỏi duy nhất ở bước 2). Domain dùng kết quả detect hoặc default `general`. Scope dùng suy luận/assumption. → Không cần chờ user confirm domain/scope trước khi tiếp tục.
 
 ---
 
 ### STEP 1: Brainstorm & Clarify
 
-> **BẮT BUỘC.** Không được generate SRS (STEP 2) khi chưa pass GATE 1. Không được skip bước này dù input "có vẻ đủ rõ".
+> **BẮT BUỘC.** Không được skip bước phân tích này dù input "có vẻ đủ rõ". Nhưng KHÔNG hỏi user từng điểm chưa rõ — tự suy luận và đưa vào Open Questions.
 
 1. Phân tích input → liệt kê:
    - Actors (ai tương tác với MH này?)
    - Entities / data (MH này xử lý data gì?)
    - Điểm chưa rõ / thiếu thông tin
-2. Với mỗi điểm chưa rõ → hỏi user (tập trung vào gap thực sự, không hỏi thừa).
-3. Đánh dấu `[ASSUMPTION]` cho thông tin AI tự suy luận mà chưa được user confirm.
-4. Xây dựng glossary nghiệp vụ (thuật ngữ đặc thù của MH/chức năng này).
+2. Với mỗi điểm chưa rõ → **KHÔNG hỏi user tại bước này**. Tự đưa ra suy luận hợp lý nhất, đánh dấu `[ASSUMPTION]`, và chuẩn bị đưa vào mục Open Questions (STEP 2 mục 7) để user xác nhận/sửa sau khi nhận SRS.
+3. Xây dựng glossary nghiệp vụ (thuật ngữ đặc thù của MH/chức năng này).
+4. **Ngoại lệ hiếm:** Nếu input thiếu đến mức không thể suy luận được bất kỳ business logic nào (VD: chỉ có 1 câu mô tả chung, không mockup, không flow) → có thể hỏi user để lấy thêm thông tin. Đây là ngoại lệ, không phải hành vi default.
 
-**GATE 1:** Understanding confirmed — user đồng ý với phân tích và assumptions. → Nếu chưa confirm, KHÔNG tiếp tục.
+**GATE 1:** Actors, entities và glossary đã được xác định (qua phân tích trực tiếp hoặc assumption). Không cần chờ user confirm từng điểm trước khi generate — mọi assumption sẽ được liệt kê trong Open Questions ở STEP 2.
 
 ---
 
@@ -221,10 +227,11 @@ Nếu PASS → trình output cho user.
 
 | # | Tiêu chí |
 |---|----------|
-| 1 | **Context đã xác nhận** — Domain, tên MH/chức năng, scope rõ ràng |
-| 2 | **Input đã đọc kỹ** — URD/mockup/wireframe đã phân tích, điểm mơ hồ được liệt kê |
-| 3 | **Assumption đánh dấu rõ** — Mọi giả định chưa xác nhận gắn tag `[ASSUMPTION]` |
-| 4 | **Glossary nghiệp vụ có sẵn** — Thuật ngữ domain được định nghĩa trước khi viết |
+| 1 | **Tên MH/chức năng xác định** — rõ từ input, hoặc user đã trả lời câu hỏi duy nhất khi không suy luận được |
+| 2 | **Domain đã xác định** — bằng detect từ input hoặc default `general`, không hỏi user |
+| 3 | **Input đã đọc kỹ** — URD/mockup/wireframe đã phân tích, điểm mơ hồ được liệt kê |
+| 4 | **Assumption đánh dấu rõ** — Mọi giả định (bao gồm scope) chưa xác nhận gắn tag `[ASSUMPTION]` và có mặt trong Open Questions |
+| 5 | **Glossary nghiệp vụ có sẵn** — Thuật ngữ domain được định nghĩa trước khi viết |
 
 ### Nhóm 2: Content Quality Gate (GATE 2)
 
@@ -332,7 +339,7 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 
 ## Quy tắc bổ sung
 
-1. **Không gen SRS từ 1 câu mơ hồ.** Nếu input quá ít → hỏi clarification ở STEP 1.
+1. **Không gen SRS từ 1 câu mơ hồ.** Nếu input quá ít để suy luận bất kỳ business logic nào → hỏi clarification ở STEP 1 (ngoại lệ hiếm). Nếu input đủ để suy luận → tự suy luận + đánh dấu `[ASSUMPTION]` + đưa vào Open Questions, không hỏi.
 2. **Assumption phải transparent.** Mọi `[ASSUMPTION]` phải giải thích lý do giả định.
 3. **Mỗi lần chạy = 1 MH/chức năng.** Không gộp nhiều MH vào 1 file SRS.
 4. **Versioning file output:** Nếu file `docs/srs/{spec-name}/srs.md` đã tồn tại → hỏi user: overwrite hay tạo version mới (`srs-v2.md`).
