@@ -46,6 +46,21 @@ docs/srs/{spec-name}/
 - Thư mục `docs/srs/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
 - `{spec-name}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`).
 
+## Xuất DOCX
+
+Khi user yêu cầu output định dạng `.doc` hoặc `.docx`:
+
+1. Hoàn thành workflow SRS bình thường (tạo file `srs.md` trước).
+2. Chạy script export:
+
+```bash
+python3 <skill-dir>/scripts/generate_doc.py docs/srs/{spec-name}/srs.md [output.docx]
+```
+
+- `<skill-dir>` = đường dẫn đến thư mục skill `aidlc-srs` (chứa file SKILL.md này).
+- Nếu không chỉ định `output.docx`, file docx sẽ được tạo cùng thư mục với file `.md` (VD: `docs/srs/{spec-name}/srs.docx`).
+- Script yêu cầu package `python-docx`. Nếu chưa có → chạy `pip install python-docx` trước.
+
 ## Template
 
 Sử dụng template tại `./templates/srs.md`  (đường dẫn tương đối từ SKILL.md) trong thư mục skill này.

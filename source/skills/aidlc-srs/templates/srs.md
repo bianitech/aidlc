@@ -77,7 +77,6 @@ reviewed at:
 - **Value:** <!-- Nguồn dữ liệu, giá trị mặc định, danh sách dropdown... -->
 - **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
 - **Format:** <!-- VD: YYYY-MM-DD, #,###.## -->
-- **Boundary:** <!-- Max length, min/max value, file size limit. VD: max 255 chars, 1–999999, ≤ 5MB -->
 - **Behavior:** <!-- Sự kiện gán với element này. VD: FR-01 (click → submit form) -->
 - **Note:**
 
@@ -189,3 +188,4 @@ reviewed at:
 
 - **Câu hỏi / Đề xuất:**
 - **Liên quan đến:** <!-- BR-xx, FR-xx, UI-xx... -->
+- **Trả lời:** <!-- Để trống cho đến khi được giải đáp -->
