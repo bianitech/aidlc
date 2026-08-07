@@ -1,0 +1,478 @@
+---
+name: aidlc-srs
+version: 1.0.0
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
+description: >-
+  Tạo tài liệu SRS (Software Requirements Specification) cho từng màn hình hoặc
+  chức năng cụ thể. Skill này kích hoạt khi cần viết SRS, đặc tả chức năng,
+  mô tả màn hình, functional requirements, hoặc software specification.
+  SRS được tạo theo template chuẩn hóa, áp dụng cho mọi domain.
+---
+
+# aidlc-srs (tạo SRS cho từng màn hình / chức năng)
+
+## Mục đích
+
+Tạo tài liệu SRS mô tả chi tiết **một màn hình hoặc một chức năng cụ thể** — không phải cho toàn bộ hệ thống. Output tuân theo template chuẩn tại `templates/srs.md`.
+
+## Phạm vi
+
+- **Đầu vào:** URD, mockup/wireframe, user story, ticket, hoặc mô tả nghiệp vụ từ user.
+- **Đầu ra:** File SRS markdown cho 1 màn hình/chức năng, lưu tại vị trí user chỉ định.
+- **Đơn vị:** Mỗi lần chạy skill = 1 file SRS cho 1 màn hình/chức năng.
+
+## Vị trí lưu output
+
+```
+docs/srs/{spec-name}/
+└── srs.md
+```
+
+- Thư mục `docs/srs/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
+- `{spec-name}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`).
+
+## Template
+
+Sử dụng template tại `./templates/srs.md` trong thư mục skill này.
+
+### Frontmatter
+
+Khi tạo file output, thay thế các placeholder trong frontmatter:
+
+| Placeholder | Giá trị |
+|-------------|---------|
+| `{Đường dẫn tài liệu / URL}` | Đường dẫn file input hoặc URL tài liệu nguồn |
+| `{username}` | Xác định theo thứ tự: `git config user.name` → OS username → tên từ context |
+| `{YYYY-MM-DD}` | Ngày hiện tại |
+| `version:` | Giữ nguyên từ template |
+| `reviewer:` / `reviewed at:` | Giữ trống |
+
+---
+
+## Câu hỏi đầu tiên — LUÔN HỎI
+
+Khi skill được kích hoạt, điều đầu tiên PHẢI hỏi user:
+
+> "Bạn muốn **tạo SRS mới** hay **sửa SRS đã có**?"
+> - A. Tạo SRS mới cho màn hình/chức năng
+> - B. Sửa/cập nhật SRS đã có
+
+- Nếu **A** → bắt đầu workflow 4 bước (STEP 0 → STEP 3)
+- Nếu **B** → chuyển sang Mode Edit (xem cuối file)
+
+LUÔN HỎI. Không suy đoán. Không bỏ qua.
+
+---
+
+## Red Flags — DỪNG NGAY nếu vi phạm
+
+Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay lại bước đã bỏ.**
+
+- Viết SRS content mà chưa qua STEP 0 + STEP 1 (chưa confirm context, chưa brainstorm)
+- Generate SRS từ 1 câu mô tả mơ hồ mà không hỏi clarification
+- Bỏ qua brainstorm vì "input đã đủ rõ"
+- Tự điền thông tin user chưa cung cấp mà không đánh dấu `[ASSUMPTION]`
+- Viết FR chỉ có 1 dòng mô tả, không có Main Flow numbered steps
+- Viết BR/NFR mơ hồ không có điều kiện cụ thể hoặc metric
+- Bỏ qua error/alternative path cho FR
+- UI Component không có Behavior trỏ về FR-ID
+- Validation không có Error Message ID
+- Output không khớp cấu trúc 7 mục của template
+- Dùng banned phrases (anti-slop) mà không thay thế bằng mô tả cụ thể
+- Gộp nhiều màn hình/chức năng vào 1 file SRS
+- Bỏ qua mục 7 (Open Questions) khi còn điểm chưa rõ
+- Ghi đè file SRS cũ mà không hỏi user
+- Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
+- UI field có range/limit nhưng không ghi boundary (max length, min/max value)
+- BR hoặc FR không có Source (không biết requirement từ đâu ra)
+
+---
+
+## Workflow — 4 bước
+
+```
+STEP 0 ──→ STEP 1 ──→ STEP 2 ──→ STEP 3
+  │           │           │           │
+GATE 0     GATE 1     GATE 2     GATE 3
+(context)  (under-    (content   (output
+            standing)  quality)   quality)
+```
+
+---
+
+### STEP 0: Nhận input & Xác nhận context
+
+> **BẮT BUỘC.** Không được chuyển sang STEP 1 khi chưa pass GATE 0.
+
+1. Đọc tài liệu input (URD, mockup, user story, ticket...).
+2. Xác nhận với user:
+   - **Tên màn hình / chức năng** cần viết SRS
+   - **Domain** (finance, healthcare, retail, education, logistics, general...)
+   - **Scope** — ranh giới: chức năng này bắt đầu và kết thúc ở đâu?
+3. Nếu detect được domain → thông báo: "Tôi nhận diện domain là [X], sẽ áp dụng NFR defaults tương ứng. OK?"
+4. Nếu không detect được → hỏi user.
+
+**GATE 0:** Tên MH/chức năng + Domain + Scope đã confirmed. → Nếu chưa đủ, KHÔNG tiếp tục.
+
+---
+
+### STEP 1: Brainstorm & Clarify
+
+> **BẮT BUỘC.** Không được generate SRS (STEP 2) khi chưa pass GATE 1. Không được skip bước này dù input "có vẻ đủ rõ".
+
+1. Phân tích input → liệt kê:
+   - Actors (ai tương tác với MH này?)
+   - Entities / data (MH này xử lý data gì?)
+   - Điểm chưa rõ / thiếu thông tin
+2. Với mỗi điểm chưa rõ → hỏi user (tập trung vào gap thực sự, không hỏi thừa).
+3. Đánh dấu `[ASSUMPTION]` cho thông tin AI tự suy luận mà chưa được user confirm.
+4. Xây dựng glossary nghiệp vụ (thuật ngữ đặc thù của MH/chức năng này).
+
+**GATE 1:** Understanding confirmed — user đồng ý với phân tích và assumptions. → Nếu chưa confirm, KHÔNG tiếp tục.
+
+---
+
+### STEP 2: Generate SRS
+
+> **BẮT BUỘC.** Output PHẢI khớp cấu trúc template. Template = CONTRACT. Nếu output ≠ template structure → chưa hoàn thành.
+
+Đọc template `./templates/srs.md` → generate nội dung theo đúng cấu trúc 7 mục:
+
+#### Mục 1 — Overview
+- Product Perspective: MH này nằm ở đâu trong hệ thống?
+- Product Functions: liệt kê tên chức năng (không chi tiết)
+- Definitions: glossary từ Step 1
+- Navigation: URL, menu path, screen flow
+- Access Control: authentication + authorization
+- References: link đến tài liệu liên quan
+
+#### Mục 2 — Business Rules
+- Mỗi rule có ID (`BR-NNN`), Rule description, Note
+- Rule phải **testable** — có điều kiện cụ thể, đo được
+- Tham chiếu từ input + brainstorm
+- **Source:** ghi rõ nguồn gốc rule (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`)
+
+#### Mục 3 — UI Specification
+- **Wireframe:** WF-NN, desc, version, reference/image
+- **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Boundary, Behavior (→ FR-ID), Note
+- **Validations:** VAL-NN với đủ: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
+- **Error Messages:** ERR-NNN với Message + Note
+- **Boundary bắt buộc:** Mọi input field có giới hạn phải ghi rõ (max length, min/max value, file size limit, allowed extensions...)
+
+#### Mục 4 — Functional Requirements
+- FR-NN với: Trigger, Main Flow (numbered steps), Note
+- Main Flow tham chiếu BR-ID khi liên quan
+- Mỗi FR phải có ít nhất 1 alternative/error path HOẶC ghi rõ "Không có ngoại lệ"
+- UI Component Behavior (UI-NN) phải trỏ về FR-ID tương ứng
+- **Source:** ghi rõ nguồn gốc requirement (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`)
+- **WHAT not HOW:** FR mô tả hành vi hệ thống (system shall...), KHÔNG chứa implementation detail (tên framework, algorithm cụ thể, database engine, tên library). Nếu tech constraint là bắt buộc → ghi trong Note, không trong Main Flow.
+
+#### Mục 5 — Non-functional Requirements (optional)
+- Chỉ viết khi có yêu cầu cụ thể hoặc domain bắt buộc
+- Nếu domain detected → đọc `./references/domains/{domain}.md` → inject relevant items với tag `[DOMAIN-DEFAULT]`
+- Mỗi NFR phải có metric cụ thể (ms, %, lần...)
+- Categories: Performance, Security, Logging & Auditing, Monitoring & Alerting, Availability, Compatibility
+- Ẩn category nếu không có nội dung
+
+#### Mục 6 — Appendix
+- Luôn có mục này. Không có nội dung thì để trống.
+
+#### Mục 7 — Open Questions
+- Danh sách câu hỏi chưa được giải đáp + đề xuất cần user xác nhận.
+- Mỗi item có: ID (`OQ-NN`), nội dung câu hỏi/đề xuất, loại (`question` hoặc `suggestion`), tham chiếu mục liên quan (BR-xx, FR-xx, UI-xx...), trạng thái (`open`).
+- **Nguồn Open Questions:**
+  - Thông tin thiếu từ input mà AI không thể suy luận
+  - `[ASSUMPTION]` cần user xác nhận
+  - Đề xuất cải thiện UX, logic, hoặc edge case mà AI phát hiện
+  - NFR chưa có metric cụ thể
+  - Business rule mơ hồ cần stakeholder clarify
+- SRS **không được coi là hoàn chỉnh** khi còn Open Questions ở trạng thái `open`.
+- Khi user trả lời → cập nhật nội dung SRS tương ứng + đổi trạng thái thành `resolved`.
+
+**GATE 2:** Content quality checklist passed (xem phần Quality Gates bên dưới).
+
+---
+
+### STEP 3: Verify & Review
+
+> **BẮT BUỘC.** Không được trình output cho user khi chưa pass tất cả checks. Nếu có issue → fix trước.
+
+Chạy Output Quality Gate (tiêu chí 13–19):
+
+1. **Template match** — output khớp đúng 7 mục?
+2. **Không còn placeholder** — không `[TODO]`, `«...»`, `[TBD]`?
+3. **Cross-ref integrity** — mọi ID tham chiếu đều tồn tại?
+4. **Readability** — bảng không quá rộng, câu không quá 40 từ?
+5. **Domain compliance** — nếu domain yêu cầu, có đủ NFR bắt buộc?
+6. **Anti-slop** — không cụm từ generic AI?
+7. **Open Questions populated** — mọi assumption và điểm chưa rõ có OQ-item?
+
+Nếu có issues → fix → chạy lại check.
+Nếu PASS → trình output cho user.
+
+**GATE 3:** User approved.
+
+---
+
+## Quality Gates — Chi tiết
+
+### Nhóm 1: Input Quality Gate (GATE 0 + GATE 1)
+
+| # | Tiêu chí |
+|---|----------|
+| 1 | **Context đã xác nhận** — Domain, tên MH/chức năng, scope rõ ràng |
+| 2 | **Input đã đọc kỹ** — URD/mockup/wireframe đã phân tích, điểm mơ hồ được liệt kê |
+| 3 | **Assumption đánh dấu rõ** — Mọi giả định chưa xác nhận gắn tag `[ASSUMPTION]` |
+| 4 | **Glossary nghiệp vụ có sẵn** — Thuật ngữ domain được định nghĩa trước khi viết |
+
+### Nhóm 2: Content Quality Gate (GATE 2)
+
+| # | Tiêu chí |
+|---|----------|
+| 5 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Boundary (nếu có limit), Behavior (→ FR-ID) |
+| 6 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
+| 7 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
+| 8 | **Business Rule testable** — có điều kiện cụ thể, không dùng từ mơ hồ |
+| 9 | **Cross-reference nhất quán** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
+| 10 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
+| 11 | **Error handling đầy đủ** — Mỗi FR có alternative/error path hoặc ghi "Không có ngoại lệ" |
+| 12 | **NFR có metric cụ thể** — Mỗi NFR có con số đo được (ms, %, lần...) |
+| 12a | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
+| 12b | **Source traceability** — Mỗi BR và FR phải có field Source ghi rõ nguồn gốc (URD, ticket, user request, hoặc `[ASSUMPTION]`) |
+| 12c | **WHAT not HOW** — FR/BR mô tả hành vi hệ thống, không chứa implementation detail (tên framework, algorithm, DB engine, library) |
+| 12d | **Boundary conditions** — Mọi field/input có range hoặc limit phải ghi rõ boundary (max length, min/max value, file size, date range) |
+
+### Nhóm 3: Output Quality Gate (GATE 3)
+
+| # | Tiêu chí |
+|---|----------|
+| 13 | **Template match** — Output khớp đúng cấu trúc 7 mục (Overview → BR → UI → FR → NFR → Appendix → Open Questions) |
+| 14 | **Không còn placeholder** — Không `[TODO]`, `«...»`, `[TBD]` trong output cuối |
+| 15 | **Cross-ref integrity** — Mọi ID tham chiếu đều tồn tại, không ID "mồ côi" |
+| 16 | **Readability** — Bảng không scroll ngang. Câu không quá 40 từ |
+| 17 | **Domain compliance** — Nếu domain yêu cầu, có đủ NFR bắt buộc |
+| 18 | **Anti-slop** — Không cụm từ generic AI. Mỗi câu mang thông tin cụ thể |
+| 19 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ tương ứng trong mục 7 |
+
+---
+
+## Anti-slop — Banned Phrases
+
+Không sử dụng các cụm từ sau trong SRS output:
+
+- "nhằm đảm bảo", "nhằm mục đích"
+- "tối ưu hóa trải nghiệm"
+- "nâng cao hiệu quả"
+- "đảm bảo tính bảo mật"
+- "hệ thống sẽ xử lý một cách hợp lý"
+- "nhanh chóng", "kịp thời" (không có metric)
+- "phù hợp", "tương ứng" (không chỉ rõ với cái gì)
+- "ensure seamless", "leverage", "robust", "scalable" (không có metric)
+
+**Thay thế bằng:** mô tả cụ thể hành vi, điều kiện, con số.
+
+---
+
+## Domain Knowledge — Cơ chế inject
+
+Khi domain được detect ở STEP 0:
+
+1. Đọc file `./references/domains/{domain}.md`
+2. Inject các NFR/BR mặc định vào output với tag `[DOMAIN-DEFAULT]`
+3. User review → keep / remove / edit các mục `[DOMAIN-DEFAULT]`
+
+Domain files có sẵn trong `./references/domains/`:
+
+| Domain | File | Nội dung |
+|--------|------|----------|
+| General | `general.md` | Defaults chung: logging, availability, security baseline |
+| Finance | `finance.md` | PCI-DSS, SOX, AML, audit trail, transaction atomicity |
+| Healthcare | `healthcare.md` | HIPAA, PHI handling, consent, audit logging |
+| Retail | `retail.md` | PCI, inventory, POS, consumer data, checkout performance |
+| Education | `education.md` | FERPA, COPPA, accessibility, student data |
+| Logistics | `logistics.md` | DOT, ISO 28000, tracking, dangerous goods, chain of custody |
+| Agriculture | `agriculture.md` | EUDR, GlobalGAP, offline-first, GPS farm data, traceability |
+| Automotive | `automotive.md` | OBD-II, VIN, workshop ops, photo evidence, e-invoicing |
+| Government | `government.md` | FISMA, NIST, FedRAMP, zero trust, Section 508, data sovereignty |
+| Productivity | `productivity.md` | Local-first, WCAG 2.2 AA, privacy-tiered AI, offline operation |
+
+---
+
+## Requirement Language — Convention
+
+| Từ | Ý nghĩa | Ví dụ |
+|----|----------|-------|
+| **phải** / **shall** | Bắt buộc | "Hệ thống phải hiển thị thông báo lỗi ERR-001" |
+| **nên** / **should** | Khuyến nghị | "Hệ thống nên cache kết quả trong 5 phút" |
+| **có thể** / **may** | Tùy chọn | "Hệ thống có thể hỗ trợ dark mode" |
+
+Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý", "phù hợp".
+
+---
+
+## ID Convention
+
+| Loại | Format | Ví dụ |
+|------|--------|-------|
+| Business Rule | `BR-NNN` | BR-001, BR-002 |
+| Wireframe | `WF-NN` | WF-01, WF-02 |
+| UI Component | `UI-NN` | UI-01, UI-02 |
+| Validation | `VAL-NN` | VAL-01, VAL-02 |
+| Error Message | `ERR-NNN` | ERR-001, ERR-002 |
+| Functional Requirement | `FR-NN` | FR-01, FR-02 |
+| Performance | `PERF-NN` | PERF-01 |
+| Security | `SEC-NN` | SEC-01 |
+| Logging | `LOG-NN` | LOG-01 |
+| Monitoring | `MON-NN` | MON-01 |
+| Availability | `AVL-NN` | AVL-01 |
+| Compatibility | `CMP-NN` | CMP-01 |
+
+---
+
+## Quy tắc bổ sung
+
+1. **Không gen SRS từ 1 câu mơ hồ.** Nếu input quá ít → hỏi clarification ở STEP 1.
+2. **Assumption phải transparent.** Mọi `[ASSUMPTION]` phải giải thích lý do giả định.
+3. **Mỗi lần chạy = 1 MH/chức năng.** Không gộp nhiều MH vào 1 file SRS.
+4. **Versioning file output:** Nếu file `docs/srs/{spec-name}/srs.md` đã tồn tại → hỏi user: overwrite hay tạo version mới (`srs-v2.md`).
+5. **Cross-reference giữa các SRS:** Khi tham chiếu MH/chức năng khác → ghi `[CROSS-REF: {tên MH}]`.
+
+---
+
+## Anti-rationalization — Các lý do biện hộ KHÔNG ĐƯỢC chấp nhận
+
+| Lý do biện hộ | Thực tế |
+|----------------|---------|
+| "Input đã rõ, không cần brainstorm" | Brainstorm phát hiện gap mà đọc lướt bỏ sót. LUÔN thực hiện STEP 1. |
+| "Chức năng đơn giản nên không cần error path" | Mọi FR đều có thể fail. Ghi rõ "Không có ngoại lệ" nếu thực sự không có. |
+| "User muốn nhanh, skip bước verify" | Skip verify = lỗi phát hiện muộn = sửa tốn gấp đôi. KHÔNG skip STEP 3. |
+| "NFR không cần metric vì chưa có benchmark" | Ghi con số estimate + đưa vào Open Questions để user confirm. Không bỏ trống. |
+| "Chỉ 1 field thay đổi, không cần check cross-ref" | 1 field thay đổi có thể ảnh hưởng VAL, FR, ERR. LUÔN check cross-ref. |
+| "Template quá chi tiết cho feature này" | Template = CONTRACT. Output PHẢI khớp cấu trúc. Mục không áp dụng thì ghi N/A. |
+| "Tôi tự suy luận được, không cần hỏi user" | Suy luận = assumption. PHẢI đánh dấu `[ASSUMPTION]` + đưa vào Open Questions. |
+| "Domain chung nên không cần NFR" | General domain vẫn có defaults (logging, availability, security). Đọc `general.md`. |
+| "Ghi tên API endpoint cụ thể trong FR cho rõ" | FR mô tả WHAT (hành vi), không HOW (implementation). API path để trong Note hoặc tech spec riêng. |
+| "Field này rõ ràng rồi, không cần ghi boundary" | Developer sẽ hỏi "max bao nhiêu ký tự?". Ghi rõ hoặc đưa vào Open Questions. |
+| "Requirement này ai cũng biết, không cần ghi source" | Không có source = không audit được. LUÔN ghi nguồn gốc. |
+
+---
+
+## Ví dụ — Good vs Bad
+
+### Business Rule
+
+❌ **Bad:**
+```
+### BR-001
+- **Rule:** Hệ thống phải xử lý đăng nhập một cách an toàn và hợp lý
+- **Note:**
+```
+
+✅ **Good:**
+```
+### BR-001
+- **Rule:** Nếu user nhập sai mật khẩu 5 lần liên tiếp → khóa tài khoản 30 phút. Đếm reset khi đăng nhập thành công.
+- **Source:** URD mục 3.2 "Security Requirements"
+- **Note:** Áp dụng cho cả login form và API authentication.
+```
+
+### Functional Requirement
+
+❌ **Bad:**
+```
+### FR-01
+- **Trigger:** User submit form
+- **Main Flow:** Hệ thống xử lý dữ liệu và trả kết quả
+- **Alternative / Error:** Không có ngoại lệ
+- **Note:**
+```
+
+✅ **Good:**
+```
+### FR-01
+- **Trigger:** User click nút "Đăng ký" (UI-05)
+- **Main Flow:**
+  1. Validate tất cả field theo VAL-01 → VAL-04
+  2. Gửi request tạo tài khoản với payload: email, password (hashed), full_name
+  3. Nếu tạo thành công → hiển thị màn hình "Đăng ký thành công"
+  4. Gửi email xác nhận đến email đã đăng ký (theo BR-003)
+- **Alternative / Error:**
+  - Email đã tồn tại → hiển thị ERR-002
+  - Server error → hiển thị ERR-003, log error (LOG-01)
+  - Network timeout > 10s → hiển thị ERR-004, cho phép retry
+- **Source:** URD mục 2.1 "User Registration"
+- **Note:** Password hash: bcrypt, cost factor = 12 (tech constraint bắt buộc từ security team)
+```
+
+### UI Component
+
+❌ **Bad:**
+```
+### UI-01
+- **Desc:** Ô nhập email
+- **Label:** Email
+- **Value:** email người dùng
+- **Control type:** input
+- **Format:**
+- **Behavior:** submit form
+- **Note:**
+```
+
+✅ **Good:**
+```
+### UI-01
+- **Desc:** Ô nhập địa chỉ email đăng ký
+- **Label:** Email
+- **Value:** Trống khi load. Giá trị do user nhập. Nếu từ invite link → pre-fill từ query param `?email=`
+- **Control type:** input (type="email")
+- **Format:** RFC 5322 email format
+- **Boundary:** Max 254 characters (RFC 5321)
+- **Behavior:** FR-01 (submit form đăng ký). On blur → VAL-01 (validate format)
+- **Note:** Autofocus khi page load
+```
+
+### NFR
+
+❌ **Bad:**
+```
+### PERF-01
+- **Scenario:** Hệ thống phải nhanh
+- **Requirement:** Phản hồi kịp thời
+- **Note:**
+```
+
+✅ **Good:**
+```
+### PERF-01
+- **Scenario:** User submit form đăng ký (FR-01) trong giờ cao điểm (100 concurrent users)
+- **Requirement:** API response time ≤ 500ms tại P95. UI feedback (loading indicator) hiển thị trong ≤ 100ms sau click.
+- **Note:** Đo trên production environment, không tính network latency client-side.
+```
+
+---
+
+## Mode Edit — Sửa SRS đã có
+
+Khi user yêu cầu **sửa/cập nhật** SRS đã tồn tại:
+
+### Quy trình Edit
+
+1. **Đọc SRS hiện tại** — load file `docs/srs/{spec-name}/srs.md`
+2. **Xác nhận scope sửa** — hỏi user: "Bạn muốn sửa phần nào?" (BR, UI, FR, NFR, hoặc cụ thể item ID)
+3. **Phân tích impact:**
+   - Sửa BR → check FR nào tham chiếu BR đó → có cần update FR không?
+   - Sửa UI → check VAL và FR liên quan
+   - Sửa FR → check UI Behavior trỏ đến FR đó
+   - Thêm/xóa field → update UI + VAL + ERR tương ứng
+4. **Thực hiện sửa** — chỉ sửa phần liên quan, giữ nguyên phần không đổi
+5. **Verify cross-ref** — sau khi sửa, chạy lại check cross-ref integrity
+6. **Báo cáo changes** — liệt kê: mục đã sửa, mục bị ảnh hưởng, mục cần user review
+
+### Quy tắc Edit
+
+- **KHÔNG ghi đè** file cũ mà không hỏi user. Default: hỏi overwrite hay tạo `srs-v2.md`.
+- **KHÔNG sửa mục không liên quan** — chỉ touch phần trong scope.
+- **PHẢI check impact** — 1 thay đổi có thể cascade sang nhiều mục.
+- **PHẢI update Open Questions** — nếu sửa tạo ra điểm chưa rõ mới → thêm OQ.
+- **PHẢI giữ nguyên ID** — không đổi ID của item existing. Thêm mới → tiếp tục numbering.
