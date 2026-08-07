@@ -186,6 +186,6 @@ reviewed at:
 
 ### OQ-01
 
-- **Câu hỏi / Đề xuất:**
-- **Liên quan đến:** <!-- BR-xx, FR-xx, UI-xx... -->
-- **Trả lời:** <!-- Để trống cho đến khi được giải đáp -->
+- **Question / Proposal:**
+- **Related to:** <!-- BR-xx, FR-xx, UI-xx... -->
+- **Answer:** <!-- Leave empty until resolved -->

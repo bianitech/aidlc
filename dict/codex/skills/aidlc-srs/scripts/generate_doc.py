@@ -571,8 +571,8 @@ def render_nfr_table(doc, items, category):
 
 
 def render_oq_table(doc, items):
-    """Render Open Questions items dưới dạng table."""
-    headers = ["ID", "Câu hỏi / Đề xuất", "Liên quan đến", "Trả lời"]
+    """Render Open Questions items as a table."""
+    headers = ["ID", "Question / Proposal", "Related to", "Answer"]
     table = doc.add_table(rows=1, cols=4)
     table.style = "Table Grid"
     render_table_header(table, headers)
@@ -580,9 +580,9 @@ def render_oq_table(doc, items):
     for item_id, fields in items:
         row = table.add_row().cells
         add_cell_content(row[0], item_id, font_size=Pt(9.5))
-        add_cell_content(row[1], fields.get("Câu hỏi / Đề xuất", ""), font_size=Pt(9.5))
-        add_cell_content(row[2], fields.get("Liên quan đến", ""), font_size=Pt(9.5))
-        add_cell_content(row[3], fields.get("Trả lời", ""), font_size=Pt(9.5))
+        add_cell_content(row[1], fields.get("Question / Proposal", ""), font_size=Pt(9.5))
+        add_cell_content(row[2], fields.get("Related to", ""), font_size=Pt(9.5))
+        add_cell_content(row[3], fields.get("Answer", ""), font_size=Pt(9.5))
 
     table.columns[0].width = Cm(2)
     table.columns[1].width = Cm(9)

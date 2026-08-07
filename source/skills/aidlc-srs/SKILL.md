@@ -247,6 +247,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 #### Mục 7 — Open Questions
 - Danh sách câu hỏi chưa được giải đáp + đề xuất cần user xác nhận.
 - Mỗi item có: ID (`OQ-NN`), nội dung câu hỏi/đề xuất, tham chiếu mục liên quan (BR-xx, FR-xx, UI-xx...).
+- **Field names luôn dùng tiếng Anh:** `Question / Proposal`, `Related to`, `Answer`.
 - **Nguồn Open Questions:**
   - Thông tin thiếu từ input mà AI không thể suy luận
   - `[ASSUMPTION]` cần user xác nhận
