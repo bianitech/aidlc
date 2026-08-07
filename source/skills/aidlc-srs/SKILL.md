@@ -34,7 +34,7 @@ docs/srs/{spec-name}/
 
 ## Template
 
-Sử dụng template tại `./templates/srs.md` trong thư mục skill này.
+Sử dụng template tại `./templates/srs.md`  (đường dẫn tương đối từ SKILL.md) trong thư mục skill này.
 
 ### Frontmatter
 
@@ -50,18 +50,16 @@ Khi tạo file output, thay thế các placeholder trong frontmatter:
 
 ---
 
-## Câu hỏi đầu tiên — LUÔN HỎI
+## Tự động xác định mode — KHÔNG HỎI user
 
-Khi skill được kích hoạt, điều đầu tiên PHẢI hỏi user:
+Khi skill được kích hoạt, **tự động** xác định mode dựa trên trạng thái file system:
 
-> "Bạn muốn **tạo SRS mới** hay **sửa SRS đã có**?"
-> - A. Tạo SRS mới cho màn hình/chức năng
-> - B. Sửa/cập nhật SRS đã có
+1. Xác định `{spec-name}` (slug kebab-case) từ tên màn hình/chức năng.
+2. Kiểm tra thư mục `docs/srs/{spec-name}/` có tồn tại không.
+   - Nếu **chưa tồn tại** → Mode **Tạo mới** → bắt đầu workflow 4 bước (STEP 0 → STEP 3)
+   - Nếu **đã tồn tại** (có file `srs.md` hoặc variant) → Mode **Edit** → chuyển sang Mode Edit (xem cuối file)
 
-- Nếu **A** → bắt đầu workflow 4 bước (STEP 0 → STEP 3)
-- Nếu **B** → chuyển sang Mode Edit (xem cuối file)
-
-LUÔN HỎI. Không suy đoán. Không bỏ qua.
+KHÔNG HỎI user "tạo mới hay sửa". Tự detect. Nếu user yêu cầu rõ ràng mode cụ thể (VD: "tạo lại từ đầu") → ưu tiên theo yêu cầu user.
 
 ---
 
@@ -69,6 +67,7 @@ LUÔN HỎI. Không suy đoán. Không bỏ qua.
 
 Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay lại bước đã bỏ.**
 
+- Hỏi user "tạo mới hay sửa SRS" — phải tự detect bằng cách kiểm tra `docs/srs/{spec-name}/` có tồn tại chưa
 - Viết SRS content mà chưa qua STEP 0 + STEP 1 (chưa xác định tên MH/chức năng, chưa brainstorm)
 - Hỏi user về domain hoặc scope — 2 mục này luôn tự xác định bằng detect/default/assumption, không hỏi
 - Hỏi user từng điểm chưa rõ ở STEP 1 thay vì đưa vào Open Questions — chỉ hỏi khi input thiếu đến mức không thể suy luận bất kỳ business logic nào
@@ -83,9 +82,9 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Dùng banned phrases (anti-slop) mà không thay thế bằng mô tả cụ thể
 - Gộp nhiều màn hình/chức năng vào 1 file SRS
 - Bỏ qua mục 7 (Open Questions) khi còn điểm chưa rõ
-- Ghi đè file SRS cũ mà không hỏi user
+- Ghi đè file SRS cũ mà không thông báo user (khi Mode Edit, phải ghi rõ đang update bản nào)
 - Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
-- UI field có range/limit nhưng không ghi boundary (max length, min/max value)
+- UI field có range/limit nhưng không có validation tương ứng trong mục Validations
 - BR hoặc FR không có Source (không biết requirement từ đâu ra)
 
 ---
@@ -161,10 +160,9 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 #### Mục 3 — UI Specification
 - **Wireframe:** WF-NN, desc, version, reference/image
-- **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Boundary, Behavior (→ FR-ID), Note
+- **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
 - **Validations:** VAL-NN với đủ: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
 - **Error Messages:** ERR-NNN với Message + Note
-- **Boundary bắt buộc:** Mọi input field có giới hạn phải ghi rõ (max length, min/max value, file size limit, allowed extensions...)
 
 #### Mục 4 — Functional Requirements
 - FR-NN với: Trigger, Main Flow (numbered steps), Note
@@ -237,7 +235,7 @@ Nếu PASS → trình output cho user.
 
 | # | Tiêu chí |
 |---|----------|
-| 5 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Boundary (nếu có limit), Behavior (→ FR-ID) |
+| 5 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) |
 | 6 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
 | 7 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
 | 8 | **Business Rule testable** — có điều kiện cụ thể, không dùng từ mơ hồ |
@@ -248,7 +246,6 @@ Nếu PASS → trình output cho user.
 | 12a | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
 | 12b | **Source traceability** — Mỗi BR và FR phải có field Source ghi rõ nguồn gốc (URD, ticket, user request, hoặc `[ASSUMPTION]`) |
 | 12c | **WHAT not HOW** — FR/BR mô tả hành vi hệ thống, không chứa implementation detail (tên framework, algorithm, DB engine, library) |
-| 12d | **Boundary conditions** — Mọi field/input có range hoặc limit phải ghi rõ boundary (max length, min/max value, file size, date range) |
 
 ### Nhóm 3: Output Quality Gate (GATE 3)
 
@@ -342,7 +339,7 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 1. **Không gen SRS từ 1 câu mơ hồ.** Nếu input quá ít để suy luận bất kỳ business logic nào → hỏi clarification ở STEP 1 (ngoại lệ hiếm). Nếu input đủ để suy luận → tự suy luận + đánh dấu `[ASSUMPTION]` + đưa vào Open Questions, không hỏi.
 2. **Assumption phải transparent.** Mọi `[ASSUMPTION]` phải giải thích lý do giả định.
 3. **Mỗi lần chạy = 1 MH/chức năng.** Không gộp nhiều MH vào 1 file SRS.
-4. **Versioning file output:** Nếu file `docs/srs/{spec-name}/srs.md` đã tồn tại → hỏi user: overwrite hay tạo version mới (`srs-v2.md`).
+4. **Versioning file output:** Nếu file `docs/srs/{spec-name}/srs.md` đã tồn tại → tự động chuyển sang Mode Edit (update nội dung hiện có). Không hỏi user. Nếu user yêu cầu rõ ràng "tạo lại từ đầu" → overwrite.
 5. **Cross-reference giữa các SRS:** Khi tham chiếu MH/chức năng khác → ghi `[CROSS-REF: {tên MH}]`.
 
 ---
@@ -360,7 +357,6 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 | "Tôi tự suy luận được, không cần hỏi user" | Suy luận = assumption. PHẢI đánh dấu `[ASSUMPTION]` + đưa vào Open Questions. |
 | "Domain chung nên không cần NFR" | General domain vẫn có defaults (logging, availability, security). Đọc `general.md`. |
 | "Ghi tên API endpoint cụ thể trong FR cho rõ" | FR mô tả WHAT (hành vi), không HOW (implementation). API path để trong Note hoặc tech spec riêng. |
-| "Field này rõ ràng rồi, không cần ghi boundary" | Developer sẽ hỏi "max bao nhiêu ký tự?". Ghi rõ hoặc đưa vào Open Questions. |
 | "Requirement này ai cũng biết, không cần ghi source" | Không có source = không audit được. LUÔN ghi nguồn gốc. |
 
 ---
@@ -434,7 +430,6 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 - **Value:** Trống khi load. Giá trị do user nhập. Nếu từ invite link → pre-fill từ query param `?email=`
 - **Control type:** input (type="email")
 - **Format:** RFC 5322 email format
-- **Boundary:** Max 254 characters (RFC 5321)
 - **Behavior:** FR-01 (submit form đăng ký). On blur → VAL-01 (validate format)
 - **Note:** Autofocus khi page load
 ```
@@ -461,12 +456,12 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 
 ## Mode Edit — Sửa SRS đã có
 
-Khi user yêu cầu **sửa/cập nhật** SRS đã tồn tại:
+Khi skill detect `docs/srs/{spec-name}/srs.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS:
 
 ### Quy trình Edit
 
 1. **Đọc SRS hiện tại** — load file `docs/srs/{spec-name}/srs.md`
-2. **Xác nhận scope sửa** — hỏi user: "Bạn muốn sửa phần nào?" (BR, UI, FR, NFR, hoặc cụ thể item ID)
+2. **Xác định scope sửa** — từ yêu cầu user hoặc từ input mới (URD thay đổi, mockup mới...), tự xác định phần nào cần cập nhật. Nếu user chỉ rõ phần cần sửa → ưu tiên theo đó. Nếu không → so sánh input mới với SRS hiện tại để tìm diff.
 3. **Phân tích impact:**
    - Sửa BR → check FR nào tham chiếu BR đó → có cần update FR không?
    - Sửa UI → check VAL và FR liên quan
@@ -478,7 +473,7 @@ Khi user yêu cầu **sửa/cập nhật** SRS đã tồn tại:
 
 ### Quy tắc Edit
 
-- **KHÔNG ghi đè** file cũ mà không hỏi user. Default: hỏi overwrite hay tạo `srs-v2.md`.
+- **Update trực tiếp** file hiện tại (overwrite in-place). Không tạo version mới trừ khi user yêu cầu rõ ràng.
 - **KHÔNG sửa mục không liên quan** — chỉ touch phần trong scope.
 - **PHẢI check impact** — 1 thay đổi có thể cascade sang nhiều mục.
 - **PHẢI update Open Questions** — nếu sửa tạo ra điểm chưa rõ mới → thêm OQ.
