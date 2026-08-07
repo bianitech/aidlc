@@ -98,7 +98,20 @@ Use this phase when the goal is to **execute** the checklist, not author specs.
 - Mark `- [x]` when each leaf task is complete.
 - At checkpoints, run verification (from task content or steering). Stop and ask when the task requires it or requirements are unclear.
 
-### 4. Finish
+### 4. Quality Gate (after coding)
+
+> Mandatory immediately after completing all (or each major checkpoint) of `tasks.md`, before reporting completion to the user.
+
+1. Read the checklist at `references/code-checklist.md` (in this skill).
+2. Self-score every item against the code just implemented (naming, directory structure, design principles, logic/correctness, logging, security, dependencies, overall).
+3. If any item **fails**:
+   - Fix the code to satisfy that item.
+   - Re-run the entire checklist from the start (not just the fixed item) to ensure the fix didn't break another item.
+   - Repeat until the **entire checklist passes**.
+4. Do not skip any checklist item unless it clearly does not apply (e.g., the project has no new dependencies) — state the reason briefly when skipping.
+5. Once the checklist passes, trigger the `aidlc-checklist` skill to generate `checklists/{feature}/code-{YYMMDD}.md` for the user to review.
+
+### 5. Finish
 
 - After substantive edits, run normal lint/test commands from steering; fix regressions from this work.
 - Do not expand scope beyond the spec unless the user asks.

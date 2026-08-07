@@ -1,6 +1,6 @@
 ---
 name: aidlc-workflow
-version: 1.0.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -90,6 +90,7 @@ The gating rules in both flows **take priority over** any boilerplate instructio
 
   ```markdown
   ---
+  version: {version from template}
   artifact: {Đường dẫn tài liệu / URL}
   author: {username}
   created at: {YYYY-MM-DD}
@@ -100,6 +101,7 @@ The gating rules in both flows **take priority over** any boilerplate instructio
   # {File name}
   ```
 
+  - **version**: inherited from the template at generation time (helps trace which template version was used)
   - **artifact**: path to the source document or related URL. If the user writes requirements directly in the prompt → use value `user prompt`
   - **author**: user name, determined by priority:
     1. `git config user.name` (if available in workspace)
@@ -189,15 +191,37 @@ If cross-model review is not feasible, use a **new session** of the same model w
 
 ### Steering templates (in `templates/`)
 
-- `product-template.md` → `context/steering/product.md`
-- `tech-template.md` → `context/steering/tech.md`
-- `structure-template.md` → `context/steering/structure.md`
+- `product.md` → `context/steering/product.md`
+- `tech.md` → `context/steering/tech.md`
+- `structure.md` → `context/steering/structure.md`
 
 ### Spec templates (in `templates/`)
 
-- `requirements-template.md` → `context/specs/<slug>/requirements.md`
-- `design-template.md` → `context/specs/<slug>/design.md`
-- `tasks-template.md` → `context/specs/<slug>/tasks.md`
+- `requirements.md` → `context/specs/<slug>/requirements.md`
+- `design.md` → `context/specs/<slug>/design.md`
+- `tasks.md` → `context/specs/<slug>/tasks.md`
+
+### Template Versioning
+
+Each template has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
+
+```
+version: MAJOR.MINOR.PATCH
+```
+
+**Version bump rules when updating templates:**
+
+| Change type | Bump | Example |
+| --- | --- | --- |
+| Typo fix, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Add/modify sections, change guidance logic, add new features | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Major structural changes, output format changes, breaking changes making files generated from old version incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+
+**Application rules:**
+
+- When updating template content, version bump is **mandatory**.
+- Output files generated from a template inherit the `version` from the template at generation time (helps trace which template version was used).
+- Version only increments, never decrements.
 
 ---
 
@@ -236,3 +260,4 @@ If cross-model review is not feasible, use a **new session** of the same model w
 - [ ] Steering was read and followed.
 - [ ] Requirements and design were consulted; `tasks.md` controls order.
 - [ ] Checkboxes were updated; verification at checkpoints/end was run.
+- [ ] **Quality Gate:** Code self-checked against `references/code-checklist.md`; every item passes before reporting completion (see `spec-flow.md` § Quality Gate).

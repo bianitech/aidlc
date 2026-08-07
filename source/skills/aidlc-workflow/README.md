@@ -36,7 +36,7 @@ context/specs/<feature-slug>/
 
 ### Triển khai
 
-Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn thành từng task.
+Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn thành từng task. Sau khi coding, AI tự chạy **Quality Gate** theo `references/code-checklist.md` — sửa code đến khi checklist pass rồi mới báo hoàn thành.
 
 ---
 

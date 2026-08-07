@@ -36,7 +36,7 @@ context/specs/<feature-slug>/
 
 ### Implementation
 
-Code is written following `tasks.md`, checkboxes are ticked `[x]` as each task is completed.
+Code is written following `tasks.md`, checkboxes are ticked `[x]` as each task is completed. After coding, the AI runs a **Quality Gate** against `references/code-checklist.md` — fixing code until the checklist passes before reporting completion.
 
 ---
 

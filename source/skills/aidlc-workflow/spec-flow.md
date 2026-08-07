@@ -98,7 +98,20 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 - Đánh dấu `- [x]` khi mỗi leaf task hoàn thành.
 - Tại checkpoint, chạy xác minh (từ nội dung task hoặc steering). Dừng và hỏi khi task yêu cầu hoặc requirements không rõ.
 
-### 4. Kết thúc
+### 4. Quality Gate (sau khi coding)
+
+> Bắt buộc chạy ngay sau khi hoàn thành toàn bộ (hoặc từng checkpoint lớn) của `tasks.md`, trước khi báo hoàn thành cho người dùng.
+
+1. Đọc checklist tại `references/code-checklist.md` (trong skill này).
+2. Tự chấm từng mục trong checklist so với code vừa triển khai (naming, cấu trúc thư mục, design principles, logic/correctness, logging, security, dependency, tổng thể).
+3. Nếu có mục **không pass**:
+   - Sửa code để đạt mục đó.
+   - Chạy lại toàn bộ checklist từ đầu (không chỉ mục vừa sửa) để đảm bảo fix không phá mục khác.
+   - Lặp lại đến khi **toàn bộ checklist pass**.
+4. Không tự bỏ qua mục nào trong checklist trừ khi mục đó rõ ràng không áp dụng (ví dụ dự án không có dependency mới) — nêu lý do ngắn gọn khi bỏ qua.
+5. Sau khi checklist pass, kích hoạt skill `aidlc-checklist` để sinh `checklists/{feature}/code-{YYMMDD}.md` cho người dùng review.
+
+### 5. Kết thúc
 
 - Sau các chỉnh sửa thực chất, chạy lint/test thông thường theo steering; sửa lỗi từ thay đổi này.
 - Không mở rộng phạm vi ngoài spec trừ khi người dùng yêu cầu.
