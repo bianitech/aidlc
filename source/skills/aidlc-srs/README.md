@@ -16,6 +16,9 @@ Skill tạo tài liệu SRS (Software Requirements Specification) cho từng mà
 aidlc-srs/
 ├── SKILL.md                    # Chỉ thị chính
 ├── README.md                   # Mô tả skill (file này)
+├── elicit-flow.md              # Flow: elicitation & context ledger (enriches STEP 0-1)
+├── data-model-flow.md          # Flow: mô hình hóa dữ liệu (optional, khi complex)
+├── nfr-flow.md                 # Flow: viết NFR chi tiết (optional, khi critical)
 ├── templates/
 │   └── srs.md                  # Template SRS output
 └── references/
@@ -42,9 +45,11 @@ docs/srs/{spec-name}/
 
 ## Workflow tóm tắt
 
-1. **STEP 0:** Nhận input, xác nhận context (tên MH, domain, scope)
-2. **STEP 1:** Brainstorm & clarify (phân tích gap, hỏi user, đánh dấu assumption)
-3. **STEP 2:** Generate SRS theo template (6 mục: Overview → BR → UI → FR → NFR → Appendix)
+1. **STEP 0:** Nhận input, xác nhận context (tên MH, domain, scope, context ledger) — theo `elicit-flow.md` Phase 1
+2. **STEP 1:** Structured analysis (actors, entities, uncertainty, glossary) — theo `elicit-flow.md` Phase 2-3
+   - *Optional:* Kích hoạt `data-model-flow.md` nếu entities phức tạp
+3. **STEP 2:** Generate SRS theo template (7 mục: Overview → BR → UI → FR → NFR → Appendix → Open Questions)
+   - *Optional:* Kích hoạt `nfr-flow.md` nếu cần NFR chi tiết
 4. **STEP 3:** Verify quality gates & trình user review
 
 ## Kích hoạt

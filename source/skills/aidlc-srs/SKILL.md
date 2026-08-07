@@ -22,6 +22,20 @@ Tạo tài liệu SRS mô tả chi tiết **một màn hình hoặc một chức
 - **Đầu ra:** File SRS markdown cho 1 màn hình/chức năng, lưu tại vị trí user chỉ định.
 - **Đơn vị:** Mỗi lần chạy skill = 1 file SRS cho 1 màn hình/chức năng.
 
+## Flow Files bổ trợ
+
+Skill này có 3 flow files hỗ trợ chuyên sâu, **đọc khi cần**:
+
+| File | Mục đích | Kích hoạt khi |
+|------|----------|---------------|
+| `./elicit-flow.md` | Kỹ thuật elicitation + context ledger cho STEP 0-1 | **Luôn đọc** — enrich STEP 0 và STEP 1 |
+| `./data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | MH có ≥ 3 entities phức tạp, có state machine, hoặc user yêu cầu |
+| `./nfr-flow.md` | Viết NFR chi tiết với metric | Domain yêu cầu compliance, MH critical path, hoặc user yêu cầu |
+
+**Quy tắc sử dụng:**
+- `elicit-flow.md` luôn áp dụng — là phần mở rộng bắt buộc của STEP 0 + STEP 1
+- `data-model-flow.md` và `nfr-flow.md` là tùy chọn — chỉ kích hoạt khi đáp ứng điều kiện trigger
+
 ## Vị trí lưu output
 
 ```
@@ -105,36 +119,67 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** Không được chuyển sang STEP 1 khi tên màn hình/chức năng chưa xác định.
 > **Nguyên tắc:** Chỉ hỏi user khi thực sự cần (tên MH/chức năng không xác định được). Domain và scope tự xác định bằng detect/default/assumption — không hỏi.
+> **Tham chiếu:** Đọc `./elicit-flow.md` Phase 1 để thực hiện context extraction có cấu trúc.
 
 1. Đọc tài liệu input (URD, mockup, user story, ticket...).
-2. **Tên màn hình / chức năng:**
+2. **Phân loại mức độ input** (theo elicit-flow Phase 1.1):
+   - Rich / Medium / Lean / Insufficient → quyết định mức suy luận phù hợp.
+3. **Tên màn hình / chức năng:**
    - Nếu xác định được rõ từ input → dùng luôn, chỉ cần thông báo cho user, không cần hỏi xác nhận.
    - Nếu **không** xác định được (input không cho biết tên, hoặc quá mơ hồ để suy luận) → đây là **câu hỏi DUY NHẤT** bắt buộc phải hỏi trước khi tiếp tục.
-3. **Domain:**
+4. **Domain:**
    - Cố gắng detect domain từ input (finance, healthcare, retail, education, logistics, agriculture, automotive, government, productivity).
    - Nếu detect được → thông báo: "Tôi nhận diện domain là [X], áp dụng NFR defaults tương ứng." (chỉ thông báo, KHÔNG hỏi xác nhận)
    - Nếu **không** detect được hoặc không khớp domain nào trong danh sách → **tự động dùng domain `general`**. KHÔNG HỎI user về domain trong bất kỳ trường hợp nào.
-4. **Scope:**
+5. **Scope — System Boundary (simplified):**
    - Suy luận ranh giới (bắt đầu/kết thúc chức năng) từ input.
+   - Xác định rõ: **trong scope** (MH này đặc tả) vs **ngoài scope** (chỉ tương tác, ghi `[CROSS-REF]`).
    - Nếu rõ → dùng luôn. Nếu có điểm mơ hồ → đánh dấu `[ASSUMPTION]`, đưa vào mục Open Questions (STEP 2 mục 7) để user review sau. KHÔNG hỏi user ở bước này.
+6. **Khởi tạo Context Ledger** (theo elicit-flow Phase 1.2):
+   - Tạo bảng trace: Source → Decision → Target IDs → Status → Risk
+   - Mỗi quyết định requirements (BR, FR, UI, VAL) ghi 1 row
+   - Ledger dùng nội bộ, feed thông tin trace vào field `Source` của BR/FR trong SRS output
 
-**GATE 0:** Tên MH/chức năng đã xác định (rõ từ input, hoặc user đã trả lời câu hỏi duy nhất ở bước 2). Domain dùng kết quả detect hoặc default `general`. Scope dùng suy luận/assumption. → Không cần chờ user confirm domain/scope trước khi tiếp tục.
+**GATE 0:** Tên MH/chức năng đã xác định (rõ từ input, hoặc user đã trả lời câu hỏi duy nhất ở bước 3). Domain dùng kết quả detect hoặc default `general`. Scope dùng suy luận/assumption. Context ledger đã khởi tạo. → Không cần chờ user confirm domain/scope trước khi tiếp tục.
 
 ---
 
 ### STEP 1: Brainstorm & Clarify
 
 > **BẮT BUỘC.** Không được skip bước phân tích này dù input "có vẻ đủ rõ". Nhưng KHÔNG hỏi user từng điểm chưa rõ — tự suy luận và đưa vào Open Questions.
+> **Tham chiếu:** Đọc `./elicit-flow.md` Phase 2 để thực hiện structured analysis.
 
-1. Phân tích input → liệt kê:
-   - Actors (ai tương tác với MH này?)
-   - Entities / data (MH này xử lý data gì?)
-   - Điểm chưa rõ / thiếu thông tin
-2. Với mỗi điểm chưa rõ → **KHÔNG hỏi user tại bước này**. Tự đưa ra suy luận hợp lý nhất, đánh dấu `[ASSUMPTION]`, và chuẩn bị đưa vào mục Open Questions (STEP 2 mục 7) để user xác nhận/sửa sau khi nhận SRS.
-3. Xây dựng glossary nghiệp vụ (thuật ngữ đặc thù của MH/chức năng này).
-4. **Ngoại lệ hiếm:** Nếu input thiếu đến mức không thể suy luận được bất kỳ business logic nào (VD: chỉ có 1 câu mô tả chung, không mockup, không flow) → có thể hỏi user để lấy thêm thông tin. Đây là ngoại lệ, không phải hành vi default.
+1. **Actor Classification** (theo elicit-flow Phase 2.1):
+   - Liệt kê mọi actor: Primary / Secondary / External system / Timer
+   - Ghi vai trò cụ thể của actor với MH này
+   - Source traceability cho mỗi actor
 
-**GATE 1:** Actors, entities và glossary đã được xác định (qua phân tích trực tiếp hoặc assumption). Không cần chờ user confirm từng điểm trước khi generate — mọi assumption sẽ được liệt kê trong Open Questions ở STEP 2.
+2. **Entity & Data Identification** (theo elicit-flow Phase 2.2):
+   - Xác định entities mà MH xử lý
+   - Ghi thuộc tính chính + CRUD behavior
+   - **Nếu entities phức tạp (≥ 3, có state machine):** kích hoạt `./data-model-flow.md`
+
+3. **Uncertainty Classification** (theo elicit-flow Phase 2.3):
+   - Phân loại mọi điểm chưa rõ: `assumption` / `provisional` / `missing`
+   - `assumption` → AI có cơ sở suy luận → `[ASSUMPTION]` trong SRS + OQ
+   - `provisional` → dùng giá trị default → `[PROVISIONAL]` trong SRS + OQ
+   - `missing` → không đủ data → placeholder `Missing - OI-###` + OQ bắt buộc
+
+4. **Glossary Building** (theo elicit-flow Phase 2.4):
+   - Xây dựng glossary nghiệp vụ (thuật ngữ đặc thù MH/chức năng)
+   - Feed trực tiếp vào mục 1.3 Definitions của SRS
+
+5. **Cập nhật Context Ledger:**
+   - Bổ sung rows mới từ kết quả phân tích
+   - Verify mỗi mục SRS sẽ viết có ≥ 1 row trong ledger
+
+6. **Pre-generation Checklist** (theo elicit-flow Phase 3):
+   - Verify đủ điều kiện để chuyển sang STEP 2
+   - Nếu thiếu → bổ sung bằng suy luận + đánh dấu
+
+7. **Ngoại lệ hiếm:** Nếu input thiếu đến mức không thể suy luận được bất kỳ business logic nào (VD: chỉ có 1 câu mô tả chung, không mockup, không flow) → có thể hỏi user để lấy thêm thông tin. Đây là ngoại lệ, không phải hành vi default.
+
+**GATE 1:** Actors, entities, glossary đã được xác định (qua phân tích trực tiếp hoặc assumption). Context ledger đầy đủ. Uncertainty đã phân loại. Pre-generation checklist passed. Không cần chờ user confirm từng điểm trước khi generate — mọi assumption/provisional sẽ được liệt kê trong Open Questions ở STEP 2.
 
 ---
 
@@ -175,7 +220,9 @@ GATE 0     GATE 1     GATE 2     GATE 3
 #### Mục 5 — Non-functional Requirements (optional)
 - Chỉ viết khi có yêu cầu cụ thể hoặc domain bắt buộc
 - Nếu domain detected → đọc `./references/domains/{domain}.md` → inject relevant items với tag `[DOMAIN-DEFAULT]`
+- **Nếu MH thuộc critical path hoặc domain yêu cầu compliance đặc biệt:** kích hoạt `./nfr-flow.md` để viết NFR chi tiết với metric
 - Mỗi NFR phải có metric cụ thể (ms, %, lần...)
+- NFR không có metric → **không viết vào mục 5**, chuyển thành OQ
 - Categories: Performance, Security, Logging & Auditing, Monitoring & Alerting, Availability, Compatibility
 - Ẩn category nếu không có nội dung
 
@@ -184,15 +231,15 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 #### Mục 7 — Open Questions
 - Danh sách câu hỏi chưa được giải đáp + đề xuất cần user xác nhận.
-- Mỗi item có: ID (`OQ-NN`), nội dung câu hỏi/đề xuất, loại (`question` hoặc `suggestion`), tham chiếu mục liên quan (BR-xx, FR-xx, UI-xx...), trạng thái (`open`).
+- Mỗi item có: ID (`OQ-NN`), nội dung câu hỏi/đề xuất, tham chiếu mục liên quan (BR-xx, FR-xx, UI-xx...).
 - **Nguồn Open Questions:**
   - Thông tin thiếu từ input mà AI không thể suy luận
   - `[ASSUMPTION]` cần user xác nhận
   - Đề xuất cải thiện UX, logic, hoặc edge case mà AI phát hiện
   - NFR chưa có metric cụ thể
   - Business rule mơ hồ cần stakeholder clarify
-- SRS **không được coi là hoàn chỉnh** khi còn Open Questions ở trạng thái `open`.
-- Khi user trả lời → cập nhật nội dung SRS tương ứng + đổi trạng thái thành `resolved`.
+- SRS **không được coi là hoàn chỉnh** khi còn Open Questions chưa được giải đáp.
+- Khi user trả lời → cập nhật nội dung SRS tương ứng + xóa hoặc đánh dấu OQ đã resolved.
 
 **GATE 2:** Content quality checklist passed (xem phần Quality Gates bên dưới).
 

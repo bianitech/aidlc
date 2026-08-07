@@ -188,6 +188,4 @@ reviewed at:
 ### OQ-01
 
 - **Câu hỏi / Đề xuất:**
-- **Loại:** <!-- question / suggestion -->
 - **Liên quan đến:** <!-- BR-xx, FR-xx, UI-xx... -->
-- **Trạng thái:** open
