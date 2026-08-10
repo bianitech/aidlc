@@ -30,7 +30,7 @@ except ImportError:
 STATUS_VALUES = ["Not Run", "Passed", "Failed", "Blocked", "Skipped", "In Progress"]
 
 TC_HEADERS = [
-    "No", "Test Case ID", "Priority", "Title", "Test Type",
+    "No", "Test Case ID", "Priority", "Category", "Title", "Test Type",
     "Design Method", "Requirement", "Precondition", "Test Steps",
     "Test Data", "Expected Results", "Notes", "Status", "Actual Result", "Tester"
 ]
@@ -313,6 +313,7 @@ def parse_test_cases(content: str):
     # Pattern: ### [P{N}] TC-{MODULE}-{NNN}: {Title}
     tc_pattern = re.compile(
         r'### \[P(\d)\] (TC-[\w-]+-\d+): (.+?)\n\n?'
+        r'- \*\*Category:\*\* (.+?)\n'
         r'- \*\*Test Type:\*\* (.+?)\n'
         r'- \*\*Design Method:\*\* (.+?)\n'
         r'- \*\*Requirement:\*\* (.+?)\n'
@@ -332,17 +333,18 @@ def parse_test_cases(content: str):
             "priority": f"P{match.group(1)}",
             "id": match.group(2),
             "title": match.group(3).strip(),
-            "test_type": match.group(4).strip(),
-            "design_method": match.group(5).strip(),
-            "requirement": match.group(6).strip(),
-            "precondition": match.group(7).strip(),
-            "test_steps": clean_steps(match.group(8)),
-            "test_data": match.group(9).strip(),
-            "expected_results": clean_steps(match.group(10)),
-            "notes": match.group(11).strip(),
-            "status": match.group(12).strip(),
-            "actual_result": match.group(13).strip(),
-            "tester": match.group(14).strip(),
+            "category": match.group(4).strip(),
+            "test_type": match.group(5).strip(),
+            "design_method": match.group(6).strip(),
+            "requirement": match.group(7).strip(),
+            "precondition": match.group(8).strip(),
+            "test_steps": clean_steps(match.group(9)),
+            "test_data": match.group(10).strip(),
+            "expected_results": clean_steps(match.group(11)),
+            "notes": match.group(12).strip(),
+            "status": match.group(13).strip(),
+            "actual_result": match.group(14).strip(),
+            "tester": match.group(15).strip(),
         })
 
     return cases
@@ -414,6 +416,100 @@ def write_table_to_sheet(ws, start_row: int, headers: list, rows: list) -> int:
     return current_row
 
 
+def write_mixed_content_to_sheet(ws, start_row: int, body: str) -> int:
+    """
+    Render mixed content (sub-headings, tables, and text) into the Overview sheet.
+    Handles sections that contain ### sub-headings with embedded markdown tables.
+    Returns the next available row.
+    """
+    row = start_row
+    no_wrap_alignment = Alignment(wrap_text=False, vertical="top")
+    sub_heading_font = Font(bold=True, size=11)
+
+    # Split body into blocks: sub-heading blocks or standalone content
+    # A block starts with ### heading or is plain content between headings
+    lines = body.split('\n')
+    blocks = []  # list of (type, content) where type is 'heading', 'table', or 'text'
+    current_block_lines = []
+    current_type = 'text'
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
+        # Detect sub-heading (### ...)
+        if stripped.startswith('### '):
+            # Flush current block
+            if current_block_lines:
+                blocks.append((current_type, '\n'.join(current_block_lines)))
+                current_block_lines = []
+            # Add heading block
+            blocks.append(('heading', stripped[4:].strip()))
+            current_type = 'text'
+            i += 1
+            continue
+
+        # Detect start of a table (line with | characters)
+        if '|' in stripped and not stripped.startswith('#'):
+            # Look ahead to see if this is a full table
+            table_lines = []
+            j = i
+            while j < len(lines) and ('|' in lines[j].strip() or re.match(r'^[\s|:-]+$', lines[j].strip())):
+                table_lines.append(lines[j].strip())
+                j += 1
+
+            if len(table_lines) >= 2:
+                # Flush current text block
+                if current_block_lines:
+                    blocks.append((current_type, '\n'.join(current_block_lines)))
+                    current_block_lines = []
+                # Add table block
+                blocks.append(('table', '\n'.join(table_lines)))
+                current_type = 'text'
+                i = j
+                continue
+
+        # Regular text line
+        current_block_lines.append(line)
+        i += 1
+
+    # Flush remaining
+    if current_block_lines:
+        blocks.append((current_type, '\n'.join(current_block_lines)))
+
+    # Render blocks
+    for block_type, content in blocks:
+        if block_type == 'heading':
+            cell = ws.cell(row=row, column=1, value=content)
+            cell.font = sub_heading_font
+            row += 1
+        elif block_type == 'table':
+            headers, table_rows = parse_markdown_table(content)
+            if headers and table_rows is not None:
+                row = write_table_to_sheet(ws, row, headers, table_rows)
+            else:
+                # Fallback: render as text
+                for tl in content.split('\n'):
+                    tl_stripped = tl.strip()
+                    if tl_stripped and not re.match(r'^[\s|:-]+$', tl_stripped):
+                        write_cell_with_rich_text(ws, row, 1, tl_stripped, alignment=no_wrap_alignment)
+                        row += 1
+            row += 1  # Space after table
+        elif block_type == 'text':
+            for tl in content.split('\n'):
+                tl_stripped = tl.strip()
+                if not tl_stripped:
+                    row += 1
+                    continue
+                if re.match(r'^[\s|:-]+$', tl_stripped):
+                    continue
+                write_cell_with_rich_text(ws, row, 1, tl_stripped, alignment=no_wrap_alignment)
+                row += 1
+
+    return row
+
+
 def create_overview_sheet(wb: Workbook, doc_title: str, metadata: list, sections: list):
     """Create the 'overview' sheet with all non-testcase content."""
     ws = wb.active
@@ -464,21 +560,8 @@ def create_overview_sheet(wb: Workbook, doc_title: str, metadata: list, sections
                 row += 1
                 continue
 
-        # Regular text content — render with bold support, no wrap text
-        no_wrap_alignment = Alignment(wrap_text=False, vertical="top")
-        for line in body.split('\n'):
-            stripped = line.strip()
-            if not stripped:
-                row += 1
-                continue
-
-            # Skip table separator lines
-            if re.match(r'^[\s|:-]+$', stripped):
-                continue
-
-            write_cell_with_rich_text(ws, row, 1, stripped, alignment=no_wrap_alignment)
-            row += 1
-
+        # Mixed content: may contain sub-headings (###), tables, and text
+        row = write_mixed_content_to_sheet(ws, row, body)
         row += 1  # Blank line between sections
 
     # Auto-size column A based on the first column content of tables
@@ -509,6 +592,7 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
             idx,
             tc["id"],
             tc["priority"],
+            tc["category"],
             tc["title"],
             tc["test_type"],
             tc["design_method"],
@@ -560,12 +644,12 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
         status_dv.promptTitle = "Status"
         ws.add_data_validation(status_dv)
 
-        # Apply to Status column (column 13) for all data rows
+        # Apply to Status column (column 14) for all data rows
         for r in range(2, last_row + 1):
-            status_dv.add(ws.cell(row=r, column=13))
+            status_dv.add(ws.cell(row=r, column=14))
 
     # Column widths
-    col_widths = [5, 18, 8, 50, 14, 14, 20, 45, 55, 50, 55, 40, 12, 40, 12]
+    col_widths = [5, 18, 8, 30, 50, 14, 14, 20, 45, 55, 50, 55, 40, 12, 40, 12]
     for i, w in enumerate(col_widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
 

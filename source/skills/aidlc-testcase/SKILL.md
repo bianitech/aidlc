@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -163,6 +163,8 @@ Trước khi xuất kết quả, **bắt buộc** pass tất cả tiêu chí:
 □ Không có placeholder ({username}, {password}, ...) — phải dùng dữ liệu cụ thể
 □ Số bước (Test Steps) = Số expected result
 □ Mỗi case có đúng 1 mục đích rõ ràng
+□ Mỗi test case có Category hợp lệ (không trống, đúng format nhiều cấp)
+□ Test case cùng Category được đặt liền kề nhau trong output
 ```
 
 Nếu fail bất kỳ tiêu chí → tự sửa → kiểm lại → chỉ xuất khi pass hết.
@@ -251,6 +253,7 @@ Mỗi test case phải tuân theo format:
 ```markdown
 ### [P{0-3}] TC-{MODULE}-{NNN}: {Title}
 
+- **Category:** {Phân loại test case — xem quy tắc Category bên dưới}
 - **Test Type:** {1 trong 12 loại}
 - **Design Method:** {EP|BVA|ST|EG hoặc kết hợp}
 - **Requirement:** {Tham chiếu requirement nguồn — xem quy tắc Requirement ID}
@@ -269,6 +272,91 @@ Mỗi test case phải tuân theo format:
 - **Actual Result:**
 - **Tester:**
 ```
+
+### Category (Phân loại test case)
+
+Category dùng để nhóm các test case liên quan cùng chức năng/khu vực lại với nhau, giúp review và thực hiện test dễ dàng hơn.
+
+#### Cấu trúc Category
+
+Category hỗ trợ **nhiều cấp** (hierarchical), phân cách bằng dấu `>`:
+
+```
+{Level 1} > {Level 2} > {Level 3}
+```
+
+- **Level 1** (bắt buộc): Nhóm chức năng chính (ví dụ: Login Form, User Profile, Shopping Cart)
+- **Level 2** (tuỳ chọn): Nhóm con chi tiết hơn (ví dụ: Email Field, Save Button, Filter Panel)
+- **Level 3** (tuỳ chọn): Nhóm cháu nếu cần thiết (ví dụ: Format Validation, Click Event)
+
+Ví dụ:
+- `Login Form > Email Field > Format Validation`
+- `Login Form > Save Button`
+- `Checkout > Payment Method > Credit Card`
+- `User Profile > Avatar Upload`
+
+#### Quy tắc gán Category
+
+1. **Dựa trên chức năng/UI component**: Nhóm theo thành phần UI hoặc business function mà test case kiểm tra
+2. **Nhất quán trong cùng spec**: Các test case cùng kiểm tra 1 component/function phải dùng chung Category
+3. **Granularity phù hợp**: Không quá chung (cả feature là 1 category) cũng không quá chi tiết (mỗi case 1 category)
+4. **Tên Category dùng tiếng Anh**, ngắn gọn, dễ hiểu, dùng Title Case
+5. **Mỗi test case chỉ có đúng 1 Category** — Category là công cụ tổ chức/nhóm, không phải tagging system
+
+#### Cross-category (test case liên quan nhiều component)
+
+Khi 1 test case thao tác với nhiều input/component cùng lúc (ví dụ: submit form với nhiều field invalid đồng thời), gán Category theo **mục đích chính (action under test)**, không gán theo từng input riêng lẻ:
+
+- Xác định: test case này **kiểm tra hành vi gì?** → đó là Category
+- Ví dụ:
+  - "Nhập email invalid + password ngắn + click Save → 3 lỗi" → `Login Form > Form Submission` (mục đích: kiểm tra hành vi submit)
+  - "Click Save khi form trống" → `Login Form > Form Submission`
+  - "Nhập email sai format" → `Login Form > Email Field` (mục đích: kiểm tra validation email)
+- **Không** tạo nhiều Category cho 1 case, **không** duplicate case sang nhiều nhóm
+
+#### Nguyên tắc granularity cho Category
+
+- Category phải **nhóm được ≥2 test case**. Nếu 1 category chỉ chứa 1 case → gộp lên level cha
+- **Không lặp lại nội dung test case title** — Category là nhóm, title là mô tả cụ thể
+- Thường dùng **2 cấp** là đủ. Chỉ dùng cấp 3 khi nhóm cấp 2 có >10 case và cần chia nhỏ hơn để dễ review
+- Ví dụ tốt: `Login Form > Email Field` (nhóm 5 case validate email khác nhau)
+- Ví dụ xấu: `Login Form > Email Field > Format Validation` (quá chi tiết, overlap với title)
+
+#### Quy tắc sắp xếp theo Category
+
+Trong output, các test case **phải được nhóm theo Category** và sắp xếp:
+
+1. Cùng Category đặt liền kề nhau
+2. Trong cùng Category, sắp xếp theo Priority (P0 → P3)
+3. Category con (child) đặt ngay sau Category cha (parent)
+4. Thứ tự giữa các Category level 1 theo luồng sử dụng tự nhiên (navigation flow) hoặc theo mức độ quan trọng
+
+#### Hiển thị Category trong output
+
+Trong file markdown output, thêm heading cho mỗi nhóm Category:
+
+```markdown
+## Test Cases
+
+### Navigation
+
+#### Login Form > Email Field
+
+##### [P0] TC-LOGIN-001: ...
+##### [P1] TC-LOGIN-002: ...
+
+#### Login Form > Submit Button
+
+##### [P1] TC-LOGIN-003: ...
+
+### UI
+
+#### User Profile > Avatar Upload
+
+##### [P1] TC-PROF-001: ...
+```
+
+Lưu ý: Category heading sử dụng level heading thấp hơn coverage area heading.
 
 ### Execution Fields (tester điền khi thực hiện test)
 

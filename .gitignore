@@ -23,4 +23,5 @@ rad.json
 TestResults.xml
 .DS_Store
 **/.DS_Store
+__pycache__
 tmp
