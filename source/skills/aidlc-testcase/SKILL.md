@@ -440,6 +440,27 @@ version: MAJOR.MINOR.PATCH
 
 Xem template đầy đủ tại `templates/test.md`.
 
+### Các section bắt buộc trong output
+
+Mọi file test case sinh ra **phải** chứa đầy đủ các section sau (theo đúng thứ tự):
+
+1. YAML frontmatter (metadata header)
+2. `# Test Cases: {Spec Name}`
+3. `## Requirement Summary`
+4. `## Live Mockup Observation Summary` (chỉ khi có URL)
+5. `## Requirement vs Mockup Gap Analysis` (chỉ khi có mockup)
+6. `## Assumptions`
+7. `## Clarifications Needed`
+8. `## Test Coverage Strategy`
+9. `## Test Cases` (với các subsection coverage area + category)
+10. `## Traceability Matrix`
+11. `## Quality Gate Results`
+12. `## Quy ước & Thuật ngữ` — **bắt buộc**, copy nguyên từ template, giúp người đọc file hiểu ký hiệu mà không cần tài liệu bên ngoài
+13. `## Missing/Unclear Requirements`
+14. `## Suggested Improvements`
+
+Không được bỏ bất kỳ section bắt buộc nào. Section không áp dụng thì ghi "None" hoặc "Not applicable".
+
 ## Workflow
 
 ### Phase 1: Intake & Context

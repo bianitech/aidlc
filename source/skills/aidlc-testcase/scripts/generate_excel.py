@@ -30,7 +30,7 @@ except ImportError:
 STATUS_VALUES = ["Not Run", "Passed", "Failed", "Blocked", "Skipped", "In Progress"]
 
 TC_HEADERS = [
-    "No", "Test Case ID", "Priority", "Category", "Title", "Test Type",
+    "No", "Test Case ID", "Category", "Title", "Priority", "Test Type",
     "Design Method", "Requirement", "Precondition", "Test Steps",
     "Test Data", "Expected Results", "Notes", "Status", "Actual Result", "Tester"
 ]
@@ -424,7 +424,7 @@ def write_mixed_content_to_sheet(ws, start_row: int, body: str) -> int:
     """
     row = start_row
     no_wrap_alignment = Alignment(wrap_text=False, vertical="top")
-    sub_heading_font = Font(bold=True, size=11)
+    sub_heading_font = Font(bold=True, size=11.5)
 
     # Split body into blocks: sub-heading blocks or standalone content
     # A block starts with ### heading or is plain content between headings
@@ -591,9 +591,9 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
         values = [
             idx,
             tc["id"],
-            tc["priority"],
             tc["category"],
             tc["title"],
+            tc["priority"],
             tc["test_type"],
             tc["design_method"],
             tc["requirement"],
@@ -621,9 +621,9 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
             cell.alignment = WRAP_ALIGNMENT
             cell.border = THIN_BORDER
 
-    # Priority color coding
+    # Priority color coding (column 5 after reorder: No, ID, Category, Title, Priority)
     for r in range(2, len(test_cases) + 2):
-        priority_cell = ws.cell(row=r, column=3)
+        priority_cell = ws.cell(row=r, column=5)
         p = priority_cell.value
         if p in PRIORITY_FILLS:
             priority_cell.fill = PRIORITY_FILLS[p]
@@ -648,8 +648,8 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
         for r in range(2, last_row + 1):
             status_dv.add(ws.cell(row=r, column=14))
 
-    # Column widths
-    col_widths = [5, 18, 8, 30, 50, 14, 14, 20, 45, 55, 50, 55, 40, 12, 40, 12]
+    # Column widths (No, ID, Category, Title, Priority, TestType, DesignMethod, Req, Precond, Steps, Data, Expected, Notes, Status, Actual, Tester)
+    col_widths = [5, 18, 30, 50, 8, 14, 14, 20, 45, 55, 50, 55, 40, 12, 40, 12]
     for i, w in enumerate(col_widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
 
