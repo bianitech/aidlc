@@ -402,7 +402,7 @@ def write_table_to_sheet(ws, start_row: int, headers: list, rows: list) -> int:
             cell.border = THIN_BORDER
         current_row += 1
 
-    # Auto-size columns for the table
+    # Auto-size columns for the table — track max but don't shrink
     for col_idx in range(1, num_cols + 1):
         max_len = len(str(headers[col_idx - 1])) if col_idx <= len(headers) else 10
         for r in range(start_row, current_row):
@@ -411,7 +411,11 @@ def write_table_to_sheet(ws, start_row: int, headers: list, rows: list) -> int:
                 cell_str = str(cell_val)
                 max_len = max(max_len, min(len(cell_str), 50))
         col_letter = get_column_letter(col_idx)
-        ws.column_dimensions[col_letter].width = max(max_len + 2, 12)
+        desired_width = max(max_len + 2, 12)
+        # Never shrink — only grow
+        current_width = ws.column_dimensions[col_letter].width
+        if not current_width or desired_width > current_width:
+            ws.column_dimensions[col_letter].width = min(desired_width, 50)
 
     return current_row
 
@@ -479,7 +483,7 @@ def write_mixed_content_to_sheet(ws, start_row: int, body: str) -> int:
         blocks.append((current_type, '\n'.join(current_block_lines)))
 
     # Render blocks
-    for block_type, content in blocks:
+    for idx, (block_type, content) in enumerate(blocks):
         if block_type == 'heading':
             cell = ws.cell(row=row, column=1, value=content)
             cell.font = sub_heading_font
@@ -495,12 +499,18 @@ def write_mixed_content_to_sheet(ws, start_row: int, body: str) -> int:
                     if tl_stripped and not re.match(r'^[\s|:-]+$', tl_stripped):
                         write_cell_with_rich_text(ws, row, 1, tl_stripped, alignment=no_wrap_alignment)
                         row += 1
-            row += 1  # Space after table
+            # No extra blank row after table — text continues immediately
         elif block_type == 'text':
-            for tl in content.split('\n'):
+            text_lines = content.split('\n')
+            # Strip leading blank lines (avoid gap after heading/table)
+            while text_lines and not text_lines[0].strip():
+                text_lines.pop(0)
+            # Strip trailing blank lines (avoid gap before next heading/table)
+            while text_lines and not text_lines[-1].strip():
+                text_lines.pop()
+            for tl in text_lines:
                 tl_stripped = tl.strip()
                 if not tl_stripped:
-                    row += 1
                     continue
                 if re.match(r'^[\s|:-]+$', tl_stripped):
                     continue
@@ -564,13 +574,25 @@ def create_overview_sheet(wb: Workbook, doc_title: str, metadata: list, sections
         row = write_mixed_content_to_sheet(ws, row, body)
         row += 1  # Blank line between sections
 
-    # Auto-size column A based on the first column content of tables
-    # (Traceability Matrix, Quality Gate Results, etc.)
-    # The width is already set by write_table_to_sheet for table sections.
-    # Only set a minimum fallback if no table has set it.
-    current_width = ws.column_dimensions["A"].width
-    if not current_width or current_width < 12:
-        ws.column_dimensions["A"].width = 30
+    # Final auto-size: scan all used cells to ensure columns A, B (and others)
+    # reflect the widest content across all sections (text, headings, tables)
+    max_row = ws.max_row
+    max_col = ws.max_column or 1
+    for col_idx in range(1, max_col + 1):
+        col_letter = get_column_letter(col_idx)
+        # Start with current width (tables may have already set it)
+        current_width = ws.column_dimensions[col_letter].width or 0
+        max_len = 0
+        for r in range(1, max_row + 1):
+            cell_val = ws.cell(row=r, column=col_idx).value
+            if cell_val:
+                cell_str = str(cell_val)
+                # For multi-line cells, use the longest line
+                longest_line = max((len(line) for line in cell_str.split('\n')), default=0)
+                max_len = max(max_len, min(longest_line, 50))
+        desired_width = max(max_len + 3, 12)
+        if desired_width > current_width:
+            ws.column_dimensions[col_letter].width = min(desired_width, 50)
 
 
 def create_testcases_sheet(wb: Workbook, test_cases: list):
