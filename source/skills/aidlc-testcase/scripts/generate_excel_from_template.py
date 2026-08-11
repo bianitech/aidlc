@@ -495,6 +495,16 @@ def process_testcases_sheet(ws, test_cases: list, context: dict):
                     p_cell.alignment = Alignment(horizontal="center", vertical="top")
                 break
 
+        # Auto row height based on longest cell content (line count)
+        max_lines = 1
+        for col_idx in range(1, max_col + 1):
+            cell_val = ws.cell(row=current_row, column=col_idx).value
+            if cell_val:
+                line_count = str(cell_val).count('\n') + 1
+                max_lines = max(max_lines, line_count)
+        if max_lines > 1:
+            ws.row_dimensions[current_row].height = max(15, max_lines * 15)
+
         current_row += 1
 
     # Re-write footer rows
@@ -515,17 +525,31 @@ def process_testcases_sheet(ws, test_cases: list, context: dict):
     # Add dropdowns for status and priority
     last_data_row = template_row + len(test_cases) - 1
     if last_data_row >= template_row:
-        # Find the status column
-        status_col = None
-        priority_col = None
+        # Remove any existing data validations from template
+        ws.data_validations.dataValidation = []
+
+        # Find ALL columns containing {status} and {priority} shortcodes
+        status_cols = []
+        priority_cols = []
         for col_idx, tmpl in enumerate(template_cells, 1):
             if tmpl["value"] and isinstance(tmpl["value"], str):
                 if "{status}" in tmpl["value"]:
-                    status_col = col_idx
+                    status_cols.append(col_idx)
                 if "{priority}" in tmpl["value"]:
-                    priority_col = col_idx
+                    priority_cols.append(col_idx)
 
-        if status_col:
+        # Fallback: scan header row for "Status" / "Priority" column names
+        if header_row and (not status_cols or not priority_cols):
+            for col in range(1, max_col + 1):
+                hdr_val = ws.cell(row=header_row, column=col).value
+                if hdr_val and isinstance(hdr_val, str):
+                    hdr_lower = hdr_val.strip().lower()
+                    if not status_cols and hdr_lower == "status":
+                        status_cols.append(col)
+                    if not priority_cols and hdr_lower == "priority":
+                        priority_cols.append(col)
+
+        if status_cols:
             status_dv = DataValidation(
                 type="list",
                 formula1=f'"{",".join(STATUS_VALUES)}"',
@@ -535,11 +559,14 @@ def process_testcases_sheet(ws, test_cases: list, context: dict):
             status_dv.errorTitle = "Invalid Status"
             status_dv.prompt = "Select test execution status"
             status_dv.promptTitle = "Status"
+            status_dv.showInputMessage = True
+            status_dv.showErrorMessage = True
             ws.add_data_validation(status_dv)
             for r in range(template_row, last_data_row + 1):
-                status_dv.add(ws.cell(row=r, column=status_col))
+                for sc in status_cols:
+                    status_dv.add(ws.cell(row=r, column=sc))
 
-        if priority_col:
+        if priority_cols:
             priority_dv = DataValidation(
                 type="list",
                 formula1=f'"{",".join(PRIORITY_VALUES)}"',
@@ -549,9 +576,12 @@ def process_testcases_sheet(ws, test_cases: list, context: dict):
             priority_dv.errorTitle = "Invalid Priority"
             priority_dv.prompt = "Select test case priority"
             priority_dv.promptTitle = "Priority"
+            priority_dv.showInputMessage = True
+            priority_dv.showErrorMessage = True
             ws.add_data_validation(priority_dv)
             for r in range(template_row, last_data_row + 1):
-                priority_dv.add(ws.cell(row=r, column=priority_col))
+                for pc in priority_cols:
+                    priority_dv.add(ws.cell(row=r, column=pc))
 
 
 def clamp_width(width: int) -> int:
@@ -691,43 +721,61 @@ def process_overview_sheet(ws, context: dict):
     """Replace shortcodes in Overview sheet with actual content.
     
     For section shortcodes containing markdown tables, insert each table line
-    as a separate row with auto-sized column widths (max MAX_COL_WIDTH).
+    as a separate row. For multi-line text content, insert each line as a
+    separate row. Column widths auto-sized (max MAX_COL_WIDTH).
     """
-    # We need to process from bottom to top when inserting rows,
-    # so first collect all cells that need section expansion
-    expansions = []  # (row, col, section_body, original_value)
+    # First pass: collect all cells that contain section shortcodes needing expansion
+    # (both table and multi-line text)
+    expansions = []  # (row, col, section_body, original_value, shortcode)
 
     for row in range(1, ws.max_row + 1):
         for col in range(1, ws.max_column + 1):
             cell = ws.cell(row=row, column=col)
             if cell.value and isinstance(cell.value, str):
-                # Check if this cell contains a section shortcode with table content
                 for shortcode, section_title in SECTION_SHORTCODES.items():
                     if shortcode in str(cell.value):
                         section_body = context.get("sections", {}).get(section_title, "")
-                        if section_body and is_markdown_table(section_body):
-                            expansions.append((row, col, section_body, cell.value, shortcode))
+                        if section_body and section_body.strip():
+                            # Check if body has multiple lines or is a table
+                            lines = [l for l in section_body.strip().split('\n') if l.strip()]
+                            if len(lines) > 1:
+                                expansions.append((row, col, section_body, cell.value, shortcode))
                         break
 
     # Process expansions from bottom to top to preserve row indices
     expansions.sort(key=lambda x: x[0], reverse=True)
 
     for (row, col, section_body, original_value, shortcode) in expansions:
-        headers, table_rows = parse_markdown_table(section_body)
-        if headers and table_rows is not None:
-            # Calculate how many extra rows we need (table has header + data rows)
-            total_table_rows = 1 + len(table_rows)  # header + data
-            extra_rows = total_table_rows - 1  # we already have 1 row (the shortcode row)
+        if is_markdown_table(section_body):
+            # Markdown table → render as formatted table
+            headers, table_rows = parse_markdown_table(section_body)
+            if headers and table_rows is not None:
+                total_table_rows = 1 + len(table_rows)
+                extra_rows = total_table_rows - 1
+                if extra_rows > 0:
+                    ws.insert_rows(row + 1, extra_rows)
+                ws.cell(row=row, column=col).value = None
+                write_table_to_overview(ws, row, headers, table_rows)
+        else:
+            # Multi-line text → insert each line as a separate row
+            lines = [l.strip() for l in section_body.strip().split('\n') if l.strip()]
+            # Filter out markdown separator lines (---, ===)
+            lines = [l for l in lines if not re.match(r'^[-=]{3,}$', l)]
+            if len(lines) > 1:
+                extra_rows = len(lines) - 1
+                if extra_rows > 0:
+                    ws.insert_rows(row + 1, extra_rows)
+                # Write each line into its own row
+                for i, line in enumerate(lines):
+                    cell = ws.cell(row=row + i, column=col)
+                    rich = parse_markdown_styles(line)
+                    cell.value = rich if isinstance(rich, CellRichText) else line
+            elif len(lines) == 1:
+                cell = ws.cell(row=row, column=col)
+                rich = parse_markdown_styles(lines[0])
+                cell.value = rich if isinstance(rich, CellRichText) else lines[0]
 
-            # Insert extra rows below the shortcode row
-            if extra_rows > 0:
-                ws.insert_rows(row + 1, extra_rows)
-
-            # Clear shortcode cell and write table
-            ws.cell(row=row, column=col).value = None
-            write_table_to_overview(ws, row, headers, table_rows)
-
-    # Now resolve remaining (non-table) shortcodes normally
+    # Now resolve remaining (non-expanded) shortcodes normally
     for row in range(1, ws.max_row + 1):
         for col in range(1, ws.max_column + 1):
             cell = ws.cell(row=row, column=col)

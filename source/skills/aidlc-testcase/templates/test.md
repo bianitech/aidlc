@@ -110,10 +110,10 @@ Kết hợp nhiều phương pháp ghi bằng dấu `+`, ví dụ: `EP+BVA`, `ST
 
 | Mức | Ý nghĩa | Tỷ lệ mục tiêu |
 |-----|----------|-----------------|
-| **P0** | Critical — luồng chính (happy path), nếu fail thì feature không hoạt động | 10–15% |
-| **P1** | High — luồng thay thế, biên, lớp invalid chính; fail gây ảnh hưởng lớn đến user | 30–40% |
-| **P2** | Medium — luồng ngoại lệ, edge case phổ biến, negative case | 30–40% |
-| **P3** | Low — edge case hiếm, compatibility, UX nhỏ; fail ít ảnh hưởng | 10–15% |
+| **P0** | Blocking — Chức năng cốt lõi, không thể sử dụng = hệ thống ngừng hoạt động | 10–15% |
+| **P1** | Critical — Chức năng chính, ảnh hưởng đến luồng nghiệp vụ | 30–40% |
+| **P2** | Major — Chức năng phụ, không ảnh hưởng đến luồng chính | 30–40% |
+| **P3** | Minor — UX, trường hợp biên, vấn đề giao diện | 10–15% |
 
 ### Status
 
