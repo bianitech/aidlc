@@ -455,7 +455,7 @@ Mọi file test case sinh ra **phải** chứa đầy đủ các section sau (th
 9. `## Test Cases` (với các subsection coverage area + category)
 10. `## Traceability Matrix`
 11. `## Quality Gate Results`
-12. `## Quy ước & Thuật ngữ` — **bắt buộc**, copy nguyên từ template, giúp người đọc file hiểu ký hiệu mà không cần tài liệu bên ngoài
+12. `## Conventions & Terminology` — **bắt buộc**, copy nguyên từ template, giúp người đọc file hiểu ký hiệu mà không cần tài liệu bên ngoài
 13. `## Missing/Unclear Requirements`
 14. `## Suggested Improvements`
 
@@ -525,20 +525,39 @@ Không được bỏ bất kỳ section bắt buộc nào. Section không áp d�
 Khi user yêu cầu tạo file Excel (bao gồm cả trường hợp export cho test case đã có sẵn trong `docs/test/cases/`):
 
 1. Xác định file markdown nguồn: `docs/test/cases/{spec_name}.md`
-2. Chạy script:
+2. **Kiểm tra template**: Xem file `docs/test/template.xlsx` có tồn tại không
+3. **Chạy script phù hợp**:
+
+   **Trường hợp A — CÓ template** (`docs/test/template.xlsx` tồn tại):
+   ```bash
+   python3 scripts/generate_excel_from_template.py \
+     --input "docs/test/cases/{spec_name}.md" \
+     --template "docs/test/template.xlsx" \
+     --output "docs/test/cases/{spec_name}.xlsx"
+   ```
+   - Script đọc template, tìm shortcode trong sheet "Testcases", nhân bản template row cho mỗi test case
+   - Nếu template có sheet "Overview" → thay thế shortcode trong đó
+   - Nếu template không có sheet "Overview" → tự tạo sheet Overview mặc định
+   - Giữ nguyên mọi style/format từ template
+
+   **Trường hợp B — KHÔNG có template**:
    ```bash
    python3 scripts/generate_excel.py \
      --input "docs/test/cases/{spec_name}.md" \
      --output "docs/test/cases/{spec_name}.xlsx"
    ```
-3. File Excel gồm **2 sheets**:
+
+4. File Excel gồm **2 sheets**:
    - **Overview**: Chứa toàn bộ nội dung NGOẠI TRỪ danh sách test case (Requirement Summary, Gap Analysis, Assumptions, Clarifications, Coverage Strategy, Traceability Matrix, Quality Gate Results, Missing/Unclear Requirements, Suggested Improvements)
    - **Testcases**: Bảng test case với đầy đủ columns
-4. Định dạng đặc biệt:
+5. Định dạng đặc biệt:
    - Title "Missing/Unclear Requirements" trong sheet overview được **bôi đỏ (red font)**
    - Cột "Status" trong sheet testcases có **dropdown** với các giá trị: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
    - Markdown styles được convert sang font style tương ứng trong Excel: `**bold**` → **bold**, `*italic*` → *italic*, `__underline__` → underline, `~~strikethrough~~` → strikethrough
    - Các mục dạng bảng (Traceability Matrix, Quality Gate Results) được render thành **table có border**, header bold + center
+   - Priority cell tự động tô màu nền (P0=đỏ, P1=cam, P2=xanh lá, P3=xanh dương)
+
+Xem chi tiết cách tạo template tại `docs/excel-template-guide.md`.
 
 ## Perspective File
 
@@ -564,4 +583,6 @@ Skill này hoạt động trên mọi nền tảng AI coding assistant:
 - `references/deduplication-rules.md` — Quy tắc loại bỏ trùng lặp
 - `references/coverage-checklist.md` — QA coverage checklist
 - `templates/test.md` — Template output file test case
-- `scripts/generate_excel.py` — Script sinh file Excel từ test case markdown
+- `scripts/generate_excel.py` — Script sinh file Excel từ test case markdown (layout mặc định)
+- `scripts/generate_excel_from_template.py` — Script sinh file Excel theo template tuỳ chỉnh
+- `docs/excel-template-guide.md` — Hướng dẫn tạo file Excel template với danh sách shortcode

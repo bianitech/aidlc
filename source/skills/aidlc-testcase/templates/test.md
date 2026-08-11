@@ -93,7 +93,7 @@ reviewed at:
 | Category valid & grouped | ✅ |
 
 
-## Quy ước & Thuật ngữ
+## Conventions & Terminology
 
 ### Design Method
 

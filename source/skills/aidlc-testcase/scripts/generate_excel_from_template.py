@@ -1,0 +1,721 @@
+"""
+Generate Excel test case file from markdown using an Excel template.
+
+Usage:
+    python3 generate_excel_from_template.py \
+        --input docs/test/cases/{spec}.md \
+        --template docs/test/template.xlsx \
+        --output docs/test/cases/{spec}.xlsx
+
+Template Requirements:
+    - Sheet "Testcases" (required): table template with shortcodes in header/rows
+    - Sheet "Overview" (optional): if missing, will be auto-created
+
+Supported Shortcodes:
+    See docs/excel-template-guide.md for full list.
+
+Requirements:
+    pip install openpyxl
+"""
+
+import argparse
+import re
+import sys
+from copy import copy
+from datetime import date
+from pathlib import Path
+
+try:
+    from openpyxl import Workbook, load_workbook
+    from openpyxl.cell.rich_text import CellRichText, TextBlock
+    from openpyxl.cell.text import InlineFont
+    from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
+    from openpyxl.utils import get_column_letter
+    from openpyxl.worksheet.datavalidation import DataValidation
+except ImportError:
+    print("ERROR: openpyxl is required. Install with: pip install openpyxl")
+    sys.exit(1)
+
+
+# --- Constants ---
+
+STATUS_VALUES = ["Not Run", "Passed", "Failed", "Blocked", "Skipped", "In Progress"]
+
+# Shortcode mapping: shortcode name -> test case dict key
+TC_SHORTCODES = {
+    "{no}": "_no",
+    "{id}": "id",
+    "{category}": "category",
+    "{title}": "title",
+    "{priority}": "priority",
+    "{test_type}": "test_type",
+    "{design_method}": "design_method",
+    "{requirement}": "requirement",
+    "{precondition}": "precondition",
+    "{test_steps}": "test_steps",
+    "{test_data}": "test_data",
+    "{expected_results}": "expected_results",
+    "{notes}": "notes",
+    "{status}": "status",
+    "{actual_result}": "actual_result",
+    "{tester}": "tester",
+}
+
+# Overview/metadata shortcodes
+META_SHORTCODES = {
+    "{version}": "version",
+    "{artifact}": "artifact",
+    "{author}": "author",
+    "{created_at}": "created_at",
+    "{reviewer}": "reviewer",
+    "{reviewed_at}": "reviewed_at",
+    "{spec_name}": "spec_name",
+    "{doc_title}": "doc_title",
+    "{date}": "date",
+    "{total_cases}": "total_cases",
+    "{p0_count}": "p0_count",
+    "{p1_count}": "p1_count",
+    "{p2_count}": "p2_count",
+    "{p3_count}": "p3_count",
+    "{p0_percent}": "p0_percent",
+    "{p1_percent}": "p1_percent",
+    "{p2_percent}": "p2_percent",
+    "{p3_percent}": "p3_percent",
+}
+
+# Section content shortcodes (render full section body)
+SECTION_SHORTCODES = {
+    "{requirement_summary}": "Requirement Summary",
+    "{assumptions}": "Assumptions",
+    "{clarifications}": "Clarifications Needed",
+    "{coverage_strategy}": "Test Coverage Strategy",
+    "{traceability_matrix}": "Traceability Matrix",
+    "{quality_gate}": "Quality Gate Results",
+    "{missing_requirements}": "Missing/Unclear Requirements",
+    "{suggested_improvements}": "Suggested Improvements",
+    "{gap_analysis}": "Requirement vs Mockup Gap Analysis",
+    "{mockup_observation}": "Live Mockup Observation Summary",
+    "{conventions}": "Conventions & Terminology",
+}
+
+PRIORITY_FILLS = {
+    "P0": PatternFill(start_color="FF0000", end_color="FF0000", fill_type="solid"),
+    "P1": PatternFill(start_color="FFC000", end_color="FFC000", fill_type="solid"),
+    "P2": PatternFill(start_color="92D050", end_color="92D050", fill_type="solid"),
+    "P3": PatternFill(start_color="BDD7EE", end_color="BDD7EE", fill_type="solid"),
+}
+
+PRIORITY_FONTS = {
+    "P0": Font(bold=True, color="FFFFFF"),
+    "P1": Font(bold=True, color="000000"),
+    "P2": Font(bold=True, color="000000"),
+    "P3": Font(bold=True, color="000000"),
+}
+
+THIN_BORDER = Border(
+    left=Side(style="thin"),
+    right=Side(style="thin"),
+    top=Side(style="thin"),
+    bottom=Side(style="thin"),
+)
+WRAP_ALIGNMENT = Alignment(wrap_text=True, vertical="top")
+CENTER_ALIGNMENT = Alignment(horizontal="center", vertical="center")
+
+HEADER_FONT = Font(bold=True, color="FFFFFF", size=11)
+HEADER_FILL = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+SECTION_TITLE_FONT = Font(bold=True, size=12)
+DOC_TITLE_FONT = Font(bold=True, size=14)
+METADATA_FONT = Font(italic=True, size=10, color="555555")
+
+
+# --- Markdown Parsing (reused from generate_excel.py) ---
+
+def parse_markdown_styles(text: str):
+    """Parse markdown formatting and return CellRichText or plain string."""
+    if not text:
+        return text
+    if not re.search(r'\*{1,3}[^*]+\*{1,3}|__[^_]+__|_[^_]+_|~~[^~]+~~', text):
+        return text
+
+    pattern = r'(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*[^*]+?\*|__.*?__|_[^_]+?_|~~.*?~~)'
+    parts = re.split(pattern, text)
+    if len(parts) == 1:
+        return text
+
+    style_map = [
+        ("***", "***", {"b": True, "i": True}),
+        ("**", "**", {"b": True}),
+        ("__", "__", {"u": "single"}),
+        ("~~", "~~", {"strike": True}),
+        ("*", "*", {"i": True}),
+        ("_", "_", {"i": True}),
+    ]
+
+    blocks = []
+    normal_inline = InlineFont()
+
+    for part in parts:
+        if not part:
+            continue
+        matched = False
+        for prefix, suffix, kwargs in style_map:
+            if part.startswith(prefix) and part.endswith(suffix) and len(part) > len(prefix) + len(suffix):
+                if prefix == "*" and part.startswith("**"):
+                    continue
+                if prefix == "_" and part.startswith("__"):
+                    continue
+                inner = part[len(prefix):-len(suffix)]
+                if inner:
+                    blocks.append(TextBlock(InlineFont(**kwargs), inner))
+                matched = True
+                break
+        if not matched:
+            blocks.append(TextBlock(normal_inline, part))
+
+    return CellRichText(*blocks) if blocks else text
+
+
+def parse_metadata_frontmatter(content: str) -> dict:
+    """Parse YAML frontmatter into a dict."""
+    meta = {}
+    match = re.match(r'^---\s*\n(.*?)\n---\s*\n', content, re.DOTALL)
+    if match:
+        for line in match.group(1).strip().split('\n'):
+            line = line.strip()
+            if ':' in line:
+                key, _, value = line.partition(':')
+                meta[key.strip()] = value.strip()
+    return meta
+
+
+def parse_markdown(content: str):
+    """Parse markdown test case file into structured data."""
+    metadata = parse_metadata_frontmatter(content)
+
+    # Remove frontmatter
+    frontmatter_match = re.match(r'^---\s*\n(.*?)\n---\s*\n', content, re.DOTALL)
+    if frontmatter_match:
+        content = content[frontmatter_match.end():]
+
+    # Split by ## headers
+    sections = re.split(r'^## ', content, flags=re.MULTILINE)
+
+    # Extract document title
+    title_match = re.match(r'#\s+(.+)', sections[0].strip())
+    doc_title = title_match.group(1) if title_match else "Test Cases"
+
+    # Extract spec name from title
+    spec_match = re.match(r'Test Cases:\s*(.+)', doc_title)
+    spec_name = spec_match.group(1).strip() if spec_match else doc_title
+
+    overview_sections = {}
+    test_cases = []
+    test_case_section_started = False
+
+    coverage_areas = {"Navigation", "UI", "Response (API)", "Data Flow",
+                      "Performance", "Security", "Impact"}
+
+    for section in sections[1:]:
+        lines = section.strip().split('\n', 1)
+        title = lines[0].strip()
+        body = lines[1].strip() if len(lines) > 1 else ""
+
+        if title == "Test Cases":
+            test_case_section_started = True
+            test_cases = _parse_test_cases(body)
+        elif test_case_section_started and title in coverage_areas:
+            test_cases.extend(_parse_test_cases(body))
+        else:
+            overview_sections[title] = body
+
+    return doc_title, spec_name, metadata, overview_sections, test_cases
+
+
+def _parse_test_cases(content: str) -> list[dict]:
+    """Parse test case blocks from markdown content."""
+    tc_pattern = re.compile(
+        r'###+ \[P(\d)\] (TC-[\w-]+-\d+): (.+?)\n\n?'
+        r'- \*\*Category:\*\* (.+?)\n'
+        r'- \*\*Test Type:\*\* (.+?)\n'
+        r'- \*\*Design Method:\*\* (.+?)\n'
+        r'- \*\*Requirement:\*\* (.+?)\n'
+        r'- \*\*Precondition:\*\* (.+?)\n'
+        r'- \*\*Test Steps:\*\*\n(.*?)'
+        r'- \*\*Test Data:\*\* (.+?)\n'
+        r'- \*\*Expected Results:\*\*\n(.*?)'
+        r'- \*\*Notes:\*\* (.+?)\n'
+        r'- \*\*Status:\*\* (.+?)\n'
+        r'- \*\*Actual Result:\*\*(.*?)\n'
+        r'- \*\*Tester:\*\*(.*?)(?=\n\n|\n###|\Z)',
+        re.DOTALL
+    )
+
+    def clean_steps(text: str) -> str:
+        return '\n'.join(
+            line.strip() for line in text.strip().split('\n')
+            if re.match(r'^\s*\d+\.', line)
+        )
+
+    cases = []
+    for m in tc_pattern.finditer(content):
+        cases.append({
+            "priority": f"P{m.group(1)}",
+            "id": m.group(2),
+            "title": m.group(3).strip(),
+            "category": m.group(4).strip(),
+            "test_type": m.group(5).strip(),
+            "design_method": m.group(6).strip(),
+            "requirement": m.group(7).strip(),
+            "precondition": m.group(8).strip(),
+            "test_steps": clean_steps(m.group(9)),
+            "test_data": m.group(10).strip(),
+            "expected_results": clean_steps(m.group(11)),
+            "notes": m.group(12).strip(),
+            "status": m.group(13).strip(),
+            "actual_result": m.group(14).strip(),
+            "tester": m.group(15).strip(),
+        })
+    return cases
+
+
+# --- Template Processing ---
+
+def copy_cell_style(src_cell, dst_cell):
+    """Copy style from source cell to destination cell."""
+    if src_cell.font:
+        dst_cell.font = copy(src_cell.font)
+    if src_cell.fill and src_cell.fill.fill_type:
+        dst_cell.fill = copy(src_cell.fill)
+    if src_cell.alignment:
+        dst_cell.alignment = copy(src_cell.alignment)
+    if src_cell.border:
+        dst_cell.border = copy(src_cell.border)
+    if src_cell.number_format:
+        dst_cell.number_format = src_cell.number_format
+
+
+def resolve_shortcode(value: str, tc: dict, idx: int) -> str:
+    """Resolve a shortcode in a cell value using test case data.
+
+    Supports multiple shortcodes in a single cell, e.g.:
+        {precondition}{nl}{test_steps}{nl}{test_data}
+
+    Utility shortcodes:
+        {nl}  → newline character
+        {hr}  → "───────────" separator line
+        {tab} → tab character
+
+    Category level shortcodes:
+        {category}        → full category (e.g. "Login Form > Email Field > Validation")
+        {category_level1} → first level (e.g. "Login Form")
+        {category_level2} → second level (e.g. "Email Field")
+        {category_level3} → third level (e.g. "Validation")
+        {category_levelN} → Nth level (empty if not present)
+    """
+    if not value or not isinstance(value, str):
+        return value
+
+    result = value
+
+    # Utility shortcodes (separators)
+    result = result.replace("{nl}", "\n")
+    result = result.replace("{hr}", "───────────")
+    result = result.replace("{tab}", "\t")
+
+    # Category level shortcodes — resolve before {category} to avoid partial match
+    category_level_pattern = re.compile(r'\{category_level(\d+)\}')
+    if category_level_pattern.search(result):
+        category_raw = tc.get("category", "")
+        levels = [lvl.strip() for lvl in category_raw.split(">")]
+        for match in category_level_pattern.finditer(result):
+            level_num = int(match.group(1))
+            level_value = levels[level_num - 1] if level_num <= len(levels) else ""
+            result = result.replace(match.group(0), level_value)
+
+    # Data shortcodes
+    for shortcode, key in TC_SHORTCODES.items():
+        if shortcode in result:
+            if key == "_no":
+                result = result.replace(shortcode, str(idx))
+            else:
+                result = result.replace(shortcode, tc.get(key, ""))
+    return result
+
+
+def resolve_meta_shortcode(value: str, context: dict) -> str:
+    """Resolve metadata/overview shortcodes in a cell value.
+
+    Also supports utility shortcodes: {nl}, {hr}, {tab}
+    """
+    if not value or not isinstance(value, str):
+        return value
+
+    result = value
+
+    # Utility shortcodes
+    result = result.replace("{nl}", "\n")
+    result = result.replace("{hr}", "───────────")
+    result = result.replace("{tab}", "\t")
+
+    for shortcode, key in META_SHORTCODES.items():
+        if shortcode in result:
+            result = result.replace(shortcode, str(context.get(key, "")))
+
+    for shortcode, section_title in SECTION_SHORTCODES.items():
+        if shortcode in result:
+            section_body = context.get("sections", {}).get(section_title, "")
+            result = result.replace(shortcode, section_body)
+
+    return result
+
+
+def find_template_row(ws) -> tuple[int | None, int | None]:
+    """
+    Find the header row and template data row in Testcases sheet.
+    Returns (header_row, template_row).
+
+    Strategy:
+    - Scan all rows to find the first row containing any TC shortcode → that's template_row
+    - Then scan upward from template_row to find the nearest non-empty row → that's header_row
+    - This allows template row to be at any position (not just row 2)
+    """
+    header_row = None
+    template_row = None
+
+    for row in range(1, ws.max_row + 1):
+        row_has_shortcode = False
+        for col in range(1, ws.max_column + 1):
+            cell_val = ws.cell(row=row, column=col).value
+            if cell_val and isinstance(cell_val, str):
+                for sc in TC_SHORTCODES:
+                    if sc in cell_val:
+                        row_has_shortcode = True
+                        break
+            if row_has_shortcode:
+                break
+        if row_has_shortcode:
+            template_row = row
+            # Scan upward to find nearest non-empty row (header)
+            for r in range(template_row - 1, 0, -1):
+                for col in range(1, ws.max_column + 1):
+                    if ws.cell(row=r, column=col).value:
+                        header_row = r
+                        break
+                if header_row:
+                    break
+            if header_row is None:
+                header_row = template_row - 1 if template_row > 1 else None
+            break
+
+    return header_row, template_row
+
+
+def process_testcases_sheet(ws, test_cases: list, context: dict):
+    """Fill the Testcases sheet using template row pattern."""
+    header_row, template_row = find_template_row(ws)
+
+    if template_row is None:
+        print("WARNING: No shortcodes found in Testcases sheet. Skipping template fill.")
+        return
+
+    max_col = ws.max_column
+
+    # Save template row styles and values
+    template_cells = []
+    for col in range(1, max_col + 1):
+        cell = ws.cell(row=template_row, column=col)
+        template_cells.append({
+            "value": cell.value,
+            "font": copy(cell.font) if cell.font else None,
+            "fill": copy(cell.fill) if cell.fill and cell.fill.fill_type else None,
+            "alignment": copy(cell.alignment) if cell.alignment else None,
+            "border": copy(cell.border) if cell.border else None,
+            "number_format": cell.number_format,
+        })
+
+    # Save any rows below template (to preserve footer if any)
+    footer_rows = []
+    for row in range(template_row + 1, ws.max_row + 1):
+        row_data = []
+        for col in range(1, max_col + 1):
+            cell = ws.cell(row=row, column=col)
+            row_data.append({
+                "value": cell.value,
+                "font": copy(cell.font) if cell.font else None,
+                "fill": copy(cell.fill) if cell.fill and cell.fill.fill_type else None,
+                "alignment": copy(cell.alignment) if cell.alignment else None,
+                "border": copy(cell.border) if cell.border else None,
+            })
+        footer_rows.append(row_data)
+
+    # Clear from template row onwards
+    for row in range(template_row, ws.max_row + 1):
+        for col in range(1, max_col + 1):
+            ws.cell(row=row, column=col).value = None
+
+    # Fill test cases
+    current_row = template_row
+    for idx, tc in enumerate(test_cases, 1):
+        for col_idx, tmpl in enumerate(template_cells, 1):
+            cell = ws.cell(row=current_row, column=col_idx)
+            raw_value = tmpl["value"]
+
+            if raw_value and isinstance(raw_value, str):
+                resolved = resolve_shortcode(raw_value, tc, idx)
+                # Also resolve meta shortcodes if present
+                resolved = resolve_meta_shortcode(resolved, context)
+                rich = parse_markdown_styles(resolved)
+                cell.value = rich if isinstance(rich, CellRichText) else resolved
+            else:
+                cell.value = raw_value
+
+            # Apply template styles
+            if tmpl["font"]:
+                cell.font = copy(tmpl["font"])
+            if tmpl["fill"]:
+                cell.fill = copy(tmpl["fill"])
+            if tmpl["alignment"]:
+                cell.alignment = copy(tmpl["alignment"])
+            if tmpl["border"]:
+                cell.border = copy(tmpl["border"])
+            if tmpl["number_format"]:
+                cell.number_format = tmpl["number_format"]
+
+        # Priority color override
+        for col_idx, tmpl in enumerate(template_cells, 1):
+            if tmpl["value"] and isinstance(tmpl["value"], str) and "{priority}" in tmpl["value"]:
+                p_cell = ws.cell(row=current_row, column=col_idx)
+                p = tc.get("priority", "")
+                if p in PRIORITY_FILLS:
+                    p_cell.fill = PRIORITY_FILLS[p]
+                    p_cell.font = PRIORITY_FONTS[p]
+                    p_cell.alignment = Alignment(horizontal="center", vertical="top")
+                break
+
+        current_row += 1
+
+    # Re-write footer rows
+    for footer_data in footer_rows:
+        for col_idx, cell_data in enumerate(footer_data, 1):
+            cell = ws.cell(row=current_row, column=col_idx)
+            cell.value = cell_data["value"]
+            if cell_data["font"]:
+                cell.font = copy(cell_data["font"])
+            if cell_data["fill"]:
+                cell.fill = copy(cell_data["fill"])
+            if cell_data["alignment"]:
+                cell.alignment = copy(cell_data["alignment"])
+            if cell_data["border"]:
+                cell.border = copy(cell_data["border"])
+        current_row += 1
+
+    # Add status dropdown
+    last_data_row = template_row + len(test_cases) - 1
+    if last_data_row >= template_row:
+        # Find the status column
+        status_col = None
+        for col_idx, tmpl in enumerate(template_cells, 1):
+            if tmpl["value"] and isinstance(tmpl["value"], str) and "{status}" in tmpl["value"]:
+                status_col = col_idx
+                break
+
+        if status_col:
+            status_dv = DataValidation(
+                type="list",
+                formula1=f'"{",".join(STATUS_VALUES)}"',
+                allow_blank=True,
+            )
+            status_dv.error = "Please select a valid status"
+            status_dv.errorTitle = "Invalid Status"
+            ws.add_data_validation(status_dv)
+            for r in range(template_row, last_data_row + 1):
+                status_dv.add(ws.cell(row=r, column=status_col))
+
+
+def process_overview_sheet(ws, context: dict):
+    """Replace shortcodes in Overview sheet with actual content."""
+    for row in range(1, ws.max_row + 1):
+        for col in range(1, ws.max_column + 1):
+            cell = ws.cell(row=row, column=col)
+            if cell.value and isinstance(cell.value, str):
+                resolved = resolve_meta_shortcode(cell.value, context)
+                if resolved != cell.value:
+                    rich = parse_markdown_styles(resolved)
+                    cell.value = rich if isinstance(rich, CellRichText) else resolved
+
+
+def create_default_overview(wb: Workbook, context: dict):
+    """Create a default Overview sheet if template doesn't have one."""
+    ws = wb.create_sheet(title="Overview", index=0)
+
+    # Document title
+    ws.cell(row=1, column=1, value=context.get("doc_title", "Test Cases")).font = DOC_TITLE_FONT
+    row = 3
+
+    # Metadata
+    meta_fields = [
+        ("Version", context.get("version", "")),
+        ("Artifact", context.get("artifact", "")),
+        ("Author", context.get("author", "")),
+        ("Created at", context.get("created_at", "")),
+        ("Reviewer", context.get("reviewer", "")),
+        ("Reviewed at", context.get("reviewed_at", "")),
+    ]
+    for label, val in meta_fields:
+        ws.cell(row=row, column=1, value=f"{label}: {val}").font = METADATA_FONT
+        row += 1
+
+    row += 1
+
+    # Summary stats
+    ws.cell(row=row, column=1, value="Test Summary").font = SECTION_TITLE_FONT
+    row += 1
+    ws.cell(row=row, column=1, value=f"Total test cases: {context.get('total_cases', 0)}")
+    row += 1
+    ws.cell(row=row, column=1, value=f"P0: {context.get('p0_count', 0)} ({context.get('p0_percent', '0%')})")
+    row += 1
+    ws.cell(row=row, column=1, value=f"P1: {context.get('p1_count', 0)} ({context.get('p1_percent', '0%')})")
+    row += 1
+    ws.cell(row=row, column=1, value=f"P2: {context.get('p2_count', 0)} ({context.get('p2_percent', '0%')})")
+    row += 1
+    ws.cell(row=row, column=1, value=f"P3: {context.get('p3_count', 0)} ({context.get('p3_percent', '0%')})")
+    row += 2
+
+    # Overview sections
+    sections = context.get("sections", {})
+    for title, body in sections.items():
+        is_warning = "Missing" in title or "Unclear" in title
+        cell = ws.cell(row=row, column=1, value=title)
+        cell.font = Font(bold=True, size=12, color="FF0000") if is_warning else SECTION_TITLE_FONT
+        row += 1
+        if body:
+            for line in body.split('\n'):
+                if line.strip():
+                    ws.cell(row=row, column=1, value=line.strip())
+                    row += 1
+        row += 1
+
+    # Auto-size column A
+    ws.column_dimensions['A'].width = 80
+
+
+def build_context(doc_title: str, spec_name: str, metadata: dict,
+                  overview_sections: dict, test_cases: list) -> dict:
+    """Build context dict for shortcode resolution."""
+    total = len(test_cases)
+    p_counts = {"P0": 0, "P1": 0, "P2": 0, "P3": 0}
+    for tc in test_cases:
+        p = tc.get("priority", "")
+        if p in p_counts:
+            p_counts[p] += 1
+
+    def pct(count):
+        return f"{count / total * 100:.1f}%" if total > 0 else "0%"
+
+    context = {
+        "doc_title": doc_title,
+        "spec_name": spec_name,
+        "version": metadata.get("version", ""),
+        "artifact": metadata.get("artifact", ""),
+        "author": metadata.get("author", ""),
+        "created_at": metadata.get("created at", metadata.get("created_at", "")),
+        "reviewer": metadata.get("reviewer", ""),
+        "reviewed_at": metadata.get("reviewed at", metadata.get("reviewed_at", "")),
+        "date": date.today().strftime("%Y-%m-%d"),
+        "total_cases": str(total),
+        "p0_count": str(p_counts["P0"]),
+        "p1_count": str(p_counts["P1"]),
+        "p2_count": str(p_counts["P2"]),
+        "p3_count": str(p_counts["P3"]),
+        "p0_percent": pct(p_counts["P0"]),
+        "p1_percent": pct(p_counts["P1"]),
+        "p2_percent": pct(p_counts["P2"]),
+        "p3_percent": pct(p_counts["P3"]),
+        "sections": overview_sections,
+    }
+    return context
+
+
+# --- Main ---
+
+def generate_excel_from_template(input_path: str, template_path: str, output_path: str):
+    """Parse markdown and generate Excel using template."""
+    input_file = Path(input_path)
+    template_file = Path(template_path)
+
+    if not input_file.exists():
+        print(f"ERROR: Input file not found: {input_path}")
+        sys.exit(1)
+
+    if not template_file.exists():
+        print(f"ERROR: Template file not found: {template_path}")
+        sys.exit(1)
+
+    # Parse markdown
+    content = input_file.read_text(encoding="utf-8")
+    doc_title, spec_name, metadata, overview_sections, test_cases = parse_markdown(content)
+
+    if not test_cases:
+        print(f"WARNING: No test cases found in {input_path}")
+        print("  Expected format: ### [P{0-3}] TC-{MODULE}-{NNN}: {Title}")
+
+    # Build context
+    context = build_context(doc_title, spec_name, metadata, overview_sections, test_cases)
+
+    # Load template
+    wb = load_workbook(str(template_file))
+
+    # Process Testcases sheet (required)
+    tc_sheet_name = None
+    for name in wb.sheetnames:
+        if name.lower() == "testcases":
+            tc_sheet_name = name
+            break
+
+    if tc_sheet_name is None:
+        print("ERROR: Template must have a 'Testcases' sheet")
+        sys.exit(1)
+
+    ws_tc = wb[tc_sheet_name]
+    process_testcases_sheet(ws_tc, test_cases, context)
+
+    # Process Overview sheet (optional — create if missing)
+    overview_sheet_name = None
+    for name in wb.sheetnames:
+        if name.lower() == "overview":
+            overview_sheet_name = name
+            break
+
+    if overview_sheet_name:
+        ws_ov = wb[overview_sheet_name]
+        process_overview_sheet(ws_ov, context)
+    else:
+        create_default_overview(wb, context)
+
+    # Save output
+    output_file = Path(output_path)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(str(output_file))
+
+    print(f"Done! Generated {len(test_cases)} test cases from template")
+    print(f"  Template: {template_path}")
+    print(f"  Input: {input_path}")
+    print(f"  Output: {output_path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Generate Excel file from aidlc-testcase markdown using Excel template"
+    )
+    parser.add_argument("--input", "-i", required=True,
+                        help="Path to input markdown file")
+    parser.add_argument("--template", "-t", required=True,
+                        help="Path to Excel template file (.xlsx)")
+    parser.add_argument("--output", "-o", required=True,
+                        help="Path to output Excel file")
+    args = parser.parse_args()
+    generate_excel_from_template(args.input, args.template, args.output)
+
+
+if __name__ == "__main__":
+    main()
