@@ -392,8 +392,8 @@ def write_mixed_content(ws, start_row: int, body: str) -> int:
 
     for i, (block_type, content) in enumerate(blocks):
         if block_type == 'heading':
-            # Add spacing before heading if preceded by a table
-            if i > 0 and blocks[i - 1][0] == 'table':
+            # Add spacing before heading (except the first block)
+            if i > 0:
                 row += 1
             cell = ws.cell(row=row, column=1, value=content)
             cell.font = SUB_HEADING_FONT
