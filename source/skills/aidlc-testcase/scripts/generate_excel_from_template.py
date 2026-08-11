@@ -40,6 +40,9 @@ except ImportError:
 # --- Constants ---
 
 STATUS_VALUES = ["Not Run", "Passed", "Failed", "Blocked", "Skipped", "In Progress"]
+PRIORITY_VALUES = ["P0", "P1", "P2", "P3"]
+
+MAX_COL_WIDTH = 50
 
 # Shortcode mapping: shortcode name -> test case dict key
 TC_SHORTCODES = {
@@ -509,15 +512,18 @@ def process_testcases_sheet(ws, test_cases: list, context: dict):
                 cell.border = copy(cell_data["border"])
         current_row += 1
 
-    # Add status dropdown
+    # Add dropdowns for status and priority
     last_data_row = template_row + len(test_cases) - 1
     if last_data_row >= template_row:
         # Find the status column
         status_col = None
+        priority_col = None
         for col_idx, tmpl in enumerate(template_cells, 1):
-            if tmpl["value"] and isinstance(tmpl["value"], str) and "{status}" in tmpl["value"]:
-                status_col = col_idx
-                break
+            if tmpl["value"] and isinstance(tmpl["value"], str):
+                if "{status}" in tmpl["value"]:
+                    status_col = col_idx
+                if "{priority}" in tmpl["value"]:
+                    priority_col = col_idx
 
         if status_col:
             status_dv = DataValidation(
@@ -527,13 +533,201 @@ def process_testcases_sheet(ws, test_cases: list, context: dict):
             )
             status_dv.error = "Please select a valid status"
             status_dv.errorTitle = "Invalid Status"
+            status_dv.prompt = "Select test execution status"
+            status_dv.promptTitle = "Status"
             ws.add_data_validation(status_dv)
             for r in range(template_row, last_data_row + 1):
                 status_dv.add(ws.cell(row=r, column=status_col))
 
+        if priority_col:
+            priority_dv = DataValidation(
+                type="list",
+                formula1=f'"{",".join(PRIORITY_VALUES)}"',
+                allow_blank=True,
+            )
+            priority_dv.error = "Please select a valid priority"
+            priority_dv.errorTitle = "Invalid Priority"
+            priority_dv.prompt = "Select test case priority"
+            priority_dv.promptTitle = "Priority"
+            ws.add_data_validation(priority_dv)
+            for r in range(template_row, last_data_row + 1):
+                priority_dv.add(ws.cell(row=r, column=priority_col))
+
+
+def clamp_width(width: int) -> int:
+    """Clamp column width between 12 and MAX_COL_WIDTH."""
+    return max(min(width, MAX_COL_WIDTH), 12)
+
+
+def grow_column_width(ws, col_idx: int, desired_width: int):
+    """Set column width only if new value is larger (never shrink)."""
+    col_letter = get_column_letter(col_idx)
+    current = ws.column_dimensions[col_letter].width or 0
+    clamped = clamp_width(desired_width)
+    if clamped > current:
+        ws.column_dimensions[col_letter].width = clamped
+
+
+def auto_size_columns(ws, start_row: int = 1, end_row: int = None, max_col: int = None):
+    """Scan cells and grow column widths to fit content (max MAX_COL_WIDTH)."""
+    end_row = end_row or ws.max_row or 1
+    max_col = max_col or ws.max_column or 1
+    for col_idx in range(1, max_col + 1):
+        max_len = 0
+        for r in range(start_row, end_row + 1):
+            cell_val = ws.cell(row=r, column=col_idx).value
+            if cell_val:
+                cell_str = str(cell_val)
+                longest_line = max((len(line) for line in cell_str.split('\n')), default=0)
+                max_len = max(max_len, min(longest_line, MAX_COL_WIDTH))
+        grow_column_width(ws, col_idx, max_len + 3)
+
+
+def parse_markdown_table(text: str):
+    """
+    Parse a markdown table into headers and rows.
+    Returns (headers, rows) or (None, None) if not a table.
+    """
+    lines = [line.strip() for line in text.strip().split('\n') if line.strip()]
+    if len(lines) < 2:
+        return None, None
+
+    if '|' not in lines[0]:
+        return None, None
+
+    def parse_row(line):
+        cells = line.split('|')
+        if cells and cells[0].strip() == '':
+            cells = cells[1:]
+        if cells and cells[-1].strip() == '':
+            cells = cells[:-1]
+        return [c.strip() for c in cells]
+
+    headers = parse_row(lines[0])
+
+    # Skip separator line (---|---|---)
+    data_start = 2 if (len(lines) > 1 and re.match(r'^[\s|:-]+$', lines[1])) else 1
+
+    rows = [parse_row(line) for line in lines[data_start:] if '|' in line]
+    return headers, rows
+
+
+def is_markdown_table(text: str) -> bool:
+    """Check if the text contains a markdown table."""
+    lines = [line.strip() for line in text.strip().split('\n') if line.strip()]
+    if len(lines) < 2:
+        return False
+    pipe_lines = sum(1 for line in lines if '|' in line)
+    return pipe_lines >= 2 and '|' in lines[0]
+
+
+def write_table_to_overview(ws, start_row: int, headers: list, rows: list) -> int:
+    """Write markdown table as formatted Excel rows in Overview sheet. Returns next row."""
+    TABLE_HEADER_FONT = Font(bold=True, size=10)
+    TABLE_HEADER_FILL = PatternFill(start_color="D9E2F3", end_color="D9E2F3", fill_type="solid")
+    num_cols = len(headers)
+
+    # Header row
+    for col_idx, header in enumerate(headers, 1):
+        cell = ws.cell(row=start_row, column=col_idx)
+        rich = parse_markdown_styles(header)
+        cell.value = rich if isinstance(rich, CellRichText) else header
+        cell.font = TABLE_HEADER_FONT
+        cell.fill = TABLE_HEADER_FILL
+        cell.alignment = CENTER_ALIGNMENT
+        cell.border = THIN_BORDER
+
+    # Data rows
+    current_row = start_row + 1
+    for row_data in rows:
+        for col_idx in range(num_cols):
+            cell_value = row_data[col_idx] if col_idx < len(row_data) else ""
+            cell = ws.cell(row=current_row, column=col_idx + 1)
+            rich = parse_markdown_styles(cell_value)
+            cell.value = rich if isinstance(rich, CellRichText) else cell_value
+            cell.alignment = WRAP_ALIGNMENT
+            cell.border = THIN_BORDER
+        current_row += 1
+
+    # Auto-size table columns (max MAX_COL_WIDTH)
+    for col_idx in range(1, num_cols + 1):
+        max_len = len(str(headers[col_idx - 1])) if col_idx <= len(headers) else 10
+        for r in range(start_row, current_row):
+            cell_val = ws.cell(row=r, column=col_idx).value
+            if cell_val:
+                max_len = max(max_len, min(len(str(cell_val)), MAX_COL_WIDTH))
+        grow_column_width(ws, col_idx, max_len + 2)
+
+    return current_row
+
+
+def resolve_section_with_table(ws, row: int, col: int, section_body: str, cell) -> int:
+    """
+    Resolve a section shortcode that may contain a markdown table.
+    If it's a table, insert each line as a separate row.
+    Returns the next available row.
+    """
+    if not section_body or not section_body.strip():
+        cell.value = ""
+        return row + 1
+
+    # Check if section body contains a markdown table
+    if is_markdown_table(section_body):
+        headers, table_rows = parse_markdown_table(section_body)
+        if headers and table_rows is not None:
+            # Clear the shortcode cell
+            cell.value = None
+            # Write table starting at current row
+            next_row = write_table_to_overview(ws, row, headers, table_rows)
+            return next_row
+
+    # Not a table — write as plain text (original behavior)
+    rich = parse_markdown_styles(section_body)
+    cell.value = rich if isinstance(rich, CellRichText) else section_body
+    return row + 1
+
 
 def process_overview_sheet(ws, context: dict):
-    """Replace shortcodes in Overview sheet with actual content."""
+    """Replace shortcodes in Overview sheet with actual content.
+    
+    For section shortcodes containing markdown tables, insert each table line
+    as a separate row with auto-sized column widths (max MAX_COL_WIDTH).
+    """
+    # We need to process from bottom to top when inserting rows,
+    # so first collect all cells that need section expansion
+    expansions = []  # (row, col, section_body, original_value)
+
+    for row in range(1, ws.max_row + 1):
+        for col in range(1, ws.max_column + 1):
+            cell = ws.cell(row=row, column=col)
+            if cell.value and isinstance(cell.value, str):
+                # Check if this cell contains a section shortcode with table content
+                for shortcode, section_title in SECTION_SHORTCODES.items():
+                    if shortcode in str(cell.value):
+                        section_body = context.get("sections", {}).get(section_title, "")
+                        if section_body and is_markdown_table(section_body):
+                            expansions.append((row, col, section_body, cell.value, shortcode))
+                        break
+
+    # Process expansions from bottom to top to preserve row indices
+    expansions.sort(key=lambda x: x[0], reverse=True)
+
+    for (row, col, section_body, original_value, shortcode) in expansions:
+        headers, table_rows = parse_markdown_table(section_body)
+        if headers and table_rows is not None:
+            # Calculate how many extra rows we need (table has header + data rows)
+            total_table_rows = 1 + len(table_rows)  # header + data
+            extra_rows = total_table_rows - 1  # we already have 1 row (the shortcode row)
+
+            # Insert extra rows below the shortcode row
+            if extra_rows > 0:
+                ws.insert_rows(row + 1, extra_rows)
+
+            # Clear shortcode cell and write table
+            ws.cell(row=row, column=col).value = None
+            write_table_to_overview(ws, row, headers, table_rows)
+
+    # Now resolve remaining (non-table) shortcodes normally
     for row in range(1, ws.max_row + 1):
         for col in range(1, ws.max_column + 1):
             cell = ws.cell(row=row, column=col)
@@ -542,6 +736,9 @@ def process_overview_sheet(ws, context: dict):
                 if resolved != cell.value:
                     rich = parse_markdown_styles(resolved)
                     cell.value = rich if isinstance(rich, CellRichText) else resolved
+
+    # Auto-size all columns based on content
+    auto_size_columns(ws)
 
 
 def create_default_overview(wb: Workbook, context: dict):
