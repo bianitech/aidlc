@@ -866,11 +866,11 @@ def convert_srs_to_docx(md_path, docx_path):
     meta_table.style = "Table Grid"
     meta_rows = [
         ("Version", fm.get("version", "")),
-        ("Artifact", fm.get("artifact", "")),
+        ("Based-on", fm.get("based-on", "")),
         ("Author", fm.get("author", "")),
-        ("Created at", fm.get("created at", "")),
+        ("Created-at", fm.get("created-at", "")),
         ("Reviewer", fm.get("reviewer", "") or "-"),
-        ("Reviewed at", fm.get("reviewed at", "") or "-"),
+        ("Reviewed-at", fm.get("reviewed-at", "") or "-"),
     ]
     for key, val in meta_rows:
         row_cells = meta_table.add_row().cells

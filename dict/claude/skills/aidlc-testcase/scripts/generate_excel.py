@@ -219,7 +219,7 @@ def is_table_section(body: str) -> bool:
 
 def parse_metadata(text: str):
     """
-    Parse YAML frontmatter metadata (artifact, author, created at, reviewer, reviewed at)
+    Parse YAML frontmatter metadata (based-on, author, created-at, reviewer, reviewed-at)
     from text between --- delimiters at the start of the document.
     Returns a list of metadata lines for display.
     """

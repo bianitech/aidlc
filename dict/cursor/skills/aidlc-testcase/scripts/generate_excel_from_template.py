@@ -67,7 +67,7 @@ TC_SHORTCODES = {
 # Overview/metadata shortcodes
 META_SHORTCODES = {
     "{version}": "version",
-    "{artifact}": "artifact",
+    "{based_on}": "based_on",
     "{author}": "author",
     "{created_at}": "created_at",
     "{reviewer}": "reviewer",
@@ -800,11 +800,11 @@ def create_default_overview(wb: Workbook, context: dict):
     # Metadata
     meta_fields = [
         ("Version", context.get("version", "")),
-        ("Artifact", context.get("artifact", "")),
+        ("Based-on", context.get("based_on", "")),
         ("Author", context.get("author", "")),
-        ("Created at", context.get("created_at", "")),
+        ("Created-at", context.get("created_at", "")),
         ("Reviewer", context.get("reviewer", "")),
-        ("Reviewed at", context.get("reviewed_at", "")),
+        ("Reviewed-at", context.get("reviewed_at", "")),
     ]
     for label, val in meta_fields:
         ws.cell(row=row, column=1, value=f"{label}: {val}").font = METADATA_FONT
@@ -861,11 +861,11 @@ def build_context(doc_title: str, spec_name: str, metadata: dict,
         "doc_title": doc_title,
         "spec_name": spec_name,
         "version": metadata.get("version", ""),
-        "artifact": metadata.get("artifact", ""),
+        "based_on": metadata.get("based-on", metadata.get("based_on", "")),
         "author": metadata.get("author", ""),
-        "created_at": metadata.get("created at", metadata.get("created_at", "")),
+        "created_at": metadata.get("created-at", metadata.get("created_at", "")),
         "reviewer": metadata.get("reviewer", ""),
-        "reviewed_at": metadata.get("reviewed at", metadata.get("reviewed_at", "")),
+        "reviewed_at": metadata.get("reviewed-at", metadata.get("reviewed_at", "")),
         "date": date.today().strftime("%Y-%m-%d"),
         "total_cases": str(total),
         "p0_count": str(p_counts["P0"]),

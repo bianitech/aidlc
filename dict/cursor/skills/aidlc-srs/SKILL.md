@@ -76,7 +76,7 @@ When creating output file, replace placeholders in frontmatter:
 | `{username}` | Determine by priority: `git config user.name` → OS username → name from context |
 | `{YYYY-MM-DD}` | Current date |
 | `version:` | Keep as-is from template |
-| `reviewer:` / `reviewed at:` | Leave empty |
+| `reviewer:` / `reviewed-at:` | Leave empty |
 
 ---
 

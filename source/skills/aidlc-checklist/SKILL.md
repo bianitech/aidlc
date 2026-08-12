@@ -81,14 +81,14 @@ version: MAJOR.MINOR.PATCH
 
    **Ngoại lệ duy nhất:** Thay thế metadata trong frontmatter bằng giá trị thực:
    - `{tên chức năng}` trong title → tên feature/chức năng đang thực hiện
-   - `{Đường dẫn tài liệu / URL}` trong `artifact:` → đường dẫn file output chính hoặc URL liên quan
-   - `{YYYY-MM-DD}` trong `created at:` → ngày hiện tại (format `YYYY-MM-DD`)
+   - `{Đường dẫn tài liệu / URL}` trong `based-on:` → đường dẫn file output chính hoặc URL liên quan
+   - `{YYYY-MM-DD}` trong `created-at:` → ngày hiện tại (format `YYYY-MM-DD`)
    - `{username}` trong `author:` → tên user, xác định theo thứ tự ưu tiên:
      1. `git config user.name` (nếu có trong workspace)
      2. OS username (`whoami` / `$USER`)
      3. Tên user từ context/prompt của AI assistant (fallback cuối)
    - `version:` → giữ nguyên giá trị từ template (không thay đổi)
-   - `reviewed at:` và `reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
+   - `reviewed-at:` và `reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
 
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.
 

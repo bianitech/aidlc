@@ -91,18 +91,18 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
   ```markdown
   ---
   version: {version từ template}
-  artifact: {Đường dẫn tài liệu / URL}
+  based-on: {Đường dẫn tài liệu / URL}
   author: {username}
-  created at: {YYYY-MM-DD}
+  created-at: {YYYY-MM-DD}
   reviewer:
-  reviewed at:
+  reviewed-at:
   ---
 
   # {Tên file}
   ```
 
   - **version**: kế thừa từ template tại thời điểm sinh file (giúp truy vết template version đã dùng)
-  - **artifact**: đường dẫn đến tài liệu nguồn hoặc URL liên quan. Nếu user viết yêu cầu trực tiếp trong prompt → dùng giá trị `user prompt`
+  - **based-on**: đường dẫn đến tài liệu nguồn hoặc URL liên quan. Nếu user viết yêu cầu trực tiếp trong prompt → dùng giá trị `user prompt`
   - **author**: tên user, xác định theo thứ tự ưu tiên:
     1. `git config user.name` (nếu có trong workspace)
     2. OS username (`whoami` / `$USER`)

@@ -73,7 +73,7 @@ Script scans all cells in the Overview sheet and replaces shortcodes with actual
 
 Script will **auto-create** an Overview sheet with default layout containing:
 - Document title
-- Metadata (version, artifact, author, created_at, reviewer)
+- Metadata (version, based_on, author, created_at, reviewer)
 - Test summary (total, P0-P3 counts)
 - All overview sections from the markdown file
 
@@ -82,7 +82,7 @@ Script will **auto-create** an Overview sheet with default layout containing:
 | Shortcode | Description | Example Value |
 |-----------|-------------|---------------|
 | `{version}` | Version from frontmatter | `1.2.0` |
-| `{artifact}` | Source document path | `context/specs/login/requirements.md` |
+| `{based_on}` | Source document path | `context/specs/login/requirements.md` |
 | `{author}` | Author name | `TuyenNV` |
 | `{created_at}` | Test case file creation date | `2026-08-11` |
 | `{reviewer}` | Reviewer name (usually empty) | _(empty)_ |
@@ -174,7 +174,7 @@ Create an `.xlsx` file with 1 sheet named "Testcases":
 |-----|---|---|
 | 1 | **Test Report** | |
 | 2 | Version: | {version} |
-| 3 | Artifact: | {artifact} |
+| 3 | Based-on: | {based_on} |
 | 4 | Author: | {author} |
 | 5 | Date: | {created_at} |
 | 6 | Export date: | {date} |

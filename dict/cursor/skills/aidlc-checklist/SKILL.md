@@ -59,13 +59,13 @@ checklists/
 
    **Only exception:** Replace metadata in frontmatter with actual values:
    - `{tên chức năng}` in title → name of the feature/function being implemented
-   - `{Đường dẫn tài liệu / URL}` in `artifact:` → path to the main output file or related URL
-   - `{YYYY-MM-DD}` in `created at:` → current date (format `YYYY-MM-DD`)
+   - `{Đường dẫn tài liệu / URL}` in `based-on:` → path to the main output file or related URL
+   - `{YYYY-MM-DD}` in `created-at:` → current date (format `YYYY-MM-DD`)
    - `{username}` in `author:` → user name, determined by priority:
      1. `git config user.name` (if available in workspace)
      2. OS username (`whoami` / `$USER`)
      3. User name from AI assistant context/prompt (last fallback)
-   - `reviewed at:` and `reviewer:` → leave blank (reviewer will fill in)
+   - `reviewed-at:` and `reviewer:` → leave blank (reviewer will fill in)
 
 4. **Keep all checkboxes in unchecked state `- [ ]`.** The developer will tick them during review.
 

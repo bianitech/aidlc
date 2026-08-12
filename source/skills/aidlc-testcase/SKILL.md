@@ -384,18 +384,18 @@ Mỗi file test case (markdown) phải có YAML frontmatter ngay đầu file (tr
 ```markdown
 ---
 version: {version từ template}
-artifact: {Đường dẫn tài liệu / URL}
+based-on: {Đường dẫn tài liệu / URL}
 author: {username}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # Test Cases: {Spec Name}
 ```
 
 - **version**: kế thừa từ template tại thời điểm sinh file (giúp truy vết template version đã dùng)
-- **artifact**: đường dẫn đến file requirement nguồn (ví dụ: `context/specs/payment/requirements.md`) hoặc URL. Nếu user viết requirement trực tiếp trong prompt (không có tài liệu) → dùng giá trị `user prompt`
+- **based-on**: đường dẫn đến file requirement nguồn (ví dụ: `context/specs/payment/requirements.md`) hoặc URL. Nếu user viết requirement trực tiếp trong prompt (không có tài liệu) → dùng giá trị `user prompt`
 - **author**: tên user, xác định theo thứ tự ưu tiên:
   1. `git config user.name` (nếu có trong workspace)
   2. OS username (`whoami` / `$USER`)

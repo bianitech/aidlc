@@ -1,10 +1,10 @@
 ---
 version: 1.2.0
-artifact: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
+based-on: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
 author: {username từ user prompt}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # Test Cases: {Spec Name}

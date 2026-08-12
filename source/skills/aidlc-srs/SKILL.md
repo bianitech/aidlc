@@ -75,7 +75,7 @@ Khi tạo file output, thay thế các placeholder trong frontmatter:
 | `{username}` | Xác định theo thứ tự: `git config user.name` → OS username → tên từ context |
 | `{YYYY-MM-DD}` | Ngày hiện tại |
 | `version:` | Giữ nguyên từ template |
-| `reviewer:` / `reviewed at:` | Giữ trống |
+| `reviewer:` / `reviewed-at:` | Giữ trống |
 
 ---
 

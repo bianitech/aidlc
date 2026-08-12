@@ -1,10 +1,10 @@
 ---
 version: 1.0.0
-artifact: {Document path / URL}
+based-on: {Document path / URL}
 author: {username}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # SRS: {Screen / Feature Name}

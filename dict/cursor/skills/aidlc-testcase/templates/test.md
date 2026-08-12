@@ -1,10 +1,10 @@
 ---
 version: 1.2.0
-artifact: {Path to requirement document / URL, or "user prompt"}
+based-on: {Path to requirement document / URL, or "user prompt"}
 author: {username from user prompt}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # Test Cases: {Spec Name}

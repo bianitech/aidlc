@@ -73,7 +73,7 @@ Script sẽ quét toàn bộ cells trong sheet Overview và thay thế shortcode
 
 Script sẽ **tự động tạo** sheet Overview với layout mặc định gồm:
 - Document title
-- Metadata (version, artifact, author, created_at, reviewer)
+- Metadata (version, based_on, author, created_at, reviewer)
 - Test summary (total, P0-P3 counts)
 - Tất cả overview sections từ file markdown
 
@@ -82,7 +82,7 @@ Script sẽ **tự động tạo** sheet Overview với layout mặc định g�
 | Shortcode | Mô tả | Ví dụ giá trị |
 |-----------|--------|----------------|
 | `{version}` | Version từ frontmatter | `1.2.0` |
-| `{artifact}` | Đường dẫn tài liệu nguồn | `context/specs/login/requirements.md` |
+| `{based_on}` | Đường dẫn tài liệu nguồn | `context/specs/login/requirements.md` |
 | `{author}` | Tên tác giả | `TuyenNV` |
 | `{created_at}` | Ngày tạo file test case | `2026-08-11` |
 | `{reviewer}` | Tên reviewer (thường trống) | _(trống)_ |
@@ -174,7 +174,7 @@ Tạo file `.xlsx` với 1 sheet tên "Testcases":
 |-----|---|---|
 | 1 | **Test Report** | |
 | 2 | Version: | {version} |
-| 3 | Artifact: | {artifact} |
+| 3 | Based-on: | {based_on} |
 | 4 | Author: | {author} |
 | 5 | Date: | {created_at} |
 | 6 | Export date: | {date} |

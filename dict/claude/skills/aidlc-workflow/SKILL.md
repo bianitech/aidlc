@@ -91,18 +91,18 @@ The gating rules in both flows **take priority over** any boilerplate instructio
   ```markdown
   ---
   version: {version from template}
-  artifact: {Đường dẫn tài liệu / URL}
+  based-on: {Đường dẫn tài liệu / URL}
   author: {username}
-  created at: {YYYY-MM-DD}
+  created-at: {YYYY-MM-DD}
   reviewer:
-  reviewed at:
+  reviewed-at:
   ---
 
   # {File name}
   ```
 
   - **version**: inherited from the template at generation time (helps trace which template version was used)
-  - **artifact**: path to the source document or related URL. If the user writes requirements directly in the prompt → use value `user prompt`
+  - **based-on**: path to the source document or related URL. If the user writes requirements directly in the prompt → use value `user prompt`
   - **author**: user name, determined by priority:
     1. `git config user.name` (if available in workspace)
     2. OS username (`whoami` / `$USER`)

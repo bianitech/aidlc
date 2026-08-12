@@ -296,17 +296,17 @@ Every test case file (markdown) must have YAML frontmatter at the start of the f
 
 ```markdown
 ---
-artifact: {Đường dẫn tài liệu / URL}
+based-on: {Đường dẫn tài liệu / URL}
 author: {username}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # Test Cases: {Spec Name}
 ```
 
-- **artifact**: path to the source requirement file (e.g., `context/specs/payment/requirements.md`) or URL. If the user writes requirements directly in the prompt (no document) → use value `user prompt`
+- **based-on**: path to the source requirement file (e.g., `context/specs/payment/requirements.md`) or URL. If the user writes requirements directly in the prompt (no document) → use value `user prompt`
 - **author**: user name, determined by priority:
   1. `git config user.name` (if available in workspace)
   2. OS username (`whoami` / `$USER`)
@@ -331,11 +331,11 @@ Output file (`docs/test/cases/{spec_name}.md`) structure:
 
 ```markdown
 ---
-artifact: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
+based-on: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
 author: {username từ user prompt}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # Test Cases: {Spec Name}

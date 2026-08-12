@@ -1,10 +1,10 @@
 ---
 version: 1.0.0
-artifact: {Đường dẫn tài liệu / URL}
+based-on: {Đường dẫn tài liệu / URL}
 author: {username}
-created at: {YYYY-MM-DD}
+created-at: {YYYY-MM-DD}
 reviewer:
-reviewed at:
+reviewed-at:
 ---
 
 # structure.md — Architecture & Directory Structure
