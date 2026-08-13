@@ -1,5 +1,5 @@
 ---
-version: 1.0.0
+version: 1.1.0
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -46,12 +46,9 @@ Agent đọc section này đầu tiên để hiểu "big picture" trước khi �
 Phải trả lời: implement cái gì, theo pattern nào, tại sao chọn approach này.
 -->
 
-**Approach:** <!-- 3–5 câu mô tả giải pháp kỹ thuật tổng thể -->
+**Approach:** <!-- 3–5 câu mô tả giải pháp kỹ thuật tổng thể, kể tên module/layer chính sẽ động tới -->
 
-**Modules / files chính sẽ thay đổi:**
-| File / Module | Loại thay đổi | Lý do |
-|---------------|---------------|-------|
-| | New / Modified / Deleted | |
+<!-- Danh sách file cụ thể (mới/sửa) chỉ liệt kê ở Section 5 — không lặp lại ở đây. -->
 
 **Decisions & trade-offs:**
 
@@ -177,10 +174,11 @@ pageSize? number   default: 20, max: 100
 }
 ```
 
-**Error Cases:**
-| Condition | HTTP Status | Error Code |
-|-----------|-------------|------------|
-| | | |
+**Error Cases:** <!-- Chỉ liệt kê Error Code — chi tiết HTTP status/nguyên nhân xem Section 6 (Error Handling) -->
+
+- `[ERROR_CODE]` <!-- thêm mỗi dòng 1 error code áp dụng cho endpoint này -->
+
+<!-- Nếu endpoint có error case đặc thù chưa có trong Section 6, thêm case đó vào bảng Section 6, không tạo bảng riêng ở đây. -->
 
 ---
 
@@ -219,9 +217,9 @@ STEP 4: [Return]
   - Map sang ResponseDto
   - Return
 
-EXCEPTION PATHS:
-  - [Condition] → [Error code] → [HTTP status]
-  - [Condition] → [Error code] → [HTTP status]
+EXCEPTION PATHS: <!-- Chỉ liệt kê Error Code — chi tiết HTTP status/nguyên nhân xem Section 6 -->
+  - [Condition] → [ErrorCode]
+  - [Condition] → [ErrorCode]
 ```
 
 ---
@@ -372,8 +370,10 @@ Bỏ block này cho Backend/API thuần.
 ## 6. Error Handling `[REQUIRED]`
 
 <!--
-Liệt kê tất cả error cases feature này có thể throw.
-Agent implement đúng error code và HTTP status.
+SINGLE SOURCE OF TRUTH cho mọi error code của feature này.
+Section 3 (API) và Section 4 (Business Logic) chỉ reference Error Code từ bảng
+này — không lặp lại HTTP status/nguyên nhân. Nếu phát sinh error case mới khi
+viết Section 3/4, thêm case đó vào bảng này trước, sau đó reference ngược lại.
 Dùng error format chuẩn của project nếu đã có trong tech.md hoặc codebase; nếu chưa có, dùng format trong Section 3 của file này và ghi rõ trong design.
 -->
 

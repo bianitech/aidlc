@@ -1,5 +1,5 @@
 ---
-version: 1.0.0
+version: 1.1.0
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -12,7 +12,7 @@ reviewed-at:
 > **Cách dùng file này:**
 > 
 > - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved).
-> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về US-XXX, BR-XXX, GBR-XXX, hoặc US-XXX. Không tự thêm task ngoài scope.
+> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về US-XXX, BR-XXX, hoặc GBR-XXX. Không tự thêm task ngoài scope.
 > - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
 > - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
 > - **AI executing tasks:** Nếu task/design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
@@ -65,6 +65,15 @@ TEMPLATE MỖI SUBTASK:
   - **What:** [Làm gì cụ thể — đủ để implement không cần hỏi thêm]
   - **Refs:** US-XXX, BR-XXX, GBR-XXX
   - **Verify:** [Làm sao biết subtask này đã done đúng]
+
+PHÂN VAI 3 TẦNG VERIFY (không lặp nội dung giữa các tầng):
+- **Verify** (mỗi subtask): 1 file/unit cụ thể chạy đúng — vd "hàm X trả về đúng type".
+- **Checkpoint** (mỗi Task group): code của cả nhóm đã viết xong và chạy được cục bộ —
+  vd "build/start không lỗi", "gọi thử API thấy đúng response shape". KHÔNG lặp lại
+  câu Verify của từng subtask.
+- **Final Verification Checklist** (cuối file): hành vi của TOÀN BỘ feature đúng theo
+  requirements khi các phần đã ghép lại — dựa trên GIVEN/WHEN/THEN, không dựa trên
+  "đã implement" (đó là việc của Checkpoint).
 
 ─── GỢI Ý THỨ TỰ TASK THEO LOẠI DỰ ÁN ────────────────────────────────────────
 
@@ -231,10 +240,10 @@ Depends on: Task 2, Task 3
   - **Refs:** US-XXX
   - **Verify:** [e.g. "Mỗi error case trong bảng Section 6 được handle — không có case nào throw generic 500"]
 
-**✓ Checkpoint 4:**
+**✓ Checkpoint 4:** <!-- Code đã viết xong — kiểm tra hành vi rule/exception thật ở Final Verification -->
 
-- [ ] [Điều kiện 1 — e.g. Tất cả business rules BR-XXX và referenced GBR-XXX đều được enforce]
-- [ ] [Điều kiện 2 — e.g. Exception paths trong design.md Section 4 đều được cover]
+- [ ] [Điều kiện 1 — e.g. Tất cả flow trong design.md Section 4 đã có code implement, không còn TODO]
+- [ ] [Điều kiện 2 — e.g. Mỗi exception path đã throw đúng ErrorCode tham chiếu Section 6]
 
 ---
 
@@ -266,17 +275,17 @@ Depends on: Task 3, Task 4
   - **Refs:** US-XXX
   - **Verify:** [e.g. "Request không có token trả về 401; sai role trả về 403"]
 
-**✓ Checkpoint 5:**
+**✓ Checkpoint 5:** <!-- Code đã viết xong, chạy cục bộ được — hành vi đúng theo requirements kiểm tra ở Final Verification -->
 
-- [ ] [Điều kiện 1 — e.g. Tất cả endpoints trong design.md Section 3 đã implemented]
-- [ ] [Điều kiện 2 — e.g. Auth/authorization hoạt động đúng theo design.md Section 7]
+- [ ] [Điều kiện 1 — e.g. Tất cả endpoints trong design.md Section 3 đã có route, build không lỗi]
+- [ ] [Điều kiện 2 — e.g. Guard/middleware đã wire vào đúng endpoint theo design.md Section 7]
 
 ---
 
 ### Task 6: [Tên nhóm — e.g. Module Wiring / DI Registration]
 
 <!--
-Refs: (không cần FR cụ thể — task kỹ thuật)
+Refs: (không cần US/BR/GBR cụ thể — task kỹ thuật thuần, không trace requirement)
 Depends on: Tất cả tasks trước
 -->
 
@@ -351,6 +360,8 @@ Refs: design.md Section 10
 ## Final Verification Checklist
 
 <!--
+Khác với Checkpoint (xác nhận CODE đã viết xong): mục này xác nhận HÀNH VI thật của
+feature đúng theo spec khi chạy — thử bằng request/test thật, không phải đọc code.
 Copy từng khối GIVEN/WHEN/THEN từ requirements.md Section 3 (User Stories) — mỗi US một nhóm criterion.
 Agent tự check toàn bộ list này sau khi hoàn thành tất cả tasks.
 Dev verify lần cuối trước khi merge.
@@ -358,17 +369,15 @@ Dev verify lần cuối trước khi merge.
 
 ### Functional (từ requirements.md Section 3 — User Stories)
 
-- [ ] [US-001] [Acceptance criterion — copy từ GIVEN/WHEN/THEN của US-001]
+- [ ] [US-001] [Acceptance criterion — copy từ GIVEN/WHEN/THEN của US-001, thử bằng request/action thật]
 - [ ] [US-002] [Acceptance criterion]
 
   <!-- Copy từng GIVEN/WHEN/THEN trong mỗi User Story -->
 
 ### Technical (từ design.md)
 
-- [ ] Tất cả endpoints trong design.md Section 3 hoạt động đúng spec
-- [ ] Tất cả business rules BR-XXX và referenced GBR-XXX được enforce (xem requirements.md Section 3 — Rules của từng US)
-- [ ] Tất cả error cases trong design.md Section 6 trả về đúng HTTP status + error code
-- [ ] Security requirements trong design.md Section 7 đã implement đầy đủ
+- [ ] Mỗi error case trong bảng design.md Section 6 — thử trigger thật, nhận đúng HTTP status + error code
+- [ ] Data ownership / role check trong design.md Section 7 — thử với user sai quyền, nhận đúng 401/403
 - [ ] Không có raw SQL — dùng ORM parameterized queries
 - [ ] Sensitive fields không bị log (theo design.md Section 7)
 
