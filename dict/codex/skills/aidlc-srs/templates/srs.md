@@ -1,5 +1,7 @@
 ---
+name: srs-{screen-or-feature-name, kebab-case}
 version: 1.0.0
+description: {One-sentence summary of which screen/feature is specified — do not repeat Section 1.2 Product Functions content}
 based-on: {Document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

@@ -1,6 +1,6 @@
 ---
 name: aidlc-checklist
-version: 1.0.1
+version: 1.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -41,6 +41,28 @@ checklists/
 | Code | `checklists/{feature}/code-{YYMMDD}.md` | `code-{YYMMDD}.md` in this skill directory |
 | Test | `checklists/{feature}/test-{YYMMDD}.md` | `test-{YYMMDD}.md` in this skill directory |
 
+## Template Versioning
+
+Each template has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
+
+```
+version: MAJOR.MINOR.PATCH
+```
+
+**Version bump rules when updating templates:**
+
+| Change type | Bump | Example |
+| --- | --- | --- |
+| Typo fix, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Add/modify checklist items, change check logic, add new sections | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Major structural changes, output format changes, breaking changes making old checklists incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+
+**Application rules:**
+
+- When updating template content, version bump is **mandatory**.
+- Output files generated from a template inherit the `version` from the template at generation time (helps trace which template version was used).
+- Version only increments, never decrements.
+
 ## Execution rules
 
 1. **Checklist creation timing:**
@@ -66,6 +88,9 @@ checklists/
      2. OS username (`whoami` / `$USER`)
      3. User name from AI assistant context/prompt (last fallback)
    - `reviewed-at:` and `reviewer:` → leave blank (reviewer will fill in)
+   - `version:` → keep the value from template unchanged
+   - `name:` → replace placeholder with actual feature/scope name in kebab-case
+   - `description:` → replace placeholder with a 1-sentence summary of the review scope
 
 4. **Keep all checkboxes in unchecked state `- [ ]`.** The developer will tick them during review.
 

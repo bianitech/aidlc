@@ -42,11 +42,13 @@ If the user skips a step (e.g., requests `tasks.md` before design exists), warn 
 
 **Purpose:** Executable intent — clear enough to derive tests and trace implementation.
 
-**Template:** `templates/requirements-template.md`
+**Template:** `templates/requirements.md`
 
-Feature-specific rules use `BR-XXX`; global rules from steering are referenced as `GBR-XXX`. Acceptance criteria use `GIVEN/WHEN/THEN`.
+**Input:** High-level requirements from the user, or — when available — an approved SRS document (`docs/srs/{spec-name}/srs.md`, skill `aidlc-srs`) / Basic Design. SRS/BD may cover a broader scope than a single spec (multiple actors/devices/modules); `requirements.md` only takes the portion/case belonging to this feature — declare the scope slice in Section 1 (Brief).
 
-**Quality bar:** Every acceptance criterion is verifiable without guessing; terminology follows `product.md`; scope/out-of-scope are explicit.
+**Core structure:** Each User Story is a self-contained unit comprising: persona, action, value, applicable rules (`BR-XXX` / `GBR-XXX` ref), acceptance criteria (`GIVEN/WHEN/THEN`), and UI/UX notes. The Traceability Matrix aggregates mapping story → rules → data → integrations. If an Upstream document exists, rules/validations already present in the source document use reference `{SRC}:{ID}` with a 1-line summary — do not rewrite.
+
+**Quality bar:** Every acceptance criterion is verifiable without guessing; terminology follows `product.md`; scope/out-of-scope are explicit; no information duplicated across sections.
 
 ---
 
@@ -54,9 +56,9 @@ Feature-specific rules use `BR-XXX`; global rules from steering are referenced a
 
 **Purpose:** A design traceable to approved requirements and steering.
 
-**Template:** `templates/design-template.md`
+**Template:** `templates/design.md`
 
-Every technical decision traces to `FR-XXX`, `BR-XXX`, or `GBR-XXX`. Do not add scope absent from approved requirements.
+Every technical decision traces to `US-XXX`, `BR-XXX`, or `GBR-XXX`. Do not add scope absent from approved requirements.
 
 **Quality bar:** Clear interfaces over vague prose; explicit MUST vs SHOULD; migration/rollback ordering when persistence is involved.
 
@@ -66,7 +68,7 @@ Every technical decision traces to `FR-XXX`, `BR-XXX`, or `GBR-XXX`. Do not add 
 
 **Purpose:** Ordered implementation checklist tied to requirements/design.
 
-**Template:** `templates/tasks-template.md`
+**Template:** `templates/tasks.md`
 
 Each leaf task has `File`, `What`, `Refs`, and `Verify`.
 

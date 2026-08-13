@@ -1,4 +1,7 @@
 ---
+name: product-{tên dự án, kebab-case}
+version: 1.0.0
+description: {Tóm tắt 1 câu sản phẩm/dự án là gì — không lặp lại nội dung Section 1 Product Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

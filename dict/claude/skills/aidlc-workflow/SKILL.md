@@ -83,7 +83,8 @@ The gating rules in both flows **take priority over** any boilerplate instructio
 ### Documentation Conventions
 
 - One primary language per folder; follow existing files.
-- Keep IDs stable (`US-XXX`, `FR-XXX`, `BR-XXX`, `GBR-XXX`); avoid renumbering.
+- Keep IDs stable (`US-XXX`, `BR-XXX`, `GBR-XXX`); avoid renumbering.
+- **Upstream document (SRS/Basic Design):** When `requirements.md` is created from an approved/stable/fixed-ID document (SRS from skill `aidlc-srs`, Basic Design), use the reference mechanism `{SRC}:{ID} (ref)` (e.g., `SRS:BR-002`, `SRS:FR-03`) instead of rewriting content. Narrative sections (Rules, Validation, NFR) always include a 1-line summary after `(ref)`; matrix/tables allow ID-only. Do not use references for input in ticket/note form that has not been reviewed — write in full as usual. See the blockquote at the top of `templates/requirements.md` for details.
 - Every file has `Open Questions`; write `None.` when resolved.
 - Every file starts with agent instructions in a blockquote.
 - Every file must have **YAML frontmatter** at the start of the file (before the title):
@@ -248,7 +249,8 @@ version: MAJOR.MINOR.PATCH
 
 ### Spec Authoring
 
-- [ ] Requirements are numbered and testable; `GBR-XXX` only references global rules, `BR-XXX` only for feature-specific rules.
+- [ ] Requirements are numbered and testable; `GBR-XXX` only references global rules, `BR-XXX` only for feature-specific rules. Each User Story is self-contained (behavior + rules + AC).
+- [ ] If an Upstream document (SRS/Basic Design) is approved: use reference `{SRC}:{ID}` with a 1-line summary in narrative; do not rewrite content already reviewed in the source document.
 - [ ] Design traces to requirements/GBR; tasks are ordered and traceable.
 - [ ] Depth matches complexity; no unsupported sections/tasks were generated.
 - [ ] No placeholders/template comments remain; final output does not contain `[path/to/file]`, `[Fill ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.

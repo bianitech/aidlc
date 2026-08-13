@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 1.0.1
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -164,6 +164,8 @@ Before outputting results, **must** pass all criteria:
 □ No placeholders ({username}, {password}, ...) — must use concrete data
 □ Number of steps = Number of expected results
 □ Each case has exactly 1 clear purpose
+□ Each test case has a valid Category (not empty, correct multi-level format)
+□ Test cases with the same Category are placed adjacent to each other in output
 ```
 
 If any criterion fails → self-fix → re-check → only output when all pass.
@@ -252,6 +254,7 @@ Each test case must follow this format:
 ```markdown
 ### [P{0-3}] TC-{MODULE}-{NNN}: {Title}
 
+- **Category:** {Test case classification — see Category rules below}
 - **Test Type:** {1 of 12 types}
 - **Design Method:** {EP|BVA|ST|EG or combination}
 - **Requirement:** {Source requirement reference — see Requirement ID rules}
@@ -270,6 +273,91 @@ Each test case must follow this format:
 - **Actual Result:**
 - **Tester:**
 ```
+
+### Category (Test case classification)
+
+Category is used to group related test cases by the same function/area, making review and test execution easier.
+
+#### Category structure
+
+Category supports **multiple levels** (hierarchical), separated by `>`:
+
+```
+{Level 1} > {Level 2} > {Level 3}
+```
+
+- **Level 1** (required): Main functional group (e.g., Login Form, User Profile, Shopping Cart)
+- **Level 2** (optional): More specific subgroup (e.g., Email Field, Save Button, Filter Panel)
+- **Level 3** (optional): Grandchild group if needed (e.g., Format Validation, Click Event)
+
+Examples:
+- `Login Form > Email Field > Format Validation`
+- `Login Form > Save Button`
+- `Checkout > Payment Method > Credit Card`
+- `User Profile > Avatar Upload`
+
+#### Category assignment rules
+
+1. **Based on function/UI component**: Group by the UI component or business function the test case verifies
+2. **Consistent within same spec**: Test cases verifying the same component/function must share the same Category
+3. **Appropriate granularity**: Not too broad (entire feature = 1 category) nor too specific (each case = 1 category)
+4. **Category names use English**, concise, easy to understand, use Title Case
+5. **Each test case has exactly 1 Category** — Category is an organization/grouping tool, not a tagging system
+
+#### Cross-category (test cases involving multiple components)
+
+When a test case interacts with multiple inputs/components simultaneously (e.g., submit form with multiple invalid fields at once), assign Category based on the **primary purpose (action under test)**, not each individual input:
+
+- Determine: what behavior is this test case **verifying?** → that is the Category
+- Examples:
+  - "Enter invalid email + short password + click Save → 3 errors" → `Login Form > Form Submission` (purpose: verify submit behavior)
+  - "Click Save when form is empty" → `Login Form > Form Submission`
+  - "Enter incorrectly formatted email" → `Login Form > Email Field` (purpose: verify email validation)
+- **Do not** create multiple Categories for 1 case, **do not** duplicate a case into multiple groups
+
+#### Granularity principles for Category
+
+- A Category must **group ≥2 test cases**. If a category contains only 1 case → merge into parent level
+- **Do not repeat test case title content** — Category is a group, title is a specific description
+- Typically **2 levels** are sufficient. Only use level 3 when level 2 group has >10 cases and needs further splitting for easier review
+- Good example: `Login Form > Email Field` (groups 5 different email validation cases)
+- Bad example: `Login Form > Email Field > Format Validation` (too specific, overlaps with title)
+
+#### Ordering rules by Category
+
+In output, test cases **must be grouped by Category** and ordered:
+
+1. Same Category placed adjacent
+2. Within same Category, order by Priority (P0 → P3)
+3. Child Category placed immediately after parent Category
+4. Order between Level 1 Categories follows natural usage flow (navigation flow) or importance level
+
+#### Category display in output
+
+In the markdown output file, add headings for each Category group:
+
+```markdown
+## Test Cases
+
+### Navigation
+
+#### Login Form > Email Field
+
+##### [P0] TC-LOGIN-001: ...
+##### [P1] TC-LOGIN-002: ...
+
+#### Login Form > Submit Button
+
+##### [P1] TC-LOGIN-003: ...
+
+### UI
+
+#### User Profile > Avatar Upload
+
+##### [P1] TC-PROF-001: ...
+```
+
+Note: Category headings use a heading level lower than the coverage area heading.
 
 ### Execution Fields (tester fills when executing)
 
@@ -296,6 +384,7 @@ Every test case file (markdown) must have YAML frontmatter at the start of the f
 
 ```markdown
 ---
+version: {version from template}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -306,6 +395,7 @@ reviewed-at:
 # Test Cases: {Spec Name}
 ```
 
+- **version**: inherited from the template at generation time (helps trace which template version was used)
 - **based-on**: path to the source requirement file (e.g., `context/specs/payment/requirements.md`) or URL. If the user writes requirements directly in the prompt (no document) → use value `user prompt`
 - **author**: user name, determined by priority:
   1. `git config user.name` (if available in workspace)
@@ -325,89 +415,52 @@ For Excel files: metadata header only appears in the **Overview sheet**, immedia
 - **Test Data**: Concrete data (e.g., `email: test@example.com`). Forbidden `{email}`, `{username}`
 - **Numbering**: Steps and Expected Results numbered from 1, consecutive, equal count
 
+## Template Versioning
+
+Template `templates/test.md` has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
+
+```
+version: MAJOR.MINOR.PATCH
+```
+
+**Version bump rules when updating templates:**
+
+| Change type | Bump | Example |
+| --- | --- | --- |
+| Typo fix, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Add/modify sections, change output logic, add new coverage areas | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Major structural changes, output format changes, breaking changes making old test case files incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+
+**Application rules:**
+
+- When updating template content, version bump is **mandatory**.
+- Output files generated from a template inherit the `version` from the template at generation time (helps trace which template version was used).
+- Version only increments, never decrements.
+
 ## Output Structure
 
-Output file (`docs/test/cases/{spec_name}.md`) structure:
+See full template at `templates/test.md`.
 
-```markdown
----
-based-on: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
-author: {username từ user prompt}
-created-at: {YYYY-MM-DD}
-reviewer:
-reviewed-at:
----
+### Required sections in output
 
-# Test Cases: {Spec Name}
+All generated test case files **must** contain all of the following sections (in exact order):
 
-## Requirement Summary
-{Summarize requirements in 3-6 bullets}
+1. YAML frontmatter (metadata header)
+2. `# Test Cases: {Spec Name}`
+3. `## Requirement Summary`
+4. `## Live Mockup Observation Summary` (only when URL provided)
+5. `## Requirement vs Mockup Gap Analysis` (only when mockup available)
+6. `## Assumptions`
+7. `## Clarifications Needed`
+8. `## Test Coverage Strategy`
+9. `## Test Cases` (with coverage area + category subsections)
+10. `## Traceability Matrix`
+11. `## Quality Gate Results`
+12. `## Conventions & Terminology` — **mandatory**, copy verbatim from template, helps the reader understand notation without needing external documentation
+13. `## Missing/Unclear Requirements`
+14. `## Suggested Improvements`
 
-## Live Mockup Observation Summary
-{Only when URL provided — pages observed, elements, states, limitations}
-
-## Requirement vs Mockup Gap Analysis
-{Only when mockup available — 5 gap types}
-
-## Assumptions
-{Assumptions when requirements are unclear}
-
-## Clarifications Needed
-{Questions needing user answers — or "None"}
-
-## Test Coverage Strategy
-{Coverage areas, methods used, priority distribution plan}
-
-## Test Cases
-
-### Navigation
-{Navigation cases — or "Not applicable: {reason}"}
-
-### UI
-{UI cases}
-
-### Response (API)
-{API response cases}
-
-### Data Flow
-{Data flow cases}
-
-### Performance
-{Performance cases}
-
-### Security
-{Security cases}
-
-### Impact
-{Impact cases}
-
-## Traceability Matrix
-
-| Requirement ID | Test Case IDs | Coverage |
-|---|---|---|
-| FR-001 | TC-XXX-001, TC-XXX-002 | ✅ |
-| "Payment Spec" > "Checkout Rules" | TC-XXX-003 | ✅ |
-| [Prompt] > "Login must support 2FA" | TC-XXX-004, TC-XXX-005 | ✅ |
-| [High-level] > "Checkout" > "Validate payment method" | TC-XXX-006 | ✅ |
-| "BRD v2" > "Security" > Line 45 | — | ⚠️ Not covered |
-
-## Quality Gate Results
-
-| Criteria | Status |
-|----------|--------|
-| Coverage ≥ 95% | ✅ 98% |
-| P0: 10-15% | ✅ 12% |
-| P1: 30-40% | ✅ 35% |
-| No placeholders | ✅ |
-| Steps = Expected count | ✅ |
-| No duplicates | ✅ |
-
-## Missing/Unclear Requirements
-{Requirements that are unclear or missing}
-
-## Suggested Improvements
-{Suggestions for improving the requirement/feature}
-```
+No required section may be omitted. Sections that do not apply should state "None" or "Not applicable".
 
 ## Workflow
 
@@ -473,20 +526,39 @@ Ensure coverage of 7 mandatory areas (Navigation, UI, Response, Data Flow, Perfo
 When the user requests an Excel file (including exporting existing test cases from `docs/test/cases/`):
 
 1. Identify source markdown file: `docs/test/cases/{spec_name}.md`
-2. Run script:
+2. **Check template**: Check whether `docs/test/template.xlsx` exists
+3. **Run the appropriate script**:
+
+   **Case A — Template EXISTS** (`docs/test/template.xlsx` exists):
+   ```bash
+   python3 scripts/generate_excel_from_template.py \
+     --input "docs/test/cases/{spec_name}.md" \
+     --template "docs/test/template.xlsx" \
+     --output "docs/test/cases/{spec_name}.xlsx"
+   ```
+   - Script reads the template, finds shortcodes in the "Testcases" sheet, duplicates the template row for each test case
+   - If template has an "Overview" sheet → replace shortcodes within it
+   - If template has no "Overview" sheet → auto-create a default Overview sheet
+   - Preserves all styles/formatting from template
+
+   **Case B — NO template**:
    ```bash
    python3 scripts/generate_excel.py \
      --input "docs/test/cases/{spec_name}.md" \
      --output "docs/test/cases/{spec_name}.xlsx"
    ```
-3. The Excel file contains **2 sheets**:
+
+4. The Excel file contains **2 sheets**:
    - **Overview**: All content EXCEPT the test case list (Requirement Summary, Gap Analysis, Assumptions, Clarifications, Coverage Strategy, Traceability Matrix, Quality Gate Results, Missing/Unclear Requirements, Suggested Improvements)
    - **Testcases**: Test case table with all columns
-4. Special formatting:
+5. Special formatting:
    - Title "Missing/Unclear Requirements" in the overview sheet uses **red font**
    - "Status" column in testcases sheet has a **dropdown** with values: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
    - Markdown styles are converted to corresponding font styles in Excel: `**bold**` → **bold**, `*italic*` → *italic*, `__underline__` → underline, `~~strikethrough~~` → strikethrough
    - Table sections (Traceability Matrix, Quality Gate Results) are rendered as **bordered tables** with bold + centered headers
+   - Priority cells are auto-colored (P0=red, P1=orange, P2=green, P3=blue)
+
+See `docs/excel-template-guide.md` for details on creating templates.
 
 ## Perspective File
 
@@ -511,4 +583,7 @@ This skill works on all AI coding assistant platforms:
 - `references/boundary-edge-case-checklist.md` — Boundary/edge case checklist
 - `references/deduplication-rules.md` — Deduplication rules
 - `references/coverage-checklist.md` — QA coverage checklist
-- `scripts/generate_excel.py` — Script to generate Excel file from test case markdown
+- `templates/test.md` — Output file template for test cases
+- `scripts/generate_excel.py` — Script to generate Excel file from test case markdown (default layout)
+- `scripts/generate_excel_from_template.py` — Script to generate Excel file from custom template
+- `docs/excel-template-guide.md` — Guide for creating Excel templates with shortcode list

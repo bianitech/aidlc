@@ -1,4 +1,7 @@
 ---
+name: checklist-test-{tên chức năng, kebab-case}
+version: 1.0.0
+description: {Tóm tắt 1 câu phạm vi review — test case của tính năng nào đang được checklist này soát xét}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

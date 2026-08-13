@@ -1,5 +1,7 @@
 ---
+name: test-cases-{spec-name, kebab-case}
 version: 1.2.0
+description: {One-sentence summary of which spec/feature is being tested — do not repeat Requirement Summary content}
 based-on: {Path to requirement document / URL, or "user prompt"}
 author: {username from user prompt}
 created-at: {YYYY-MM-DD}

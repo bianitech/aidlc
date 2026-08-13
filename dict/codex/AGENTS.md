@@ -2,6 +2,14 @@
 
 These instructions define the default Codex behavior for projects.
 
+## Communication & Language Rules
+
+- Always communicate with the user in **Vietnamese**
+- Maintain a natural, clear, and not overly formal tone
+- Steering, spec, and test case documents use **Vietnamese**
+- Code and code comments use **English**
+- File names, directory names, and technical identifiers always use English (kebab-case)
+
 ## Project Skills
 
 Use project skills from `.codex/skills/`.
