@@ -44,9 +44,9 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Template:** `templates/requirements.md`
 
-Rule riêng feature dùng `BR-XXX`; global rule từ steering reference bằng `GBR-XXX`. Tiêu chí chấp nhận dùng `GIVEN/WHEN/THEN`.
+**Cấu trúc cốt lõi:** Mỗi User Story là đơn vị tự chứa (self-contained) gồm: persona, action, value, rules áp dụng (`BR-XXX` / `GBR-XXX` ref), acceptance criteria (`GIVEN/WHEN/THEN`), và UI/UX notes. Traceability Matrix tổng hợp mapping story → rules → data → integrations.
 
-**Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán; thuật ngữ theo `product.md`; scope/out-of-scope rõ ràng.
+**Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán; thuật ngữ theo `product.md`; scope/out-of-scope rõ ràng; không duplicate thông tin giữa các section.
 
 ---
 
@@ -56,7 +56,7 @@ Rule riêng feature dùng `BR-XXX`; global rule từ steering reference bằng `
 
 **Template:** `templates/design.md`
 
-Mọi quyết định kỹ thuật truy vết đến `FR-XXX`, `BR-XXX`, hoặc `GBR-XXX`. Không thêm scope mà requirements chưa phê duyệt.
+Mọi quyết định kỹ thuật truy vết đến `US-XXX`, `BR-XXX`, hoặc `GBR-XXX`. Không thêm scope mà requirements chưa phê duyệt.
 
 **Tiêu chuẩn chất lượng:** Interface rõ ràng hơn prose mơ hồ; PHẢI vs NÊN rõ ràng; thứ tự migration/rollback khi liên quan persistence.
 

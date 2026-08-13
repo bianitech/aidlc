@@ -83,7 +83,7 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 ### Quy ước tài liệu
 
 - Một ngôn ngữ chính cho mỗi folder; theo các file hiện có.
-- Giữ ID ổn định (`US-XXX`, `FR-XXX`, `BR-XXX`, `GBR-XXX`); tránh đánh số lại.
+- Giữ ID ổn định (`US-XXX`, `BR-XXX`, `GBR-XXX`); tránh đánh số lại.
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
 - Mỗi file phải có **YAML frontmatter** ở đầu file (trước title):
@@ -248,7 +248,7 @@ version: MAJOR.MINOR.PATCH
 
 ### Soạn thảo Spec
 
-- [ ] Requirements được đánh số và kiểm tra được; `GBR-XXX` chỉ reference global rules, `BR-XXX` chỉ dùng cho rule riêng feature.
+- [ ] Requirements được đánh số và kiểm tra được; `GBR-XXX` chỉ reference global rules, `BR-XXX` chỉ dùng cho rule riêng feature. Mỗi User Story tự chứa (behavior + rules + AC).
 - [ ] Design truy vết đến requirements/GBR; tasks sắp thứ tự và truy vết.
 - [ ] Độ sâu phù hợp complexity; không sinh section/task không có bằng chứng.
 - [ ] Không còn placeholder/comment template; output cuối không chứa `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.

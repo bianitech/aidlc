@@ -12,7 +12,7 @@ reviewed-at:
 > **Cách dùng file này:**
 > 
 > - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved).
-> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về FR-XXX, BR-XXX, GBR-XXX, hoặc US-XXX. Không tự thêm task ngoài scope.
+> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về US-XXX, BR-XXX, GBR-XXX, hoặc US-XXX. Không tự thêm task ngoài scope.
 > - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
 > - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
 > - **AI executing tasks:** Nếu task/design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
@@ -24,7 +24,6 @@ reviewed-at:
 
 ```
 Feature name:   [Phải match requirements.md và design.md]
-Feature ID:     [FEAT-XXX]
 Requirements:   [Path đến requirements.md]
 Design:         [Path đến design.md]
 Created:        [YYYY-MM-DD]
@@ -64,7 +63,7 @@ TEMPLATE MỖI SUBTASK:
 - [ ] X.Y — [Tên ngắn gọn]
   - **File:** `path/to/file.ts` [New / Modified]
   - **What:** [Làm gì cụ thể — đủ để implement không cần hỏi thêm]
-  - **Refs:** FR-XXX, BR-XXX, GBR-XXX, US-XXX
+  - **Refs:** US-XXX, BR-XXX, GBR-XXX
   - **Verify:** [Làm sao biết subtask này đã done đúng]
 
 ─── GỢI Ý THỨ TỰ TASK THEO LOẠI DỰ ÁN ────────────────────────────────────────
@@ -120,7 +119,7 @@ Xóa comment này sau khi chọn thứ tự phù hợp với project type.
 ### Task 1: [Tên nhóm — e.g. Database / Schema]
 
 <!--
-Refs: FR-XXX
+Refs: US-XXX
 Thường là task đầu tiên vì các task khác depend vào data layer.
 -->
 
@@ -128,14 +127,14 @@ Thường là task đầu tiên vì các task khác depend vào data layer.
   
   - **File:** `[path/to/file]` [New]
   - **What:** [Mô tả cụ thể — e.g. "Tạo migration file, define table X với các columns theo Section 2 của design.md"]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [e.g. "Migration chạy không lỗi, table tồn tại với đúng columns và indexes"]
 
 - [ ] 1.2 — [Tên subtask]
   
   - **File:** `[path/to/file]` [New / Modified]
   - **What:** [Mô tả]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [Tiêu chí verify]
 
 <!-- Thêm subtask nếu cần -->
@@ -150,7 +149,7 @@ Thường là task đầu tiên vì các task khác depend vào data layer.
 ### Task 2: [Tên nhóm — e.g. Repository / Data Access Layer]
 
 <!--
-Refs: FR-XXX
+Refs: US-XXX
 Depends on: Task 1
 -->
 
@@ -158,14 +157,14 @@ Depends on: Task 1
   
   - **File:** `[path/to/repository.ts]` [New]
   - **What:** [e.g. "Implement XxxRepository với các methods: findById, findMany, create, update theo interface trong design.md Section 5"]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [e.g. "Có thể gọi từng method và nhận đúng kiểu trả về"]
 
 - [ ] 2.2 — [Tên subtask]
   
   - **File:** `[path/to/file]` [Modified]
   - **What:** [Mô tả]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [Tiêu chí verify]
 
 **✓ Checkpoint 2:**
@@ -178,7 +177,7 @@ Depends on: Task 1
 ### Task 3: [Tên nhóm — e.g. DTOs / Validation]
 
 <!--
-Refs: FR-XXX
+Refs: US-XXX
 Depends on: Task 1
 -->
 
@@ -186,14 +185,14 @@ Depends on: Task 1
   
   - **File:** `[path/to/dto.ts]` [New]
   - **What:** [e.g. "Tạo CreateXxxDto với validation decorators theo Data Validation trong design.md Section 2"]
-  - **Refs:** FR-XXX, BR-XXX, GBR-XXX
+  - **Refs:** US-XXX, BR-XXX, GBR-XXX
   - **Verify:** [e.g. "DTO reject input thiếu required field với đúng error code"]
 
 - [ ] 3.2 — [Tên subtask]
   
   - **File:** `[path/to/response.dto.ts]` [New]
   - **What:** [Mô tả]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [Tiêu chí verify]
 
 **✓ Checkpoint 3:**
@@ -206,7 +205,7 @@ Depends on: Task 1
 ### Task 4: [Tên nhóm — e.g. Service / Business Logic]
 
 <!--
-Refs: FR-XXX, BR-XXX, GBR-XXX
+Refs: US-XXX, BR-XXX, GBR-XXX
 Depends on: Task 2, Task 3
 Đây thường là task phức tạp nhất — implement đúng các flow trong design.md Section 4.
 -->
@@ -215,21 +214,21 @@ Depends on: Task 2, Task 3
   
   - **File:** `[path/to/service.ts]` [New]
   - **What:** [e.g. "Implement method createXxx() theo Flow trong design.md Section 4: validate input → check business rule BR-001/GBR-001 → persist → return response"]
-  - **Refs:** US-001, FR-XXX, BR-001, GBR-001
+  - **Refs:** US-001, US-XXX, BR-001, GBR-001
   - **Verify:** [e.g. "Happy path tạo thành công; BR-001/GBR-001 violation throw đúng error code"]
 
 - [ ] 4.2 — [Tên subtask — e.g. implement flow thứ 2]
   
   - **File:** `[path/to/service.ts]` [Modified]
   - **What:** [Mô tả]
-  - **Refs:** FR-XXX, BR-XXX, GBR-XXX
+  - **Refs:** US-XXX, BR-XXX, GBR-XXX
   - **Verify:** [Tiêu chí verify]
 
 - [ ] 4.3 — [Error handling]
   
   - **File:** `[path/to/service.ts]` [Modified]
   - **What:** [e.g. "Đảm bảo tất cả error cases trong design.md Section 6 được throw đúng error code và HTTP status"]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [e.g. "Mỗi error case trong bảng Section 6 được handle — không có case nào throw generic 500"]
 
 **✓ Checkpoint 4:**
@@ -242,7 +241,7 @@ Depends on: Task 2, Task 3
 ### Task 5: [Tên nhóm — e.g. Controller / API Layer]
 
 <!--
-Refs: FR-XXX
+Refs: US-XXX
 Depends on: Task 3, Task 4
 -->
 
@@ -250,21 +249,21 @@ Depends on: Task 3, Task 4
   
   - **File:** `[path/to/controller.ts]` [New]
   - **What:** [e.g. "Implement POST /xxx theo spec design.md Section 3: bind DTO, gọi service, trả về đúng HTTP status 201 và response shape"]
-  - **Refs:** US-001, FR-XXX
+  - **Refs:** US-001, US-XXX
   - **Verify:** [e.g. "curl POST /xxx với body hợp lệ trả về 201 + object; body thiếu field trả về 400 VALIDATION_ERROR"]
 
 - [ ] 5.2 — [Tên subtask — e.g. implement endpoint 2]
   
   - **File:** `[path/to/controller.ts]` [Modified]
   - **What:** [Mô tả]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [Tiêu chí verify]
 
 - [ ] 5.3 — [Auth / Guard]
   
   - **File:** `[path/to/controller.ts hoặc guard]` [New / Modified]
   - **What:** [e.g. "Apply authentication guard, kiểm tra role theo design.md Section 7"]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [e.g. "Request không có token trả về 401; sai role trả về 403"]
 
 **✓ Checkpoint 5:**
@@ -313,14 +312,14 @@ Depends on: Tất cả tasks trước
   
   - **File:** `[path/to/service.spec.ts]` [New]
   - **What:** [e.g. "Viết unit tests theo test cases trong design.md Section 9: happy path, error cases, edge cases"]
-  - **Refs:** FR-XXX, BR-XXX, GBR-XXX
+  - **Refs:** US-XXX, BR-XXX, GBR-XXX
   - **Verify:** [e.g. "Tất cả test cases trong design.md Section 9 đều pass"]
 
 - [ ] 7.2 — [E2E / Integration tests]
   
   - **File:** `[path/to/xxx.e2e-spec.ts]` [New]
   - **What:** [e.g. "Viết E2E tests cho tất cả endpoints theo bảng trong design.md Section 9"]
-  - **Refs:** US-XXX, FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [e.g. "npm run test:e2e pass 100%"]
 
 **✓ Checkpoint 7:**
@@ -340,7 +339,7 @@ Refs: design.md Section 10
 - [ ] 8.1 — [Tên subtask]
   - **File:** `[path/to/file]` [New / Modified]
   - **What:** [Mô tả integration cụ thể]
-  - **Refs:** FR-XXX
+  - **Refs:** US-XXX
   - **Verify:** [Tiêu chí verify]
 
 **✓ Checkpoint 8:**
@@ -352,22 +351,22 @@ Refs: design.md Section 10
 ## Final Verification Checklist
 
 <!--
-Copy từ requirements.md Section 9 — Acceptance Criteria Summary.
+Copy từng khối GIVEN/WHEN/THEN từ requirements.md Section 3 (User Stories) — mỗi US một nhóm criterion.
 Agent tự check toàn bộ list này sau khi hoàn thành tất cả tasks.
 Dev verify lần cuối trước khi merge.
 -->
 
-### Functional (từ requirements.md)
+### Functional (từ requirements.md Section 3 — User Stories)
 
-- [ ] [US-001] [Acceptance criterion]
+- [ ] [US-001] [Acceptance criterion — copy từ GIVEN/WHEN/THEN của US-001]
 - [ ] [US-002] [Acceptance criterion]
-  
-  <!-- Copy từng item trong requirements.md Section 9 -->
+
+  <!-- Copy từng GIVEN/WHEN/THEN trong mỗi User Story -->
 
 ### Technical (từ design.md)
 
 - [ ] Tất cả endpoints trong design.md Section 3 hoạt động đúng spec
-- [ ] Tất cả business rules BR-XXX và referenced GBR-XXX được enforce
+- [ ] Tất cả business rules BR-XXX và referenced GBR-XXX được enforce (xem requirements.md Section 3 — Rules của từng US)
 - [ ] Tất cả error cases trong design.md Section 6 trả về đúng HTTP status + error code
 - [ ] Security requirements trong design.md Section 7 đã implement đầy đủ
 - [ ] Không có raw SQL — dùng ORM parameterized queries
@@ -375,17 +374,17 @@ Dev verify lần cuối trước khi merge.
 
 ### Edge Cases & Error Handling
 
-- [ ] [Edge case 1 từ requirements.md Section 9]
+- [ ] [Edge case 1 — copy từ GIVEN/WHEN/THEN error path trong requirements.md Section 3]
 - [ ] [Edge case 2]
-  
-  <!-- Copy từ requirements.md Section 9 -->
+
+  <!-- Copy từ error-case GIVEN/WHEN/THEN trong mỗi User Story -->
 
 ### Non-Functional
 
-- [ ] [NFR 1 từ requirements.md Section 8]
+- [ ] [NFR 1 từ requirements.md Section 6]
 - [ ] [NFR 2]
-  
-  <!-- Copy từ requirements.md Section 8 -->
+
+  <!-- Copy từ requirements.md Section 6 — Non-Functional Requirements -->
 
 ---
 
