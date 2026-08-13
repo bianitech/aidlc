@@ -1,6 +1,6 @@
 ---
 name: aidlc-workflow
-version: 1.3.0
+version: 2.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -54,8 +54,8 @@ Steering là **project-level contract**; spec là **feature-level decision recor
 | Nội dung | Steering (`context/steering/`) | Spec (`context/specs/<feature-slug>/`) |
 | -------- | ------------------------------ | -------------------------------------- |
 | Domain terms | Canonical glossary toàn dự án | Term phụ của feature nếu cần, không đổi canonical term |
-| Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature, ID `BR-XXX`; reference `GBR-XXX` khi liên quan |
-| Entities | Tên entity, lifecycle state, relationship cấp cao | Attributes, schema, validation, migration, transition detail |
+| Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature diễn đạt trực tiếp thành acceptance criteria (EARS) trong `requirements.md`; reference `GBR-XXX` khi liên quan |
+| Entities | Tên entity, lifecycle state, relationship cấp cao | Attributes, schema, validation, migration, transition detail (thuộc `design.md`) |
 | Flows | Tên flow, actor, trigger, outcome, link spec | Step-by-step, happy/error paths, edge cases |
 | Architecture | Layer, folder pattern, dependency direction | File list cụ thể, API contract, data design cho feature |
 | Testing | Test standards, vị trí test, command chung | Test cases/fixtures cụ thể của feature |
@@ -83,8 +83,8 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 ### Quy ước tài liệu
 
 - Một ngôn ngữ chính cho mỗi folder; theo các file hiện có.
-- Giữ ID ổn định (`US-XXX`, `BR-XXX`, `GBR-XXX`); tránh đánh số lại.
-- **Upstream document (SRS/Basic Design):** Khi `requirements.md` được tạo từ tài liệu đã approved/ổn định/ID cố định (SRS từ skill `aidlc-srs`, Basic Design), dùng cơ chế reference `{SRC}:{ID} (ref)` (VD: `SRS:BR-002`, `SRS:FR-03`) thay vì rewrite lại nội dung. Narrative (Rules, Validation, NFR) luôn kèm tóm tắt 1 dòng sau `(ref)`; matrix/bảng cho phép ID-only. Không dùng reference cho input dạng ticket/note chưa qua review — viết đầy đủ như thường. Chi tiết xem blockquote đầu `templates/requirements.md`.
+- Giữ số thứ tự requirement và ID (`GBR-XXX`) ổn định; thêm mới thì nối tiếp, tránh đánh số lại. Truy vết requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần trỏ đúng một acceptance criterion.
+- **Upstream document (SRS/Basic Design):** Khi `requirements.md` được tạo từ tài liệu đã approved/ổn định/ID cố định (SRS từ skill `aidlc-srs`, Basic Design), mỗi requirement dùng dòng `**Rules:**` trỏ tới ID tài liệu gốc (VD: `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`). Nội dung đã đặc tả đủ logic/case ở tài liệu gốc thì **không viết lại** vào acceptance criteria — chỉ reference; acceptance criteria chỉ bổ sung phần tài liệu gốc chưa nói. Input dạng ticket/note chưa qua review thì bỏ hẳn dòng `Rules` — viết acceptance criteria đầy đủ như thường. Chi tiết xem blockquote đầu `templates/requirements.md`.
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
 - Mỗi file phải có **YAML frontmatter** ở đầu file (trước title):
@@ -119,7 +119,7 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
   - **reviewed-at**: để trống, reviewer sẽ tự điền ngày review
 
 - Trước khi trình review, xóa placeholder chưa điền, comment template, block không dùng, row trống, và section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
-- **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria `GIVEN/WHEN/THEN`, task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
+- **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria dạng EARS (`WHEN/WHILE/IF ... SHALL`), task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
 - **Truy vết (spec):** Design ↔ requirements; tasks trích dẫn requirements và chủ đề design.
 
 ---
@@ -239,7 +239,7 @@ version: MAJOR.MINOR.PATCH
 - [ ] `context/steering/` chứa `product.md`, `tech.md`, `structure.md`.
 - [ ] Các section required đã điền; section optional không áp dụng đã bỏ.
 - [ ] Boundary đúng; global rules dùng `GBR-XXX`.
-- [ ] Không chứa endpoint/DTO/schema/GIVEN-WHEN-THEN hoặc rule chỉ của feature.
+- [ ] Không chứa endpoint/DTO/schema/acceptance criteria EARS hoặc rule chỉ của feature.
 - [ ] Không còn placeholder hoặc comment template.
 - [ ] Cổng chất lượng cross-model đã áp dụng (nếu complexity yêu cầu).
 - [ ] Người dùng xác nhận trước khi sang file tiếp theo.
@@ -254,8 +254,9 @@ version: MAJOR.MINOR.PATCH
 
 ### Soạn thảo Spec
 
-- [ ] Requirements được đánh số và kiểm tra được; `GBR-XXX` chỉ reference global rules, `BR-XXX` chỉ dùng cho rule riêng feature. Mỗi User Story tự chứa (behavior + rules + AC).
-- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: dùng reference `{SRC}:{ID}` kèm tóm tắt 1 dòng ở narrative, không rewrite lại nội dung đã review ở tài liệu gốc.
+- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự Rules (nếu có upstream) → User Story → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
+- [ ] `requirements.md` không chứa schema/endpoint contract/component tree — những nội dung đó thuộc `design.md`.
+- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: dùng `**Rules:**` trỏ ID tài liệu gốc, không rewrite lại logic/case đã đặc tả đủ ở đó. Không có upstream thì bỏ hẳn dòng `Rules`.
 - [ ] Design truy vết đến requirements/GBR; tasks sắp thứ tự và truy vết.
 - [ ] Độ sâu phù hợp complexity; không sinh section/task không có bằng chứng.
 - [ ] Không còn placeholder/comment template; output cuối không chứa `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.

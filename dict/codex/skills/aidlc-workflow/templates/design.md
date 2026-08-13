@@ -1,6 +1,6 @@
 ---
 name: design-{feature-slug}
-version: 1.1.0
+version: 1.0.0
 description: {Tóm tắt 1 câu approach kỹ thuật của feature — không lặp lại nội dung Section 1 Design Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
@@ -20,7 +20,7 @@ reviewed-at:
 >   3. `product.md` Section 6 (Global Business Rules) — enforce đúng `GBR-XXX` được requirements reference
 >   4. `structure.md` Section 6 (File Placement Rules) — đặt file đúng vị trí theo project type
 >   5. `tech.md` Section 1 (Tech Stack) — dùng đúng DB, ORM, framework khi viết schema và API
-> - **AI generating this file:** Mọi design decision phải trace về US-XXX, BR-XXX, hoặc GBR-XXX. Không thêm scope không có trong requirements.
+> - **AI generating this file:** Mọi design decision phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không thêm scope không có trong requirements.
 > - **AI generating this file:** Nếu design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
 > - **AI generating this file:** Scale theo complexity. Feature nhỏ dùng design tối giản; chỉ giữ sections có bằng chứng từ requirements hoặc steering.
 > - **AI reading this file (khi execute tasks):** Đây là source of truth cho HOW. Implement đúng theo spec — không tự sáng tạo solution khác trừ khi spec không feasible, và phải note lại.
@@ -76,7 +76,7 @@ Trước khi viết schema: đối chiếu với product.md Section 5 (Entity Ma
 
 ```sql
 -- [table_name]
--- Refs: US-XXX, BR-XXX, GBR-XXX
+-- Refs: Requirement N, GBR-XXX
 CREATE TABLE [table_name] (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   -- [column]  [type]  [constraints]  -- [mô tả]
@@ -92,7 +92,7 @@ CREATE INDEX idx_[table]_[column] ON [table_name]([column]);
 
 ```sql
 -- Thêm/sửa columns vào existing table
--- Refs: US-XXX
+-- Refs: Requirement N
 ALTER TABLE [table_name]
   ADD COLUMN [column] [type] [constraints];
 ```
@@ -108,7 +108,7 @@ Rollback:  [Mô tả cách rollback nếu migration fail]
 
 <!--
 Technical-level validation — implement trong DTO/schema.
-Business-level validation đã có trong requirements.md Section 4 (Data Requirements).
+Business-level validation đã có trong acceptance criteria của requirements.md Section 4 (Requirements).
 -->
 
 | Field | Schema rule | Error code | HTTP status |
@@ -130,7 +130,7 @@ Dùng đúng naming convention từ structure.md Section 6.
 
 #### `[METHOD] /[resource]`
 
-**Refs:** US-XXX  
+**Refs:** Requirement N  
 **Auth:** [Required / Public / Role-based: admin]  
 **Description:** [Mô tả ngắn]
 
@@ -198,14 +198,14 @@ Dùng pseudo-code hoặc step-by-step flow, không phải prose.
 
 ### Flow: [Tên flow chính]
 
-**Refs:** US-XXX <!-- liệt kê thêm US khác nếu flow phục vụ nhiều story -->
+**Refs:** Requirement N <!-- liệt kê thêm requirement khác nếu flow phục vụ nhiều requirement -->
 
 ```
 INPUT: [params]
 
 STEP 1: [Validate input]
-  - Check [BR-XXX hoặc GBR-XXX] → nếu fail: throw [ErrorCode]
-  - Check [BR-XXX hoặc GBR-XXX] → nếu fail: throw [ErrorCode]
+  - Check [criterion của Requirement N / GBR-XXX] → nếu fail: throw [ErrorCode]
+  - Check [criterion của Requirement N / GBR-XXX] → nếu fail: throw [ErrorCode]
 
 STEP 2: [Business logic chính]
   - IF [condition] THEN [action]
@@ -310,13 +310,13 @@ SSR: Server action, loader function
 // [Name]Service / use[Name] / [Name]ViewModel
 // Location: [path theo structure.md]
 
-// Refs: US-XXX
+// Refs: Requirement N
 methodName(input):
   - Input:  [mô tả params]
   - Output: [mô tả return value / state change]
   - Side effects: [emit event / update store / navigate / v.v.]
 
-// Refs: US-XXX
+// Refs: Requirement N
 anotherMethod(id):
   - Input:  [mô tả]
   - Output: [mô tả]
@@ -457,16 +457,16 @@ Unit test là optional theo workflow, nhưng design vẫn phải ghi để dev b
 
 | Test case           | Input | Expected output  | Refs   |
 | ------------------- | ----- | ---------------- | ------ |
-| Happy path: [mô tả] |       |                  | US-XXX |
-| Error: [condition]  |       | AppError([code]) | BR-XXX, GBR-XXX |
+| Happy path: [mô tả] |       |                  | Requirement N |
+| Error: [condition]  |       | AppError([code]) | Requirement N, GBR-XXX |
 | Edge case: [mô tả]  |       |                  |        |
 
 ### E2E Test Cases (cho API)
 
 | Endpoint              | Scenario               | Expected HTTP        | Refs   |
 | --------------------- | ---------------------- | -------------------- | ------ |
-| `POST /[resource]`    | Valid input            | 201 + created object | US-XXX |
-| `POST /[resource]`    | Missing required field | 400 VALIDATION_ERROR | US-XXX |
+| `POST /[resource]`    | Valid input            | 201 + created object | Requirement N |
+| `POST /[resource]`    | Missing required field | 400 VALIDATION_ERROR | Requirement N |
 | `GET /[resource]/:id` | Non-existent ID        | 404 NOT_FOUND        |        |
 | `GET /[resource]/:id` | Unauthorized           | 401                  |        |
 

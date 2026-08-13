@@ -18,7 +18,7 @@ reviewed-at:
 > - Gặp thuật ngữ không có trong **Section 3 (Glossary)** → dừng lại và hỏi, không tự suy diễn.
 > - Khi đặt tên module, folder, class → dùng đúng term từ **Section 3 (Glossary)**, đối chiếu với `structure.md`.
 > - File này mô tả **WHAT** (domain, entities, rules tổng quát) — **HOW** implement từng feature nằm trong spec (`requirements.md` → `design.md` → `tasks.md`). Không tìm step-by-step ở đây.
-> - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs dùng `BR-XXX` riêng và chỉ reference `GBR-XXX`, không duplicate.
+> - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và chỉ reference `GBR-XXX`, không duplicate.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền khi applicable.
 
 ---
@@ -138,7 +138,7 @@ Dùng ký hiệu ERD ngắn gọn hoặc bảng.
 <!--
 Chỉ ghi ở đây các rule áp dụng XUYÊN SUỐT nhiều feature — rule mà AI cần nhớ ở MỌI context.
 Mỗi rule phải có ID ổn định `GBR-XXX`.
-Feature specs trong context/specs dùng `BR-XXX` cho rule riêng của feature và reference `GBR-XXX` khi cần.
+Feature specs trong context/specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và reference `GBR-XXX` khi cần.
 
 Ví dụ đúng: "Mọi entity đều phải có createdBy và updatedBy", "Soft delete áp dụng toàn hệ thống"
 Ví dụ sai: "Email phải unique khi đăng ký" (thuộc auth spec), "Order không thể hủy sau khi SHIPPED" (thuộc order spec)

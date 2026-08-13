@@ -2,6 +2,24 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [2.0.0]
+
+### Changed
+
+- **BREAKING — cấu trúc `requirements.md`:** Tài liệu chỉ còn tập trung vào requirement.
+  - `1. Brief` (với các sub-heading Mục tiêu / Người dùng liên quan / Mô tả ngắn / Constraints) → `1. Introduction` viết văn xuôi liền mạch: mục tiêu, phạm vi layer, ràng buộc lớn. Không bullet, không sub-heading.
+  - Thêm `2. Glossary` định nghĩa thuật ngữ và tên component dùng xuyên suốt document (VD `Frontend_App`, `Organization_List_Page`, `effective_relation_type`) để acceptance criteria viết ngắn mà không mơ hồ. Term đã có trong `product.md` không định nghĩa lại.
+  - `3. Scope` chỉ còn In-scope — mọi thứ ngoài danh sách được coi là out-of-scope.
+  - `3. User Stories` → `4. Requirements`. Heading mỗi requirement đổi từ `### US-XXX: <tên>` sang `### Requirement N: <tiêu đề>`; thứ tự nội dung: `Rules` (chỉ khi có upstream) → `User Story` → `Acceptance Criteria`.
+  - Acceptance criteria chuyển từ Gherkin `GIVEN/WHEN/THEN` trong code block sang **EARS** dạng list đánh số, không bọc code block. Template ghi rõ 5 pattern: Ubiquitous, Event-driven, State-driven, Unwanted event, Optional feature.
+- Quy ước truy vết: bỏ `US-XXX` và `BR-XXX`; `design.md` / `tasks.md` trace về `Requirement N` (hoặc `Requirement N.M` khi cần trỏ đúng một criterion), `GBR-XXX`, hoặc ID upstream (`SRS:FR-XX`, `SRS:BR-XXX`). Template `design.md` `1.2.0`, `tasks.md` `1.2.0`, `product.md` `1.0.1`.
+- `**Rules:**` đổi vai trò: không còn khai báo `BR-XXX` riêng của feature, chỉ dùng để reference Business Rule / Functional Requirement / Validation của tài liệu cha khi có Upstream source. Nội dung đã đặc tả đủ logic/case ở tài liệu gốc thì không viết lại vào acceptance criteria. Không có upstream thì bỏ hẳn dòng này.
+
+### Removed
+
+- `BR-XXX` cho rule riêng của feature — rule riêng nay diễn đạt trực tiếp thành acceptance criteria, loại bỏ tình trạng Rules và Acceptance Criteria nói lại cùng một nội dung.
+- Section `Out-of-scope`, `Data Requirements` (gồm Entities / Validation / Lifecycle), và `Traceability Matrix` khỏi `requirements.md`. Field-level validation nay viết trực tiếp trong acceptance criteria; schema/data design thuộc `design.md`.
+
 ## [1.2.0]
 
 ### Added

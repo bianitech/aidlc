@@ -44,11 +44,27 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Template:** `templates/requirements.md`
 
-**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/{spec-name}/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec (nhiều actor/device/module); `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Brief).
+**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/{spec-name}/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec (nhiều actor/device/module); `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Introduction).
 
-**Cấu trúc cốt lõi:** Mỗi User Story là đơn vị tự chứa (self-contained) gồm: persona, action, value, rules áp dụng (`BR-XXX` / `GBR-XXX` ref), acceptance criteria (`GIVEN/WHEN/THEN`), và UI/UX notes. Traceability Matrix tổng hợp mapping story → rules → data → integrations. Nếu có Upstream document, rule/validation đã có trong tài liệu gốc dùng reference `{SRC}:{ID}` kèm tóm tắt 1 dòng — không rewrite.
+**Cấu trúc cốt lõi:** `Introduction` (văn xuôi ngắn: mục tiêu, phạm vi layer, ràng buộc lớn — không bullet) → `Glossary` (thuật ngữ và tên component mà criteria gọi tên, VD `Frontend_App`, `Organization_List_Page`, `effective_relation_type`) → `Scope` (chỉ in-scope; ngoài danh sách coi như out-of-scope) → `Requirements`.
 
-**Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán; thuật ngữ theo `product.md`; scope/out-of-scope rõ ràng; không duplicate thông tin giữa các section.
+Mỗi requirement theo đúng thứ tự: heading `### Requirement N: <tiêu đề>` → `**Rules:**` (chỉ khi có upstream, trỏ `BR-XXX`/`FR-XX`/`VAL-XX` của tài liệu gốc; không có upstream thì bỏ hẳn dòng này) → `**User Story:**` (As a / I want to / so that) → `#### Acceptance Criteria` dạng list đánh số theo **EARS**:
+
+| Pattern | Cấu trúc | Dùng khi |
+| --- | --- | --- |
+| Ubiquitous | `THE <component> SHALL <hành vi>` | Luôn đúng, không điều kiện |
+| Event-driven | `WHEN <sự kiện>, THE ... SHALL ...` | Phản ứng với một hành động |
+| State-driven | `WHILE <trạng thái>, THE ... SHALL ...` | Đúng trong suốt một trạng thái |
+| Unwanted event | `IF <điều kiện lỗi>, THEN THE ... SHALL ...` | Xử lý lỗi, edge case |
+| Optional feature | `WHERE <feature có mặt>, THE ... SHALL ...` | Hành vi phụ thuộc cấu hình |
+
+Criteria không bọc trong code block. Business rule riêng feature diễn đạt trực tiếp thành criteria — `Rules` chỉ dùng để reference tài liệu cha; phần tài liệu gốc đã nêu đủ logic/case thì không viết lại vào criteria.
+
+**Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — thuộc `design.md`.
+
+**Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được, kể cả field-level validation); component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section.
+
+**Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion.
 
 ---
 
@@ -58,7 +74,7 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Template:** `templates/design.md`
 
-Mọi quyết định kỹ thuật truy vết đến `US-XXX`, `BR-XXX`, hoặc `GBR-XXX`. Không thêm scope mà requirements chưa phê duyệt.
+Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`, hoặc ID upstream (`SRS:FR-XX`, `SRS:BR-XXX`) mà requirement tương ứng reference. Không thêm scope mà requirements chưa phê duyệt.
 
 **Tiêu chuẩn chất lượng:** Interface rõ ràng hơn prose mơ hồ; PHẢI vs NÊN rõ ràng; thứ tự migration/rollback khi liên quan persistence.
 
