@@ -1,6 +1,6 @@
 ---
 name: aidlc-srs
-version: 1.0.0
+version: 1.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -72,11 +72,13 @@ When creating output file, replace placeholders in frontmatter:
 
 | Placeholder | Value |
 |-------------|-------|
-| `{Document path / URL}` | Input file path or source document URL |
-| `{username}` | Determine by priority: `git config user.name` → OS username → name from context |
-| `{YYYY-MM-DD}` | Current date |
-| `version:` | Keep as-is from template |
-| `reviewer:` / `reviewed-at:` | Leave empty |
+| `{tên ..., kebab-case}` in `name:` | Output name, kebab-case format, following the pattern in the template (e.g., `srs-login-screen`) |
+| `{Tóm tắt 1 câu ...}` in `description:` | 1-sentence summary of the scope/purpose of this specific output (e.g., "SRS specifying the login screen feature") |
+| `{Document path / URL}` in `based-on:` | Input file path or source document URL |
+| `{username}` in `author:` | Determine by priority: `git config user.name` → OS username (`whoami` / `$USER`) → name from context |
+| `{YYYY-MM-DD}` in `created-at:` | Current date (format `YYYY-MM-DD`) |
+| `version:` | **Create (new):** inherit the `version` value from the template at generation time (helps trace which template version was used). Do not change it. **Update (existing):** bump version per Semantic Versioning — Patch (`x.y.Z`): typo fix, minor formatting; Minor (`x.Y.0`): add/modify sections, change logic, add new sections; Major (`X.0.0`): major structural changes, output format changes, breaking changes. Version only increments, never decrements. |
+| `reviewer:` / `reviewed-at:` | Leave empty (reviewer will fill in) |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: aidlc-workflow
-version: 1.2.0
+version: 1.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -91,7 +91,9 @@ The gating rules in both flows **take priority over** any boilerplate instructio
 
   ```markdown
   ---
+  name: {output name, kebab-case}
   version: {version from template}
+  description: {1-sentence summary}
   based-on: {Đường dẫn tài liệu / URL}
   author: {username}
   created-at: {YYYY-MM-DD}
@@ -102,15 +104,19 @@ The gating rules in both flows **take priority over** any boilerplate instructio
   # {File name}
   ```
 
-  - **version**: inherited from the template at generation time (helps trace which template version was used)
+  - **name**: output name, kebab-case format, following the pattern in the template (e.g., `requirements-user-auth`, `design-payment-flow`)
+  - **version**: handle by case:
+    - **Create (new):** inherit the `version` value from the template at generation time (helps trace which template version was used). Do not change it.
+    - **Update (existing):** bump version per semver rules in the [Output Versioning](#output-versioning) section. Version only increments, never decrements.
+  - **description**: 1-sentence summary of the scope/purpose of this specific output — do not repeat the content of the first section in the file (e.g., "Requirements for user registration feature")
   - **based-on**: path to the source document or related URL. If the user writes requirements directly in the prompt → use value `user prompt`
   - **author**: user name, determined by priority:
     1. `git config user.name` (if available in workspace)
     2. OS username (`whoami` / `$USER`)
     3. User name from AI assistant context/prompt (last fallback)
-  - **created at**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
+  - **created-at**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
   - **reviewer**: left blank, reviewer fills in their name
-  - **reviewed at**: left blank, reviewer fills in review date
+  - **reviewed-at**: left blank, reviewer fills in review date
 
 - Before review, remove unfilled placeholders, template comments, unused project-type blocks, empty rows, and non-applicable optional sections. Final output must not contain `[path/to/file]`, `[Fill ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
 - **Steering only:** Must not contain feature-specific endpoints, DTOs/schemas/table columns, UI behavior of screens, `GIVEN/WHEN/THEN` acceptance criteria, feature task plans, or business rules that apply to only one feature.
@@ -202,26 +208,25 @@ If cross-model review is not feasible, use a **new session** of the same model w
 - `design.md` → `context/specs/<slug>/design.md`
 - `tasks.md` → `context/specs/<slug>/tasks.md`
 
-### Template Versioning
+### Output Versioning
 
-Each template has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
+Each output file has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
 
 ```
 version: MAJOR.MINOR.PATCH
 ```
 
-**Version bump rules when updating templates:**
+**Handling `version` by case:**
+
+- **Create (new):** inherit the `version` value from the template at generation time (helps trace which template version was used). Do not change it.
+- **Update (existing output file):** bump `version` in frontmatter according to the degree of content change:
 
 | Change type | Bump | Example |
 | --- | --- | --- |
 | Typo fix, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
 | Add/modify sections, change guidance logic, add new features | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
-| Major structural changes, output format changes, breaking changes making files generated from old version incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+| Major structural changes, output format changes, breaking changes making old files incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
 
-**Application rules:**
-
-- When updating template content, version bump is **mandatory**.
-- Output files generated from a template inherit the `version` from the template at generation time (helps trace which template version was used).
 - Version only increments, never decrements.
 
 ---

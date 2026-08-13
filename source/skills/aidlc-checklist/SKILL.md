@@ -1,6 +1,6 @@
 ---
 name: aidlc-checklist
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -41,15 +41,18 @@ checklists/
 | Code | `checklists/{feature}/code-{YYMMDD}.md` | `templates/code-{YYMMDD}.md` trong thư mục skill này |
 | Test | `checklists/{feature}/test-{YYMMDD}.md` | `templates/test-{YYMMDD}.md` trong thư mục skill này |
 
-## Template Versioning
+## Output Versioning
 
-Mỗi template có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+Mỗi file output có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
 
 ```
 version: MAJOR.MINOR.PATCH
 ```
 
-**Quy tắc tăng version khi update template:**
+**Xử lý `version` theo case:**
+
+- **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi.
+- **Cập nhật (update) file output đã tồn tại:** tăng `version` trong frontmatter theo mức độ thay đổi nội dung:
 
 | Loại thay đổi | Tăng | Ví dụ |
 | --- | --- | --- |
@@ -57,10 +60,6 @@ version: MAJOR.MINOR.PATCH
 | Thêm/sửa mục checklist, thay đổi logic kiểm tra, thêm section mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
 | Thay đổi cấu trúc lớn, đổi format output, breaking change khiến checklist cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
 
-**Quy tắc áp dụng:**
-
-- Khi update nội dung template, **bắt buộc** tăng version tương ứng.
-- File output được sinh từ template sẽ kế thừa `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng).
 - Version chỉ tăng, không giảm.
 
 ## Quy tắc thực hiện
@@ -81,13 +80,17 @@ version: MAJOR.MINOR.PATCH
 
    **Ngoại lệ duy nhất:** Thay thế metadata trong frontmatter bằng giá trị thực:
    - `{tên chức năng}` trong title → tên feature/chức năng đang thực hiện
+   - `{tên ..., kebab-case}` trong `name:` → tên output, format kebab-case, theo pattern có sẵn trong template (ví dụ: `checklist-code-user-auth`)
+   - `{Tóm tắt 1 câu ...}` trong `description:` → mô tả ngắn 1 câu phạm vi/mục đích output cụ thể này (ví dụ: "Review code implementation cho chức năng đăng ký user")
    - `{Đường dẫn tài liệu / URL}` trong `based-on:` → đường dẫn file output chính hoặc URL liên quan
    - `{YYYY-MM-DD}` trong `created-at:` → ngày hiện tại (format `YYYY-MM-DD`)
    - `{username}` trong `author:` → tên user, xác định theo thứ tự ưu tiên:
      1. `git config user.name` (nếu có trong workspace)
      2. OS username (`whoami` / `$USER`)
      3. Tên user từ context/prompt của AI assistant (fallback cuối)
-   - `version:` → giữ nguyên giá trị từ template (không thay đổi)
+   - `version:` → xử lý theo case:
+     - **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh. Không tự thay đổi.
+     - **Cập nhật (update):** tăng version theo quy tắc semver tại mục [Output Versioning](#output-versioning). Version chỉ tăng, không giảm.
    - `reviewed-at:` và `reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
 
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.

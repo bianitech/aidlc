@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 1.2.0
+version: 1.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -384,7 +384,9 @@ Every test case file (markdown) must have YAML frontmatter at the start of the f
 
 ```markdown
 ---
+name: test-cases-{spec name, kebab-case}
 version: {version from template}
+description: {1-sentence summary of what spec/feature is being tested}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -395,15 +397,19 @@ reviewed-at:
 # Test Cases: {Spec Name}
 ```
 
-- **version**: inherited from the template at generation time (helps trace which template version was used)
+- **name**: output name, kebab-case format, following the pattern in the template (e.g., `test-cases-payment-checkout`)
+- **version**: handle by case:
+  - **Create (new):** inherit the `version` value from the template at generation time. Do not change it.
+  - **Update (existing):** bump version per semver rules in the [Output Versioning](#output-versioning) section. Version only increments, never decrements.
+- **description**: 1-sentence summary of what spec/feature is being tested — do not repeat Requirement Summary content (e.g., "Test cases for order payment checkout feature")
 - **based-on**: path to the source requirement file (e.g., `context/specs/payment/requirements.md`) or URL. If the user writes requirements directly in the prompt (no document) → use value `user prompt`
 - **author**: user name, determined by priority:
   1. `git config user.name` (if available in workspace)
   2. OS username (`whoami` / `$USER`)
   3. User name from AI assistant context/prompt (last fallback)
-- **created at**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
+- **created-at**: file creation date, AI auto-fills with current date (format `YYYY-MM-DD`)
 - **reviewer**: left blank, reviewer fills in their name
-- **reviewed at**: left blank, reviewer fills in review date
+- **reviewed-at**: left blank, reviewer fills in review date
 
 For Excel files: metadata header only appears in the **Overview sheet**, immediately below the doc title.
 
@@ -415,15 +421,18 @@ For Excel files: metadata header only appears in the **Overview sheet**, immedia
 - **Test Data**: Concrete data (e.g., `email: test@example.com`). Forbidden `{email}`, `{username}`
 - **Numbering**: Steps and Expected Results numbered from 1, consecutive, equal count
 
-## Template Versioning
+## Output Versioning
 
-Template `templates/test.md` has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
+Each output file has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
 
 ```
 version: MAJOR.MINOR.PATCH
 ```
 
-**Version bump rules when updating templates:**
+**Handling `version` by case:**
+
+- **Create (new):** inherit the `version` value from the template at generation time (helps trace which template version was used). Do not change it.
+- **Update (existing output file):** bump `version` in frontmatter according to the degree of content change:
 
 | Change type | Bump | Example |
 | --- | --- | --- |
@@ -431,10 +440,6 @@ version: MAJOR.MINOR.PATCH
 | Add/modify sections, change output logic, add new coverage areas | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
 | Major structural changes, output format changes, breaking changes making old test case files incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
 
-**Application rules:**
-
-- When updating template content, version bump is **mandatory**.
-- Output files generated from a template inherit the `version` from the template at generation time (helps trace which template version was used).
 - Version only increments, never decrements.
 
 ## Output Structure

@@ -1,6 +1,6 @@
 ---
 name: aidlc-checklist
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -41,15 +41,18 @@ checklists/
 | Code | `checklists/{feature}/code-{YYMMDD}.md` | `code-{YYMMDD}.md` in this skill directory |
 | Test | `checklists/{feature}/test-{YYMMDD}.md` | `test-{YYMMDD}.md` in this skill directory |
 
-## Template Versioning
+## Output Versioning
 
-Each template has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
+Each output file has a `version` field in its YAML frontmatter, following Semantic Versioning (semver):
 
 ```
 version: MAJOR.MINOR.PATCH
 ```
 
-**Version bump rules when updating templates:**
+**Handling `version` by case:**
+
+- **Create (new):** inherit the `version` value from the template at generation time (helps trace which template version was used). Do not change it.
+- **Update (existing output file):** bump `version` in frontmatter according to the degree of content change:
 
 | Change type | Bump | Example |
 | --- | --- | --- |
@@ -57,10 +60,6 @@ version: MAJOR.MINOR.PATCH
 | Add/modify checklist items, change check logic, add new sections | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
 | Major structural changes, output format changes, breaking changes making old checklists incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
 
-**Application rules:**
-
-- When updating template content, version bump is **mandatory**.
-- Output files generated from a template inherit the `version` from the template at generation time (helps trace which template version was used).
 - Version only increments, never decrements.
 
 ## Execution rules
@@ -81,16 +80,18 @@ version: MAJOR.MINOR.PATCH
 
    **Only exception:** Replace metadata in frontmatter with actual values:
    - `{tên chức năng}` in title → name of the feature/function being implemented
+   - `{tên ..., kebab-case}` in `name:` → output name, kebab-case format, following the pattern in the template (e.g., `checklist-code-user-auth`)
+   - `{Tóm tắt 1 câu ...}` in `description:` → 1-sentence summary of the scope/purpose of this specific output (e.g., "Review code implementation for user registration feature")
    - `{Đường dẫn tài liệu / URL}` in `based-on:` → path to the main output file or related URL
    - `{YYYY-MM-DD}` in `created-at:` → current date (format `YYYY-MM-DD`)
    - `{username}` in `author:` → user name, determined by priority:
      1. `git config user.name` (if available in workspace)
      2. OS username (`whoami` / `$USER`)
      3. User name from AI assistant context/prompt (last fallback)
+   - `version:` → handle by case:
+     - **Create (new):** inherit the `version` value from the template at generation time. Do not change it.
+     - **Update (existing):** bump version per semver rules in the [Output Versioning](#output-versioning) section. Version only increments, never decrements.
    - `reviewed-at:` and `reviewer:` → leave blank (reviewer will fill in)
-   - `version:` → keep the value from template unchanged
-   - `name:` → replace placeholder with actual feature/scope name in kebab-case
-   - `description:` → replace placeholder with a 1-sentence summary of the review scope
 
 4. **Keep all checkboxes in unchecked state `- [ ]`.** The developer will tick them during review.
 

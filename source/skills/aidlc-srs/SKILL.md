@@ -1,6 +1,6 @@
 ---
 name: aidlc-srs
-version: 1.0.0
+version: 1.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -71,11 +71,13 @@ Khi tạo file output, thay thế các placeholder trong frontmatter:
 
 | Placeholder | Giá trị |
 |-------------|---------|
-| `{Đường dẫn tài liệu / URL}` | Đường dẫn file input hoặc URL tài liệu nguồn |
-| `{username}` | Xác định theo thứ tự: `git config user.name` → OS username → tên từ context |
-| `{YYYY-MM-DD}` | Ngày hiện tại |
-| `version:` | Giữ nguyên từ template |
-| `reviewer:` / `reviewed-at:` | Giữ trống |
+| `{tên ..., kebab-case}` trong `name:` | Tên output, format kebab-case, theo pattern có sẵn trong template (ví dụ: `srs-login-screen`) |
+| `{Tóm tắt 1 câu ...}` trong `description:` | Mô tả ngắn 1 câu phạm vi/mục đích output cụ thể này (ví dụ: "SRS đặc tả chức năng đăng nhập hệ thống") |
+| `{Đường dẫn tài liệu / URL}` trong `based-on:` | Đường dẫn file input hoặc URL tài liệu nguồn |
+| `{username}` trong `author:` | Xác định theo thứ tự: `git config user.name` → OS username (`whoami` / `$USER`) → tên từ context |
+| `{YYYY-MM-DD}` trong `created-at:` | Ngày hiện tại (format `YYYY-MM-DD`) |
+| `version:` | **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi. **Cập nhật (update):** tăng version theo Semantic Versioning — Patch (`x.y.Z`): sửa lỗi chính tả, typo, formatting nhỏ; Minor (`x.Y.0`): thêm/sửa mục, thay đổi logic, thêm section mới; Major (`X.0.0`): thay đổi cấu trúc lớn, đổi format output, breaking change. Version chỉ tăng, không giảm. |
+| `reviewer:` / `reviewed-at:` | Giữ trống (reviewer sẽ tự điền) |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 1.2.0
+version: 1.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -383,7 +383,9 @@ Mỗi file test case (markdown) phải có YAML frontmatter ngay đầu file (tr
 
 ```markdown
 ---
+name: test-cases-{tên spec, kebab-case}
 version: {version từ template}
+description: {Tóm tắt 1 câu spec/feature nào đang được test}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -394,15 +396,19 @@ reviewed-at:
 # Test Cases: {Spec Name}
 ```
 
-- **version**: kế thừa từ template tại thời điểm sinh file (giúp truy vết template version đã dùng)
+- **name**: tên output, format kebab-case, theo pattern có sẵn trong template (ví dụ: `test-cases-payment-checkout`)
+- **version**: xử lý theo case:
+  - **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh. Không tự thay đổi.
+  - **Cập nhật (update):** tăng version theo quy tắc semver tại mục [Output Versioning](#output-versioning). Version chỉ tăng, không giảm.
+- **description**: mô tả ngắn 1 câu spec/feature nào đang được test — không lặp lại nội dung Requirement Summary (ví dụ: "Test cases cho chức năng thanh toán đơn hàng")
 - **based-on**: đường dẫn đến file requirement nguồn (ví dụ: `context/specs/payment/requirements.md`) hoặc URL. Nếu user viết requirement trực tiếp trong prompt (không có tài liệu) → dùng giá trị `user prompt`
 - **author**: tên user, xác định theo thứ tự ưu tiên:
   1. `git config user.name` (nếu có trong workspace)
   2. OS username (`whoami` / `$USER`)
   3. Tên user từ context/prompt của AI assistant (fallback cuối)
-- **created at**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
+- **created-at**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
 - **reviewer**: để trống, reviewer sẽ tự điền tên
-- **reviewed at**: để trống, reviewer sẽ tự điền ngày review
+- **reviewed-at**: để trống, reviewer sẽ tự điền ngày review
 
 Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ngay dưới doc title.
 
@@ -414,15 +420,18 @@ Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ng
 - **Test Data**: Dữ liệu cụ thể (ví dụ: `email: test@example.com`). Cấm `{email}`, `{username}`
 - **Numbering**: Steps và Expected Results đánh số từ 1, liên tiếp, số lượng bằng nhau
 
-## Template Versioning
+## Output Versioning
 
-Template `templates/test.md` có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+Mỗi file output có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
 
 ```
 version: MAJOR.MINOR.PATCH
 ```
 
-**Quy tắc tăng version khi update template:**
+**Xử lý `version` theo case:**
+
+- **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi.
+- **Cập nhật (update) file output đã tồn tại:** tăng `version` trong frontmatter theo mức độ thay đổi nội dung:
 
 | Loại thay đổi | Tăng | Ví dụ |
 | --- | --- | --- |
@@ -430,10 +439,6 @@ version: MAJOR.MINOR.PATCH
 | Thêm/sửa section, thay đổi logic output, thêm coverage area mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
 | Thay đổi cấu trúc lớn, đổi format output, breaking change khiến file test case cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
 
-**Quy tắc áp dụng:**
-
-- Khi update nội dung template, **bắt buộc** tăng version tương ứng.
-- File output được sinh từ template sẽ kế thừa `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng).
 - Version chỉ tăng, không giảm.
 
 ## Output Structure
