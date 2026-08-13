@@ -1,5 +1,7 @@
 ---
+name: test-cases-{tên spec, kebab-case}
 version: 1.2.0
+description: {Tóm tắt 1 câu spec/feature nào đang được test — không lặp lại nội dung Requirement Summary}
 based-on: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
 author: {username từ user prompt}
 created-at: {YYYY-MM-DD}

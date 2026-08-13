@@ -1,5 +1,7 @@
 ---
+name: requirements-{feature-slug}
 version: 2.2.0
+description: {Tóm tắt 1 câu feature này làm gì — không lặp lại nội dung Section 1 Brief}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

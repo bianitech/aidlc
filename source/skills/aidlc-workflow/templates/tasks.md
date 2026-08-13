@@ -1,5 +1,7 @@
 ---
+name: tasks-{feature-slug}
 version: 1.1.0
+description: {Tóm tắt 1 câu phạm vi implementation plan — không lặp lại nội dung Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

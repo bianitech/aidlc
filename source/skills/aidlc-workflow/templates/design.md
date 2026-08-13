@@ -1,5 +1,7 @@
 ---
+name: design-{feature-slug}
 version: 1.1.0
+description: {Tóm tắt 1 câu approach kỹ thuật của feature — không lặp lại nội dung Section 1 Design Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

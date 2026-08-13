@@ -1,5 +1,7 @@
 ---
+name: structure-{tên dự án, kebab-case}
 version: 1.0.0
+description: {Tóm tắt 1 câu — project type + pattern kiến trúc chính, không lặp lại nội dung Section 1 Architecture Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}

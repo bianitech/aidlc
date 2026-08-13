@@ -1,5 +1,7 @@
 ---
+name: srs-{tên màn hình / chức năng, kebab-case}
 version: 1.0.0
+description: {Tóm tắt 1 câu màn hình/chức năng nào được đặc tả — không lặp lại nội dung Section 1.2 Product Functions}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
