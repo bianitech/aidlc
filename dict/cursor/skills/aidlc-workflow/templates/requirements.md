@@ -1,8 +1,8 @@
 ---
 name: requirements-{feature-slug}
 version: 1.0.0
-description: {Tóm tắt 1 câu feature này làm gì — không lặp lại nội dung Introduction}
-based-on: {Đường dẫn tài liệu / URL}
+description: {1-sentence summary of what this feature does — don't repeat the content of Introduction}
+based-on: {document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 status: draft
@@ -12,86 +12,86 @@ reviewed-at:
 
 # requirements.md — Feature Requirements
 
-> **Cách dùng file này:**
+> **How to use this file:**
 >
-> - **Dev:** Viết Introduction (Section 1) vài câu, sau đó prompt AI generate toàn bộ file.
-> - **AI generating this file:** Đọc steering files trước khi viết:
->   - `product.md` Section 2 (Actors) → dùng đúng persona trong User Story
->   - `product.md` Section 3 (Glossary) → dùng đúng term; term đã có ở đây thì không định nghĩa lại
->   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate
->   - `structure.md` Section 0 (Project Type) → xác định loại dự án
-> - **AI generating this file:** File này chỉ đặc tả **WHAT** và **WHY**. Không viết schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
-> - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): rules (nếu có upstream) + user story + acceptance criteria. Không lặp thông tin ở section khác.
-> - **AI generating this file:** Acceptance criteria viết theo **EARS** (bảng pattern ở Section 4), dạng danh sách đánh số — **không bọc trong code block**.
-> - **AI generating this file — Upstream Source (SRS/Basic Design):** Nếu input là tài liệu **đã approved, ổn định, có ID cố định** (SRS từ skill `aidlc-srs`, Basic Design, hoặc tương đương — không phải ticket/note nháp) → dùng `**Rules:**` để trỏ tới `BR-XXX` / `FR-XX` / `VAL-XX` / `ERR-XXX` của tài liệu gốc. **Nội dung đã nêu đủ logic và case ở tài liệu gốc thì KHÔNG viết lại vào acceptance criteria** — chỉ reference; criteria khi đó chỉ bổ sung phần tài liệu gốc chưa nói (VD: hành vi UI cụ thể của spec này). Nếu input là brief/ticket/note thông thường (chưa qua review, có thể đổi/xóa) → **bỏ dòng `Rules`**, viết acceptance criteria đầy đủ như bình thường.
-> - **AI generating this file:** Scale theo complexity. Feature nhỏ có thể dùng 1–2 requirements, bỏ Glossary/NFR/Integrations nếu không chạm tới.
-> - **AI reading this file (khi execute tasks):** Đây là source of truth cho WHAT và WHY. Mỗi requirement đủ context để implement mà không cần cross-reference nhiều section.
-> - **Truy vết:** `design.md` / `tasks.md` trỏ về requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion. Số thứ tự requirement giữ ổn định — thêm requirement mới thì nối tiếp, không đánh số lại.
-> - **Sections `[REQUIRED]`:** Phải có trước khi tạo `design.md`.
-> - **Sections có điều kiện:** Chỉ thêm khi applicable — không để section trống gây noise.
-> - Trước khi trình review: xóa placeholder chưa điền, comment template, section không dùng.
+> - **Dev:** Write a few sentences for the Introduction (Section 1), then prompt the AI to generate the whole file.
+> - **AI generating this file:** Read steering files first:
+>   - `product.md` Section 2 (Actors) → use the correct persona in the User Story
+>   - `product.md` Section 3 (Glossary) → use the correct term; terms already here should not be redefined
+>   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, don't duplicate
+>   - `structure.md` Section 0 (Project Type) → determine the project type
+> - **AI generating this file:** This file only specifies **WHAT** and **WHY**. Don't write schema, endpoint contract, component tree, algorithm — that content belongs to `design.md`.
+> - **AI generating this file:** Each requirement is a self-contained unit: rules (if there's an upstream) + user story + acceptance criteria. Don't repeat information across sections.
+> - **AI generating this file:** Acceptance criteria are written in **EARS** (pattern table in Section 4), as a numbered list — **not wrapped in a code block**.
+> - **AI generating this file — Upstream Source (SRS/Basic Design):** If the input is a document that's **approved, stable, and has fixed IDs** (SRS from the `aidlc-srs` skill, Basic Design, or equivalent — not a draft ticket/note) → use `**Rules:**` to point to `BR-XXX` / `FR-XX` / `VAL-XX` / `ERR-XXX` of the source document. **Content already fully specified with logic and cases in the source document must NOT be rewritten into acceptance criteria** — only reference it; criteria in that case only add what the source document doesn't already state (e.g.: specific UI behavior for this spec). If the input is a regular brief/ticket/note (not yet reviewed, may change/be deleted) → **drop the `Rules` line**, write acceptance criteria in full as usual.
+> - **AI generating this file:** Scale to complexity. A small feature can use 1-2 requirements, omitting Glossary/NFR/Integrations if not touched.
+> - **AI reading this file (when executing tasks):** This is the source of truth for WHAT and WHY. Each requirement has enough context to implement without needing to cross-reference many sections.
+> - **Traceability:** `design.md` / `tasks.md` point back to a requirement using `Requirement N`, or `Requirement N.M` when needing to point to exactly one acceptance criterion. Requirement numbering stays stable — new requirements are appended, never renumbered.
+> - **`[REQUIRED]` sections:** Must be filled in before creating `design.md`.
+> - **Conditional sections:** Only add when applicable — don't leave an empty section as noise.
+> - Before submitting for review: remove unfilled placeholders, template comments, unused sections.
 
 ---
 
 ## 1. Introduction `[REQUIRED]`
 
 <!--
-Đoạn văn xuôi liền mạch (2–10 câu): feature này làm gì (mục tiêu), thuộc layer/phạm vi
-nào, và ràng buộc lớn nhất phải tôn trọng. KHÔNG bullet, KHÔNG sub-heading.
-Dev có thể viết nháp; AI expand từ đây ra toàn bộ file.
+Continuous prose (2-10 sentences): what this feature does (goal), which layer/scope it
+belongs to, and the biggest constraint to respect. NO bullets, NO sub-headings.
+The dev can write a draft; the AI expands from here into the whole file.
 
-VD: "Bổ sung màn hình quản lý Organization trên frontend SPA, thay header
-'Projects' bằng 'Workspaces' dropdown, phân quyền theo memberships model.
-Feature thuộc layer frontend — chỉ consume Admin API có sẵn, không tạo backend
-endpoint mới."
+Example: "Add an Organization management screen to the frontend SPA, replace the
+'Projects' header with a 'Workspaces' dropdown, permissions based on the memberships
+model. The feature is in the frontend layer — it only consumes the existing Admin API,
+no new backend endpoint is created."
 -->
 
 
 
-**Upstream source** *(bỏ dòng này và block dưới nếu không có SRS/Basic Design làm input)*
+**Upstream source** *(remove this line and the block below if there's no SRS/Basic Design as input)*
 
 <!--
-Chỉ điền khi input là tài liệu đã approved, ổn định, ID cố định (không phải ticket/note nháp).
-Từ đây, mỗi requirement dùng dòng `**Rules:**` trỏ tới ID tài liệu gốc,
-không rewrite lại logic/case đã có ở đó.
+Only fill in when the input is an approved, stable document with fixed IDs (not a draft ticket/note).
+From here, each requirement uses a `**Rules:**` line pointing to the source document's ID,
+without rewriting the logic/cases already there.
 -->
 
-- **Tài liệu:** [SRS / Basic Design] — [đường dẫn file, VD: `docs/srs/{spec-name}/srs.md`]
-- **Phạm vi lấy (scope slice):** [spec này implement phần nào của tài liệu gốc — VD: chỉ role Admin, chỉ FR-03/FR-05, không bao gồm mobile]
+- **Document:** [SRS / Basic Design] — [file path, e.g.: `docs/srs/{spec-name}/srs.md`]
+- **Scope slice:** [which part of the source document this spec implements — e.g.: only the Admin role, only FR-03/FR-05, excluding mobile]
 
 ---
 
-## 2. Glossary `[REQUIRED nếu feature có term/actor/component riêng]`
+## 2. Glossary `[REQUIRED if the feature has its own terms/actors/components]`
 
 <!--
-Định nghĩa thuật ngữ và TÊN COMPONENT được dùng xuyên suốt document — mục đích là
-để acceptance criteria viết ngắn mà không mơ hồ.
-Đặt tên component theo Pascal_Snake_Case để criteria gọi tên trực tiếp.
+Define terms and COMPONENT NAMES used throughout the document — the purpose is
+to keep acceptance criteria short without being ambiguous.
+Name components in Pascal_Snake_Case so criteria can refer to them directly.
 
-Nên có: app/hệ thống, từng screen/page/component xuất hiện trong criteria, actor/role,
-field hoặc cờ cấu hình chi phối hành vi.
+Should include: the app/system, each screen/page/component appearing in criteria, actor/role,
+fields or config flags that control behavior.
 
-VD:
-- **Frontend_App**: Ứng dụng SPA phía client
-- **Organization_List_Page**: Trang hiển thị danh sách organization
-- **effective_relation_type**: Field từ API response, biểu thị quyền thực tế của user trên entity
-- **allow_member_invite**: Cờ trong project settings, kiểm soát quyền invite member
+Example:
+- **Frontend_App**: The client-side SPA application
+- **Organization_List_Page**: Page displaying the list of organizations
+- **effective_relation_type**: Field from the API response, representing the user's actual permission on the entity
+- **allow_member_invite**: Flag in project settings, controls the permission to invite members
 
-Term đã có trong product.md Section 3 (Glossary) thì KHÔNG định nghĩa lại ở đây.
-Bỏ toàn bộ section nếu feature không có term riêng.
+Terms already in product.md Section 3 (Glossary) should NOT be redefined here.
+Remove the entire section if the feature has no terms of its own.
 -->
 
-- **{Term}**: {Định nghĩa 1 dòng}
+- **{Term}**: {1-line definition}
 
 ---
 
 ## 3. Scope `[REQUIRED]`
 
 <!--
-Chỉ liệt kê những gì thuộc phạm vi. Mọi thứ không có trong danh sách này
-đều được coi là ngoài phạm vi — không cần section Out-of-scope.
-Nếu có hạng mục dễ bị hiểu là in-scope nhưng thực tế không làm, ghi rõ ở
-Introduction (ràng buộc) hoặc Open Questions.
+Only list what is in scope. Everything not on this list
+is considered out of scope — no need for an Out-of-scope section.
+If there's an item likely to be mistaken as in-scope but is actually not being done, state it clearly in the
+Introduction (constraints) or Open Questions.
 -->
 
 -
@@ -101,62 +101,62 @@ Introduction (ràng buộc) hoặc Open Questions.
 ## 4. Requirements `[REQUIRED]`
 
 <!--
-CẤU TRÚC MỖI REQUIREMENT (đúng thứ tự):
-  ### Requirement N: <tiêu đề>
-  **Rules:**            ← chỉ khi có Upstream source; bỏ dòng này nếu không có
+STRUCTURE OF EACH REQUIREMENT (in this exact order):
+  ### Requirement N: <title>
+  **Rules:**            ← only when there's an Upstream source; drop this line if not
   **User Story:**       ← As a / I want to / so that
-  #### Acceptance Criteria  ← list đánh số, EARS, KHÔNG bọc code block
+  #### Acceptance Criteria  ← numbered list, EARS, NOT wrapped in a code block
 
-CÚ PHÁP EARS:
-  | Pattern         | Cấu trúc                                  | Dùng khi                        |
+EARS SYNTAX:
+  | Pattern         | Structure                                  | Used when                        |
   | --------------- | ----------------------------------------- | ------------------------------- |
-  | Ubiquitous      | THE <component> SHALL <hành vi>           | Luôn đúng, không điều kiện      |
-  | Event-driven    | WHEN <sự kiện>, THE ... SHALL ...         | Phản ứng với một hành động      |
-  | State-driven    | WHILE <trạng thái>, THE ... SHALL ...     | Đúng trong suốt một trạng thái  |
-  | Unwanted event  | IF <điều kiện lỗi>, THEN THE ... SHALL ...| Xử lý lỗi, edge case            |
-  | Optional feature| WHERE <feature có mặt>, THE ... SHALL ... | Hành vi phụ thuộc cấu hình      |
+  | Ubiquitous      | THE <component> SHALL <behavior>           | Always true, unconditional      |
+  | Event-driven    | WHEN <event>, THE ... SHALL ...         | Reacting to an action      |
+  | State-driven    | WHILE <state>, THE ... SHALL ...     | True throughout a state  |
+  | Unwanted event  | IF <error condition>, THEN THE ... SHALL ...| Error handling, edge cases            |
+  | Optional feature| WHERE <feature present>, THE ... SHALL ... | Configuration-dependent behavior      |
 
-  <component> lấy đúng tên đã định nghĩa ở Section 2 (Glossary).
+  <component> takes the exact name defined in Section 2 (Glossary).
 
-Mỗi criterion phải kiểm tra được mà không cần đoán: nêu rõ điều kiện, component,
-và kết quả quan sát được. Bao gồm cả field-level validation (required, format,
-min/max) — viết trực tiếp trong criterion, không tách section riêng.
+Every criterion must be testable without guessing: state the condition, component,
+and observable outcome. Include field-level validation (required, format,
+min/max) — write it directly in the criterion, don't split into a separate section.
 -->
 
-### Requirement 1: [Tiêu đề requirement]
+### Requirement 1: [Requirement title]
 
-**Rules:** <!-- CHỈ khi có Upstream source (Section 1). VD: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Nội dung đã đặc tả đủ ở các ID này thì không viết lại xuống Acceptance Criteria. Bỏ hẳn dòng này nếu không có upstream. -->
+**Rules:** <!-- ONLY when there's an Upstream source (Section 1). E.g.: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Content already fully specified at these IDs should not be rewritten into Acceptance Criteria. Drop this line entirely if there's no upstream. -->
 
-**User Story:** As a [persona từ product.md], I want to [hành động cụ thể], so that [giá trị mang lại].
+**User Story:** As a [persona from product.md], I want to [specific action], so that [value delivered].
 
 #### Acceptance Criteria
 
-1. WHEN [sự kiện], THE [component] SHALL [hành vi quan sát được]
-2. WHILE [trạng thái], THE [component] SHALL [hành vi]
-3. IF [điều kiện lỗi], THEN THE [component] SHALL [xử lý lỗi]
+1. WHEN [event], THE [component] SHALL [observable behavior]
+2. WHILE [state], THE [component] SHALL [behavior]
+3. IF [error condition], THEN THE [component] SHALL [error handling]
 
-**UI/UX notes:** *(bỏ dòng này nếu không có)*
+**UI/UX notes:** *(remove this line if none)*
 
 -
 
 ---
 
-<!-- Lặp block trên cho mỗi requirement, đánh số tiếp: Requirement 2, Requirement 3, ... -->
+<!-- Repeat the block above for each requirement, numbering sequentially: Requirement 2, Requirement 3, ... -->
 
 ---
 
 ## 5. Non-Functional Requirements `[OPTIONAL]`
 
 <!--
-Chỉ NFR đặc thù của feature. NFR chung đã có trong tech.md.
-Bỏ section nếu không có NFR đặc biệt.
-Cột Refs: ghi rõ NFR áp dụng cho requirement nào (VD: Requirement 3, Requirement 5.2)
-— tránh AI áp dụng tràn lan toàn feature khi design.md thiết kế performance/caching/security.
-Nếu có Upstream source: NFR đã có trong tài liệu gốc (PERF-XX/SEC-XX) thì
-reference ID kèm tóm tắt 1 dòng, không rewrite chi tiết.
+Only feature-specific NFRs. General NFRs are already in tech.md.
+Remove the section if there's no special NFR.
+Refs column: state which requirement the NFR applies to (e.g.: Requirement 3, Requirement 5.2)
+— to avoid the AI applying it broadly across the whole feature when design.md designs performance/caching/security.
+If there's an Upstream source: NFRs already in the source document (PERF-XX/SEC-XX) should
+reference the ID with a 1-line summary, without rewriting detail.
 -->
 
-| Loại | Yêu cầu | Cách measure | Refs |
+| Type | Requirement | How to measure | Refs |
 | ---- | -------- | ------------ | ---- |
 |      |          |              |      |
 
@@ -165,11 +165,11 @@ reference ID kèm tóm tắt 1 dòng, không rewrite chi tiết.
 ## 6. External Integrations `[OPTIONAL]`
 
 <!--
-Bỏ section này nếu feature không gọi/nhận từ external system.
-Chỉ ghi mức business: hệ thống nào, để làm gì, chiều gọi. Endpoint/retry/timeout thuộc design.md.
+Remove this section if the feature doesn't call/receive from an external system.
+Only write at the business level: which system, for what purpose, call direction. Endpoint/retry/timeout belong to design.md.
 -->
 
-| System | Mục đích | Chiều gọi | Refs |
+| System | Purpose | Call direction | Refs |
 | ------ | -------- | ---------- | ---- |
 |        |          |            |      |
 
@@ -178,8 +178,8 @@ Chỉ ghi mức business: hệ thống nào, để làm gì, chiều gọi. Endp
 ## 7. Open Questions `[REQUIRED]`
 
 <!--
-Câu hỏi cần người dùng xác nhận trước khi approve.
-Nếu không còn: ghi "Không có."
+Questions that need user confirmation before approval.
+If there are none: write "None."
 -->
 
 -

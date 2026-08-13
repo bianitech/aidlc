@@ -1,9 +1,9 @@
 ---
-name: test-cases-{spec-name, kebab-case}
+name: test-cases-{spec name, kebab-case}
 version: 1.2.0
-description: {One-sentence summary of which spec/feature is being tested — do not repeat Requirement Summary content}
-based-on: {Path to requirement document / URL, or "user prompt"}
-author: {username from user prompt}
+description: {1-sentence summary of which spec/feature is being tested — do not repeat the content of the Requirement Summary}
+based-on: {Path to the requirement document / URL, or "user prompt"}
+author: {username from the user prompt}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
@@ -12,19 +12,19 @@ reviewed-at:
 # Test Cases: {Spec Name}
 
 ## Requirement Summary
-{Summarize requirement in 3-6 bullets}
+{3-6 bullet requirement summary}
 
 ## Live Mockup Observation Summary
-{Only when URL provided — pages observed, elements, states, limitations}
+{Only when there is a URL — pages observed, elements, states, limitations}
 
 ## Requirement vs Mockup Gap Analysis
-{Only when mockup available — 5 gap types}
+{Only when there is a mockup — 5 gap types}
 
 ## Assumptions
-{Assumptions when requirement is unclear}
+{Assumptions made when the requirement is unclear}
 
 ## Clarifications Needed
-{Questions requiring user answers — or "None"}
+{Questions that need the user's answer — or "None"}
 
 ## Test Coverage Strategy
 {Coverage areas, methods used, priority distribution plan}
@@ -47,11 +47,11 @@ reviewed-at:
 - **Category:** {Category Level 1} > {Category Level 2}
 - ...
 
-#### {Category Level 1} > {Category Level 2 other}
+#### {Category Level 1} > {Different Category Level 2}
 
 ##### [P1] TC-XXX-003: {Title}
 
-- **Category:** {Category Level 1} > {Category Level 2 other}
+- **Category:** {Category Level 1} > {Different Category Level 2}
 - ...
 
 ### UI
@@ -99,37 +99,38 @@ reviewed-at:
 
 ### Design Method
 
-| Symbol | Full Name | Meaning |
-|--------|-----------|---------|
-| **EP** | Equivalence Partitioning | Divide input into equivalent groups, select 1 representative value from each group to test |
-| **BVA** | Boundary Value Analysis | Test values at boundaries (min, max, min−1, max+1) — where errors most commonly occur |
-| **ST** | Scenario Testing | Test based on real usage scenarios end-to-end (happy path, alternate path, error path) |
-| **EG** | Error Guessing | Guess error-prone areas based on experience (unusual input, abnormal operations, edge data) |
+| Symbol | Full name | Meaning |
+|----------|------------|----------|
+| **EP** | Equivalence Partitioning | Divide inputs into similar groups, choose 1 representative value per group to test |
+| **BVA** | Boundary Value Analysis | Test values right at the boundary (min, max, min−1, max+1) — where errors happen most often |
+| **ST** | Scenario Testing | Test based on real end-to-end usage scenarios (happy path, alternate branch, error branch) |
+| **EG** | Error Guessing | Guess where errors are likely based on experience (unusual input, abnormal actions, edge data) |
 
-Combine multiple methods with `+`, e.g.: `EP+BVA`, `ST+EG`.
+Combine multiple methods with a `+` sign, e.g.: `EP+BVA`, `ST+EG`.
 
 ### Priority
 
-| Level | Meaning | Target Ratio |
-|-------|---------|--------------|
-| **P0** | Blocking — Core functionality, unusable = system stops operating | 10–15% |
-| **P1** | Critical — Main functionality, affects business flow | 30–40% |
-| **P2** | Major — Secondary functionality, does not affect main flow | 30–40% |
-| **P3** | Minor — UX, edge cases, UI issues | 10–15% |
+| Level | Meaning | Target ratio |
+|-----|----------|-----------------|
+| **P0** | Blocking — Core function, unusable = the system stops working | 10–15% |
+| **P1** | Critical — Main function, affects the business flow | 30–40% |
+| **P2** | Major — Secondary function, doesn't affect the main flow | 30–40% |
+| **P3** | Minor — UX, edge case, UI issue | 10–15% |
 
 ### Status
 
-| Value | Meaning | When to Use |
-|-------|---------|-------------|
-| **Not Run** | Not yet executed | Default when test case is generated |
-| **Passed** | Passed | Actual result matches expected result |
-| **Failed** | Failed | Actual result differs from expected result |
-| **Blocked** | Blocked | Cannot execute due to dependency/environment not ready |
+| Value | Meaning | When to use |
+|---------|----------|--------------|
+| **Not Run** | Not yet executed | Default when generating test cases |
+| **Passed** | Passed | Actual result matches the expected result |
+| **Failed** | Failed | Actual result differs from the expected result |
+| **Blocked** | Blocked | Cannot be executed due to dependency/environment not being ready |
 | **Skipped** | Skipped | Not needed this time (out of scope or deprioritized) |
-| **In Progress** | In progress | Tester is testing, no conclusion yet |
+| **In Progress** | In progress | Tester is currently testing, no conclusion yet |
 
 ## Missing/Unclear Requirements
-{Missing or unclear requirements}
+{Requirements that are unclear or missing}
 
 ## Suggested Improvements
-{Improvement suggestions for requirement/feature}
+{Suggestions for improving the requirement/feature}
+

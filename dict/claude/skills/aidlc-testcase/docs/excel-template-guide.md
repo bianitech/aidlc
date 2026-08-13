@@ -1,27 +1,27 @@
-# Excel Template Guide for Test Case Export
+# Guide to Creating an Excel Template for Test Case Export
 
 ## Overview
 
-The Excel template file (`docs/test/template.xlsx`) allows customizing the output format when exporting test cases to Excel. The script reads the template, finds shortcodes, and replaces them with actual data from the markdown test case file.
+The Excel template file (`docs/test/template.xlsx`) allows you to customize the output format when exporting test cases to Excel. The script reads the template, finds the shortcodes, and replaces them with actual data from the markdown test case file.
 
 ## Template Structure
 
 The template consists of **2 sheets**:
 
 | Sheet | Required | Description |
-|-------|----------|-------------|
-| **Testcases** | ✅ Required | Test case list table — contains header row + 1 template row with shortcodes |
-| **Overview** | ❌ Optional | Overview information — if missing, script auto-creates a default |
+|-------|----------|--------|
+| **Testcases** | ✅ Required | The test case list table — contains a header row + 1 template row with shortcodes |
+| **Overview** | ❌ Optional | Overview information — if absent, the script automatically creates a default one |
 
-## Sheet "Testcases"
+## "Testcases" Sheet
 
 ### Structure
 
-The Testcases sheet needs:
-1. **Header row**: Column titles (customizable name, style, font, color)
-2. **Template row**: Row directly below header, containing shortcodes — script duplicates this row for each test case
+The Testcases sheet needs to have:
+1. **Header row**: Column titles (name, style, font, color can be customized)
+2. **Template row**: The row right below the header, containing shortcodes — the script will duplicate this row for each test case
 
-### Example Layout
+### Example layout
 
 | Row | A | B | C | D | E | ... |
 |-----|---|---|---|---|---|-----|
@@ -29,87 +29,87 @@ The Testcases sheet needs:
 | 2 | {no} | {id} | {category} | {title} | {priority} | ... |
 
 - **Row 1** = Header (any style: bold, color, background, border...)
-- **Row 2** = Template row (contains shortcodes, style of this row will be copied to all data rows)
+- **Row 2** = Template row (contains shortcodes, this row's style will be copied to every data row)
 
-### Test Case Shortcodes (Testcases sheet)
+### Shortcodes for Test Case (Testcases sheet)
 
-| Shortcode | Description | Example Value |
-|-----------|-------------|---------------|
-| `{no}` | Sequential number (auto-increments from 1) | `1`, `2`, `3` |
+| Shortcode | Description | Example value |
+|-----------|--------|----------------|
+| `{no}` | Sequence number (auto-increments from 1) | `1`, `2`, `3` |
 | `{id}` | Test case ID | `TC-LOGIN-001` |
-| `{category}` | Test case category (full) | `Login Form > Email Field > Validation` |
+| `{category}` | Test case classification (full) | `Login Form > Email Field > Validation` |
 | `{category_level1}` | Category level 1 | `Login Form` |
 | `{category_level2}` | Category level 2 | `Email Field` |
 | `{category_level3}` | Category level 3 | `Validation` |
 | `{title}` | Test case title | `Verify login with valid credentials` |
-| `{priority}` | Priority level (auto-colored) | `P0`, `P1`, `P2`, `P3` |
+| `{priority}` | Priority level (auto colored) | `P0`, `P1`, `P2`, `P3` |
 | `{test_type}` | Test type | `Functional`, `Boundary`, `Security` |
 | `{design_method}` | Design method | `EP`, `BVA`, `ST`, `EG` |
-| `{requirement}` | Source requirement reference | `FR-001`, `"Spec" > "Section"` |
-| `{precondition}` | Precondition | `User is logged in` |
-| `{test_steps}` | Execution steps (multi-line) | `1. Open login page\n2. Enter email` |
-| `{test_data}` | Specific test data | `email: test@example.com` |
-| `{expected_results}` | Expected results (multi-line) | `1. Login page displays\n2. Email field accepts value` |
+| `{requirement}` | Reference to the source requirement | `FR-001`, `"Spec" > "Section"` |
+| `{precondition}` | Precondition | `User is already logged in` |
+| `{test_steps}` | The steps to execute (multi-line) | `1. Open the login page\n2. Enter the email` |
+| `{test_data}` | Concrete test data | `email: test@example.com` |
+| `{expected_results}` | Expected results (multi-line) | `1. The login page is displayed\n2. The email field accepts the value` |
 | `{notes}` | Additional notes | `Source: EP, Assumption: ...` |
 | `{status}` | Test status (with dropdown) | `Not Run` |
-| `{actual_result}` | Actual result (filled by tester) | _(empty)_ |
-| `{tester}` | Tester name (filled by tester) | _(empty)_ |
+| `{actual_result}` | Actual result (filled in by the tester) | _(empty)_ |
+| `{tester}` | Person who performed the test (filled in by the tester) | _(empty)_ |
 
 ### Rules
 
-- You **don't need** to use all shortcodes — only place shortcodes for columns you want to display
-- Column order is **completely arbitrary** — place shortcodes in any column and data appears there
-- Style (font, color, border, background, alignment) of the template row will be applied to all data rows
-- `{priority}` shortcode will automatically override background color by priority level (P0=red, P1=orange, P2=green, P3=blue)
-- `{status}` shortcode will automatically add dropdown validation
+- You **don't need to** use every shortcode — only place a shortcode for the columns you want to display
+- Column order is **completely arbitrary** — wherever you place a shortcode, that's where the data will appear
+- The style (font, color, border, background, alignment) of the template row will be applied to all data rows
+- The `{priority}` shortcode automatically overrides the background color based on priority level (P0=red, P1=orange, P2=green, P3=blue)
+- The `{status}` shortcode automatically adds dropdown validation
 
-## Sheet "Overview"
+## "Overview" Sheet
 
-### If present in template
+### If present in the template
 
-Script scans all cells in the Overview sheet and replaces shortcodes with actual values. You can freely design the layout.
+The script will scan every cell in the Overview sheet and replace shortcodes with actual values. You are free to design the layout however you like.
 
-### If not present in template
+### If not present in the template
 
-Script will **auto-create** an Overview sheet with default layout containing:
+The script will **automatically create** an Overview sheet with a default layout including:
 - Document title
 - Metadata (version, based_on, author, created_at, reviewer)
 - Test summary (total, P0-P3 counts)
 - All overview sections from the markdown file
 
-### Overview / Metadata Shortcodes
+### Shortcodes for Overview / Metadata
 
-| Shortcode | Description | Example Value |
-|-----------|-------------|---------------|
-| `{version}` | Version from frontmatter | `1.2.0` |
-| `{based_on}` | Source document path | `context/specs/login/requirements.md` |
+| Shortcode | Description | Example value |
+|-----------|--------|----------------|
+| `{version}` | Version from the frontmatter | `1.2.0` |
+| `{based_on}` | Path to the source document | `context/specs/login/requirements.md` |
 | `{author}` | Author name | `TuyenNV` |
-| `{created_at}` | Test case file creation date | `2026-08-11` |
-| `{reviewer}` | Reviewer name (usually empty) | _(empty)_ |
+| `{created_at}` | Date the test case file was created | `2026-08-11` |
+| `{reviewer}` | Reviewer's name (usually empty) | _(empty)_ |
 | `{reviewed_at}` | Review date (usually empty) | _(empty)_ |
 | `{spec_name}` | Spec/feature name | `Login Feature` |
 | `{doc_title}` | Full document title | `Test Cases: Login Feature` |
-| `{date}` | Export date (script run date) | `2026-08-11` |
+| `{date}` | Export date (the date the script is run) | `2026-08-11` |
 
-### Statistics Shortcodes
+### Statistics shortcodes
 
-| Shortcode | Description | Example Value |
-|-----------|-------------|---------------|
-| `{total_cases}` | Total test cases | `45` |
-| `{p0_count}` | P0 count | `5` |
-| `{p1_count}` | P1 count | `18` |
-| `{p2_count}` | P2 count | `15` |
-| `{p3_count}` | P3 count | `7` |
+| Shortcode | Description | Example value |
+|-----------|--------|----------------|
+| `{total_cases}` | Total number of test cases | `45` |
+| `{p0_count}` | Number of P0 cases | `5` |
+| `{p1_count}` | Number of P1 cases | `18` |
+| `{p2_count}` | Number of P2 cases | `15` |
+| `{p3_count}` | Number of P3 cases | `7` |
 | `{p0_percent}` | P0 ratio | `11.1%` |
 | `{p1_percent}` | P1 ratio | `40.0%` |
 | `{p2_percent}` | P2 ratio | `33.3%` |
 | `{p3_percent}` | P3 ratio | `15.6%` |
 
-### Section Content Shortcodes
+### Section content shortcodes
 
 Used to insert the entire content of a section from the markdown file:
 
-| Shortcode | Source Section |
+| Shortcode | Source section |
 |-----------|---------------|
 | `{requirement_summary}` | Requirement Summary |
 | `{assumptions}` | Assumptions |
@@ -123,11 +123,11 @@ Used to insert the entire content of a section from the markdown file:
 | `{gap_analysis}` | Requirement vs Mockup Gap Analysis |
 | `{mockup_observation}` | Live Mockup Observation Summary |
 
-> **Note**: The "Conventions & Terminology" section (`{conventions}`) is required in output — the default template (`templates/test.xlsx`) already includes this section in the Overview sheet.
+> **Note**: The "Conventions & Terminology" section (`{conventions}`) is mandatory in the output — the default template (`templates/test.xlsx`) already includes this section in the Overview sheet.
 
-## Usage
+## How to Use
 
-### Command
+### Run command
 
 ```bash
 python3 scripts/generate_excel_from_template.py \
@@ -138,37 +138,37 @@ python3 scripts/generate_excel_from_template.py \
 
 ### Parameters
 
-| Parameter | Short | Required | Description |
-|-----------|-------|----------|-------------|
-| `--input` | `-i` | ✅ | Path to input markdown test case file |
-| `--template` | `-t` | ✅ | Path to Excel template file (.xlsx) |
-| `--output` | `-o` | ✅ | Path to output Excel file |
+| Parameter | Short form | Required | Description |
+|---------|----------|----------|--------|
+| `--input` | `-i` | ✅ | Path to the markdown test case file |
+| `--template` | `-t` | ✅ | Path to the Excel template file |
+| `--output` | `-o` | ✅ | Path to the output Excel file |
 
-### Processing Logic
+### Processing logic
 
 1. Read and parse the markdown test case file
 2. Load the Excel template file
-3. Find "Testcases" sheet → identify template row (row containing shortcodes)
-4. Duplicate template row for each test case, replacing shortcodes with actual values
-5. Process "Overview" sheet (replace shortcodes or create new if not present)
+3. Find the "Testcases" sheet → determine the template row (the row containing shortcodes)
+4. Duplicate the template row for each test case, replacing shortcodes with actual values
+5. Process the "Overview" sheet (replace shortcodes, or create a new one if absent)
 6. Apply priority color coding + status dropdown
-7. Save output file
+7. Save the output file
 
 ## Template Examples
 
-### Simple Template (Testcases only)
+### Simple template (Testcases only)
 
 Create an `.xlsx` file with 1 sheet named "Testcases":
 
-| Row 1 (Header) | No | ID | TC Name | Priority | Steps | Expected Results | Status |
+| Row 1 (Header) | No. | ID | Test Case Name | Priority | Steps | Expected Result | Status |
 |---|---|---|---|---|---|---|---|
 | Row 2 (Template) | {no} | {id} | {title} | {priority} | {test_steps} | {expected_results} | {status} |
 
-### Full Template (both sheets)
+### Full template (both sheets)
 
-**Sheet "Testcases"**: As above but with all columns.
+**"Testcases" sheet**: Same as above, but with all columns.
 
-**Sheet "Overview"**:
+**"Overview" sheet**:
 
 | Row | A | B |
 |-----|---|---|
@@ -188,60 +188,60 @@ Create an `.xlsx` file with 1 sheet named "Testcases":
 
 ## Notes
 
-- Template only needs to be created **once**, reused for all specs
-- Style/format in template is preserved — customize appearance freely
-- If no template is available, use `generate_excel.py` script (default export without template)
-- Shortcodes must be spelled correctly, wrapped with `{` and `}`
-- Shortcodes are not case-sensitive for names (but lowercase is recommended)
+- The template only needs to be created **once**, then reused for every spec
+- Style/formatting in the template is preserved — customize the appearance freely
+- If there's no template, use the `generate_excel.py` script (default export, no template needed)
+- Shortcodes must be spelled correctly, surrounded by `{` and `}`
+- Shortcode names are not case-sensitive (but lowercase is preferred)
 - A single cell can contain **multiple shortcodes** combined with static text, e.g.: `P{priority} - {title}`
 
-## Combining Multiple Shortcodes in One Cell
+## Combining Multiple Shortcodes in 1 Cell
 
-You can combine multiple shortcodes in a single cell. The script replaces all found shortcodes sequentially.
+You can freely combine multiple shortcodes into a single cell. The script will replace all found shortcodes sequentially.
 
-### Combination Examples
+### Combination examples
 
-| Cell Content | Result |
-|-------------|--------|
-| `{precondition}{nl}{test_steps}{nl}{test_data}` | 3 fields separated by newlines |
+| How to write it in the cell | Result |
+|---------------------|---------|
+| `{precondition}{nl}{test_steps}{nl}{test_data}` | 3 fields separated by a new line |
 | `[{priority}] {title}` | `[P1] Verify login with valid email` |
 | `Steps:{nl}{test_steps}{nl}{hr}{nl}Data: {test_data}` | Steps + separator + Data |
 | `{id} - {category}` | `TC-LOGIN-001 - Login Form > Email Field` |
 
-### Utility Shortcodes (separator / format)
+### Utility shortcodes (separator / format)
 
 | Shortcode | Description | Output |
-|-----------|-------------|--------|
-| `{nl}` | Newline | `\n` character in cell |
-| `{hr}` | Horizontal separator | `───────────` |
+|-----------|--------|--------|
+| `{nl}` | Line break (newline) | The `\n` character in the cell |
+| `{hr}` | Horizontal separator line | `───────────` |
 | `{tab}` | Tab | Tab character |
 
 ### Tips
 
-- Use `{nl}` to create line breaks between fields when combining (equivalent to Alt+Enter in Excel)
-- Use `{hr}` to create visual separators between sections within a single cell
-- Mix static text + shortcodes freely: `Precondition: {precondition}{nl}Steps: {test_steps}`
-- Cells with wrap text will display lines separately in Excel
+- Use `{nl}` to create a line break between fields when combining them (equivalent to Alt+Enter in Excel)
+- Use `{hr}` to create a visual separator between parts within the same cell
+- You can freely mix static text + shortcodes: `Precondition: {precondition}{nl}Steps: {test_steps}`
+- A cell with wrap text will display each line separately in Excel
 
 ## Category Level Shortcodes
 
-Category in test cases has a multi-level structure separated by `>`, e.g.:
+The Category in a test case has a multi-level structure separated by `>`, for example:
 
 ```
 Login Form > Email Field > Format Validation
 ```
 
-You can use `{category}` to get the full value, or split into individual levels in separate cells:
+You can use `{category}` to get the whole thing, or split each level into separate cells:
 
-| Shortcode | Value (with above category) |
+| Shortcode | Value (with the category above) |
 |-----------|----------------------------|
 | `{category}` | `Login Form > Email Field > Format Validation` |
 | `{category_level1}` | `Login Form` |
 | `{category_level2}` | `Email Field` |
 | `{category_level3}` | `Format Validation` |
-| `{category_level4}` | _(empty — does not exist)_ |
+| `{category_level4}` | _(empty — doesn't exist)_ |
 
-### Example Layout with Split Category
+### Example layout with split category
 
 | Col A | Col B | Col C | Col D |
 |-------|-------|-------|-------|
@@ -250,6 +250,6 @@ You can use `{category}` to get the full value, or split into individual levels 
 
 ### Rules
 
-- `{category_levelN}` with N > actual number of levels → returns empty string
-- Levels are split by `>` character and whitespace is trimmed
+- `{category_levelN}` with N greater than the actual number of levels → returns an empty string
+- Levels are split by the `>` character and whitespace is trimmed
 - You can use both `{category}` and `{category_levelN}` simultaneously in the same template (in different cells)

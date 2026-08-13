@@ -1,30 +1,30 @@
 # aidlc-srs
 
-Skill for generating SRS (Software Requirements Specification) documents for individual screens or features.
+A skill that generates SRS (Software Requirements Specification) documents for a specific screen or feature.
 
-## Features
+## Characteristics
 
-- **Single-screen focus:** Each run generates SRS for 1 screen/feature, not the entire system.
-- **Domain-agnostic:** Applicable to any domain (finance, healthcare, retail, education, logistics...).
-- **Gate-driven workflow:** 4 steps with quality gate at each step.
+- **Single-screen focus:** Each run generates an SRS for 1 screen/feature, not the entire system.
+- **Domain-agnostic:** Applies to any domain (finance, healthcare, retail, education, logistics...).
+- **Gate-driven workflow:** 4 steps with a quality gate at each step.
 - **Template-based:** Output follows a standardized template.
-- **Domain-aware:** Automatically injects default NFRs when domain is detected.
+- **Domain-aware:** Automatically injects default NFRs when a domain is detected.
 
 ## Structure
 
 ```
 aidlc-srs/
-├── SKILL.md                    # Main instruction
+├── SKILL.md                    # Main instructions
 ├── README.md                   # Skill description (this file)
 ├── elicit-flow.md              # Flow: elicitation & context ledger (enriches STEP 0-1)
 ├── data-model-flow.md          # Flow: data modeling (optional, when complex)
-├── nfr-flow.md                 # Flow: detailed NFR writing (optional, when critical)
+├── nfr-flow.md                 # Flow: writing detailed NFRs (optional, when critical)
 ├── templates/
 │   └── srs.md                  # SRS output template
 └── references/
     └── domains/
         ├── INDEX.md            # Domain mapping table
-        ├── general.md          # General defaults
+        ├── general.md          # Common defaults
         ├── finance.md          # Finance domain
         ├── healthcare.md       # Healthcare domain
         ├── retail.md           # Retail domain
@@ -43,19 +43,19 @@ docs/srs/{spec-name}/
 └── srs.md
 ```
 
-## Workflow Summary
+## Workflow summary
 
-1. **STEP 0:** Receive input, determine context (screen name, domain, scope, context ledger) — per `elicit-flow.md` Phase 1
+1. **STEP 0:** Receive input, confirm context (screen name, domain, scope, context ledger) — per `elicit-flow.md` Phase 1
 2. **STEP 1:** Structured analysis (actors, entities, uncertainty, glossary) — per `elicit-flow.md` Phase 2-3
-   - *Optional:* Activate `data-model-flow.md` if entities are complex
-3. **STEP 2:** Generate SRS per template (7 sections: Overview → BR → UI → FR → NFR → Appendix → Open Questions)
-   - *Optional:* Activate `nfr-flow.md` if detailed NFR needed
-4. **STEP 3:** Verify quality gates & present for user review
+   - *Optional:* activate `data-model-flow.md` if entities are complex
+3. **STEP 2:** Generate the SRS per the template (7 sections: Overview → BR → UI → FR → NFR → Appendix → Open Questions)
+   - *Optional:* activate `nfr-flow.md` if detailed NFRs are needed
+4. **STEP 3:** Verify quality gates & present to the user for review
 
 ## Activation
 
-Skill activates when user requests:
-- Write SRS, specification, spec
-- Describe screen, feature
+The skill activates when the user requests:
+- Writing an SRS, spec, or specification
+- Describing a screen or feature
 - Functional requirements, software specification
-- UI specification + processing logic
+- UI + processing logic specification

@@ -1,46 +1,46 @@
 # aidlc-workflow
 
-A unified skill for creating **steering** (project-level AI guidance) and **spec** (feature-level design). The AI automatically detects your intent and routes to the correct flow.
+A unified skill for creating **steering** (project-level AI guidance) and **spec** (feature-level design). The AI automatically detects your intent and runs the right flow.
 
 ---
 
 ## Input
 
-| What you want to do | Input required |
+| What you want to do | Input to provide |
 |---|---|
-| Create/update steering (product, tech, structure) | Project description, stack, architecture — or an existing repo for AI to analyze |
-| Create/update spec for a feature | Description of the feature to build |
-| Implement code from spec | Feature-slug name (spec directory must already exist) |
+| Create/update steering (product, tech, structure) | Project description, stack, architecture — or an existing repo for the AI to analyze |
+| Create/update a spec for a feature | Description of the feature to build |
+| Implement code from a spec | Feature-slug name (spec folder already exists) |
 
 ---
 
 ## Output
 
-### Steering (project-level)
+### Steering (project level)
 
-```text
+```
 context/steering/
-├── product.md      # Domain, entities, business rules, glossary
+├── product.md      # Domain, entities, business rules, terminology
 ├── tech.md         # Stack, coding standards, forbidden patterns
 └── structure.md    # Architecture, directories, dependency rules
 ```
 
-### Spec (feature-level)
+### Spec (feature level)
 
-```text
+```
 context/specs/<feature-slug>/
 ├── requirements.md   # What & why
-├── design.md         # How
-└── tasks.md          # In what order
+├── design.md          # How
+└── tasks.md           # Implementation order
 ```
 
 ### Implementation
 
-Code is written following `tasks.md`, checkboxes are ticked `[x]` as each task is completed. After coding, the AI runs a **Quality Gate** against `references/code-checklist.md` — fixing code until the checklist passes before reporting completion.
+Code is written following `tasks.md`, with checkboxes ticked `[x]` as each task completes. After coding, the AI automatically runs a **Quality Gate** against `references/code-checklist.md` — fixing code until the checklist passes before reporting completion.
 
 ---
 
-## Activation & Usage
+## How to activate & use
 
 ### Activation
 
@@ -51,11 +51,11 @@ Code is written following `tasks.md`, checkboxes are ticked `[x]` as each task i
 Create steering for this project. Stack: NestJS, PostgreSQL, React.
 ```
 
-**Method 2:** Prompt directly — if the content contains trigger keywords (like "create steering", "create spec", "implement"), the `aidlc-workflow-trigger` rule will automatically detect and invoke the skill. The AI identifies the appropriate flow.
+**Method 2:** Direct prompt — if the content contains trigger keywords (like "create steering", "create spec", "implement"), the `aidlc-workflow-trigger` rule will automatically detect it and invoke the skill. The AI identifies the appropriate flow on its own.
 
 ### Steering Flow
 
-**Minimum input:** Project overview + tech stack (or an existing repo for AI to analyze).
+**Minimum input:** Project overview + tech stack (or an existing repo for the AI to analyze).
 
 ```text
 Create steering for this project.
@@ -65,50 +65,50 @@ Create steering for this project.
 ...
 ```
 
-Or attach a PRD/overview document and say: "Create steering based on this document."
+Or attach a PRD/overview document if available, with the note: "Create steering based on this document."
 
 **Pipeline:** `product.md` → `tech.md` → `structure.md` (each step pauses for your confirmation)
 
 ### Spec Flow
 
-**Minimum input:** High-level requirements for the feature — describe what needs to be done, for whom, and the expected outcome.
+**Minimum input:** A high-level feature requirement — describing what needs to be built, for whom, and the desired outcome.
 
 ```text
-Create spec for the user-auth feature.
-- Users can register with email/password
+Create a spec for the user-auth feature.
+- User can register with email/password
 - Email verification via OTP
-- Login returns JWT and refresh token
-- Forgot password via email reset link
+- Login returns a JWT and refresh token
+- Password reset via email link
 - Admin can lock/unlock accounts
 ```
 
-Or attach an existing requirement/brief file and say: "Create spec based on this document."
+Or attach an existing requirement/brief file, with the note: "Create a spec based on this document."
 
 **Pipeline:** `requirements.md` → `design.md` → `tasks.md` (each step pauses for your confirmation)
 
-### Implementing from an Existing Spec
+### Implementing from an existing spec
 
-**Minimum input:** Feature-slug name with an existing spec.
+**Minimum input:** The feature-slug name that already has a spec.
 
 ```text
-Implement tasks for the user-auth feature.
+Implement the tasks for the user-auth feature.
 ```
 
-The AI reads steering + spec then codes following `tasks.md` top to bottom.
+The AI reads steering + spec and then codes according to `tasks.md` from top to bottom.
 
-### General Workflow
+### General workflow
 
-1. Send a prompt with sufficient context (description or attached documents)
-2. AI creates a draft → you review
+1. Send a prompt with sufficient context (description or attached document)
+2. The AI generates a draft → you review it
 3. Confirm or request changes
-4. AI proceeds to the next step (review gate at each step)
+4. The AI moves to the next step (approval gate at each step)
 5. Repeat until complete
 
 ---
 
-## Tips
+## Usage tips
 
-- Do steering before spec — steering is the "contract" that keeps AI consistent across the project
-- Small changes (copy/config/validation) don't need a spec — AI will ask you to confirm
-- You can request all 3 steering files at once (one-shot draft) and review afterward
-- Templates are in `templates/` — AI uses them automatically, no action needed from you
+- Steering should come before Spec — steering is the "contract" that keeps the AI consistent throughout the project
+- Small changes (copy/config/validation) don't need a spec — the AI will ask you to confirm
+- You can ask the AI to draft all 3 steering files at once (one-shot draft) and review afterward
+- Templates are already available in `templates/` — the AI uses them automatically, no need to worry about them

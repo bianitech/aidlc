@@ -1,18 +1,18 @@
 # Deduplication Rules
 
-Apply before outputting final test cases.
+Apply before producing the final test cases.
 
 ---
 
 ## Detecting Duplicates
 
-Two cases are considered **duplicates** when **all** of the following are identical:
+Two cases are considered **duplicates** when **all** of the following elements are the same:
 
 - Module/feature
 - Role/permission context
 - Preconditions
 - Action under test
-- Input category (type of input, not specific values)
+- Input category (the type of input, not the specific value)
 - Expected result
 
 **Different wording ≠ different test case.**
@@ -21,7 +21,7 @@ Two cases are considered **duplicates** when **all** of the following are identi
 
 ## Merge Similar Cases
 
-When multiple cases test the same behavior and only differ in specific values → merge into 1 case, list multiple values in Test Data.
+When multiple cases test the same behavior and only differ in a specific value → merge into 1 case, listing multiple values in the Test Data.
 
 ### Example
 
@@ -42,17 +42,17 @@ Test Data: "abc", "abc@", "abc.com"
 
 ## Keep Separate (DO NOT merge)
 
-Keep cases separate when **any** of these factors differ meaningfully:
+Keep cases separate when **any** of the following elements differ in a meaningful way:
 
-| Differing factor | Reason | Example |
-|------------------|--------|---------|
-| Role/permission | Behavior differs by permission | Admin deletes vs User deletes |
+| Different element | Reason | Example |
+|--------------|-------|-------|
+| Role/permission | Behavior differs by permission | Admin delete vs User delete |
 | Workflow stage | Processing logic differs | Delete Draft vs delete Approved |
-| Validation rule | Error message differs | Email empty → "Required" vs wrong format → "Invalid" |
+| Validation rule | Error message differs | Empty email → "Required" vs wrong format → "Invalid" |
 | Error message | Need to verify each message | |
 | Business risk/severity | Impact differs | Wrong amount (Critical) vs wrong label (Minor) |
-| UI vs Backend validation | 2 verification layers | Frontend blocks vs Backend 400 |
-| Outcome | Consequence differs | Submit OK vs Submit rejected |
+| UI vs Backend validation | 2 layers of checking | Frontend block vs Backend 400 |
+| Outcome | Different consequences | Submit OK vs Submit rejected |
 
 ---
 
@@ -60,13 +60,13 @@ Keep cases separate when **any** of these factors differ meaningfully:
 
 ### Principle
 
-If 1 business rule is already verified by 1 specific test case, **do not** create additional variants that only differ in initial data state while verifying the same objective.
+If a business rule has already been verified by a specific test case, **do not** create an additional variant that only differs in the initial data state but verifies the same objective.
 
-### Decision criteria
+### Judgment criteria
 
-**Ask: "What does the new test case verify that is DIFFERENT from the existing case?"**
-- If answerable (verifies different behavior/rule) → KEEP
-- If not answerable (verifies same rule, only differs in data setup) → REMOVE
+**Ask: "What does the new test case verify that's DIFFERENT from the existing case?"**
+- If you can answer (verifies a different behavior/rule) → KEEP
+- If you can't answer (verifies the same rule, only differs in data setup) → REMOVE
 
 ### Example
 
@@ -76,13 +76,13 @@ TC-01: Verify system report shows [System] tag
 TC-02: Verify custom report does NOT show [System] tag
 ```
 
-❌ Do not need to add:
+❌ No need to add:
 ```
 TC-03: Verify when only custom reports exist, no [System] tag shown
 TC-04: Verify after adding new system report, [System] tag auto-appears
 TC-05: Verify after deleting system report, custom report still has no tag
 ```
-→ TC-03/04/05 verify the same rule as TC-01/02, only differ in initial data state.
+→ TC-03/04/05 verify the same rule as TC-01/02, only differing in initial data state.
 
 ---
 
@@ -90,7 +90,7 @@ TC-05: Verify after deleting system report, custom report still has no tag
 
 ### Principle
 
-Do not create new cases by adding "simultaneously", "mixed", "coexisting" to an existing case if they verify the same objective.
+Do not create a new case by adding "when simultaneous", "when mixed", "when coexisting" to an existing case, if it verifies the same objective.
 
 ### Example
 
@@ -99,24 +99,24 @@ Do not create new cases by adding "simultaneously", "mixed", "coexisting" to an 
 TC-01: Verify system reports sort above custom reports
 ```
 
-❌ Do not need to add:
+❌ No need to add:
 ```
 TC-02: Verify sort order correct when system and custom reports coexist
 ```
-→ "coexist" is the implicit precondition of TC-01. Same assertion.
+→ "coexist" is simply the implicit precondition of TC-01. Same assertion.
 
 ### Criteria
 
-Remove modifier ("simultaneously", "mixed", "coexisting") → if 2 cases have the same core assertion → merge, keep the more clearly worded case.
+Remove the modifier ("simultaneous", "mixed", "coexisting") → if the 2 cases have the same core assertion → merge them, keeping the more clearly worded case.
 
 ---
 
-## Quality Check for each remaining case
+## Quality Check for Each Remaining Case
 
-After dedup, each case must pass 5 questions:
+After deduplication, each case must pass 5 questions:
 
-1. **Covers what?** — Which requirement/business rule/risk?
-2. **Executable?** — Steps are clear, no guessing needed?
-3. **Verifiable?** — Expected result is concrete, observable?
-4. **Unique?** — No other case already proves the same behavior?
-5. **Valuable on failure?** — If the case fails, does the information help isolate the bug?
+1. **What does it cover?** — Which requirement/business rule/risk?
+2. **Can it be executed?** — Are the steps clear, with no need to guess?
+3. **Can it be verified?** — Is the expected result concrete and observable?
+4. **Is it unique?** — Has no other case already proven the same behavior?
+5. **Is a failure valuable?** — If the case fails, does the information help isolate the bug?

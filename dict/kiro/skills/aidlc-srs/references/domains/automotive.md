@@ -17,52 +17,52 @@ Workshop management, vehicle inspection, fleet management, parts inventory, cust
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### PERF: Workshop Mobile
-Status update and inspection photo upload must complete ≤ 30s round-trip on mobile (including network). Camera capture → upload → confirm must be smooth on low-end Android.
+Status updates and inspection photo uploads shall complete ≤ 30s round-trip on mobile (including network). Camera capture → upload → confirm must be smooth on low-end Android devices.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### PERF: Barcode Scan
-Barcode/QR scan for parts must recognize ≤ 2s. Fallback to manual entry when scan fails.
+Barcode/QR scanning for parts shall recognize within ≤ 2s. Fallback to manual entry when scanning fails.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Security
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### SEC: Payment Tokenization
-Card data must be tokenized via payment gateway. Do not store card number. PCI scope minimization.
+Card data shall be tokenized via the payment gateway. Card numbers shall not be stored. PCI scope minimization.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### SEC: Vehicle Data
-Vehicle service history, owner info must be restricted by tenant + role. Technician can only view assigned job cards. Customer can only view their own vehicles.
+Vehicle service history and owner info shall be restricted by tenant + role. Technicians only see job cards assigned to them. Customers only see their own vehicles.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### SEC: Photo Evidence Integrity
-Inspection photos must have metadata: timestamp, GPS (if available), technician_id. Photos must not be edited after upload (append-only).
+Inspection photos shall have metadata: timestamp, GPS (if available), technician_id. Photos shall not be editable after upload (append-only).
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Availability
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### AVL: Offline Workshop
-Workshop bay board and job card updates must work offline. Sync when connectivity is available. Must not block technician workflow when internet is lost.
+The workshop bay board and job card updates shall function offline. Sync when a connection is available. Do not block the technician's workflow when internet is lost.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Logging
 
 <!-- [DOMAIN-DEFAULT: automotive] -->
 #### LOG: Job Card Lifecycle
-All status changes of a job card must be logged: job_id, timestamp, from_status, to_status, actor, reason. No status skipping allowed (state machine enforced).
+Every job card status change shall be logged: job_id, timestamp, from_status, to_status, actor, reason. Skipping statuses is not permitted (state machine enforced).
 <!-- [END DOMAIN-DEFAULT] -->
 
 ## Common Business Rules
 
 - VIN: validate format (17 chars, ISO 3779), decode make/model/year
-- Odometer: monotonically increasing — flag if reading decreases
+- Odometer: monotonically increasing — flag if the reading decreases
 - Job card states: Created → Assigned → In-Progress → QC → Ready → Delivered
-- Parts reservation: reserve stock when estimate approved, release if cancelled
-- Warranty: track warranty end date, alert when approaching expiry
+- Parts reservation: reserve stock when the estimate is approved, release if cancelled
+- Warranty: track the warranty end date, alert when it's about to expire
 
 ## Compliance Checklist
 
@@ -71,5 +71,5 @@ All status changes of a job card must be logged: job_id, timestamp, from_status,
 - [ ] Odometer monotonicity enforced
 - [ ] Job card state machine: no skip-status
 - [ ] Photo evidence: immutable after upload
-- [ ] E-invoicing: compliant with local authority (EFRIS/ZATCA/...)
+- [ ] E-invoicing: compliant with the local authority (EFRIS/ZATCA/...)
 - [ ] Multi-tenant data isolation

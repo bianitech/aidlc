@@ -1,35 +1,35 @@
-# NFR Workflow — Detailed Non-functional Requirements Writing Process
+# NFR Workflow — Detailed Non-functional Requirements writing process
 
 ## Purpose
 
-Supplementary guidance when screen/feature needs **detailed NFRs with specific metrics** — beyond the level of auto-injection from domain files. This workflow helps AI agent write verifiable NFRs, avoiding vague language.
+Additional guidance for when a screen/feature needs **detailed NFRs with specific metrics** — beyond the level of automatic injection from the domain file. This workflow helps the AI agent write verifiable NFRs, without vague wording.
 
 > **When to activate:** Not mandatory for every SRS. Only activate when:
-> - Domain requires special compliance (finance, healthcare, government)
-> - Screen has high performance requirements (real-time, high concurrency)
-> - User explicitly requests detailed NFR writing
-> - Screen processes sensitive data (PII, payment, health records)
+> - The domain requires special compliance (finance, healthcare, government)
+> - The screen has high performance requirements (real-time, high concurrency)
+> - The user explicitly requests detailed NFRs
+> - The screen processes sensitive data (PII, payment, health records)
 
 ---
 
 ## Phase 1: NFR Source Identification
 
-### 1.1 Gather NFR Sources
+### 1.1 Gather NFR sources
 
-NFRs don't come from nowhere — must have a source. Identify source for each NFR:
+NFRs don't come out of nowhere — they must have a source. Determine the source for each NFR:
 
 | Source type | Example | Priority |
-|-------------|---------|----------|
-| Explicit requirement | "Response time < 2s" in URD | Highest |
+|-------------|--------|----------|
+| Explicit requirement | "Response time < 2s" in the URD | Highest |
 | Domain compliance | PCI-DSS, HIPAA, GDPR | High |
 | Business goal/success criteria | "Reduce processing time by 50%" | High |
-| Risk mitigation | "Old system had frequent timeouts" | Medium |
-| Domain default | Read from `./references/domains/{domain}.md` | Low (can be dropped) |
+| Risk mitigation | "The legacy system often times out" | Medium |
+| Domain default | Read from `./references/domains/{domain}.md` | Low (can be removed) |
 | AI inference | Inferred from context | Lowest — always `[PROVISIONAL]` |
 
 ### 1.2 NFR Candidate List
 
-Before writing formal NFRs, list candidates:
+Before writing the official NFR, list candidates:
 
 | Candidate ID | Quality category | Statement (draft) | Source | Confidence |
 |-------------|-----------------|-------------------|--------|------------|
@@ -38,9 +38,9 @@ Before writing formal NFRs, list candidates:
 | NFR-C-03 | Availability | Uptime ≥ 99.95% business hours | [Domain default] | low |
 
 **Rules:**
-- Candidates with `confidence: low` → become `[DOMAIN-DEFAULT]` in SRS, user reviews
+- Candidates with `confidence: low` → convert into `[DOMAIN-DEFAULT]` in the SRS, user reviews
 - Candidates with `confidence: high` → write directly
-- Candidates without metric → **do not write in SRS**, convert to OQ
+- Candidates with no metric → **do not write into the SRS** — turn into an OQ
 
 ---
 
@@ -48,7 +48,7 @@ Before writing formal NFRs, list candidates:
 
 ### 2.1 Anatomy of a Good NFR
 
-Each NFR must have all 5 components:
+Every NFR must have all 5 components:
 
 ```
 Under [operating context],
@@ -71,71 +71,71 @@ verify by [method].
 For each category, verify:
 
 #### Performance
-- [ ] Has response time metric (ms, P95/P99)
-- [ ] Has throughput metric (requests/sec, transactions/min)
-- [ ] Has operating context (concurrent users, data volume)
-- [ ] Has verification method (load test tool, scenario)
+- [ ] Has a response time metric (ms, P95/P99)
+- [ ] Has a throughput metric (requests/sec, transactions/min)
+- [ ] Has an operating context (concurrent users, data volume)
+- [ ] Has a verification method (load test tool, scenario)
 
 #### Security
-- [ ] Has standard/compliance reference (PCI-DSS, OWASP, NIST)
-- [ ] Has specific scope (data at rest, in transit, authentication, authorization)
-- [ ] Has verification method (penetration test, security audit, SAST/DAST)
-- [ ] Does not use vague words ("secure", "protected" without context)
+- [ ] Has a standard/compliance reference (PCI-DSS, OWASP, NIST)
+- [ ] Has a specific scope (data at rest, in transit, authentication, authorization)
+- [ ] Has a verification method (penetration test, security audit, SAST/DAST)
+- [ ] Doesn't use vague words ("secure", "protected" without context)
 
 #### Availability
-- [ ] Has uptime metric (%, SLA tier)
-- [ ] Has time window (24/7, business hours, maintenance window)
-- [ ] Has recovery target (RTO, RPO)
-- [ ] Has verification method (failover drill, monitoring review)
+- [ ] Has an uptime metric (%, SLA tier)
+- [ ] Has a time window (24/7, business hours, maintenance window)
+- [ ] Has a recovery target (RTO, RPO)
+- [ ] Has a verification method (failover drill, monitoring review)
 
 #### Logging & Auditing
 - [ ] Has specific event types (login, data change, transaction)
 - [ ] Has data fields to log
-- [ ] Has retention period (days/months)
-- [ ] Has compliance reference if applicable
+- [ ] Has a retention period (days/months)
+- [ ] Has a compliance reference if applicable
 
 #### Monitoring & Alerting
-- [ ] Has specific metric (error rate, latency, queue depth)
-- [ ] Has threshold trigger (≥ X within Y minutes)
-- [ ] Has alert level and channel
-- [ ] Has escalation path if applicable
+- [ ] Has a specific metric (error rate, latency, queue depth)
+- [ ] Has a threshold trigger (≥ X within Y minutes)
+- [ ] Has an alert level and channel
+- [ ] Has an escalation path if applicable
 
 #### Compatibility
-- [ ] Has specific device/browser list
+- [ ] Has a specific device/browser list
 - [ ] Has version support (fully/partially)
-- [ ] Has verification method (cross-browser testing)
+- [ ] Has a verification method (cross-browser testing)
 
 ---
 
 ## Phase 3: Domain-specific NFR Injection
 
-### 3.1 Read domain file
+### 3.1 Read the domain file
 
-When domain is detected at STEP 0:
+Once the domain is detected at STEP 0:
 
 1. Read `./references/domains/{domain}.md`
-2. Filter NFRs relevant to this screen (do not inject all)
-3. Mark `[DOMAIN-DEFAULT]`
+2. Filter the NFRs relevant to this screen (don't inject all of them)
+3. Mark them `[DOMAIN-DEFAULT]`
 
 ### 3.2 Filtering logic
 
-Not all NFRs in domain file apply to every screen. Filter by:
+Not every NFR in the domain file applies to every screen. Filter by:
 
 | Criterion | Applies when |
-|-----------|--------------|
-| Performance | Screen has user interaction (form, search, listing) |
-| Security — encryption | Screen processes sensitive data (password, payment, PII) |
-| Security — auth | Screen has access control |
-| Logging | Screen has write operation (create/update/delete) |
-| Monitoring | Screen is critical path (login, payment, checkout) |
-| Availability | Screen is customer-facing |
-| Compatibility | Screen is web-based |
+|-----------|-------------|
+| Performance | The screen has user interaction (form, search, listing) |
+| Security — encryption | The screen processes sensitive data (password, payment, PII) |
+| Security — auth | The screen has access control |
+| Logging | The screen has a write operation (create/update/delete) |
+| Monitoring | The screen is on a critical path (login, payment, checkout) |
+| Availability | The screen is customer-facing |
+| Compatibility | The screen is web-based |
 
 ### 3.3 Override rules
 
-- NFR from explicit requirement (source: URD/ticket) → **overrides** domain default
-- NFR from domain default that contradicts explicit requirement → **drop domain default**
-- NFR from domain default that is not relevant → **do not inject**
+- An NFR from an explicit requirement (source: URD/ticket) → **overrides** the domain default
+- A domain default that contradicts an explicit requirement → **drop the domain default**
+- A domain default that isn't relevant → **don't inject it**
 
 ---
 
@@ -143,10 +143,10 @@ Not all NFRs in domain file apply to every screen. Filter by:
 
 ### 4.1 Banned vague patterns
 
-Review all NFR drafts. If matches following patterns → rewrite or convert to OQ:
+Review every NFR draft. If it matches the following pattern → rewrite it or turn it into an OQ:
 
-| Vague pattern | Rewrite to |
-|---------------|------------|
+| Vague pattern | Rewrite as |
+|----------------|---------------|
 | "fast" | ≤ Xms at P95 under Y concurrent users |
 | "secure" | [specific security control] per [standard] |
 | "available" | ≥ X% uptime in [time window], RTO ≤ Y min |
@@ -157,7 +157,7 @@ Review all NFR drafts. If matches following patterns → rewrite or convert to O
 
 ### 4.2 Metric estimation
 
-When input doesn't provide specific metrics, AI estimates based on:
+When the input doesn't provide a specific metric, the AI estimates based on:
 
 | Domain | Typical response time | Typical availability | Source |
 |--------|----------------------|---------------------|--------|
@@ -166,29 +166,29 @@ When input doesn't provide specific metrics, AI estimates based on:
 | Retail (checkout) | ≤ 1s P95 | ≥ 99.9% | E-commerce benchmark |
 | General (CRUD) | ≤ 2s P95 | ≥ 99.5% | Baseline |
 
-→ Write estimate + mark `[PROVISIONAL]` + OQ for user to confirm.
+→ Note the estimate + mark `[PROVISIONAL]` + OQ for user confirmation.
 
 ---
 
 ## Phase 5: Feed into SRS
 
 | Output | Feeds into SRS section |
-|--------|------------------------|
-| Formal NFR (confidence: high) | Section 5 — write directly |
+|--------|-------------------|
+| Official NFR (confidence: high) | Section 5 — write directly |
 | Domain-default NFR (confidence: medium) | Section 5 — tag `[DOMAIN-DEFAULT]` |
 | Provisional NFR (confidence: low) | Section 5 — tag `[PROVISIONAL]` + OQ |
-| NFR without metric | Section 7 — Open Questions (do not write in section 5) |
+| NFR with no metric | Section 7 — Open Questions (don't write into section 5) |
 | Security compliance notes | Section 5 Security + Section 2 BR (if it's a business rule) |
 
 ---
 
-## Example output for "Internal Fund Transfer" screen (domain: finance)
+## Example output for the "Internal money transfer" screen (domain: finance)
 
 ### Performance
 
 #### PERF-01
-- **Scenario:** User submits transfer form (FR-01) during peak hours (500 concurrent users)
-- **Requirement:** API response time ≤ 500ms at P95. UI loading indicator displays within ≤ 100ms after click.
+- **Scenario:** User submits the money transfer form (FR-01) during peak hours (500 concurrent users)
+- **Requirement:** API response time ≤ 500ms at P95. UI loading indicator shown within ≤ 100ms after click.
 - **Source:** [PROVISIONAL — finance domain benchmark]
 - **Note:** Measured on production, excluding client-side network latency.
 
@@ -196,13 +196,13 @@ When input doesn't provide specific metrics, AI estimates based on:
 
 #### SEC-01
 - **Category:** Data encryption
-- **Requirement:** All data transmitted between client-server must use TLS 1.2+. Payload containing OTP and account numbers must be masked in logs.
+- **Requirement:** All data transmitted between client and server must use TLS 1.2+. Payloads containing OTP and account numbers must be masked in logs.
 - **Source:** PCI-DSS requirement 4.1 `[DOMAIN-DEFAULT]`
 - **Note:** —
 
 #### SEC-02
 - **Category:** Transaction integrity
-- **Requirement:** Each fund transfer must be atomic — if source account debit succeeds but destination account credit fails → rollback entirely within ≤ 30s.
+- **Requirement:** Each transfer transaction must be atomic — if debiting the source account succeeds but crediting the destination account fails → roll back the entire transaction within ≤ 30s.
 - **Source:** Finance domain — transaction atomicity `[DOMAIN-DEFAULT]`
 - **Note:** —
 
@@ -213,12 +213,12 @@ When input doesn't provide specific metrics, AI estimates based on:
 - **Data:** transfer_id, user_id, source_account, dest_account, amount, status, timestamp, IP address
 - **Retention:** 7 years (SOX compliance)
 - **Source:** SOX requirement `[DOMAIN-DEFAULT]`
-- **Note:** Do not log OTP value. Mask last 4 digits of account in log display.
+- **Note:** Do not log the OTP value. Mask the last 4 digits of the account number in log display.
 
 ---
 
-## Notes
+## Note
 
-- This workflow is **supplementary**, does not replace default domain injection logic in SKILL.md
-- If screen is not critical path and has no explicit NFR request → use domain defaults directly, no need to run full workflow
-- Output is internal analysis — final result must still follow section 5 format in SRS template
+- This workflow **supplements**, not replaces, the default domain injection logic in SKILL.md
+- If the screen is not on a critical path and there's no explicit NFR request → use the domain defaults directly, no need to run the full workflow
+- Output is an internal analysis format — the final result must still follow the section 5 format in the SRS template

@@ -1,13 +1,13 @@
 # QA Coverage Checklist
 
-Use this checklist to find coverage gaps after reading requirements. Only apply relevant items — do not add meaningless generic cases.
+Use this checklist to find coverage gaps after reading the requirements. Only apply relevant items — don't add generic, meaningless cases.
 
 ---
 
-## 1. Navigation (if UI exists)
+## 1. Navigation (if there's a UI)
 
-- [ ] Navigate to main page/screen
-- [ ] Breadcrumb displays correct hierarchy
+- [ ] Navigate to the main page/screen
+- [ ] Breadcrumb displays the correct hierarchy
 - [ ] Tab/menu navigation works
 - [ ] Deep link / direct URL access
 - [ ] Back/forward browser button behavior
@@ -19,20 +19,20 @@ Use this checklist to find coverage gaps after reading requirements. Only apply 
 
 ### Layout & Style
 - [ ] Responsive design (mobile, tablet, desktop)
-- [ ] Font, color, spacing per design system
+- [ ] Font, color, spacing follow the design system
 - [ ] Alignment, grouping logic
-- [ ] Dark mode / theme (if applicable)
+- [ ] Dark mode / theme (if available)
 
 ### Elements
-- [ ] Label/text displays correctly (no typos, correct language)
+- [ ] Labels/text display correctly (no typos, correct language)
 - [ ] Placeholder text
 - [ ] Tooltip / help text
 - [ ] Hint / description text
-- [ ] Icon meaning is clear
+- [ ] Icons with clear meaning
 - [ ] Required field indicator (*)
 
 ### Conditions
-- [ ] Show/hide element conditions
+- [ ] Conditions for showing/hiding an element
 - [ ] Enable/disable states
 - [ ] Read-only states
 - [ ] Loading states
@@ -40,11 +40,11 @@ Use this checklist to find coverage gaps after reading requirements. Only apply 
 - [ ] Error states
 
 ### Validation
-- [ ] Required field validation (submit empty form)
+- [ ] Required field validation (submitting an empty form)
 - [ ] Format validation (email, phone, date)
 - [ ] Range validation (min/max)
 - [ ] Real-time validation vs on-submit
-- [ ] Error message displays at correct position with correct content
+- [ ] Error message shown in the correct position, with correct content
 
 ### Events
 - [ ] Click, double-click
@@ -52,7 +52,7 @@ Use this checklist to find coverage gaps after reading requirements. Only apply 
 - [ ] Focus/blur
 - [ ] Keyboard events (Enter submit, Tab navigation, Escape close)
 - [ ] Scroll behavior
-- [ ] Drag & drop (if applicable)
+- [ ] Drag & drop (if available)
 
 ## 3. Response (API)
 
@@ -64,16 +64,16 @@ Use this checklist to find coverage gaps after reading requirements. Only apply 
 - [ ] Server error (500)
 - [ ] Timeout handling
 - [ ] Retry mechanism
-- [ ] Response body structure is correct
-- [ ] Error message from API displays correctly on UI
+- [ ] Correct response body structure
+- [ ] Error message from the API displays correctly in the UI
 
 ## 4. Data Flow
 
-- [ ] User input → sent correctly in API request body
-- [ ] API request → saved correctly in DB
-- [ ] DB data → displays correctly on result screen
-- [ ] Edit flow: load old data → edit → save → verify new data
-- [ ] Delete flow: delete → verify no longer in list/DB
+- [ ] User input → correctly sent in the API request body
+- [ ] API request → correctly saved to the DB
+- [ ] DB data → correctly displayed on the result screen
+- [ ] Edit flow: load old data → edit → save → verify the new data
+- [ ] Delete flow: delete → verify it's no longer in the list/DB
 - [ ] Data type conversion (string → number, date format)
 - [ ] Data truncation / overflow handling
 - [ ] Data persistence after refresh, logout/login, close/reopen
@@ -83,10 +83,10 @@ Use this checklist to find coverage gaps after reading requirements. Only apply 
 - [ ] Page load time (first load, subsequent load)
 - [ ] API response time under normal load
 - [ ] Large dataset handling (1000+ records)
-- [ ] Search/filter performance with lots of data
+- [ ] Search/filter performance with a lot of data
 - [ ] File upload/download speed with large files
 - [ ] Concurrent users (if required)
-- [ ] Memory leak with prolonged use
+- [ ] Memory leaks during prolonged use
 - [ ] Lazy loading / pagination effectiveness
 
 ## 6. Security
@@ -97,28 +97,28 @@ Use this checklist to find coverage gaps after reading requirements. Only apply 
 - [ ] XSS prevention
 - [ ] CSRF protection
 - [ ] Sensitive data not exposed in URL/response/log
-- [ ] Password masking, no plain text display
+- [ ] Password masking, not shown as plain text
 - [ ] Session timeout & invalidation
 - [ ] Rate limiting for sensitive endpoints
-- [ ] File upload type/content validation (not just extension)
+- [ ] File upload type/content validation (not just the extension)
 
 ## 7. Impact (Cross-module)
 
-- [ ] Data change in module A → displays correctly in module B
-- [ ] Delete record → how references in other modules are handled
-- [ ] Permission change → immediate effect or needs re-login
-- [ ] Config change → applies immediately or needs restart
+- [ ] Data change in module A → correctly displayed in module B
+- [ ] Delete a record → how is the reference handled in other modules
+- [ ] Permission change → immediate effect or requires re-login
+- [ ] Config change → applied immediately or requires a restart
 - [ ] Cache invalidation when data changes
-- [ ] Notification/email triggers when action occurs
-- [ ] Audit log records correctly on operation
-- [ ] Backward compatibility (if API versioning exists)
+- [ ] Notification/email trigger when an action occurs
+- [ ] Audit log correctly recorded on action
+- [ ] Backward compatibility (if there's an API version)
 
 ---
 
-## Checklist by feature type
+## Checklist by Feature Type
 
-| Feature type | Required areas | Optional areas |
-|-------------|----------------|----------------|
+| Feature type | Mandatory areas | Optional areas |
+|-------------|-----------------|----------------|
 | CRUD form | UI, Response, Data Flow, Security | Navigation, Performance, Impact |
 | List/Search | UI, Response, Data Flow, Performance | Navigation, Impact |
 | Workflow/Approval | UI, Response, Data Flow, Security, Impact | Performance |

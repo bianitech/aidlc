@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-export_doc.py — Chuyển đổi file SRS markdown sang DOCX.
+export_doc.py — Converts an SRS markdown file to DOCX.
 
-Sử dụng:
+Usage:
     python3 docs/scripts/export_doc.py <path/to/srs.md> [output.docx]
 
-Nếu không chỉ định output, file docx sẽ được tạo cùng thư mục với file .md.
+If no output is specified, the docx file is created in the same folder as the .md file.
 
-Các item trong các hạng mục (BR, UI Components, Validations, FR, NFR, Error Messages,
-Open Questions, Wireframe) sẽ được render dưới dạng table trong docx.
+Items within categories (BR, UI Components, Validations, FR, NFR, Error Messages,
+Open Questions, Wireframe) are rendered as tables in the docx.
 """
 
 import re
@@ -26,8 +26,8 @@ try:
     from docx.oxml.ns import qn
     from docx.oxml import OxmlElement
 except ImportError:
-    print("ERROR: python-docx chưa được cài đặt.")
-    print("Chạy: pip install python-docx")
+    print("ERROR: python-docx is not installed.")
+    print("Run: pip install python-docx")
     sys.exit(1)
 
 
@@ -43,7 +43,7 @@ HEADING3_COLOR = RGBColor(0x1F, 0x4E, 0x79)
 
 
 def set_cell_shading(cell, color_hex):
-    """Đặt màu nền cho ô trong table."""
+    """Set the background color for a table cell."""
     tcPr = cell._tc.get_or_add_tcPr()
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
@@ -53,7 +53,7 @@ def set_cell_shading(cell, color_hex):
 
 
 def set_cell_vertical_alignment(cell, align="top"):
-    """Đặt vertical alignment cho cell."""
+    """Set the vertical alignment for a cell."""
     tcPr = cell._tc.get_or_add_tcPr()
     val_align = OxmlElement("w:vAlign")
     val_align.set(qn("w:val"), align)
@@ -72,7 +72,7 @@ def set_md_base_dir(path):
 
 
 def add_hyperlink(paragraph, url, text):
-    """Thêm hyperlink vào paragraph."""
+    """Add a hyperlink to a paragraph."""
     part = paragraph.part
     r_id = part.relate_to(
         url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
@@ -105,9 +105,9 @@ def add_hyperlink(paragraph, url, text):
 
 
 def resolve_image_path(img_src):
-    """Resolve image path: nếu là relative path thì resolve từ _md_base_dir.
-    Trả về absolute path nếu file tồn tại, None nếu không."""
-    # Nếu là URL (http/https) → không thể embed trực tiếp
+    """Resolve an image path: if it's a relative path, resolve it from _md_base_dir.
+    Returns the absolute path if the file exists, None otherwise."""
+    # If it's a URL (http/https) → cannot embed directly
     if img_src.startswith("http://") or img_src.startswith("https://"):
         return None
 
@@ -124,23 +124,23 @@ def resolve_image_path(img_src):
 
 
 def insert_image(paragraph, img_path, alt_text="", max_width=Cm(24)):
-    """Insert ảnh vào paragraph. Auto-scale nếu vượt max_width."""
+    """Insert an image into a paragraph. Auto-scale if it exceeds max_width."""
     try:
         run = paragraph.add_run()
         run.add_picture(img_path, width=max_width)
     except Exception:
-        # Fallback: nếu ảnh quá lớn hoặc format không hỗ trợ, thử không giới hạn width
+        # Fallback: if the image is too large or the format is unsupported, try without a width limit
         try:
             run = paragraph.add_run()
             run.add_picture(img_path)
         except Exception as e:
-            # Không thể insert → ghi text thay thế
-            paragraph.add_run(f"[Image không thể nhúng: {alt_text or img_path}] ({e})")
+            # Cannot insert → write a placeholder text instead
+            paragraph.add_run(f"[Image could not be embedded: {alt_text or img_path}] ({e})")
 
 
 def add_formatted_text(paragraph, text):
-    """Parse inline markdown (**bold**, `code`, [text](url), ![alt](src)) và thêm runs vào paragraph.
-    Nếu gặp ![alt](src) và file ảnh tồn tại → insert ảnh vào document."""
+    """Parse inline markdown (**bold**, `code`, [text](url), ![alt](src)) and add runs to the paragraph.
+    If an ![alt](src) is found and the image file exists → insert the image into the document."""
     # Pattern order: image link, hyperlink, bold, code
     pattern = r"(!\[.*?\]\(.+?\)|\[.+?\]\(.+?\)|\*\*.+?\*\*|`.+?`)"
     tokens = re.split(pattern, text)
@@ -186,14 +186,14 @@ def add_formatted_text(paragraph, text):
 
 
 def set_paragraph_font(paragraph, size=Pt(10)):
-    """Set font size cho toàn bộ paragraph."""
+    """Set the font size for the entire paragraph."""
     for run in paragraph.runs:
         run.font.size = size
 
 
 def add_cell_content(cell, text, bold_label=None, font_size=Pt(9.5)):
-    """Thêm nội dung vào cell với formatting.
-    Nếu text chứa newlines, tạo nhiều paragraphs."""
+    """Add content to a cell with formatting.
+    If the text contains newlines, create multiple paragraphs."""
     cell.text = ""
     lines = text.split("\n") if text else [""]
 
@@ -225,7 +225,7 @@ def add_cell_content(cell, text, bold_label=None, font_size=Pt(9.5)):
 # =============================================================================
 
 def parse_frontmatter(content):
-    """Tách frontmatter YAML từ markdown content."""
+    """Split the YAML frontmatter from the markdown content."""
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", content, re.DOTALL)
     if not m:
         return {}, content
@@ -240,8 +240,8 @@ def parse_frontmatter(content):
 
 
 def parse_item_fields(lines):
-    """Parse danh sách bullet '- **Field:** value' thành dict {field: value}.
-    Hỗ trợ multi-line value (dòng tiếp theo indent thêm hoặc là sub-bullet)."""
+    """Parse a bullet list '- **Field:** value' into a dict {field: value}.
+    Supports multi-line values (the next line is further indented or is a sub-bullet)."""
     fields = {}
     current_key = None
     current_val_lines = []
@@ -276,11 +276,11 @@ def parse_item_fields(lines):
 
 
 def parse_items_from_section(section_lines):
-    """Parse một section thành danh sách items.
-    Items có thể bắt đầu bằng heading ### hoặc #### (VD: ### BR-001, #### UI-01).
-    Trả về list of (item_id, fields_dict).
-    Chỉ nhận diện heading là item nếu text sau # khớp pattern ID
-    (VD: BR-001, UI-01, FR-01, WF-01, VAL-01, ERR-001, OQ-01, PERF-01...)."""
+    """Parse a section into a list of items.
+    Items can start with a ### or #### heading (e.g., ### BR-001, #### UI-01).
+    Returns a list of (item_id, fields_dict).
+    A heading is only recognized as an item if the text after # matches the ID pattern
+    (e.g., BR-001, UI-01, FR-01, WF-01, VAL-01, ERR-001, OQ-01, PERF-01...)."""
     ITEM_ID_PATTERN = re.compile(
         r"^(BR|UI|VAL|ERR|FR|WF|OQ|PERF|SEC|LOG|MON|AVL|CMP)-\d+"
     )
@@ -320,8 +320,8 @@ def parse_items_from_section(section_lines):
 
 
 def split_into_sections(body):
-    """Chia body markdown thành các sections theo ## headings.
-    Trả về list of (heading_text, section_lines)."""
+    """Split the markdown body into sections based on ## headings.
+    Returns a list of (heading_text, section_lines)."""
     sections = []
     current_heading = None
     current_lines = []
@@ -343,9 +343,9 @@ def split_into_sections(body):
 
 
 def split_subsections(section_lines):
-    """Chia section_lines thành subsections theo ### headings.
-    Trả về list of (subsection_heading, lines).
-    Lines trước subsection đầu tiên có heading = None."""
+    """Split section_lines into subsections based on ### headings.
+    Returns a list of (subsection_heading, lines).
+    Lines before the first subsection have heading = None."""
     subsections = []
     current_heading = None
     current_lines = []
@@ -364,11 +364,11 @@ def split_subsections(section_lines):
 
 
 # =============================================================================
-# TABLE RENDERERS — Mỗi loại item có cấu trúc table riêng
+# TABLE RENDERERS — Each item type has its own table structure
 # =============================================================================
 
 def render_table_header(table, headers):
-    """Style header row của table."""
+    """Style the header row of a table."""
     hdr_cells = table.rows[0].cells
     for i, h in enumerate(headers):
         hdr_cells[i].text = ""
@@ -383,7 +383,7 @@ def render_table_header(table, headers):
 
 
 def render_br_table(doc, items):
-    """Render Business Rules items dưới dạng table."""
+    """Render Business Rules items as a table."""
     headers = ["ID", "Rule", "Source", "Note"]
     table = doc.add_table(rows=1, cols=4)
     table.style = "Table Grid"
@@ -405,7 +405,7 @@ def render_br_table(doc, items):
 
 
 def render_ui_table(doc, items):
-    """Render UI Components items dưới dạng table."""
+    """Render UI Components items as a table."""
     headers = ["ID", "Desc", "Label", "Value", "Control type", "Format", "Behavior", "Note"]
     table = doc.add_table(rows=1, cols=8)
     table.style = "Table Grid"
@@ -434,7 +434,7 @@ def render_ui_table(doc, items):
 
 
 def render_val_table(doc, items):
-    """Render Validations items dưới dạng table."""
+    """Render Validations items as a table."""
     headers = ["ID", "UI Components", "Trigger", "Condition", "Error Message", "Note"]
     table = doc.add_table(rows=1, cols=6)
     table.style = "Table Grid"
@@ -459,7 +459,7 @@ def render_val_table(doc, items):
 
 
 def render_err_table(doc, items):
-    """Render Error Messages items dưới dạng table."""
+    """Render Error Messages items as a table."""
     headers = ["ID", "Message", "Note"]
     table = doc.add_table(rows=1, cols=3)
     table.style = "Table Grid"
@@ -478,7 +478,7 @@ def render_err_table(doc, items):
 
 
 def render_fr_table(doc, items):
-    """Render Functional Requirements items dưới dạng table."""
+    """Render Functional Requirements items as a table."""
     headers = ["ID", "Trigger", "Main Flow", "Alternative / Error", "Source", "Note"]
     table = doc.add_table(rows=1, cols=6)
     table.style = "Table Grid"
@@ -508,7 +508,7 @@ def render_fr_table(doc, items):
 
 
 def render_wf_table(doc, items):
-    """Render Wireframe items dưới dạng table."""
+    """Render Wireframe items as a table."""
     headers = ["ID", "Desc", "Version", "Reference / Image"]
     table = doc.add_table(rows=1, cols=4)
     table.style = "Table Grid"
@@ -529,7 +529,7 @@ def render_wf_table(doc, items):
 
 
 def render_nfr_table(doc, items, category):
-    """Render NFR items dưới dạng table. Cấu trúc khác nhau theo category."""
+    """Render NFR items as a table. The structure differs by category."""
     if category == "Performance":
         headers = ["ID", "Scenario", "Requirement", "Note"]
         fields_map = ["Scenario", "Requirement", "Note"]
@@ -592,11 +592,11 @@ def render_oq_table(doc, items):
 
 
 # =============================================================================
-# CONTENT RENDERERS — Render text content (bullets, paragraphs) ngoài table
+# CONTENT RENDERERS — Render text content (bullets, paragraphs) outside tables
 # =============================================================================
 
 def render_plain_lines(doc, lines):
-    """Render các dòng text thông thường (bullets, paragraphs, numbered list, images)."""
+    """Render ordinary text lines (bullets, paragraphs, numbered lists, images)."""
     for line in lines:
         stripped = line.strip()
         if not stripped:
@@ -671,7 +671,7 @@ NFR_CATEGORIES = [
 
 
 def detect_item_type(subsection_heading, items):
-    """Xác định loại item để chọn renderer phù hợp."""
+    """Determine the item type to choose the appropriate renderer."""
     if not items:
         return None
 
@@ -697,7 +697,7 @@ def detect_item_type(subsection_heading, items):
 
 
 def get_nfr_category_from_heading(heading):
-    """Map heading text sang NFR category."""
+    """Map heading text to an NFR category."""
     if not heading:
         return "General"
     for cat in NFR_CATEGORIES:
@@ -707,7 +707,7 @@ def get_nfr_category_from_heading(heading):
 
 
 def render_section_overview(doc, section_lines):
-    """Render Overview section — chia thành subsections, render text."""
+    """Render the Overview section — split into subsections, render text."""
     subsections = split_subsections(section_lines)
     for heading, lines in subsections:
         if heading:
@@ -719,13 +719,13 @@ def render_section_overview(doc, section_lines):
 
 
 def render_section_with_items(doc, section_lines, section_heading):
-    """Render section có items (BR, FR, UI, NFR, OQ...).
+    """Render a section that contains items (BR, FR, UI, NFR, OQ...).
     Strategy:
-    1. Thử parse items trực tiếp từ toàn bộ section (cho BR, FR, OQ dùng ### items)
-    2. Nếu tìm thấy items → render table
-    3. Nếu không → chia subsections, thử parse items trong mỗi subsection
+    1. Try to parse items directly from the whole section (for BR, FR, OQ using ### items)
+    2. If items are found → render a table
+    3. If not → split into subsections, try to parse items within each subsection
     """
-    # Strategy 1: Parse items trực tiếp từ toàn bộ section
+    # Strategy 1: Parse items directly from the whole section
     all_items = parse_items_from_section(section_lines)
 
     if all_items:
@@ -773,7 +773,7 @@ def render_section_with_items(doc, section_lines, section_heading):
             doc.add_paragraph()
             return
 
-    # Strategy 2: Chia subsections (dùng cho UI Specification, NFR có categories...)
+    # Strategy 2: Split into subsections (used for UI Specification, NFR with categories...)
     subsections = split_subsections(section_lines)
 
     for heading, lines in subsections:
@@ -821,7 +821,7 @@ def render_section_with_items(doc, section_lines, section_heading):
 # =============================================================================
 
 def convert_srs_to_docx(md_path, docx_path):
-    """Chuyển đổi file SRS markdown sang DOCX."""
+    """Convert an SRS markdown file to DOCX."""
     with open(md_path, "r", encoding="utf-8") as f:
         content = f.read()
 
@@ -941,7 +941,7 @@ def main():
 
     md_path = sys.argv[1]
     if not os.path.isfile(md_path):
-        print(f"ERROR: File không tồn tại: {md_path}")
+        print(f"ERROR: File does not exist: {md_path}")
         sys.exit(1)
 
     if len(sys.argv) >= 3:

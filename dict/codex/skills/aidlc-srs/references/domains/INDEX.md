@@ -1,10 +1,10 @@
 # Domain Knowledge Index
 
-Each domain file provides default NFRs, common business rules, security baseline, and compliance checklist to inject into SRS when domain is detected.
+Each domain file provides default NFRs, common business rules, a security baseline, and a compliance checklist to inject into the SRS when the domain is detected.
 
-## Usage
+## How to use
 
-1. AI detects domain from input/context at STEP 0
+1. AI detects the domain from input/context at STEP 0
 2. Read the corresponding domain file
 3. Inject relevant items into section 2 (BR) and section 5 (NFR) with tag `[DOMAIN-DEFAULT]`
 4. User reviews → keep / remove / edit

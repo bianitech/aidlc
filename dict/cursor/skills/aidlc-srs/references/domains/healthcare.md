@@ -17,17 +17,17 @@ Hospital, clinic, pharmacy, telehealth, health records, medical devices.
 
 <!-- [DOMAIN-DEFAULT: healthcare] -->
 #### SEC: PHI Access Logging
-The system must log all access to PHI (Protected Health Information): user_id, timestamp, patient_id, data_accessed, action, reason. Log retention ≥ 6 years (HIPAA requirement).
+The system shall log every access to PHI (Protected Health Information): user_id, timestamp, patient_id, data_accessed, action, reason. Log retention ≥ 6 years (HIPAA requirement).
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: healthcare] -->
 #### SEC: PHI Encryption
-PHI must be encrypted at-rest (AES-256) and in-transit (TLS 1.2+). Backups containing PHI must also be encrypted.
+PHI shall be encrypted at-rest (AES-256) and in-transit (TLS 1.2+). Backups containing PHI shall also be encrypted.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: healthcare] -->
 #### SEC: Role-Based Access
-PHI access must be based on role + relationship (treating physician, assigned nurse...). Break-the-glass access must log the reason and notify admin.
+Access to PHI shall be based on role + relationship (treating physician, assigned nurse...). Break-the-glass access shall log the reason and notify the admin.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: healthcare] -->
@@ -39,30 +39,30 @@ Session timeout ≤ 10 minutes for workstations accessing PHI. Auto-lock screen 
 
 <!-- [DOMAIN-DEFAULT: healthcare] -->
 #### AVL: Clinical Systems
-Clinical systems (EMR, medication ordering) must achieve uptime ≥ 99.9%. Planned downtime only within maintenance window (2AM–5AM).
+Clinical systems (EMR, medication ordering) shall achieve uptime ≥ 99.9%. Planned downtime only within the maintenance window (2AM–5AM).
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Logging
 
 <!-- [DOMAIN-DEFAULT: healthcare] -->
 #### LOG: Patient Data Access
-All view/edit/export actions on patient records must be logged: who, when, which patient, what data, why (purpose). Patient has the right to view their own access log.
+Every view/edit/export on a patient record shall be logged: who, when, which patient, what data, why (purpose). Patients have the right to view their own access log.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ## Common Business Rules
 
-- Patient consent must be recorded before sharing PHI with third parties
-- Minimum Necessary Rule: only display PHI needed for the current task
-- Patient has the right to request full health record export (Right of Access)
-- Medication orders must have double-check (prescriber + pharmacist verify)
-- Allergies/alerts must be displayed prominently on all clinical screens
+- Patient consent must be recorded before sharing PHI with a third party
+- Minimum Necessary Rule: only display the PHI necessary for the current task
+- Patients have the right to request an export of their entire health record (Right of Access)
+- Medication orders require a double-check (prescriber + pharmacist verify)
+- Allergies/alerts must display prominently on every clinical screen
 
 ## Compliance Checklist
 
 - [ ] HIPAA: PHI encrypted at-rest and in-transit
-- [ ] HIPAA: Access log for all PHI access, retention ≥ 6 years
+- [ ] HIPAA: Access log for every PHI access, retention ≥ 6 years
 - [ ] HIPAA: Consent management before sharing PHI
 - [ ] HIPAA: Minimum Necessary principle applied
 - [ ] HIPAA: Break-the-glass procedure with logging
-- [ ] Patient has the right to view audit log and export data
+- [ ] Patients have the right to view the audit log and export data
 - [ ] Session timeout ≤ 10 minutes for PHI workstations

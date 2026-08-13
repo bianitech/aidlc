@@ -1,53 +1,53 @@
-# Elicit Workflow — Requirements Analysis & Extraction Process
+# Elicit Workflow — Requirements analysis & elicitation process
 
 ## Purpose
 
-Detailed guidance for STEP 0 + STEP 1 of `aidlc-srs`. This file enriches the first two steps with structured elicitation techniques, helping AI agent analyze input more deeply **without asking user multiple rounds of questions**.
+Detailed guidance for STEP 0 + STEP 1 of `aidlc-srs`. This file enriches the first two steps with structured elicitation techniques, helping the AI agent analyze input more deeply **without needing multiple rounds of questions to the user**.
 
-> **Core principle:** Extract maximum information from available input → infer → mark uncertainty → present once for user review. Do not turn chat into an interview.
+> **Core principle:** Gather as much information as possible from the available input → infer → mark uncertainty → present once for user review. Don't turn the chat into an interview.
 
 ---
 
 ## Phase 1: Context Extraction (STEP 0 enriched)
 
-### 1.1 Read & Classify Input
+### 1.1 Read & classify input
 
-When receiving input from user, classify by richness level:
+When receiving input from the user, classify it by richness level:
 
 | Level | Description | Action |
-|-------|-------------|--------|
+|-----|--------|-----------|
 | **Rich** | URD + mockup + user stories | Run directly, few assumptions |
 | **Medium** | Ticket/business description, no mockup | Infer UI, mark `[ASSUMPTION]` |
-| **Lean** | 1-2 sentence description | Infer maximally, many OQs, may ask 1 single question if screen name cannot be determined |
-| **Insufficient** | Not enough to infer any business logic | Ask clarification (rare exception) |
+| **Lean** | 1-2 sentence description | Infer as much as possible, many OQs, may ask a single question if the screen name cannot be determined |
+| **Insufficient** | Not enough to infer any business logic at all | Ask for clarification (rare exception) |
 
 ### 1.2 Context Ledger
 
-Initialize trace table from the start. This table tracks all decisions and will feed into SRS sections:
+Initialize a trace table right from the start. This table tracks every decision and will feed into the SRS sections:
 
 | Source | Decision | Target IDs | Status | Risk |
 |--------|----------|------------|--------|------|
-| URD section 2.1 | User must register via email | BR-001, FR-01, UI-01 | proposed | — |
+| URD section 2.1 | User must register by email | BR-001, FR-01, UI-01 | proposed | — |
 | Mockup v2 | Form has 4 fields | UI-01→UI-04 | proposed | — |
-| *[Inference]* | Email unique in system | BR-002 | assumption | Needs confirmation |
+| *[Inferred]* | Email unique across the system | BR-002 | assumption | Needs confirmation |
 
 **Ledger rules:**
 - Each row = 1 requirements decision (BR, FR, UI, VAL, NFR)
-- `Source` = specific citation from input, or `[Inference]` if AI self-inferred
+- `Source` = specific citation from the input, or `[Inferred]` if the AI guessed
 - `Status`: `proposed` (from input) | `assumption` (AI inferred) | `approved` (user confirmed) | `rejected`
-- `Risk`: brief note if ambiguity or contradiction exists
-- Ledger is internal for AI agent, **not output to final SRS file** — but trace info is converted to `Source` field in BR/FR
+- `Risk`: brief note if there's ambiguity or contradiction
+- The ledger is used internally by the AI agent, **not output to the final SRS file** — but its trace information is converted into the `Source` field in BR/FR
 
 ### 1.3 System Boundary (simplified)
 
-Define system boundaries at **screen/feature** level, no DOT diagram needed:
+Determine the system boundary at the **screen/feature** level, no DOT diagram needed:
 
 ```
-┌─────────────────────────────────────────┐
-│ In scope (this screen/feature):         │
-│ - ...                                   │
-│ - ...                                   │
-└─────────────────────────────────────────┘
+┌─────────────────────────────────┐
+│ In scope (this screen/feature): │
+│ - ...                           │
+│ - ...                           │
+└─────────────────────────────────┘
 
 Out of scope (interacts but not specified):
 - [CROSS-REF: {other screen name}]
@@ -60,105 +60,105 @@ Out of scope (interacts but not specified):
 
 ### 2.1 Actor Classification
 
-List and classify all related actors:
+List and classify every related actor:
 
 | Actor | Type | Role with this screen | Source |
-|-------|------|------------------------|--------|
-| End user | Primary | Direct interaction | URD |
-| Admin | Secondary | Configuration management | [Inference] |
-| Payment Gateway | External system | Payment processing | URD section 4 |
+|-------|------|---------------------|--------|
+| End user | Primary | Interacts directly | URD |
+| Admin | Secondary | Manages configuration | [Inferred] |
+| Payment Gateway | External system | Processes payment | URD section 4 |
 
 **Actor types:**
-- `Primary` — directly interacts with screen
-- `Secondary` — indirect interaction or administration
+- `Primary` — interacts directly with the screen
+- `Secondary` — interacts indirectly or administratively
 - `External system` — external system exchanging data
 - `Timer/Scheduler` — automatic trigger
 
 ### 2.2 Entity & Data Identification
 
-Identify data entities this screen processes:
+Identify the data entities this screen processes:
 
 | Entity | Key attributes | CRUD in this screen | Source |
-|--------|---------------|---------------------|--------|
+|--------|------------------|---------------------|--------|
 | User Account | email, password, full_name, status | Create | URD |
-| Session | token, expires_at | Create, Read | [Inference] |
+| Session | token, expires_at | Create, Read | [Inferred] |
 
 **Rules:**
-- Only list entities **directly related** to this screen
-- Document attributes at requirements level (not DB schema)
-- CRUD = this screen's behavior on entity (Create/Read/Update/Delete)
+- Only list entities **directly relevant** to this screen
+- Note attributes at the requirements level (not a DB schema)
+- CRUD = this screen's behavior on the entity (Create/Read/Update/Delete)
 
 ### 2.3 Uncertainty Classification
 
-Classify all unclear points by severity:
+Classify every unclear point by severity level:
 
 | ID | Unclear point | Level | Handling |
-|----|---------------|-------|----------|
-| U-01 | Does email need verification? | `assumption` | Assume yes → BR-003, add OQ |
-| U-02 | Specific password policy? | `provisional` | Use default (8 chars, 1 uppercase, 1 number) → add OQ |
-| U-03 | SSO integration? | `missing` | Insufficient data to guess → add OQ, mark MH-### |
+|----|--------------|-----|--------|
+| U-01 | Does the email need verification? | `assumption` | Assume verification is needed → BR-003, note as OQ |
+| U-02 | Specific password policy? | `provisional` | Use default (8 chars, 1 uppercase, 1 number) → note as OQ |
+| U-03 | SSO integration? | `missing` | Not enough data to guess → note as OQ, mark MH-### |
 
 **Uncertainty levels:**
-- `assumption` — AI has reasonable inference basis, mark `[ASSUMPTION]` in SRS
-- `provisional` — Use reasonable default value, mark `[PROVISIONAL]` + add OQ
+- `assumption` — AI has a reasonable basis to infer, mark `[ASSUMPTION]` in the SRS
+- `provisional` — Use a reasonable default value, mark `[PROVISIONAL]` + note as OQ
 - `missing` — Insufficient data, use placeholder `Missing - OI-###` + mandatory OQ
 
 ### 2.4 Glossary Building
 
-Build glossary from analysis results:
+Build a glossary from the analysis results:
 
 | Term | Definition | Source |
-|------|------------|--------|
-| {term} | {definition} | Input / [Inference] |
+|-----------|-------------|-------|
+| {term} | {definition} | Input / [Inferred] |
 
 **Rules:**
-- Prefer stakeholder/input terminology
-- If input doesn't clearly define → AI defines + mark source as `[Inference]`
-- Glossary feeds directly into SRS section 1.3 Definitions
+- Prefer using the stakeholder's/input's own wording
+- If the input doesn't define it clearly → AI defines it + marks source `[Inferred]`
+- The glossary feeds directly into SRS section 1.3 Definitions
 
 ---
 
 ## Phase 3: Pre-generation Checklist
 
-Before proceeding to STEP 2 (Generate SRS), verify:
+Before moving to STEP 2 (Generate SRS), verify:
 
 - [ ] Screen/feature name determined
 - [ ] Context ledger has ≥ 1 row for each SRS section to be written (BR, UI, FR)
-- [ ] System boundary clearly identifies in/out of scope
+- [ ] System boundary clearly defines in/out of scope
 - [ ] Actors fully classified
 - [ ] Key entities identified
-- [ ] All uncertainty has classification (assumption/provisional/missing)
+- [ ] Every uncertainty classified (assumption/provisional/missing)
 - [ ] Glossary covers domain terminology
-- [ ] Domain detection complete (or using `general`)
+- [ ] Domain detection completed (or defaulted to `general`)
 
-**If any item is lacking** → supplement via inference + mark accordingly, do not ask user (except Insufficient input exception).
+**If any item is missing** → fill it in via inference + mark it, without asking the user (except for the Insufficient input exception).
 
 ---
 
-## Application Example
+## Applied Example
 
 ### Input (Medium level):
 
-> "Create SRS for internal fund transfer screen. User selects source account, enters amount, selects destination account, confirms OTP, completes."
+> "Create an SRS for the internal money transfer screen. The user selects the source account, enters an amount, selects the destination account, confirms via OTP, and completes the transfer."
 
 ### Context Ledger (excerpt):
 
 | Source | Decision | Target IDs | Status | Risk |
 |--------|----------|------------|--------|------|
-| User request | Screen: Internal Fund Transfer | — | proposed | — |
-| User request | Flow: select source acct → enter amount → select dest acct → OTP → complete | FR-01 | proposed | — |
-| [Inference] | Domain: finance | NFR inject | assumption | — |
-| [Inference] | Amount has min/max limit | BR-001, VAL-01 | assumption | Need to confirm specific limits |
-| [Inference] | OTP via SMS, expires in 5 minutes | BR-002, FR-01 step 4 | assumption | Could be email/app |
-| [Inference] | Cannot transfer to self | BR-003 | assumption | — |
+| User request | Screen: Internal money transfer | — | proposed | — |
+| User request | Flow: select source account → enter amount → select destination account → OTP → complete | FR-01 | proposed | — |
+| [Inferred] | Domain: finance | NFR inject | assumption | — |
+| [Inferred] | Amount has a min/max limit | BR-001, VAL-01 | assumption | Needs confirmation of the specific limit |
+| [Inferred] | OTP via SMS, expires in 5 minutes | BR-002, FR-01 step 4 | assumption | Could be email/app instead |
+| [Inferred] | Cannot transfer to yourself | BR-003 | assumption | — |
 
 ### Uncertainty:
 
 | ID | Unclear point | Level | Handling |
-|----|---------------|-------|----------|
+|----|--------------|-----|--------|
 | U-01 | Min/max transfer amount? | provisional | Default: min 10,000 VND, max 500,000,000 VND → OQ |
-| U-02 | OTP via which channel? | assumption | Assume SMS → OQ |
-| U-03 | Transfer fee? | missing | Insufficient data → mandatory OQ |
-| U-04 | Receipt after transfer? | assumption | Assume receipt exists → FR adds step |
+| U-02 | Which OTP channel? | assumption | Assume SMS → OQ |
+| U-03 | Transfer fee? | missing | Not enough data → mandatory OQ |
+| U-04 | Receipt after transfer? | assumption | Assume a receipt exists → FR adds a step |
 
-→ After Phase 3, proceed to STEP 2 to generate SRS with full context, no additional questions needed.
+→ After Phase 3, move to STEP 2 to generate the SRS with full context, without needing to ask further.

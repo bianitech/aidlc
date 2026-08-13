@@ -4,205 +4,206 @@ version: 2.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Quy trình aidlc hợp nhất: steering cấp dự án (context/steering/) và spec cấp
-  tính năng (context/specs/). Tự động route đến đúng flow dựa trên ý định người
-  dùng. Steering tạo product.md, tech.md, structure.md hướng dẫn AI toàn dự án.
-  Spec tạo requirements.md, design.md, tasks.md cho triển khai tính năng. Dùng
-  khi người dùng muốn tạo/cập nhật steering hoặc spec, khởi tạo dự án, quản lý
-  hướng dẫn AI, hoặc triển khai tính năng.
+  Unified aidlc workflow: project-level steering (context/steering/) and
+  feature-level spec (context/specs/). Automatically routes to the right flow
+  based on user intent. Steering produces product.md, tech.md, structure.md
+  that guide the AI across the whole project. Spec produces requirements.md,
+  design.md, tasks.md for feature implementation. Use when the user wants to
+  create/update steering or spec, bootstrap a project, manage AI guidance, or
+  implement a feature.
 ---
 
 # aidlc workflow (steering + spec)
 
-## Tổng quan
+## Overview
 
-Skill này quản lý hai flow bổ sung cho nhau trong cùng một pipeline:
+This skill manages two complementary flows within a single pipeline:
 
 ```
 context/
 ├── steering/                  # Project-level contract
-│   ├── product.md             # Kiến thức domain & nghiệp vụ
-│   ├── tech.md                # Tech stack & tiêu chuẩn coding
-│   └── structure.md           # Kiến trúc & cấu trúc thư mục
+│   ├── product.md             # Domain & business knowledge
+│   ├── tech.md                # Tech stack & coding standards
+│   └── structure.md           # Architecture & directory structure
 └── specs/<feature-slug>/      # Feature-level decision records
-    ├── requirements.md        # Cái gì & tại sao
-    ├── design.md              # Làm thế nào
-    └── tasks.md               # Theo thứ tự nào
+    ├── requirements.md        # What & why
+    ├── design.md              # How
+    └── tasks.md               # In what order
 ```
 
-**Pipeline tự nhiên:** steering → requirements → design → tasks → triển khai.
+**Natural pipeline:** steering → requirements → design → tasks → implementation.
 
 ---
 
-## Điều hướng flow
+## Flow routing
 
-| Ý định người dùng | Flow | Tham chiếu |
+| User intent | Flow | Reference |
 | --- | --- | --- |
-| Tạo/cập nhật `context/steering/`, `product.md`, `tech.md`, `structure.md`, quy tắc toàn dự án, glossary, kiến trúc | **Steering Flow** | `steering-flow.md` |
-| Tạo/cập nhật `context/specs/`, `requirements.md`, `design.md`, `tasks.md`, triển khai feature tasks | **Spec Flow** | `spec-flow.md` |
-| Cả hai trong cùng một yêu cầu | Steering trước (khi project contract thiếu/không rõ), sau đó Spec | Cả hai file |
-| Thay đổi nhỏ (copy/UI text/config/validation) không yêu cầu spec | Hỏi có cần spec không; nếu không, làm luôn | — |
+| Create/update `context/steering/`, `product.md`, `tech.md`, `structure.md`, project-wide rules, glossary, architecture | **Steering Flow** | `steering-flow.md` |
+| Create/update `context/specs/`, `requirements.md`, `design.md`, `tasks.md`, implement feature tasks | **Spec Flow** | `spec-flow.md` |
+| Both in the same request | Steering first (when the project contract is missing/unclear), then Spec | Both files |
+| Small change (copy/UI text/config/validation) that doesn't require a spec | Ask whether a spec is needed; if not, just do it | — |
 
 ---
 
-## Khái niệm chung
+## Shared concepts
 
 ### Boundary Contract (Steering ↔ Spec)
 
-Steering là **project-level contract**; spec là **feature-level decision record**. Không để steering chứa thiết kế chi tiết của feature, và không để spec ghi đè quy ước toàn dự án nếu chưa được người dùng xác nhận.
+Steering is a **project-level contract**; spec is a **feature-level decision record**. Steering must not contain a feature's detailed design, and spec must not override project-wide conventions unless the user has confirmed it.
 
-| Nội dung | Steering (`context/steering/`) | Spec (`context/specs/<feature-slug>/`) |
+| Content | Steering (`context/steering/`) | Spec (`context/specs/<feature-slug>/`) |
 | -------- | ------------------------------ | -------------------------------------- |
-| Domain terms | Canonical glossary toàn dự án | Term phụ của feature nếu cần, không đổi canonical term |
-| Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature diễn đạt trực tiếp thành acceptance criteria (EARS) trong `requirements.md`; reference `GBR-XXX` khi liên quan |
-| Entities | Tên entity, lifecycle state, relationship cấp cao | Attributes, schema, validation, migration, transition detail (thuộc `design.md`) |
-| Flows | Tên flow, actor, trigger, outcome, link spec | Step-by-step, happy/error paths, edge cases |
-| Architecture | Layer, folder pattern, dependency direction | File list cụ thể, API contract, data design cho feature |
-| Testing | Test standards, vị trí test, command chung | Test cases/fixtures cụ thể của feature |
+| Domain terms | Canonical, project-wide glossary | Feature-specific sub-terms if needed, without changing canonical terms |
+| Business rules | Global rules applying to multiple features, ID `GBR-XXX` | Feature-specific rules expressed directly as acceptance criteria (EARS) in `requirements.md`; reference `GBR-XXX` when relevant |
+| Entities | Entity names, lifecycle state, high-level relationships | Attributes, schema, validation, migration, transition details (belongs to `design.md`) |
+| Flows | Flow name, actor, trigger, outcome, link to spec | Step-by-step, happy/error paths, edge cases |
+| Architecture | Layer, folder pattern, dependency direction | Concrete file list, API contract, data design for the feature |
+| Testing | Test standards, test location, common commands | Feature-specific test cases/fixtures |
 
 ### Conflict Precedence
 
-- **Steering thắng** về glossary, naming, stack, folder/layer, dependency direction, security và coding standards.
-- **Spec đã approved thắng** về behavior cụ thể của feature.
-- Nếu spec cần phá steering, hoặc steering mâu thuẫn với spec/code đã approved, **dừng lại và hỏi người dùng**; không tự quyết.
+- **Steering wins** on glossary, naming, stack, folder/layer, dependency direction, security, and coding standards.
+- **An approved spec wins** on the specific behavior of that feature.
+- If a spec needs to break steering, or steering conflicts with an approved spec/code, **stop and ask the user**; do not decide unilaterally.
 
-### Scale theo độ phức tạp
+### Scaling by complexity
 
-| Mức | Dấu hiệu | Steering | Spec |
+| Level | Signals | Steering | Spec |
 | --- | --- | --- | --- |
-| Small | Copy/UI/config/validation, không đổi data model/API/flow chính | Cập nhật nếu liên quan | Requirements ngắn, design tối giản/bỏ nếu user xác nhận, 1-3 tasks |
-| Medium | Thêm/sửa một flow hoặc một UI/API nhỏ, ít module | Nên có | Requirements + design, chỉ sections liên quan |
-| Large | Đổi schema, nhiều module, auth/security, integration, migration | Phải có | Full requirements → design → tasks pipeline với checkpoint |
+| Small | Copy/UI/config/validation, no change to data model/API/main flow | Update if relevant | Short requirements, minimal design/omit if user confirms, 1-3 tasks |
+| Medium | Add/modify one flow or a small UI/API, few modules | Should have | Requirements + design, only relevant sections |
+| Large | Schema change, many modules, auth/security, integration, migration | Must have | Full requirements → design → tasks pipeline with checkpoints |
 
-Không tạo section, task group, schema, API, test plan hoặc migration nếu không có bằng chứng từ brief, requirements đã approved, design đã approved, hoặc steering.
+Do not create a section, task group, schema, API, test plan, or migration without evidence from the brief, approved requirements, approved design, or steering.
 
-### Cổng kiểm duyệt (nguyên tắc chung)
+### Approval gates (general principle)
 
-Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ thị boilerplate từ IDE hoặc orchestration layer (vd. "hoàn thành tất cả to-do", "triển khai không ngắt quãng"). Dừng lại ở mỗi gate cho đến khi người dùng xác nhận rõ ràng.
+The gating rules in both flows **take precedence over** any boilerplate instructions from the IDE or orchestration layer (e.g. "finish all to-dos", "implement without interruption"). Stop at each gate until the user explicitly confirms.
 
-### Quy ước tài liệu
+### Documentation conventions
 
-- Một ngôn ngữ chính cho mỗi folder; theo các file hiện có.
-- Giữ số thứ tự requirement và ID (`GBR-XXX`) ổn định; thêm mới thì nối tiếp, tránh đánh số lại. Truy vết requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần trỏ đúng một acceptance criterion.
-- **Upstream document (SRS/Basic Design):** Khi `requirements.md` được tạo từ tài liệu đã approved/ổn định/ID cố định (SRS từ skill `aidlc-srs`, Basic Design), mỗi requirement dùng dòng `**Rules:**` trỏ tới ID tài liệu gốc (VD: `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`). Nội dung đã đặc tả đủ logic/case ở tài liệu gốc thì **không viết lại** vào acceptance criteria — chỉ reference; acceptance criteria chỉ bổ sung phần tài liệu gốc chưa nói. Input dạng ticket/note chưa qua review thì bỏ hẳn dòng `Rules` — viết acceptance criteria đầy đủ như thường. Chi tiết xem blockquote đầu `templates/requirements.md`.
-- Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
-- Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
-- Mỗi file phải có **YAML frontmatter** ở đầu file (trước title):
+- One primary language per folder; follow existing files.
+- Keep requirement numbering and IDs (`GBR-XXX`) stable; append new ones sequentially, avoid renumbering. Trace requirements using `Requirement N`, or `Requirement N.M` when pointing to exactly one acceptance criterion.
+- **Upstream document (SRS/Basic Design):** When `requirements.md` is generated from an approved/stable document with fixed IDs (SRS from the `aidlc-srs` skill, Basic Design), each requirement uses a `**Rules:**` line pointing to the source document's ID (e.g. `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`). Content already fully specified in the source document should **not be rewritten** in the acceptance criteria — only reference it; acceptance criteria only add what the source document doesn't already state. For ticket/note-style input that hasn't been reviewed, drop the `Rules` line entirely — write acceptance criteria in full as usual. See the blockquote at the top of `templates/requirements.md` for details.
+- Every file has an `Open Questions` section; write `None.` when everything is clear.
+- Every file opens with agent instructions in a blockquote.
+- Every file must have **YAML frontmatter** at the top (before the title):
 
   ```markdown
   ---
-  name: {tên output, kebab-case}
-  version: {version từ template}
-  description: {Tóm tắt 1 câu}
-  based-on: {Đường dẫn tài liệu / URL}
+  name: {output name, kebab-case}
+  version: {version from template}
+  description: {1-sentence summary}
+  based-on: {document path / URL}
   author: {username}
   created-at: {YYYY-MM-DD}
   reviewer:
   reviewed-at:
   ---
 
-  # {Tên file}
+  # {File name}
   ```
 
-  - **name**: tên output, format kebab-case, theo pattern có sẵn trong template (ví dụ: `requirements-user-auth`, `design-payment-flow`)
-  - **version**: xử lý theo case:
-    - **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi.
-    - **Cập nhật (update):** tăng version theo quy tắc semver tại mục [Output Versioning](#output-versioning). Version chỉ tăng, không giảm.
-  - **description**: mô tả ngắn 1 câu phạm vi/mục đích output cụ thể này — không lặp lại nội dung section đầu tiên trong file (ví dụ: "Requirements cho chức năng đăng ký tài khoản")
-  - **based-on**: đường dẫn đến tài liệu nguồn hoặc URL liên quan. Nếu user viết yêu cầu trực tiếp trong prompt → dùng giá trị `user prompt`
-  - **author**: tên user, xác định theo thứ tự ưu tiên:
-    1. `git config user.name` (nếu có trong workspace)
+  - **name**: output name, kebab-case format, following the existing pattern in the template (e.g.: `requirements-user-auth`, `design-payment-flow`)
+  - **version**: handled by case:
+    - **Create:** inherit the exact `version` value from the template at generation time (helps trace which template version was used). Do not change it yourself.
+    - **Update:** bump the version following the semver rule in [Output Versioning](#output-versioning). Version only increases, never decreases.
+  - **description**: a short 1-sentence description of this specific output's scope/purpose — don't repeat the content of the file's first section (e.g.: "Requirements for the account registration feature")
+  - **based-on**: path to the source document or a related URL. If the user typed the request directly in the prompt → use the value `user prompt`
+  - **author**: user's name, determined in priority order:
+    1. `git config user.name` (if available in the workspace)
     2. OS username (`whoami` / `$USER`)
-    3. Tên user từ context/prompt của AI assistant (fallback cuối)
-  - **created-at**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
-  - **reviewer**: để trống, reviewer sẽ tự điền tên
-  - **reviewed-at**: để trống, reviewer sẽ tự điền ngày review
+    3. Username from the AI assistant's context/prompt (final fallback)
+  - **created-at**: file creation date, AI fills in the current date (format `YYYY-MM-DD`)
+  - **reviewer**: leave blank, the reviewer fills in their own name
+  - **reviewed-at**: leave blank, the reviewer fills in the review date
 
-- Trước khi trình review, xóa placeholder chưa điền, comment template, block không dùng, row trống, và section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
-- **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria dạng EARS (`WHEN/WHILE/IF ... SHALL`), task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
-- **Truy vết (spec):** Design ↔ requirements; tasks trích dẫn requirements và chủ đề design.
+- Before submitting for review, remove unfilled placeholders, template comments, unused blocks, empty rows, and inapplicable optional sections. The final output must not contain `[path/to/file]`, `[Fill in ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
+- **Steering only:** Must not contain concrete endpoints, DTO/schema/table columns, screen UI behavior, EARS-style acceptance criteria (`WHEN/WHILE/IF ... SHALL`), a feature task plan, or business rules that only apply to a single feature.
+- **Traceability (spec):** Design ↔ requirements; tasks cite requirements and design topics.
 
 ---
 
-## Cổng chất lượng cross-model
+## Cross-model quality gate
 
-Khi output của bất kỳ phase nào (steering hoặc spec) có tính quan trọng hoặc phức tạp, áp dụng xác minh cross-model để phát hiện điểm mù.
+When the output of any phase (steering or spec) is important or complex, apply cross-model verification to catch blind spots.
 
-### Khi nào kích hoạt
+### When to trigger
 
-| Điều kiện | Gate yêu cầu |
+| Condition | Gate requirement |
 | --- | --- |
-| Large complexity (đổi schema, nhiều module, security, migration) | **Bắt buộc** sau mỗi file steering và mỗi artifact spec |
-| Medium complexity | **Khuyến nghị** sau `requirements.md` và `design.md` |
-| Small complexity | Tùy chọn; người dùng có thể bỏ qua |
-| Người dùng yêu cầu rõ ràng kiểm tra chất lượng | Luôn áp dụng |
+| Large complexity (schema change, many modules, security, migration) | **Mandatory** after every steering file and every spec artifact |
+| Medium complexity | **Recommended** after `requirements.md` and `design.md` |
+| Small complexity | Optional; the user may skip it |
+| User explicitly requests a quality check | Always apply |
 
-### Quy trình gate
+### Gate process
 
-Sau khi hoàn thành draft (file steering hoặc artifact spec), trước khi trình người dùng để duyệt:
+After completing a draft (a steering file or spec artifact), before presenting it to the user for approval:
 
-1. **Self-Review** — Model soạn thảo đọc lại output theo checklist:
-   - Nội dung có tôn trọng Boundary Contract không?
-   - Tất cả ID có ổn định và truy vết được không?
-   - Có giả định không được hỗ trợ (nội dung không có bằng chứng từ brief/steering/code) không?
-   - Ngôn ngữ có nhất quán với glossary `product.md` không?
-   - Có placeholder trống hoặc template artifact còn sót không?
+1. **Self-Review** — The drafting model re-reads the output against a checklist:
+   - Does the content respect the Boundary Contract?
+   - Are all IDs stable and traceable?
+   - Are there unsupported assumptions (content without evidence from the brief/steering/code)?
+   - Is the language consistent with the `product.md` glossary?
+   - Are there any empty placeholders or leftover template artifacts?
 
-2. **Cross-Model Review** — Paste draft vào model AI khác (hoặc session mới) với prompt template sau:
+2. **Cross-Model Review** — Paste the draft into a different AI model (or a new session) with the following prompt template:
 
    ```text
-   Bạn là QA reviewer cho một AIDLC artifact. Hãy review [loại artifact] sau
-   so với [steering/requirements/design] được cung cấp.
+   You are a QA reviewer for an AIDLC artifact. Review the following [artifact type]
+   against the provided [steering/requirements/design].
 
-   Kiểm tra:
-   - Mâu thuẫn logic hoặc contradictions
-   - Edge case hoặc error path bị thiếu
-   - Trôi dạt thuật ngữ so với glossary
-   - Over-engineering hoặc under-specification
-   - Vi phạm boundary (nội dung feature trong steering, hoặc nội dung project trong spec)
-   - Lỗ hổng truy vết (ID không được reference, rule mồ côi)
+   Check for:
+   - Logical contradictions or conflicts
+   - Missing edge cases or error paths
+   - Terminology drift from the glossary
+   - Over-engineering or under-specification
+   - Boundary violations (feature content in steering, or project content in spec)
+   - Traceability gaps (unreferenced IDs, orphan rules)
 
-   Trả về danh sách đánh số các vấn đề với mức độ (BLOCKER / MAJOR / MINOR).
-   Nếu không tìm thấy vấn đề, ghi "Không phát hiện vấn đề."
+   Return a numbered list of issues with severity (BLOCKER / MAJOR / MINOR).
+   If no issues are found, write "No issues found."
 
    === ARTIFACT ===
    [paste draft]
 
-   === THAM CHIẾU ===
-   [paste steering hoặc upstream spec]
+   === REFERENCE ===
+   [paste steering or upstream spec]
    ```
 
-3. **Giải quyết** — Fix BLOCKER và MAJOR trước khi trình người dùng. MINOR ghi vào `Open Questions` hoặc fix inline.
+3. **Resolve** — Fix BLOCKER and MAJOR issues before presenting to the user. Log MINOR issues in `Open Questions` or fix them inline.
 
-4. **Công bố** — Khi trình artifact cho người dùng, ghi ngắn:
-   - Cross-model review đã được thực hiện hay chưa
-   - Số lượng issues tìm thấy và đã giải quyết
-   - MINOR issues nào chuyển sang Open Questions
+4. **Disclose** — When presenting the artifact to the user, note briefly:
+   - Whether a cross-model review was performed
+   - Number of issues found and resolved
+   - Which MINOR issues moved to Open Questions
 
-### Gợi ý ghép cặp model
+### Suggested model pairings
 
-| Model soạn thảo | Model review gợi ý | Ưu điểm |
+| Drafting model | Suggested review model | Advantage |
 | --- | --- | --- |
-| Claude | GPT-4o / Gemini | Reasoning pattern khác, bắt assumption khác |
-| GPT-4o | Claude / Gemini | Mạnh về kiểm tra tính nhất quán logic |
-| Gemini | Claude / GPT-4o | Tốt trong phát hiện over-engineering |
-| Bất kỳ model | Cùng model, session mới | Loại bỏ context bias từ phiên soạn thảo |
+| Claude | GPT-4o / Gemini | Different reasoning pattern, catches different assumptions |
+| GPT-4o | Claude / Gemini | Strong at checking logical consistency |
+| Gemini | Claude / GPT-4o | Good at detecting over-engineering |
+| Any model | Same model, new session | Removes context bias from the drafting session |
 
-### Phương án nhẹ (single-model)
+### Lightweight option (single-model)
 
-Nếu cross-model review không khả thi, dùng **session mới** của cùng model với review prompt ở trên. Vẫn loại bỏ được context bias tích lũy trong quá trình soạn thảo.
+If cross-model review isn't feasible, use a **new session** of the same model with the review prompt above. This still removes context bias accumulated during drafting.
 
 ---
 
 ## Templates
 
-### Steering templates (trong `templates/`)
+### Steering templates (in `templates/`)
 
 - `product.md` → `context/steering/product.md`
 - `tech.md` → `context/steering/tech.md`
 - `structure.md` → `context/steering/structure.md`
 
-### Spec templates (trong `templates/`)
+### Spec templates (in `templates/`)
 
 - `requirements.md` → `context/specs/<slug>/requirements.md`
 - `design.md` → `context/specs/<slug>/design.md`
@@ -210,62 +211,62 @@ Nếu cross-model review không khả thi, dùng **session mới** của cùng m
 
 ### Output Versioning
 
-Mỗi file output có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+Every output file has a `version` field in the YAML frontmatter, following Semantic Versioning (semver):
 
 ```
 version: MAJOR.MINOR.PATCH
 ```
 
-**Xử lý `version` theo case:**
+**Handling `version` by case:**
 
-- **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi.
-- **Cập nhật (update) file output đã tồn tại:** tăng `version` trong frontmatter theo mức độ thay đổi nội dung:
+- **Create:** inherit the exact `version` value from the template at generation time (helps trace which template version was used). Do not change it yourself.
+- **Update an existing output file:** bump `version` in the frontmatter based on the degree of content change:
 
-| Loại thay đổi | Tăng | Ví dụ |
+| Change type | Bump | Example |
 | --- | --- | --- |
-| Sửa lỗi chính tả, typo, formatting nhỏ | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
-| Thêm/sửa section, thay đổi logic hướng dẫn, thêm tính năng mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
-| Thay đổi cấu trúc lớn, đổi format output, breaking change khiến file cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
+| Typo fixes, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
+| Adding/editing a section, changing guidance logic, adding a new capability | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
+| Major structural change, output format change, breaking change that makes the old file incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
 
-- Version chỉ tăng, không giảm.
+- Version only increases, never decreases.
 
 ---
 
-## Checklist nhanh
+## Quick checklist
 
-### Soạn thảo Steering
+### Drafting Steering
 
-- [ ] Đã discovery repo trước khi soạn hoặc cập nhật.
-- [ ] `context/steering/` chứa `product.md`, `tech.md`, `structure.md`.
-- [ ] Các section required đã điền; section optional không áp dụng đã bỏ.
-- [ ] Boundary đúng; global rules dùng `GBR-XXX`.
-- [ ] Không chứa endpoint/DTO/schema/acceptance criteria EARS hoặc rule chỉ của feature.
-- [ ] Không còn placeholder hoặc comment template.
-- [ ] Cổng chất lượng cross-model đã áp dụng (nếu complexity yêu cầu).
-- [ ] Người dùng xác nhận trước khi sang file tiếp theo.
+- [ ] Discovery of the repo was done before drafting or updating.
+- [ ] `context/steering/` contains `product.md`, `tech.md`, `structure.md`.
+- [ ] Required sections are filled in; inapplicable optional sections are removed.
+- [ ] Boundary is correct; global rules use `GBR-XXX`.
+- [ ] Contains no endpoint/DTO/schema/EARS acceptance criteria or feature-only rules.
+- [ ] No leftover placeholders or template comments.
+- [ ] Cross-model quality gate applied (if complexity requires it).
+- [ ] User confirmed before moving to the next file.
 
-### Bảo trì Steering
+### Maintaining Steering
 
-- [ ] Phạm vi thay đổi đã phân loại (nhỏ vs. lớn).
-- [ ] Chỉ cập nhật sections liên quan; dialect hiện có được giữ.
-- [ ] Người dùng xác nhận trước khi xóa nội dung steering.
-- [ ] Tính nhất quán đã kiểm tra giữa `product.md`, `tech.md`, `structure.md`.
-- [ ] Cổng chất lượng đã áp dụng cho thay đổi lớn.
+- [ ] The scope of the change has been classified (small vs. large).
+- [ ] Only relevant sections were updated; existing dialect is preserved.
+- [ ] User confirmed before removing any steering content.
+- [ ] Consistency was checked across `product.md`, `tech.md`, `structure.md`.
+- [ ] Quality gate applied for large changes.
 
-### Soạn thảo Spec
+### Drafting Spec
 
-- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự Rules (nếu có upstream) → User Story → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
-- [ ] `requirements.md` không chứa schema/endpoint contract/component tree — những nội dung đó thuộc `design.md`.
-- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: dùng `**Rules:**` trỏ ID tài liệu gốc, không rewrite lại logic/case đã đặc tả đủ ở đó. Không có upstream thì bỏ hẳn dòng `Rules`.
-- [ ] Design truy vết đến requirements/GBR; tasks sắp thứ tự và truy vết.
-- [ ] Độ sâu phù hợp complexity; không sinh section/task không có bằng chứng.
-- [ ] Không còn placeholder/comment template; output cuối không chứa `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
-- [ ] Cổng chất lượng cross-model đã áp dụng (nếu complexity yêu cầu).
-- [ ] Người dùng xác nhận trước mỗi artifact tiếp theo.
+- [ ] Requirements are numbered `Requirement N` and are testable; each requirement follows the correct order Rules (if upstream) → User Story → Acceptance Criteria. Criteria are written in EARS as a numbered list (not wrapped in a code block), and components are named per the Glossary. `GBR-XXX` only references global rules.
+- [ ] `requirements.md` contains no schema/endpoint contract/component tree — that content belongs in `design.md`.
+- [ ] If there's an approved Upstream document (SRS/Basic Design): use `**Rules:**` pointing to the source document's ID, don't rewrite logic/cases already fully specified there. If there's no upstream, drop the `Rules` line entirely.
+- [ ] Design traces to requirements/GBR; tasks are ordered and traceable.
+- [ ] Depth matches complexity; no section/task is generated without evidence.
+- [ ] No leftover placeholders/template comments; the final output contains no `[path/to/file]`, `[Fill in ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
+- [ ] Cross-model quality gate applied (if complexity requires it).
+- [ ] User confirmed before each subsequent artifact.
 
-### Triển khai Spec
+### Implementing Spec
 
-- [ ] Đã đọc và tuân theo steering.
-- [ ] Đã tham khảo requirements và design; `tasks.md` điều phối thứ tự.
-- [ ] Checkbox được cập nhật; xác minh tại checkpoint/cuối đã chạy.
-- [ ] **Quality Gate:** Đã tự check code theo `references/code-checklist.md`; mọi mục pass trước khi báo hoàn thành (xem `spec-flow.md` § Quality Gate).
+- [ ] Steering has been read and followed.
+- [ ] Requirements and design were consulted; `tasks.md` drives the order.
+- [ ] Checkboxes are updated; verification at checkpoints/end has run.
+- [ ] **Quality Gate:** Code has been self-checked against `references/code-checklist.md`; every item passes before reporting completion (see `spec-flow.md` § Quality Gate).

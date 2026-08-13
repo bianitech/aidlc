@@ -1,8 +1,8 @@
 ---
 name: tasks-{feature-slug}
 version: 1.0.0
-description: {Tóm tắt 1 câu phạm vi implementation plan — không lặp lại nội dung Overview}
-based-on: {Đường dẫn tài liệu / URL}
+description: {1-sentence summary of the implementation plan's scope — don't repeat the content of Overview}
+based-on: {document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
@@ -11,23 +11,23 @@ reviewed-at:
 
 # tasks.md — Implementation Plan
 
-> **Cách dùng file này:**
+> **How to use this file:**
 > 
-> - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved).
-> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không tự thêm task ngoài scope.
-> - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
-> - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
-> - **AI executing tasks:** Nếu task/design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
-> - **Dev reviewing:** Dùng checkboxes để track tiến độ thực tế. Verify checkpoint trước khi chuyển sang task tiếp theo.
+> - **Input:** `requirements.md` (approved) + `design.md` (approved).
+> - **AI generating this file:** Read `requirements.md`, `design.md`, and steering carefully first. Every task must trace to `Requirement N`, `GBR-XXX`, or an upstream ID that the requirement references (e.g.: `SRS:FR-03`). Don't add tasks outside the scope.
+> - **AI generating this file:** Only create a task group with evidence from design.md/needed work. A small feature should have a short checklist; don't create Database/API/Tests/Migration if the design doesn't require it.
+> - **AI executing tasks:** Do each subtask in order. After each subtask, self-verify against the stated criteria. Don't skip. Don't invent a different implementation unless the spec isn't feasible — must note it clearly.
+> - **AI executing tasks:** If a task/design needs to break steering on naming/stack/folder/security/coding standards, stop and ask the user first.
+> - **Dev reviewing:** Use checkboxes to track actual progress. Verify each checkpoint before moving to the next task.
 
 ---
 
 ## Meta
 
 ```
-Feature name:   [Phải match requirements.md và design.md]
-Requirements:   [Path đến requirements.md]
-Design:         [Path đến design.md]
+Feature name:   [Must match requirements.md and design.md]
+Requirements:   [Path to requirements.md]
+Design:         [Path to design.md]
 Created:        [YYYY-MM-DD]
 Status:         [ ] Draft  [ ] In Progress  [ ] Done
 Estimated:      [X tasks / Y subtasks]
@@ -38,46 +38,46 @@ Estimated:      [X tasks / Y subtasks]
 ## Overview
 
 <!--
-Tóm tắt implementation plan trong 3–5 câu.
-Ghi rõ: thứ tự ưu tiên, dependency giữa các task, rủi ro chính.
-Agent đọc section này trước để hiểu toàn cảnh trước khi bắt đầu.
+Summarize the implementation plan in 3-5 sentences.
+State clearly: priority order, dependencies between tasks, main risks.
+The agent reads this section first to understand the big picture before starting.
 -->
 
-**Thứ tự thực hiện:** <!-- e.g. Data layer → Business logic → API → Tests -->
+**Execution order:** <!-- e.g. Data layer → Business logic → API → Tests -->
 
-**Dependencies:** <!-- Task nào phải xong trước task nào -->
+**Dependencies:** <!-- Which task must finish before which -->
 
-**Rủi ro / chú ý:** <!-- Điều gì có thể sai, cần cẩn thận ở đâu -->
+**Risks / notes:** <!-- What could go wrong, where to be careful -->
 
 ---
 
 ## Task List
 
 <!--
-HƯỚNG DẪN PHÂN TASK:
-- Mỗi Task (1, 2, 3...) là một nhóm công việc liên quan (e.g. "Database", "Service Layer", "API")
-- Mỗi Subtask (1.1, 1.2...) là một unit of work cụ thể, có thể verify độc lập
-- Mỗi subtask chỉ làm 1 việc duy nhất — nếu mô tả cần chữ "và" nhiều lần, hãy tách ra
-- Thứ tự subtask = thứ tự thực hiện — dependency phải được sắp xếp đúng
-- Chỉ giữ task group áp dụng với design.md. Xóa toàn bộ nhóm Database/API/Auth/Tests/Integration nếu feature không cần.
+TASK BREAKDOWN GUIDANCE:
+- Each Task (1, 2, 3...) is a group of related work (e.g. "Database", "Service Layer", "API")
+- Each Subtask (1.1, 1.2...) is a concrete, independently verifiable unit of work
+- Each subtask does exactly one thing — if the description needs the word "and" multiple times, split it
+- Subtask order = execution order — dependencies must be arranged correctly
+- Only keep task groups that apply to design.md. Delete the entire Database/API/Auth/Tests/Integration group if the feature doesn't need it.
 
-TEMPLATE MỖI SUBTASK:
-- [ ] X.Y — [Tên ngắn gọn]
+TEMPLATE FOR EACH SUBTASK:
+- [ ] X.Y — [Short name]
   - **File:** `path/to/file.ts` [New / Modified]
-  - **What:** [Làm gì cụ thể — đủ để implement không cần hỏi thêm]
+  - **What:** [Specific action — enough to implement without needing to ask more]
   - **Refs:** Requirement N, GBR-XXX
-  - **Verify:** [Làm sao biết subtask này đã done đúng]
+  - **Verify:** [How to know this subtask is done correctly]
 
-PHÂN VAI 3 TẦNG VERIFY (không lặp nội dung giữa các tầng):
-- **Verify** (mỗi subtask): 1 file/unit cụ thể chạy đúng — vd "hàm X trả về đúng type".
-- **Checkpoint** (mỗi Task group): code của cả nhóm đã viết xong và chạy được cục bộ —
-  vd "build/start không lỗi", "gọi thử API thấy đúng response shape". KHÔNG lặp lại
-  câu Verify của từng subtask.
-- **Final Verification Checklist** (cuối file): hành vi của TOÀN BỘ feature đúng theo
-  requirements khi các phần đã ghép lại — dựa trên acceptance criteria, không dựa trên
-  "đã implement" (đó là việc của Checkpoint).
+3-TIER VERIFICATION ROLE SPLIT (no overlapping content between tiers):
+- **Verify** (per subtask): a specific file/unit runs correctly — e.g. "function X returns the correct type".
+- **Checkpoint** (per Task group): the whole group's code has been written and runs locally —
+  e.g. "build/start with no errors", "calling the API shows the right response shape". DON'T repeat
+  the Verify statement of each subtask.
+- **Final Verification Checklist** (end of file): the behavior of the WHOLE feature is correct per
+  requirements once the parts are assembled — based on acceptance criteria, not on
+  "it's implemented" (that's the Checkpoint's job).
 
-─── GỢI Ý THỨ TỰ TASK THEO LOẠI DỰ ÁN ────────────────────────────────────────
+─── SUGGESTED TASK ORDER BY PROJECT TYPE ────────────────────────────────────────
 
 Backend API (Layered):
   Task 1: Database / Migration
@@ -90,11 +90,11 @@ Backend API (Layered):
   Task 8: Integration / External Services [OPTIONAL]
 
 Frontend SPA (Feature-based):
-  Task 1: Types / Interfaces  ← dùng term từ product.md Glossary
+  Task 1: Types / Interfaces  ← use terms from product.md Glossary
   Task 2: API Layer           ← API call functions
   Task 3: State / Store       ← Redux slice / Zustand / hook
-  Task 4: Components          ← UI components của feature
-  Task 5: Page / Route        ← kết nối vào router, export index.ts
+  Task 4: Components          ← the feature's UI components
+  Task 5: Page / Route        ← wire into router, export index.ts
   Task 6: Tests [OPTIONAL]
 
 SSR Web App (Next.js / Nuxt):
@@ -121,298 +121,298 @@ Mobile App — Native (Swift / Kotlin / Java / Objective-C):
   Task 5: DI / Navigation     ← register DI, add navigation
   Task 6: Tests [OPTIONAL]
 
-Xóa comment này sau khi chọn thứ tự phù hợp với project type.
+Delete this comment after choosing the order fitting the project type.
 ────────────────────────────────────────────────────────────────────────────────
 -->
 
 ---
 
-### Task 1: [Tên nhóm — e.g. Database / Schema]
+### Task 1: [Group name — e.g. Database / Schema]
 
 <!--
 Refs: Requirement N
-Thường là task đầu tiên vì các task khác depend vào data layer.
+Usually the first task since other tasks depend on the data layer.
 -->
 
-- [ ] 1.1 — [Tên subtask]
+- [ ] 1.1 — [Subtask name]
   
   - **File:** `[path/to/file]` [New]
-  - **What:** [Mô tả cụ thể — e.g. "Tạo migration file, define table X với các columns theo Section 2 của design.md"]
+  - **What:** [Specific description — e.g. "Create migration file, define table X with columns per Section 2 of design.md"]
   - **Refs:** Requirement N
-  - **Verify:** [e.g. "Migration chạy không lỗi, table tồn tại với đúng columns và indexes"]
+  - **Verify:** [e.g. "Migration runs without error, table exists with the correct columns and indexes"]
 
-- [ ] 1.2 — [Tên subtask]
+- [ ] 1.2 — [Subtask name]
   
   - **File:** `[path/to/file]` [New / Modified]
-  - **What:** [Mô tả]
+  - **What:** [Description]
   - **Refs:** Requirement N
-  - **Verify:** [Tiêu chí verify]
+  - **Verify:** [Verification criteria]
 
-<!-- Thêm subtask nếu cần -->
+<!-- Add more subtasks if needed -->
 
-**✓ Checkpoint 1:** <!-- Ghi điều kiện để coi Task 1 là DONE trước khi qua Task 2 -->
+**✓ Checkpoint 1:** <!-- State the condition for Task 1 to be considered DONE before moving to Task 2 -->
 
-- [ ] [Điều kiện 1 — e.g. Migration apply thành công trên môi trường local]
-- [ ] [Điều kiện 2]
+- [ ] [Condition 1 — e.g. Migration applies successfully in the local environment]
+- [ ] [Condition 2]
 
 ---
 
-### Task 2: [Tên nhóm — e.g. Repository / Data Access Layer]
+### Task 2: [Group name — e.g. Repository / Data Access Layer]
 
 <!--
 Refs: Requirement N
 Depends on: Task 1
 -->
 
-- [ ] 2.1 — [Tên subtask]
+- [ ] 2.1 — [Subtask name]
   
   - **File:** `[path/to/repository.ts]` [New]
-  - **What:** [e.g. "Implement XxxRepository với các methods: findById, findMany, create, update theo interface trong design.md Section 5"]
+  - **What:** [e.g. "Implement XxxRepository with methods: findById, findMany, create, update per the interface in design.md Section 5"]
   - **Refs:** Requirement N
-  - **Verify:** [e.g. "Có thể gọi từng method và nhận đúng kiểu trả về"]
+  - **Verify:** [e.g. "Each method can be called and returns the correct type"]
 
-- [ ] 2.2 — [Tên subtask]
+- [ ] 2.2 — [Subtask name]
   
   - **File:** `[path/to/file]` [Modified]
-  - **What:** [Mô tả]
+  - **What:** [Description]
   - **Refs:** Requirement N
-  - **Verify:** [Tiêu chí verify]
+  - **Verify:** [Verification criteria]
 
 **✓ Checkpoint 2:**
 
-- [ ] [Điều kiện 1]
-- [ ] [Điều kiện 2]
+- [ ] [Condition 1]
+- [ ] [Condition 2]
 
 ---
 
-### Task 3: [Tên nhóm — e.g. DTOs / Validation]
+### Task 3: [Group name — e.g. DTOs / Validation]
 
 <!--
 Refs: Requirement N
 Depends on: Task 1
 -->
 
-- [ ] 3.1 — [Tên subtask]
+- [ ] 3.1 — [Subtask name]
   
   - **File:** `[path/to/dto.ts]` [New]
-  - **What:** [e.g. "Tạo CreateXxxDto với validation decorators theo Data Validation trong design.md Section 2"]
+  - **What:** [e.g. "Create CreateXxxDto with validation decorators per Data Validation in design.md Section 2"]
   - **Refs:** Requirement N, GBR-XXX
-  - **Verify:** [e.g. "DTO reject input thiếu required field với đúng error code"]
+  - **Verify:** [e.g. "DTO rejects input missing a required field with the correct error code"]
 
-- [ ] 3.2 — [Tên subtask]
+- [ ] 3.2 — [Subtask name]
   
   - **File:** `[path/to/response.dto.ts]` [New]
-  - **What:** [Mô tả]
+  - **What:** [Description]
   - **Refs:** Requirement N
-  - **Verify:** [Tiêu chí verify]
+  - **Verify:** [Verification criteria]
 
 **✓ Checkpoint 3:**
 
-- [ ] [Điều kiện 1]
-- [ ] [Điều kiện 2]
+- [ ] [Condition 1]
+- [ ] [Condition 2]
 
 ---
 
-### Task 4: [Tên nhóm — e.g. Service / Business Logic]
+### Task 4: [Group name — e.g. Service / Business Logic]
 
 <!--
 Refs: Requirement N, GBR-XXX
 Depends on: Task 2, Task 3
-Đây thường là task phức tạp nhất — implement đúng các flow trong design.md Section 4.
+This is usually the most complex task — implementing the exact flows in design.md Section 4.
 -->
 
-- [ ] 4.1 — [Tên subtask]
+- [ ] 4.1 — [Subtask name]
   
   - **File:** `[path/to/service.ts]` [New]
-  - **What:** [e.g. "Implement method createXxx() theo Flow trong design.md Section 4: validate input → check acceptance criteria của Requirement 1 và GBR-001 → persist → return response"]
+  - **What:** [e.g. "Implement createXxx() method per the Flow in design.md Section 4: validate input → check Requirement 1 and GBR-001 criteria → persist → return response"]
   - **Refs:** Requirement 1, GBR-001
-  - **Verify:** [e.g. "Happy path tạo thành công; vi phạm criteria của Requirement 1 / GBR-001 throw đúng error code"]
+  - **Verify:** [e.g. "Happy path succeeds; violating Requirement 1 / GBR-001 criteria throws the correct error code"]
 
-- [ ] 4.2 — [Tên subtask — e.g. implement flow thứ 2]
+- [ ] 4.2 — [Subtask name — e.g. implement the second flow]
   
   - **File:** `[path/to/service.ts]` [Modified]
-  - **What:** [Mô tả]
+  - **What:** [Description]
   - **Refs:** Requirement N, GBR-XXX
-  - **Verify:** [Tiêu chí verify]
+  - **Verify:** [Verification criteria]
 
 - [ ] 4.3 — [Error handling]
   
   - **File:** `[path/to/service.ts]` [Modified]
-  - **What:** [e.g. "Đảm bảo tất cả error cases trong design.md Section 6 được throw đúng error code và HTTP status"]
+  - **What:** [e.g. "Ensure all error cases in design.md Section 6 are thrown with the correct error code and HTTP status"]
   - **Refs:** Requirement N
-  - **Verify:** [e.g. "Mỗi error case trong bảng Section 6 được handle — không có case nào throw generic 500"]
+  - **Verify:** [e.g. "Every error case in the Section 6 table is handled — none fall through to a generic 500"]
 
-**✓ Checkpoint 4:** <!-- Code đã viết xong — kiểm tra hành vi rule/exception thật ở Final Verification -->
+**✓ Checkpoint 4:** <!-- Code is done — actual rule/exception behavior is checked at Final Verification -->
 
-- [ ] [Điều kiện 1 — e.g. Tất cả flow trong design.md Section 4 đã có code implement, không còn TODO]
-- [ ] [Điều kiện 2 — e.g. Mỗi exception path đã throw đúng ErrorCode tham chiếu Section 6]
+- [ ] [Condition 1 — e.g. All flows in design.md Section 4 have code implemented, no remaining TODOs]
+- [ ] [Condition 2 — e.g. Every exception path throws the correct ErrorCode referencing Section 6]
 
 ---
 
-### Task 5: [Tên nhóm — e.g. Controller / API Layer]
+### Task 5: [Group name — e.g. Controller / API Layer]
 
 <!--
 Refs: Requirement N
 Depends on: Task 3, Task 4
 -->
 
-- [ ] 5.1 — [Tên subtask — e.g. implement endpoint 1]
+- [ ] 5.1 — [Subtask name — e.g. implement endpoint 1]
   
   - **File:** `[path/to/controller.ts]` [New]
-  - **What:** [e.g. "Implement POST /xxx theo spec design.md Section 3: bind DTO, gọi service, trả về đúng HTTP status 201 và response shape"]
+  - **What:** [e.g. "Implement POST /xxx per design.md Section 3 spec: bind DTO, call service, return the correct HTTP status 201 and response shape"]
   - **Refs:** Requirement 1, Requirement 2
-  - **Verify:** [e.g. "curl POST /xxx với body hợp lệ trả về 201 + object; body thiếu field trả về 400 VALIDATION_ERROR"]
+  - **Verify:** [e.g. "curl POST /xxx with a valid body returns 201 + object; a body missing a field returns 400 VALIDATION_ERROR"]
 
-- [ ] 5.2 — [Tên subtask — e.g. implement endpoint 2]
+- [ ] 5.2 — [Subtask name — e.g. implement endpoint 2]
   
   - **File:** `[path/to/controller.ts]` [Modified]
-  - **What:** [Mô tả]
+  - **What:** [Description]
   - **Refs:** Requirement N
-  - **Verify:** [Tiêu chí verify]
+  - **Verify:** [Verification criteria]
 
 - [ ] 5.3 — [Auth / Guard]
   
-  - **File:** `[path/to/controller.ts hoặc guard]` [New / Modified]
-  - **What:** [e.g. "Apply authentication guard, kiểm tra role theo design.md Section 7"]
+  - **File:** `[path/to/controller.ts or guard]` [New / Modified]
+  - **What:** [e.g. "Apply the authentication guard, check role per design.md Section 7"]
   - **Refs:** Requirement N
-  - **Verify:** [e.g. "Request không có token trả về 401; sai role trả về 403"]
+  - **Verify:** [e.g. "A request without a token returns 401; wrong role returns 403"]
 
-**✓ Checkpoint 5:** <!-- Code đã viết xong, chạy cục bộ được — hành vi đúng theo requirements kiểm tra ở Final Verification -->
+**✓ Checkpoint 5:** <!-- Code is written, runs locally — behavior correctness per requirements is checked at Final Verification -->
 
-- [ ] [Điều kiện 1 — e.g. Tất cả endpoints trong design.md Section 3 đã có route, build không lỗi]
-- [ ] [Điều kiện 2 — e.g. Guard/middleware đã wire vào đúng endpoint theo design.md Section 7]
+- [ ] [Condition 1 — e.g. All endpoints in design.md Section 3 have a route, build has no errors]
+- [ ] [Condition 2 — e.g. Guard/middleware is wired into the correct endpoint per design.md Section 7]
 
 ---
 
-### Task 6: [Tên nhóm — e.g. Module Wiring / DI Registration]
+### Task 6: [Group name — e.g. Module Wiring / DI Registration]
 
 <!--
-Refs: (không cần US/BR/GBR cụ thể — task kỹ thuật thuần, không trace requirement)
-Depends on: Tất cả tasks trước
+Refs: (no specific US/BR/GBR needed — a purely technical task, no requirement trace)
+Depends on: All previous tasks
 -->
 
-- [ ] 6.1 — [Register providers vào module]
+- [ ] 6.1 — [Register providers into the module]
   
   - **File:** `[path/to/module.ts]` [Modified]
-  - **What:** [e.g. "Import và register Controller, Service, Repository vào XxxModule. Thêm import dependencies (TypeOrmModule, v.v.)"]
+  - **What:** [e.g. "Import and register Controller, Service, Repository into XxxModule. Add import dependencies (TypeOrmModule, etc.)"]
   - **Refs:** design.md Section 5
-  - **Verify:** [e.g. "App khởi động không lỗi dependency injection"]
+  - **Verify:** [e.g. "App starts with no dependency injection errors"]
 
-- [ ] 6.2 — [Export nếu cần]
+- [ ] 6.2 — [Export if needed]
   
   - **File:** `[path/to/module.ts]` [Modified]
-  - **What:** [e.g. "Export Service nếu module khác cần dùng"]
+  - **What:** [e.g. "Export the Service if another module needs to use it"]
   - **Refs:** design.md Section 5
-  - **Verify:** [Module khác có thể inject service này]
+  - **Verify:** [Another module can inject this service]
 
 **✓ Checkpoint 6:**
 
-- [ ] App build thành công, không lỗi
-- [ ] App start không lỗi runtime
+- [ ] App builds successfully, no errors
+- [ ] App starts with no runtime errors
 
 ---
 
-### Task 7: [Tên nhóm — e.g. Tests] `[OPTIONAL]`
+### Task 7: [Group name — e.g. Tests] `[OPTIONAL]`
 
 <!--
-Bỏ task này nếu project không yêu cầu viết test.
-Depends on: Tất cả tasks trước
+Remove this task if the project doesn't require writing tests.
+Depends on: All previous tasks
 -->
 
-- [ ] 7.1 — [Unit tests cho Service]
+- [ ] 7.1 — [Unit tests for the Service]
   
   - **File:** `[path/to/service.spec.ts]` [New]
-  - **What:** [e.g. "Viết unit tests theo test cases trong design.md Section 9: happy path, error cases, edge cases"]
+  - **What:** [e.g. "Write unit tests per the test cases in design.md Section 9: happy path, error cases, edge cases"]
   - **Refs:** Requirement N, GBR-XXX
-  - **Verify:** [e.g. "Tất cả test cases trong design.md Section 9 đều pass"]
+  - **Verify:** [e.g. "All test cases in design.md Section 9 pass"]
 
 - [ ] 7.2 — [E2E / Integration tests]
   
   - **File:** `[path/to/xxx.e2e-spec.ts]` [New]
-  - **What:** [e.g. "Viết E2E tests cho tất cả endpoints theo bảng trong design.md Section 9"]
+  - **What:** [e.g. "Write E2E tests for all endpoints per the table in design.md Section 9"]
   - **Refs:** Requirement N
-  - **Verify:** [e.g. "npm run test:e2e pass 100%"]
+  - **Verify:** [e.g. "npm run test:e2e passes 100%"]
 
 **✓ Checkpoint 7:**
 
 - [ ] [e.g. Unit test coverage > X%]
-- [ ] [e.g. E2E tests pass trên môi trường CI]
+- [ ] [e.g. E2E tests pass in the CI environment]
 
 ---
 
-### Task 8: [Tên nhóm — e.g. Integration Points / External Services] `[OPTIONAL]`
+### Task 8: [Group name — e.g. Integration Points / External Services] `[OPTIONAL]`
 
 <!--
-Bỏ task này nếu feature không integrate với external system.
+Remove this task if the feature doesn't integrate with an external system.
 Refs: design.md Section 10
 -->
 
-- [ ] 8.1 — [Tên subtask]
+- [ ] 8.1 — [Subtask name]
   - **File:** `[path/to/file]` [New / Modified]
-  - **What:** [Mô tả integration cụ thể]
+  - **What:** [Specific integration description]
   - **Refs:** Requirement N
-  - **Verify:** [Tiêu chí verify]
+  - **Verify:** [Verification criteria]
 
 **✓ Checkpoint 8:**
 
-- [ ] [Điều kiện 1]
+- [ ] [Condition 1]
 
 ---
 
 ## Final Verification Checklist
 
 <!--
-Khác với Checkpoint (xác nhận CODE đã viết xong): mục này xác nhận HÀNH VI thật của
-feature đúng theo spec khi chạy — thử bằng request/test thật, không phải đọc code.
-Copy từng acceptance criterion (EARS) từ requirements.md Section 4 (Requirements) — mỗi requirement một nhóm criterion.
-Agent tự check toàn bộ list này sau khi hoàn thành tất cả tasks.
-Dev verify lần cuối trước khi merge.
+Unlike a Checkpoint (confirming CODE is written): this section confirms the actual BEHAVIOR of the
+feature matches spec when run — tested via real requests/tests, not by reading code.
+Copy each acceptance criterion (EARS) from requirements.md Section 4 (Requirements) — one group of criteria per requirement.
+The agent self-checks this entire list after completing all tasks.
+The dev does a final verification before merging.
 -->
 
-### Functional (từ requirements.md Section 4 — Requirements)
+### Functional (from requirements.md Section 4 — Requirements)
 
-- [ ] [Requirement 1.1] [Acceptance criterion — copy từ requirements.md, thử bằng request/action thật]
+- [ ] [Requirement 1.1] [Acceptance criterion — copy from requirements.md, test via a real request/action]
 - [ ] [Requirement 1.2] [Acceptance criterion]
 
-  <!-- Copy từng acceptance criterion của mỗi requirement -->
+  <!-- Copy each acceptance criterion for every requirement -->
 
-### Technical (từ design.md)
+### Technical (from design.md)
 
-- [ ] Mỗi error case trong bảng design.md Section 6 — thử trigger thật, nhận đúng HTTP status + error code
-- [ ] Data ownership / role check trong design.md Section 7 — thử với user sai quyền, nhận đúng 401/403
-- [ ] Không có raw SQL — dùng ORM parameterized queries
-- [ ] Sensitive fields không bị log (theo design.md Section 7)
+- [ ] Every error case in the design.md Section 6 table — trigger it for real, get the correct HTTP status + error code
+- [ ] Data ownership / role check in design.md Section 7 — try with a user with the wrong permission, get the correct 401/403
+- [ ] No raw SQL — using ORM parameterized queries
+- [ ] Sensitive fields are not logged (per design.md Section 7)
 
 ### Edge Cases & Error Handling
 
-- [ ] [Edge case 1 — copy từ criterion dạng `IF ... THEN ...` trong requirements.md Section 4]
+- [ ] [Edge case 1 — copy from an `IF ... THEN ...` criterion in requirements.md Section 4]
 - [ ] [Edge case 2]
 
-  <!-- Copy từ criterion `IF ... THEN ...` của mỗi requirement -->
+  <!-- Copy from `IF ... THEN ...` criteria of each requirement -->
 
 ### Non-Functional
 
-- [ ] [NFR 1 từ requirements.md Section 6]
+- [ ] [NFR 1 from requirements.md Section 6]
 - [ ] [NFR 2]
 
-  <!-- Copy từ requirements.md Section 6 — Non-Functional Requirements -->
+  <!-- Copy from requirements.md Section 6 — Non-Functional Requirements -->
 
 ---
 
 ## Notes / Deviations
 
 <!--
-Agent ghi vào đây nếu:
-- Gặp vấn đề khi implement — spec không feasible, conflict với existing code
-- Gặp conflict với steering — KHÔNG tự phá steering, chờ confirm
-- Phải implement khác so với design.md — ghi rõ lý do
-- Phát hiện scope creep — ghi lại và KHÔNG implement, chờ confirm
-- Câu hỏi cần clarify với dev trước khi tiếp tục
+The agent records here if:
+- A problem was encountered during implementation — spec not feasible, conflict with existing code
+- A conflict with steering was encountered — DO NOT break steering unilaterally, wait for confirmation
+- Implementation had to differ from design.md — state the reason clearly
+- Scope creep was detected — record it and DO NOT implement it, wait for confirmation
+- A question needs clarification from the dev before continuing
 
 Format:
-[YYYY-MM-DD] [TASK-X.Y] [DEVIATION / ISSUE / QUESTION]: [Mô tả]
+[YYYY-MM-DD] [TASK-X.Y] [DEVIATION / ISSUE / QUESTION]: [Description]
 -->
 
-| Ngày | Task | Loại                         | Mô tả |
+| Date | Task | Type                         | Description |
 | ---- | ---- | ---------------------------- | ----- |
 |      |      | DEVIATION / ISSUE / QUESTION |       |

@@ -1,8 +1,8 @@
 ---
-name: product-{tên dự án, kebab-case}
+name: product-{project name, kebab-case}
 version: 1.0.0
-description: {Tóm tắt 1 câu sản phẩm/dự án là gì — không lặp lại nội dung Section 1 Product Overview}
-based-on: {Đường dẫn tài liệu / URL}
+description: {1-sentence summary of what the product/project is — don't repeat the content of Section 1 Product Overview}
+based-on: {document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
@@ -13,41 +13,41 @@ reviewed-at:
 
 > **Agent Instructions:**
 >
-> - Đọc file này **trước tiên**, trước khi viết business logic, đặt tên entity, hoặc implement flow.
-> - Đây là **source of truth** cho domain language đã được duyệt. Khi conflict với code/tài liệu hiện hữu → dừng lại, báo mismatch, không tự chọn bên thắng.
-> - Gặp thuật ngữ không có trong **Section 3 (Glossary)** → dừng lại và hỏi, không tự suy diễn.
-> - Khi đặt tên module, folder, class → dùng đúng term từ **Section 3 (Glossary)**, đối chiếu với `structure.md`.
-> - File này mô tả **WHAT** (domain, entities, rules tổng quát) — **HOW** implement từng feature nằm trong spec (`requirements.md` → `design.md` → `tasks.md`). Không tìm step-by-step ở đây.
-> - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và chỉ reference `GBR-XXX`, không duplicate.
-> - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền khi applicable.
+> - Read this file **first**, before writing business logic, naming entities, or implementing a flow.
+> - This is the **source of truth** for the approved domain language. On conflict with existing code/documentation → stop, report the mismatch, don't pick a winner unilaterally.
+> - Encountering a term not in **Section 3 (Glossary)** → stop and ask, don't infer it yourself.
+> - When naming modules, folders, classes → use the exact term from **Section 3 (Glossary)**, cross-checked with `structure.md`.
+> - This file describes **WHAT** (domain, entities, general rules) — **HOW** to implement each feature is in the spec (`requirements.md` → `design.md` → `tasks.md`). Don't look for step-by-step instructions here.
+> - Global business rules in this file use ID `GBR-XXX`. Feature specs express feature-specific rules as acceptance criteria (EARS) and only reference `GBR-XXX`, without duplicating them.
+> - `[REQUIRED]` = must be fully filled in. `[OPTIONAL]` = fill in only if applicable.
 
 ---
 
 ## 1. Product Overview `[REQUIRED]`
 
 <!--
-3–5 câu. Mục tiêu: AI hiểu "big picture" — sản phẩm làm gì, cho ai, tại sao tồn tại.
-Không ghi feature list, không ghi implementation detail.
+3-5 sentences. Goal: the AI understands the "big picture" — what the product does, for whom, and why it exists.
+Don't write a feature list, don't write implementation detail.
 -->
 
-**Sản phẩm:** <!-- Tên -->
+**Product:** <!-- Name -->
 
-**Mô tả:** <!-- Sản phẩm làm gì, cho ai, tại sao tồn tại -->
+**Description:** <!-- What the product does, for whom, why it exists -->
 
-**Problem statement:** <!-- Vấn đề cụ thể đang giải quyết -->
+**Problem statement:** <!-- The specific problem being solved -->
 
-**Triết lý / Giá trị cốt lõi:** <!-- Nguyên tắc thiết kế / giá trị đo được -->
+**Philosophy / Core values:** <!-- Design principles / measurable values -->
 
 ---
 
 ## 2. Actors `[REQUIRED]`
 
 <!--
-Liệt kê ai tương tác với hệ thống và quyền hạn tổng quát.
-Không ghi access control rule chi tiết (thuộc auth spec của từng feature).
+List who interacts with the system and their general permissions.
+Don't write detailed access control rules (belongs to each feature's auth spec).
 -->
 
-| Actor | Mô tả | Quyền hạn tổng quát | Không được làm |
+| Actor | Description | General permissions | Not allowed to do |
 | ----- | ----- | ------------------- | -------------- |
 |       |       |                     |                |
 
@@ -56,21 +56,21 @@ Không ghi access control rule chi tiết (thuộc auth spec của từng featur
 ## 3. Ubiquitous Language & Glossary `[REQUIRED]`
 
 <!--
-Đây là section QUAN TRỌNG NHẤT.
-AI PHẢI dùng đúng các term này trong: tên biến, class, function, API endpoint, DB column.
-- Dùng tiếng Anh cho code identifier, tiếng Việt cho mô tả.
-- Khi có nhiều cách gọi → chọn một canonical term, ghi alias bị cấm vào cột cuối.
+This is the MOST IMPORTANT section.
+The AI MUST use these exact terms in: variable names, class names, function names, API endpoints, DB columns.
+- Use English for code identifiers, and the primary spoken language for descriptions.
+- When there are multiple ways to say something → pick one canonical term, list forbidden aliases in the last column.
 -->
 
 ### Canonical Terms
 
-| Term (EN) | Nghĩa (VI) | Định nghĩa ngắn | Alias bị cấm |
+| Term (EN) | Meaning | Short definition | Forbidden alias |
 | --------- | ---------- | --------------- | ------------ |
 |           |            |                 |              |
 
 ### Forbidden Terms
 
-| Từ bị cấm | Dùng thay bằng | Lý do |
+| Forbidden term | Use instead | Reason |
 | --------- | -------------- | ----- |
 |           |                |       |
 
@@ -79,19 +79,19 @@ AI PHẢI dùng đúng các term này trong: tên biến, class, function, API e
 ## 4. Domain Scope `[REQUIRED]`
 
 <!--
-Xác định ranh giới rõ ràng để AI không tự thêm feature ngoài scope.
-Ghi external integrations để AI biết boundary khi gọi/nhận data từ hệ thống khác.
+Define clear boundaries so the AI doesn't add features outside the scope.
+Note external integrations so the AI knows the boundary when calling/receiving data from other systems.
 -->
 
-**In-scope** — hệ thống này chịu trách nhiệm:
+**In-scope** — this system is responsible for:
 -
 
-**Out-of-scope** — hệ thống này KHÔNG làm:
+**Out-of-scope** — this system does NOT do:
 -
 
-**External integrations:** *(bỏ nếu không có)*
+**External integrations:** *(remove if none)*
 
-| Hệ thống | Vai trò | Chiều tương tác |
+| System | Role | Interaction direction |
 | -------- | ------- | --------------- |
 |          |         |                 |
 
@@ -100,34 +100,34 @@ Ghi external integrations để AI biết boundary khi gọi/nhận data từ h�
 ## 5. Entity Map `[REQUIRED]`
 
 <!--
-Mục tiêu: AI biết entity nào tồn tại, chúng liên quan nhau thế nào, và state nào là hợp lệ.
-Đây là bản đồ domain ở mức CAO — không phải DB schema, không phải design của từng feature.
+Goal: the AI knows which entities exist, how they relate to each other, and which states are valid.
+This is a HIGH-LEVEL domain map — not a DB schema, not a per-feature design.
 
-Chỉ ghi:
-✅ Tên entity + mô tả ngắn (1 câu)
-✅ State lifecycle nếu entity có trạng thái (draft / active / archived...)
-✅ Relationship và cardinality giữa các entity
+Only write:
+✅ Entity name + short description (1 sentence)
+✅ State lifecycle if the entity has state (draft / active / archived...)
+✅ Relationship and cardinality between entities
 
-Không ghi ở đây:
-❌ Attribute table chi tiết → thuộc DB schema / feature spec
-❌ Transition rule chi tiết (ai được chuyển state nào, điều kiện gì) → thuộc feature spec
-❌ Validation rule per attribute → thuộc feature spec
-❌ Business rule đặc thù của 1 feature → thuộc Section 6 chỉ khi rule đó span nhiều feature
+Don't write here:
+❌ Detailed attribute table → belongs to DB schema / feature spec
+❌ Detailed transition rules (who can transition to which state, under what conditions) → belongs to feature spec
+❌ Per-attribute validation rules → belongs to feature spec
+❌ Feature-specific business rules → belongs in Section 6 only if the rule spans multiple features
 -->
 
 ### Entities
 
-| Entity | Mô tả | States (nếu có) |
+| Entity | Description | States (if any) |
 | ------ | ----- | --------------- |
 |        |       |                 |
 
 ### Relationships
 
 <!--
-Dùng ký hiệu ERD ngắn gọn hoặc bảng.
+Use short ERD notation or a table.
 -->
 
-| Relationship | Cardinality | Ghi chú |
+| Relationship | Cardinality | Notes |
 | ------------ | ----------- | ------- |
 |              |             |         |
 
@@ -136,14 +136,14 @@ Dùng ký hiệu ERD ngắn gọn hoặc bảng.
 ## 6. Global Business Rules `[OPTIONAL]`
 
 <!--
-Chỉ ghi ở đây các rule áp dụng XUYÊN SUỐT nhiều feature — rule mà AI cần nhớ ở MỌI context.
-Mỗi rule phải có ID ổn định `GBR-XXX`.
-Feature specs trong context/specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và reference `GBR-XXX` khi cần.
+Only record rules here that apply ACROSS multiple features — rules the AI needs to remember in EVERY context.
+Each rule must have a stable ID `GBR-XXX`.
+Feature specs in context/specs express feature-specific rules as acceptance criteria (EARS) and reference `GBR-XXX` when needed.
 
-Ví dụ đúng: "Mọi entity đều phải có createdBy và updatedBy", "Soft delete áp dụng toàn hệ thống"
-Ví dụ sai: "Email phải unique khi đăng ký" (thuộc auth spec), "Order không thể hủy sau khi SHIPPED" (thuộc order spec)
+Good example: "Every entity must have createdBy and updatedBy", "Soft delete applies system-wide"
+Bad example: "Email must be unique on registration" (belongs to auth spec), "Order cannot be cancelled after SHIPPED" (belongs to order spec)
 
-Nếu rule chỉ áp dụng cho 1 feature → ghi trong spec của feature đó, không ghi ở đây.
+If a rule only applies to 1 feature → record it in that feature's spec, not here.
 -->
 
 | ID | Rule | Applies to | Feature specs reference |
@@ -155,21 +155,21 @@ Nếu rule chỉ áp dụng cho 1 feature → ghi trong spec của feature đó,
 ## 7. Core Business Flows `[OPTIONAL]`
 
 <!--
-Chỉ điền khi flow đó quan trọng ở mức TOÀN DỰ ÁN — AI cần biết nó TỒN TẠI để không tự sáng tạo flow khác.
+Only fill in when a flow is important at the WHOLE-PROJECT level — the AI needs to know it EXISTS so it doesn't invent a different flow.
 
-Điều kiện để ghi ở đây:
-✅ Flow span nhiều module (AI cần biết boundary giữa các module)
-✅ Flow có precondition đặc biệt mà AI cần nhớ xuyên suốt tất cả các feature
+Conditions to record here:
+✅ Flow spans multiple modules (the AI needs to know the boundary between modules)
+✅ Flow has a special precondition the AI needs to remember across all features
 
-Không ghi ở đây:
-❌ Step-by-step của flow → thuộc design.md trong spec của feature đó
-❌ Happy path / exception path chi tiết → thuộc design.md trong spec của feature đó
-❌ Flow chỉ liên quan đến 1 feature → thuộc spec của feature đó, không phải ở đây
+Don't write here:
+❌ Step-by-step of the flow → belongs to design.md in that feature's spec
+❌ Detailed happy path / exception path → belongs to design.md in that feature's spec
+❌ Flow relevant to only 1 feature → belongs to that feature's spec, not here
 
-Cột "Spec" trỏ đến file spec nơi detail của flow được mô tả đầy đủ.
+The "Spec" column points to the spec file where the flow's full detail is described.
 -->
 
-| Flow | Actor | Trigger | Kết quả | Spec |
+| Flow | Actor | Trigger | Outcome | Spec |
 | ---- | ----- | ------- | ------- | ---- |
 |      |       |         |         |      |
 
@@ -178,8 +178,8 @@ Cột "Spec" trỏ đến file spec nơi detail của flow được mô tả đ�
 ## 8. Open Questions `[REQUIRED]`
 
 <!--
-Ghi các câu hỏi cần người dùng xác nhận trước khi coi product.md là approved.
-Nếu không còn câu hỏi: ghi "Không có."
+Record questions needing user confirmation before product.md is considered approved.
+If there are none: write "None."
 -->
 
 -

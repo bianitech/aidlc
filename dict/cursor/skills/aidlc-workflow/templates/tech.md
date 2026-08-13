@@ -1,8 +1,8 @@
 ---
-name: tech-{tên dự án, kebab-case}
+name: tech-{project name, kebab-case}
 version: 1.0.0
-description: {Tóm tắt 1 câu — ngôn ngữ/framework chính của stack, không lặp lại nội dung bảng Core Stack}
-based-on: {Đường dẫn tài liệu / URL}
+description: {1-sentence summary — the stack's main language/framework, don't repeat the content of the Core Stack table}
+based-on: {document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
@@ -13,25 +13,25 @@ reviewed-at:
 
 > **Agent Instructions:**
 >
-> - Đọc file này **trước khi generate bất kỳ code nào**.
-> - Mọi code output phải conform **Section 3 (Coding Standards)** và **Section 4 (Forbidden Patterns)**.
-> - Cần thêm package → kiểm tra **Section 2 (Approved Libraries)** trước. Nếu chưa có → hỏi, không tự ý thêm.
-> - Không chắc về pattern → xem **Section 8 (Code Examples)** trước khi tự quyết định.
-> - Trước khi implement business logic → đọc `product.md` Section 6 (Global Business Rules) và feature spec để biết rule cần enforce.
-> - Trước khi tạo file mới → đọc `structure.md` Section 6 (File Placement Rules) để đặt đúng chỗ.
-> - File này định nghĩa **HOW TO CODE** — business domain và feature spec nằm trong `product.md` và spec files.
-> - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền nếu applicable.
+> - Read this file **before generating any code**.
+> - Every code output must conform to **Section 3 (Coding Standards)** and **Section 4 (Forbidden Patterns)**.
+> - Need to add a package → check **Section 2 (Approved Libraries)** first. If not there → ask, don't add it on your own.
+> - Not sure about a pattern → check **Section 8 (Code Examples)** before deciding on your own.
+> - Before implementing business logic → read `product.md` Section 6 (Global Business Rules) and the feature spec to know which rules to enforce.
+> - Before creating a new file → read `structure.md` Section 6 (File Placement Rules) to place it correctly.
+> - This file defines **HOW TO CODE** — business domain and feature spec are in `product.md` and spec files.
+> - `[REQUIRED]` = must be fully filled in. `[OPTIONAL]` = fill in only if applicable.
 
 ---
 
 ## 1. Tech Stack `[REQUIRED]`
 
 <!--
-Điền theo loại dự án thực tế. Xóa các row không dùng.
-Pin exact version khi critical, range khi flexible.
-Agent dùng section này để không dùng API/syntax của version khác.
+Fill in based on the actual project type. Delete unused rows.
+Pin exact version when critical, range when flexible.
+The agent uses this section to avoid using APIs/syntax from a different version.
 
-Gợi ý theo loại dự án:
+Suggestions by project type:
   Backend/API  : Language + Runtime + Framework + Database + ORM
   Frontend SPA : Language + Framework + State Management + Styling
   SSR          : Language + Framework (Next.js / Nuxt / SvelteKit...) + Data Fetching
@@ -55,7 +55,7 @@ Gợi ý theo loại dự án:
 | Cache              |            |         |       |
 | Auth               |            |         |       |
 
-> Xóa các row không applicable với dự án.
+> Delete rows not applicable to the project.
 
 ### Build & Tooling
 
@@ -80,11 +80,11 @@ Gợi ý theo loại dự án:
 # Preview / Production
 [command]       # e.g. npm run preview / npm run start:prod
 
-# Quality gates (chạy trước khi commit)
+# Quality gates (run before committing)
 [command]       # lint
 [command]       # type check
 [command]       # test
-[command]       # e2e / integration test (nếu có)
+[command]       # e2e / integration test (if any)
 ```
 
 ---
@@ -92,8 +92,8 @@ Gợi ý theo loại dự án:
 ## 2. Approved Libraries `[REQUIRED]`
 
 <!--
-Agent PHẢI dùng những library này thay vì tìm alternatives.
-Thêm package mới: phải có lý do rõ ràng, không thêm nếu stdlib hoặc library đã có đủ dùng.
+The agent MUST use these libraries instead of looking for alternatives.
+Adding a new package: must have a clear reason, don't add it if stdlib or an existing library already covers it.
 -->
 
 | Library | Purpose | Version | Import pattern |
@@ -103,28 +103,28 @@ Thêm package mới: phải có lý do rõ ràng, không thêm nếu stdlib ho�
 
 **Banned packages:**
 
-| Package | Dùng thay bằng | Lý do |
+| Package | Use instead | Reason |
 | ------- | -------------- | ----- |
 |         |                |       |
 
 **Dependency policy:**
 
-- Pin exact version cho security-sensitive packages (auth, crypto)
-- Commit lockfile vào git (`package-lock.json` / `yarn.lock` / `pnpm-lock.yaml` / `pubspec.lock` / `Podfile.lock`...)
-- Chạy audit tool phù hợp trước mỗi release (`npm audit` / `cargo audit` / `pip-audit`...)
+- Pin exact version for security-sensitive packages (auth, crypto)
+- Commit the lockfile to git (`package-lock.json` / `yarn.lock` / `pnpm-lock.yaml` / `pubspec.lock` / `Podfile.lock`...)
+- Run the appropriate audit tool before every release (`npm audit` / `cargo audit` / `pip-audit`...)
 
 ---
 
 ## 3. Coding Standards `[REQUIRED]`
 
 <!--
-Agent phải follow toàn bộ section này khi generate code.
-Điều chỉnh naming convention theo ngôn ngữ thực tế của dự án.
+The agent must follow this entire section when generating code.
+Adjust naming conventions to the project's actual language.
 -->
 
 ### Naming Conventions
 
-| Loại              | Convention | Ví dụ |
+| Category              | Convention | Example |
 | ----------------- | ---------- | ----- |
 | File              |            |       |
 | Class / Component |            |       |
@@ -135,7 +135,7 @@ Agent phải follow toàn bộ section này khi generate code.
 | Enum              |            |       |
 
 <!--
-Gợi ý theo ngôn ngữ:
+Suggestions by language:
   TypeScript/JS : file kebab-case, class PascalCase, fn camelCase, const UPPER_SNAKE
   Python        : file snake_case, class PascalCase, fn snake_case, const UPPER_SNAKE
   Swift/Kotlin  : file PascalCase, class PascalCase, fn camelCase, const camelCase
@@ -145,12 +145,12 @@ Gợi ý theo ngôn ngữ:
 ### Formatting
 
 ```
-Package manager:  [npm / yarn / pnpm / pip / pub / cargo / ...] — chọn 1, KHÔNG mix
-Indentation:      [2 / 4] spaces  (hoặc tabs nếu ngôn ngữ yêu cầu)
+Package manager:  [npm / yarn / pnpm / pip / pub / cargo / ...] — pick 1, DO NOT mix
+Indentation:      [2 / 4] spaces  (or tabs if the language requires it)
 Line length:      max [100 / 120 / 80] characters
 Quotes:           [single / double]
-Semicolons:       [yes / no]  (nếu applicable)
-Trailing comma:   [always / es5 / never]  (nếu applicable)
+Semicolons:       [yes / no]  (if applicable)
+Trailing comma:   [always / es5 / never]  (if applicable)
 ```
 
 ### Import / Module Order
@@ -160,99 +160,99 @@ Trailing comma:   [always / es5 / never]  (nếu applicable)
 2. Third-party packages
 3. Internal — absolute (path alias / barrel)
 4. Internal — relative
-5. Assets / styles (nếu applicable)
+5. Assets / styles (if applicable)
 
-Blank line giữa mỗi group. KHÔNG mix groups.
+Blank line between each group. DO NOT mix groups.
 ```
 
 ### Error Handling
 
 ```
-✅ Dùng custom error class / typed error với error code
-✅ Catch specific errors — không catch-all rồi bỏ qua
-✅ Re-throw error không xử lý được
-✅ Hiển thị lỗi thân thiện với user ở UI layer, log chi tiết ở service layer
-❌ KHÔNG swallow errors silently (empty catch block)
-❌ KHÔNG dùng null/undefined để biểu thị lỗi trong boundary nội bộ — dùng Result type, typed error, hoặc throw theo convention của project
+✅ Use a custom error class / typed error with an error code
+✅ Catch specific errors — don't catch-all and swallow
+✅ Re-throw errors you can't handle
+✅ Show a user-friendly error at the UI layer, log detail at the service layer
+❌ DO NOT swallow errors silently (empty catch block)
+❌ DO NOT use null/undefined to represent an error at an internal boundary — use a Result type, typed error, or throw per the project's convention
 ```
 
 ### Logging
 
 ```
-Levels: error (cần fix ngay) | warn (recoverable) | info (business event) | debug (dev only)
+Levels: error (needs immediate fix) | warn (recoverable) | info (business event) | debug (dev only)
 
-✅ Structured logging với context (userId, requestId, screen name...)
-✅ Log ở service/domain layer — không log ở UI component
-❌ KHÔNG log sensitive data (password, token, PII, payment info)
-❌ KHÔNG dùng console.log / print trong production code — dùng logger service
+✅ Structured logging with context (userId, requestId, screen name...)
+✅ Log at the service/domain layer — not in the UI component
+❌ DO NOT log sensitive data (password, token, PII, payment info)
+❌ DO NOT use console.log / print in production code — use a logger service
 ```
 
 ### Input Validation
 
 ```
-✅ Validate tất cả external input tại entry point (API handler / form submit / deep link param)
-✅ Dùng schema validation library — không validate thủ công bằng if/else
-✅ Sanitize output khi render dynamic content (XSS prevention)
-❌ KHÔNG trust input từ client / external source mà không validate
+✅ Validate all external input at the entry point (API handler / form submit / deep link param)
+✅ Use a schema validation library — don't validate manually with if/else
+✅ Sanitize output when rendering dynamic content (XSS prevention)
+❌ DO NOT trust input from a client / external source without validating it
 ```
 
 ### Async / Concurrency
 
 ```
-✅ Dùng async/await (hoặc idiom tương đương của ngôn ngữ) — không dùng callback lồng nhau
-✅ Parallel khi các operation không có dependency lẫn nhau
-✅ Handle loading / error state rõ ràng ở UI
-❌ KHÔNG sequential await không cần thiết — lãng phí thời gian
-❌ KHÔNG block main thread / UI thread với heavy computation
+✅ Use async/await (or the language's equivalent idiom) — no nested callbacks
+✅ Run in parallel when operations have no dependency on each other
+✅ Handle loading / error state clearly in the UI
+❌ DO NOT use unnecessary sequential await — wastes time
+❌ DO NOT block the main thread / UI thread with heavy computation
 ```
 
 ### Type Safety
 
 ```
-✅ Bật strict mode (TypeScript strict / Swift strict concurrency / Kotlin non-null by default...)
-✅ Không dùng any / dynamic / Object khi có thể tránh
-✅ Optional chaining và null-safe operators
-❌ KHÔNG force unwrap / non-null assertion trừ khi có lý do rõ ràng và comment giải thích
+✅ Enable strict mode (TypeScript strict / Swift strict concurrency / Kotlin non-null by default...)
+✅ Avoid any / dynamic / Object when it can be avoided
+✅ Use optional chaining and null-safe operators
+❌ DO NOT force unwrap / non-null assertion unless there's a clear reason with an explanatory comment
 ```
 
 ### Comment Rules
 
-- Viết comment giải thích **WHY**, không giải thích WHAT — code tốt tự giải thích WHAT
-- Public API / exported function cần doc comment nếu behavior không self-evident
-- TODO phải kèm ticket: `// TODO(#123): Implement rate limiting`
-- Không comment out dead code — xóa thẳng, git đã track history
+- Write comments that explain **WHY**, not WHAT — good code explains WHAT on its own
+- Public API / exported functions need a doc comment if the behavior isn't self-evident
+- TODOs must include a ticket: `// TODO(#123): Implement rate limiting`
+- Don't comment out dead code — delete it outright, git already tracks history
 
 ---
 
 ## 4. Forbidden Patterns `[REQUIRED]`
 
 <!--
-Agent PHẢI tránh tuyệt đối những pattern này.
-Bổ sung thêm pattern đặc thù của ngôn ngữ / framework.
+The agent MUST absolutely avoid these patterns.
+Add language/framework-specific patterns as needed.
 -->
 
-| Pattern                       | Thay bằng                  | Lý do                    |
-| ----------------------------- | -------------------------- | ------------------------ |
-| `any` / dynamic type          | Type cụ thể hoặc `unknown` | Mất type safety          |
-| Hardcode secrets / API keys   | Environment variables      | Security risk            |
-| `console.log` / `print` debug | Logger service             | Không có structure/level |
-| String concatenation cho SQL  | Parameterized queries      | SQL injection            |
-| Catch-all error swallowing    | Explicit error handling    | Errors bị ẩn             |
-| Mutable shared/global state   | Scoped / immutable state   | Race condition / bug     |
-| Sync I/O trên main thread     | Async alternatives         | Blocking UI / event loop |
+| Pattern                       | Use instead                  | Reason                    |
+| ----------------------------- | --------------------------- | ------------------------ |
+| `any` / dynamic type          | A specific type or `unknown` | Loses type safety          |
+| Hardcoded secrets / API keys   | Environment variables      | Security risk            |
+| `console.log` / `print` debug | Logger service             | No structure/level |
+| String concatenation for SQL  | Parameterized queries      | SQL injection             |
+| Catch-all error swallowing    | Explicit error handling    | Errors get hidden |
+| Mutable shared/global state   | Scoped / immutable state   | Race condition / bugs      |
+| Sync I/O on the main thread    | Async alternatives         | Blocking UI / event loop |
 | `eval()` / dynamic code exec  | —                          | Security + performance   |
 
-**Code smells cần tránh:**
+**Code smells to avoid:**
 
-- **God function / God component:** > 50 lines logic → tách nhỏ
-- **Deep nesting:** > 3 levels → extract function hoặc early return
-- **Magic numbers/strings:** `if (status === 3)` → dùng enum/constant
-- **Duplicated logic:** copy-paste > 3 lần → extract utility / hook / helper
-- **Prop drilling > 3 levels** (frontend): dùng context / state management
+- **God function / God component:** > 50 lines of logic → split it up
+- **Deep nesting:** > 3 levels → extract a function or use early return
+- **Magic numbers/strings:** `if (status === 3)` → use an enum/constant
+- **Duplicated logic:** copy-pasted > 3 times → extract into a utility / hook / helper
+- **Prop drilling > 3 levels** (frontend): use context / state management
 
-**Deprecated patterns trong project này:**
+**Deprecated patterns in this project:**
 
-| Pattern cũ | Pattern mới | Lý do |
+| Old pattern | New pattern | Reason |
 | ---------- | ----------- | ----- |
 |            |             |       |
 
@@ -260,29 +260,29 @@ Bổ sung thêm pattern đặc thù của ngôn ngữ / framework.
 
 ## 5. Security Standards `[REQUIRED]`
 
-- Validate ALL external input tại entry point (API handler, form submit, CLI args, deep link, background job payload)
-- Parameterized queries cho tất cả DB operations khi project có database
-- Rate limiting trên public endpoints khi project có backend/API
-- Sanitize output khi render dynamic HTML / deep link content
+- Validate ALL external input at the entry point (API handler, form submit, CLI args, deep link, background job payload)
+- Parameterized queries for all DB operations when the project has a database
+- Rate limiting on public endpoints when the project has a backend/API
+- Sanitize output when rendering dynamic HTML / deep link content
 
 **Secrets:**
 
 ```
-✅ Lưu trong environment variables / secret manager / keychain
-✅ Rotate định kỳ
-❌ KHÔNG commit vào git (kể cả trong comment)
-❌ KHÔNG log (kể cả masked)
-❌ KHÔNG hardcode trong source code hoặc bundle
-❌ KHÔNG truyền qua URL parameter
+✅ Store in environment variables / secret manager / keychain
+✅ Rotate periodically
+❌ DO NOT commit to git (even in a comment)
+❌ DO NOT log (even masked)
+❌ DO NOT hardcode in source code or the bundle
+❌ DO NOT pass via a URL parameter
 ```
 
 **Auth:**
 
 ```
-✅ Access token short-lived [e.g. 15 phút], refresh token long-lived [e.g. 7 ngày]
-✅ Password: bcrypt / argon2, salt rounds ≥ 12, không lưu plaintext
-✅ HTTPS only trên staging và production
-✅ Certificate pinning cho mobile app (nếu applicable)
+✅ Access token short-lived [e.g. 15 minutes], refresh token long-lived [e.g. 7 days]
+✅ Password: bcrypt / argon2, salt rounds ≥ 12, don't store plaintext
+✅ HTTPS only on staging and production
+✅ Certificate pinning for mobile apps (if applicable)
 ```
 
 ---
@@ -290,40 +290,40 @@ Bổ sung thêm pattern đặc thù của ngôn ngữ / framework.
 ## 6. Definition of Done `[REQUIRED]`
 
 <!--
-Agent check list này trước khi coi một task là "done".
-Bổ sung / bỏ bớt item theo loại dự án.
+The agent checks this list before considering a task "done".
+Add / remove items depending on the project type.
 -->
 
 **Code quality:**
 
-- [ ] Không có type error (typecheck pass)
-- [ ] Không có lint error (lint pass)
-- [ ] Không có `any` / dynamic type, không có debug log, không có hardcoded secret
-- [ ] Không có magic numbers — dùng enum/constant
+- [ ] No type errors (typecheck passes)
+- [ ] No lint errors (lint passes)
+- [ ] No `any` / dynamic type, no debug logs, no hardcoded secrets
+- [ ] No magic numbers — use enum/constant
 
 **Testing:**
 
-- [ ] Unit tests cho business logic mới
-- [ ] Integration / E2E / Widget tests cho flow mới
-- [ ] Coverage không giảm xuống dưới threshold
+- [ ] Unit tests for new business logic
+- [ ] Integration / E2E / Widget tests for new flows
+- [ ] Coverage doesn't drop below the threshold
 
-**UI / UX (nếu applicable):**
+**UI / UX (if applicable):**
 
-- [ ] Responsive / adaptive trên các screen size target
-- [ ] Loading state và error state được handle
-- [ ] Accessibility cơ bản (label, contrast, keyboard nav)
+- [ ] Responsive / adaptive across target screen sizes
+- [ ] Loading state and error state are handled
+- [ ] Basic accessibility (label, contrast, keyboard nav)
 
 **Documentation:**
 
-- [ ] Env vars / config mới thêm vào `.env.example` hoặc config template
-- [ ] Breaking changes ghi trong commit message
-- [ ] Public API / exported function có doc comment nếu cần
+- [ ] New env vars / config added to `.env.example` or config template
+- [ ] Breaking changes noted in the commit message
+- [ ] Public API / exported functions have a doc comment if needed
 
 **Security:**
 
-- [ ] Input validation đầy đủ
-- [ ] Không log sensitive data
-- [ ] Dependency audit không có critical/high issues mới
+- [ ] Full input validation
+- [ ] No sensitive data logged
+- [ ] Dependency audit has no new critical/high issues
 
 ---
 
@@ -335,7 +335,7 @@ Bổ sung / bỏ bớt item theo loại dự án.
 Unit test:    [Jest / Vitest / XCTest / JUnit / pytest / ...]
 E2E / UI:     [Playwright / Cypress / Detox / Espresso / XCUITest / ...]
 Coverage:     [Istanbul / c8 / llvm-cov / ...]
-Target:       [80%] overall, [100%] cho critical business logic
+Target:       [80%] overall, [100%] for critical business logic
 ```
 
 ### Naming Convention
@@ -353,10 +353,10 @@ describe('<Unit/Component/Screen name>', () => {
 
 ```
 ✅ Mock external dependencies (DB, HTTP, third-party services, native APIs)
-✅ Mock ở boundary của unit — không mock internal implementation
-✅ Test behavior, không test implementation
-❌ KHÔNG mock internal module của chính unit đang test
-❌ KHÔNG test chỉ kiểm tra mock đã được gọi mà không assert kết quả
+✅ Mock at the unit's boundary — don't mock internal implementation
+✅ Test behavior, not implementation
+❌ DO NOT mock an internal module of the unit under test itself
+❌ DO NOT write a test that only checks a mock was called without asserting the result
 ```
 
 ---
@@ -364,41 +364,41 @@ describe('<Unit/Component/Screen name>', () => {
 ## 8. Code Examples `[OPTIONAL]`
 
 <!--
-Thêm example khi phát hiện agent hay generate sai pattern.
-Đây là "show don't tell" cho agent.
-Điền example phù hợp với ngôn ngữ / framework thực tế của dự án.
-Chỉ dùng ví dụ tối giản hoặc generic để minh họa coding pattern.
-Không dùng endpoint/entity/DTO/schema/flow cụ thể của một feature; các chi tiết đó thuộc design.md của feature spec.
+Add examples when the agent tends to generate the wrong pattern.
+This is "show don't tell" for the agent.
+Fill in examples matching the project's actual language / framework.
+Only use minimal or generic examples to illustrate the coding pattern.
+Don't use a specific feature's endpoint/entity/DTO/schema/flow; those details belong to the feature spec's design.md.
 -->
 
 ### Service / Business Logic
 
 ```typescript
-// [Thêm ví dụ service / use case chuẩn của project]
+// [Add the project's standard service / use case example]
 ```
 
 ### UI Component / Screen
 
 ```typescript
-// [Thêm ví dụ component / screen chuẩn của project]
+// [Add the project's standard component / screen example]
 ```
 
 ### Data Fetching / API Call
 
 ```typescript
-// [Thêm ví dụ data fetching chuẩn của project]
+// [Add the project's standard data fetching example]
 ```
 
 ### Schema Validation
 
 ```typescript
-// [Thêm ví dụ validation chuẩn của project]
+// [Add the project's standard validation example]
 ```
 
 ### Error Handling
 
 ```typescript
-// [Thêm ví dụ error handling chuẩn của project]
+// [Add the project's standard error handling example]
 ```
 
 ---
@@ -406,8 +406,8 @@ Không dùng endpoint/entity/DTO/schema/flow cụ thể của một feature; cá
 ## 9. Open Questions `[REQUIRED]`
 
 <!--
-Ghi các câu hỏi cần người dùng xác nhận trước khi coi tech.md là approved.
-Nếu không còn câu hỏi: ghi "Không có."
+Record questions needing user confirmation before tech.md is considered approved.
+If there are none: write "None."
 -->
 
 -

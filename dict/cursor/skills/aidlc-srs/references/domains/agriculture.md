@@ -17,38 +17,38 @@ Farm management, crop/livestock tracking, supply chain traceability, cooperative
 
 <!-- [DOMAIN-DEFAULT: agriculture] -->
 #### PERF: Offline-First
-The system must operate offline for core tasks (recording harvest, updating livestock, creating tasks). Data syncs when connectivity is available, no data loss when offline.
+The system shall operate offline for core tasks (recording harvests, updating livestock, creating tasks). Data syncs when a connection is available, without data loss while offline.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: agriculture] -->
 #### PERF: Low Bandwidth
-App must operate on 2G/3G connections (≤ 256kbps). Image upload compressed ≤ 200KB. API payload ≤ 50KB per request.
+The app shall function on a 2G/3G connection (≤ 256kbps). Image upload compressed ≤ 200KB. API payload ≤ 50KB per request.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Security
 
 <!-- [DOMAIN-DEFAULT: agriculture] -->
 #### SEC: Farm Data Privacy
-GPS farm boundaries, financial records, yield data are commercially sensitive. Only farm owner and authorized users may access. Do not share with third parties without consent.
+GPS farm boundaries, financial records, and yield data are commercially sensitive. Only the farm owner and authorized users may access them. No sharing with third parties without consent.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: agriculture] -->
 #### SEC: Mobile Money Integration
-Mobile money transactions must be fully logged: transaction_id, phone_number (masked), amount, timestamp, status. PIN handling must go through provider SDK, do not store PIN.
+Mobile money transactions shall be fully logged: transaction_id, phone_number (masked), amount, timestamp, status. PIN handling shall go through the provider SDK; PINs shall not be stored.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Availability
 
 <!-- [DOMAIN-DEFAULT: agriculture] -->
 #### AVL: Offline Capability
-Core features (data entry, viewing records) must be available 100% offline. Sync module must resolve conflicts on reconnect (last-write-wins or user-confirm for conflicts).
+Core features (data entry, viewing records) shall be available 100% offline. The sync module shall resolve conflicts on reconnect (last-write-wins or user-confirm for conflicts).
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Logging
 
 <!-- [DOMAIN-DEFAULT: agriculture] -->
 #### LOG: Traceability Chain
-All crop/livestock movement (harvest → collection → processing → export) must be logged: timestamp, GPS, actor, quantity, quality_grade. Ensure chain of custody for EUDR compliance.
+Every crop/livestock movement (harvest → collection → processing → export) shall be logged: timestamp, GPS, actor, quantity, quality_grade. Ensures chain of custody for EUDR compliance.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ## Common Business Rules
@@ -56,14 +56,14 @@ All crop/livestock movement (harvest → collection → processing → export) m
 - Farm boundary: GPS polygon capture, minimum 4 points, no overlap with other farms
 - Livestock ID: each animal has a unique ID (tag/ear mark/RFID)
 - Yield recording: quantity + quality grade + photo evidence
-- Weather advisory: alert on forecast of frost/drought/flood
-- EUDR DDS: deforestation-free declaration mandatory for export to EU
+- Weather advisory: alert on forecasted frost/drought/flood
+- EUDR DDS: deforestation-free declaration mandatory for exports to the EU
 
 ## Compliance Checklist
 
 - [ ] Offline-first: core features work without internet
 - [ ] Farm data privacy: GPS boundaries encrypted, consent-based sharing
 - [ ] Traceability: complete chain of custody for EUDR
-- [ ] Mobile money: transaction logging, no PIN storage
-- [ ] Low bandwidth: operates on 2G/3G
-- [ ] Multi-lingual: support for local languages
+- [ ] Mobile money: transaction logging, PINs not stored
+- [ ] Low bandwidth: functions on 2G/3G
+- [ ] Multi-lingual: supports local languages

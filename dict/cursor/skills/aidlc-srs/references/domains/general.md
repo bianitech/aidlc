@@ -1,6 +1,6 @@
 # Domain: General
 
-Defaults applied to all domains when no specific requirements exist.
+Defaults that apply to any domain when there is no specific requirement.
 
 ## NFR Defaults
 
@@ -8,48 +8,48 @@ Defaults applied to all domains when no specific requirements exist.
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### SEC: Input Validation
-The system shall validate and sanitize all user input before processing. SQL injection, XSS, and command injection must not be allowed.
+The system shall validate and sanitize all user input before processing. SQL injection, XSS, and command injection are not permitted.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### SEC: HTTPS
-All client-server communication must be over HTTPS (TLS 1.2+). HTTP plaintext is not allowed in production.
+All communication between client and server shall use HTTPS (TLS 1.2+). Plaintext HTTP is not permitted in production.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### SEC: Authentication Token
-Session token / JWT must have expiry. Access token ≤ 30 minutes, refresh token ≤ 7 days.
+Session tokens / JWTs shall have an expiry. Access token ≤ 30 minutes, refresh token ≤ 7 days.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Logging Baseline
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### LOG: Audit Trail
-The system shall log events: login/logout, critical data changes, permission changes. Log entry contains: user_id, timestamp, action, resource, result (success/fail).
+The system shall log the following events: login/logout, changes to important data, permission changes. Log entries contain: user_id, timestamp, action, resource, result (success/fail).
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### LOG: Retention
-Logs must be retained for a minimum of 90 days. Logs must not be modified or deleted during retention period.
+Logs shall be retained for at least 90 days. Logs shall not be edited or deleted during the retention period.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Availability Baseline
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### AVL: Uptime
-The system shall achieve uptime ≥ 99.5% (≤ 43.8 hours downtime/year), measured on rolling 30 days.
+The system shall achieve uptime ≥ 99.5% (≤ 43.8 hours downtime/year), measured on a rolling 30-day basis.
 <!-- [END DOMAIN-DEFAULT] -->
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### AVL: Recovery
-When an incident occurs, the system shall recover within RTO ≤ 4 hours. Maximum data loss RPO ≤ 1 hour.
+Upon an incident, the system shall recover within RTO ≤ 4 hours. Maximum data loss RPO ≤ 1 hour.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ### Performance Baseline
 
 <!-- [DOMAIN-DEFAULT: general] -->
 #### PERF: Response Time
-API response time ≤ 500ms at P95 under normal load. Page load time ≤ 3s on 4G connection.
+API response time ≤ 500ms at P95 under normal load. Page load time ≤ 3s on a 4G connection.
 <!-- [END DOMAIN-DEFAULT] -->
 
 ## Common Business Rules
@@ -60,8 +60,8 @@ API response time ≤ 500ms at P95 under normal load. Page load time ≤ 3s on 4
 
 ## Compliance Checklist
 
-- [ ] Input validation for all form fields
+- [ ] Input validation for every form field
 - [ ] HTTPS enforced
 - [ ] Authentication required for protected routes
-- [ ] Audit log for CRUD operations on critical data
-- [ ] Error messages must not expose internal information (stack trace, DB schema)
+- [ ] Audit log for CRUD operations on important data
+- [ ] Error messages don't expose internal information (stack trace, DB schema)

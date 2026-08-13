@@ -9,34 +9,34 @@ A skill that helps the AI automatically generate professional test cases from re
 ### Required
 
 | Type | Description |
-|------|-------------|
-| Spec/feature name | The feature name for test case generation. If missing → the AI will ask |
-| Requirement source | At least 1 of: requirements.md file, BRD, user story, Excel/CSV file, markdown/docx/pdf file |
+|------|--------|
+| Spec/feature name | Name of the feature to write test cases for. If missing → the AI will ask |
+| Requirement source | At least 1 of: a requirements.md file, BRD, user story, Excel/CSV file, markdown/docx/pdf file |
 
 ### Optional (not required)
 
 - Screenshots, wireframes, mockups
 - Prototype URL (live mockup)
-- Existing test case file (when adding cases for a bug fix)
-- `docs/test/perspective.md` file (project-wide test perspective)
+- Old test case file (when adding cases for a bug fix)
+- `docs/test/perspective.md` file (the project's general test perspective)
 
 ---
 
 ## Output
 
-A markdown file at: `docs/test/cases/{spec_name}.md`
+Markdown file at: `docs/test/cases/{spec_name}.md`
 
-Contents include:
+Content includes:
 
 | Section | Description |
-|---------|-------------|
-| Requirement Summary | Brief list of requirements |
-| Gap Analysis | Requirements vs mockup comparison (if available) |
-| Test Cases | Complete test case list, grouped by: Navigation, UI, API, Data Flow, Performance, Security, Impact |
-| Traceability Matrix | Requirement ↔ test case mapping |
+|------|--------|
+| Requirement Summary | A concise list of requirements |
+| Gap Analysis | Comparison of requirements vs mockup (if available) |
+| Test Cases | The full list of test cases, grouped by: Navigation, UI, API, Data Flow, Performance, Security, Impact |
+| Traceability Matrix | Table linking requirements ↔ test cases |
 | Quality Gate | Quality check results |
 
-Additionally, an **Excel (.xlsx)** file can be exported on request.
+You can also export an **Excel (.xlsx)** file when requested.
 
 ---
 
@@ -44,28 +44,28 @@ Additionally, an **Excel (.xlsx)** file can be exported on request.
 
 ### Activation
 
-**Method 1 (primary):** Type `/aidlc-testcase` to activate the skill directly, then describe your request:
+**Way 1 (primary):** Type `/aidlc-testcase` to activate the skill directly, then describe your request:
 
 ```text
 /aidlc-testcase
-Write test cases for the login feature, detail requirements in these files: {path to files}, ...
+Write test cases for the login feature, requirement details are in these files: {file paths}, ...
 ```
 
-**Method 2:** Prompt directly — if the content contains trigger keywords (like "write test cases", "generate test cases", "add test cases"), the `aidlc-testcase-trigger` rule will automatically detect and invoke the skill:
+**Way 2:** Prompt directly — if the content contains trigger keywords (like "write test cases", "generate test cases", "add test cases"), the `aidlc-testcase-trigger` rule will automatically detect it and invoke the skill:
 
 ```
 Write test cases for the login feature
-Create test cases for spec user-management
-Add test cases for bug fix: email validation not working
+Create test cases for the user-management spec
+Add test cases for the bug fix: email validation not working
 ```
 
 ### Step 1: Prepare
 
-Place requirement documents in the correct location:
+Place the requirement document in the correct location:
 - Requirements file: `context/specs/{spec_name}/requirements.md`
-- Or prepare BRD, user story, mockup images to send along
+- Or prepare a BRD file, user story, or mockup images to attach
 
-### Step 2: Prompt the AI
+### Step 2: Invoke the AI
 
 Use one of the two activation methods above.
 
@@ -77,16 +77,16 @@ The AI may ask follow-up questions when:
 
 → Answer normally, and the AI will continue.
 
-### Step 4: Receive results
+### Step 4: Get the result
 
-- Test case file is created at `docs/test/cases/{spec_name}.md`
-- To export Excel: type `Export Excel file for test cases {spec_name}`
+- The test case file is created at `docs/test/cases/{spec_name}.md`
+- To export to Excel: type `Export Excel file for test case {spec_name}`
 
 ---
 
-## Tips
+## Usage Tips
 
 - Attach **screenshots** so the AI can detect additional cases from the actual UI
-- Attach a **prototype URL** so the AI can browse and compare against requirements
-- When fixing a bug, describe the bug clearly → the AI will only **append** new cases, not edit existing ones
-- No technical knowledge required — just describe the feature
+- Attach a **prototype URL** so the AI can browse it and compare against the requirements
+- When fixing a bug, clearly describe the bug → the AI will only **add** new cases, without modifying old ones
+- No technical knowledge required — simply describing the feature is enough

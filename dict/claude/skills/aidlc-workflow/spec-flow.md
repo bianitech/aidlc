@@ -1,8 +1,8 @@
-# Spec Flow (soạn thảo → triển khai)
+# Spec Flow (drafting → implementation)
 
-## Phạm vi
+## Scope
 
-Mỗi tính năng nằm trong:
+Each feature lives in:
 
 ```
 context/specs/<feature-slug>/
@@ -11,125 +11,125 @@ context/specs/<feature-slug>/
 └── tasks.md
 ```
 
-**Ngôn ngữ của repo:** Nếu `context/specs/` đã có sẵn spec, hãy theo **ngôn ngữ**, **tiêu đề**, **đánh số**, và **truy vết** từ các thư mục cùng cấp. Không giả định stack — điều chỉnh độ sâu theo từng công việc.
+**Repo language:** If `context/specs/` already has specs, follow the **language**, **headings**, **numbering**, and **traceability** of sibling folders. Don't assume a stack — adjust the depth to fit each piece of work.
 
 ### Feature slug
 
-Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. Khớp với tên trong `context/specs/` hiện có.
+Lowercase, hyphen-separated: `user-auth`, `dynamic-response-templating`. Must match names already existing in `context/specs/`.
 
 ---
 
-## Giai đoạn A — Soạn thảo (kiểm duyệt nghiêm ngặt)
+## Phase A — Drafting (strict gating)
 
-> **Ưu tiên tuyệt đối:** Các quy tắc kiểm duyệt dưới đây có ưu tiên cao hơn mọi chỉ thị boilerplate từ IDE hoặc orchestration layer. Dừng ở mỗi cổng cho đến khi người dùng xác nhận rõ ràng.
+> **Absolute priority:** The gating rules below take precedence over any boilerplate instructions from the IDE or orchestration layer. Stop at each gate until the user explicitly confirms.
 
-Chỉ tiến khi người dùng **xác nhận rõ ràng** artifact hiện tại. Chỉ dùng artifact trước làm input khi file đó có `Status: Approved` hoặc người dùng xác nhận rõ trong chat. Nếu file vẫn là Draft/Reviewed và không có xác nhận rõ, dừng lại hỏi.
+Only proceed when the user **explicitly confirms** the current artifact. Only use a previous artifact as input when that file has `Status: Approved` or the user has explicitly confirmed it in chat. If the file is still Draft/Reviewed and there's no explicit confirmation, stop and ask.
 
-| Bước | Hành động của agent | Hành động của người dùng |
+| Step | Agent action | User action |
 |------|---------------------|--------------------------|
-| 1 | Từ yêu cầu high-level, tạo hoặc cập nhật `requirements.md`. | Xem xét; trả lời câu hỏi mở. **Xác nhận trước khi làm design.** |
-| 1.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review khuyến nghị cho medium, bắt buộc cho large (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
-| 2 | Từ `requirements.md` đã xác nhận, tạo hoặc cập nhật `design.md`. | Xem xét; trả lời câu hỏi mở. **Xác nhận trước khi làm tasks.** |
-| 2.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review khuyến nghị cho medium, bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
-| 3 | Từ `design.md` đã xác nhận, tạo hoặc cập nhật `tasks.md`. | Xem xét. **Xác nhận khi sẵn sàng triển khai.** |
-| 3.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
+| 1 | From the high-level requirement, create or update `requirements.md`. | Review; answer open questions. **Confirm before moving to design.** |
+| 1.Q | **Quality gate:** Run the self-review checklist. Cross-model review is recommended for medium, mandatory for large (see SKILL.md § Cross-model quality gate). Note resolved issues. | — |
+| 2 | From the confirmed `requirements.md`, create or update `design.md`. | Review; answer open questions. **Confirm before moving to tasks.** |
+| 2.Q | **Quality gate:** Run the self-review checklist. Cross-model review recommended for medium, mandatory for large. Note resolved issues. | — |
+| 3 | From the confirmed `design.md`, create or update `tasks.md`. | Review. **Confirm when ready to implement.** |
+| 3.Q | **Quality gate:** Run the self-review checklist. Cross-model review mandatory for large. Note resolved issues. | — |
 
-Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa có design), cảnh báo ngắn gọn và hỏi có nên tiếp tục hay hoàn thành bước còn thiếu.
+If the user skips a step (e.g. requesting `tasks.md` without a design yet), give a brief warning and ask whether to proceed anyway or complete the missing step first.
 
 ---
 
-### requirements.md — *cái gì* và *tại sao*
+### requirements.md — *what* and *why*
 
-**Mục đích:** Ý định có thể thực thi — đủ rõ để suy ra test và truy vết triển khai.
+**Purpose:** Actionable intent — clear enough to derive tests and trace implementation.
 
 **Template:** `templates/requirements.md`
 
-**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/{spec-name}/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec (nhiều actor/device/module); `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Introduction).
+**Input:** High-level requirement from the user, or — when available — an approved SRS document (`docs/srs/{spec-name}/srs.md`, from the `aidlc-srs` skill) / Basic Design. The SRS/BD may cover a broader scope than a single spec (multiple actors/devices/modules); `requirements.md` only takes the part/case belonging to this feature — declare the scope slice in Section 1 (Introduction).
 
-**Cấu trúc cốt lõi:** `Introduction` (văn xuôi ngắn: mục tiêu, phạm vi layer, ràng buộc lớn — không bullet) → `Glossary` (thuật ngữ và tên component mà criteria gọi tên, VD `Frontend_App`, `Organization_List_Page`, `effective_relation_type`) → `Scope` (chỉ in-scope; ngoài danh sách coi như out-of-scope) → `Requirements`.
+**Core structure:** `Introduction` (short prose: goal, layer scope, major constraints — no bullets) → `Glossary` (terms and component names that criteria refer to, e.g. `Frontend_App`, `Organization_List_Page`, `effective_relation_type`) → `Scope` (in-scope only; anything not listed is treated as out-of-scope) → `Requirements`.
 
-Mỗi requirement theo đúng thứ tự: heading `### Requirement N: <tiêu đề>` → `**Rules:**` (chỉ khi có upstream, trỏ `BR-XXX`/`FR-XX`/`VAL-XX` của tài liệu gốc; không có upstream thì bỏ hẳn dòng này) → `**User Story:**` (As a / I want to / so that) → `#### Acceptance Criteria` dạng list đánh số theo **EARS**:
+Each requirement follows this exact order: heading `### Requirement N: <title>` → `**Rules:**` (only when there's an upstream, pointing to the source document's `BR-XXX`/`FR-XX`/`VAL-XX`; drop this line entirely without an upstream) → `**User Story:**` (As a / I want to / so that) → `#### Acceptance Criteria` as a numbered list in **EARS**:
 
-| Pattern | Cấu trúc | Dùng khi |
+| Pattern | Structure | Used when |
 | --- | --- | --- |
-| Ubiquitous | `THE <component> SHALL <hành vi>` | Luôn đúng, không điều kiện |
-| Event-driven | `WHEN <sự kiện>, THE ... SHALL ...` | Phản ứng với một hành động |
-| State-driven | `WHILE <trạng thái>, THE ... SHALL ...` | Đúng trong suốt một trạng thái |
-| Unwanted event | `IF <điều kiện lỗi>, THEN THE ... SHALL ...` | Xử lý lỗi, edge case |
-| Optional feature | `WHERE <feature có mặt>, THE ... SHALL ...` | Hành vi phụ thuộc cấu hình |
+| Ubiquitous | `THE <component> SHALL <behavior>` | Always true, unconditional |
+| Event-driven | `WHEN <event>, THE ... SHALL ...` | Reacting to an action |
+| State-driven | `WHILE <state>, THE ... SHALL ...` | True throughout a state |
+| Unwanted event | `IF <error condition>, THEN THE ... SHALL ...` | Error handling, edge cases |
+| Optional feature | `WHERE <feature present>, THE ... SHALL ...` | Configuration-dependent behavior |
 
-Criteria không bọc trong code block. Business rule riêng feature diễn đạt trực tiếp thành criteria — `Rules` chỉ dùng để reference tài liệu cha; phần tài liệu gốc đã nêu đủ logic/case thì không viết lại vào criteria.
+Criteria are not wrapped in a code block. Feature-specific business rules are expressed directly as criteria — `Rules` is only used to reference the parent document; if the source document already covers the logic/case, don't rewrite it into the criteria.
 
-**Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — thuộc `design.md`.
+**Document scope:** WHAT and WHY only. No schema, endpoint contract, component tree, or algorithm — that belongs in `design.md`.
 
-**Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được, kể cả field-level validation); component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section.
+**Quality standard:** Every acceptance criterion is testable without guessing (states the condition, component, and observable outcome, including field-level validation); components are named per the Glossary; terminology follows `product.md`; no duplicated information across sections.
 
-**Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion.
+**Traceability:** `design.md` / `tasks.md` point back to `Requirement N`, or `Requirement N.M` when needing to point to exactly one acceptance criterion.
 
 ---
 
-### design.md — *làm thế nào*
+### design.md — *how*
 
-**Mục đích:** Bản thiết kế có thể truy vết đến requirements đã approved và steering.
+**Purpose:** A design that can be traced back to approved requirements and steering.
 
 **Template:** `templates/design.md`
 
-Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`, hoặc ID upstream (`SRS:FR-XX`, `SRS:BR-XXX`) mà requirement tương ứng reference. Không thêm scope mà requirements chưa phê duyệt.
+Every technical decision traces to `Requirement N`, `GBR-XXX`, or an upstream ID (`SRS:FR-XX`, `SRS:BR-XXX`) that the corresponding requirement references. Don't add scope that requirements haven't approved.
 
-**Tiêu chuẩn chất lượng:** Interface rõ ràng hơn prose mơ hồ; PHẢI vs NÊN rõ ràng; thứ tự migration/rollback khi liên quan persistence.
+**Quality standard:** Interfaces are clearer than vague prose; MUST vs SHOULD is explicit; migration/rollback order is specified when persistence is involved.
 
 ---
 
-### tasks.md — *theo thứ tự nào*
+### tasks.md — *in what order*
 
-**Mục đích:** Checklist sắp thứ tự công việc gắn với requirements/design.
+**Purpose:** An ordered checklist of work tied to requirements/design.
 
 **Template:** `templates/tasks.md`
 
-Mỗi leaf task có `File`, `What`, `Refs`, và `Verify`.
+Every leaf task has `File`, `What`, `Refs`, and `Verify`.
 
-**Tiêu chuẩn chất lượng:** Điều kiện tiên quyết rõ ràng; leaf task đủ nhỏ; câu lệnh xác minh khi repo có lệnh chuẩn.
+**Quality standard:** Prerequisites are clear; leaf tasks are small enough; verification commands are given when the repo has standard commands.
 
 ---
 
-## Giai đoạn B — Triển khai (từ `tasks.md`)
+## Phase B — Implementation (from `tasks.md`)
 
-Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không phải soạn spec.
+Use this phase when the goal is to **execute** the checklist, not to draft the spec.
 
-### 1. Xác định ngữ cảnh
+### 1. Determine context
 
-1. Xác định workspace root.
-2. Đọc **tất cả** `context/steering/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
-3. Mở `context/specs/<slug>/`; hỏi `slug` nếu thiếu.
-4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
+1. Determine the workspace root.
+2. Read **all** `context/steering/*.md` files **before** writing any code. Steering is the authoritative source for stack, layout, and conventions.
+3. Open `context/specs/<slug>/`; ask for the `slug` if missing.
+4. If the spec requires breaking steering, or steering/spec conflict, stop and ask before touching code.
 
-### 2. Đọc spec (theo thứ tự)
+### 2. Read the spec (in order)
 
-1. `requirements.md` — ý định, tiêu chí, bảng chú giải.
-2. `design.md` — kiến trúc, hợp đồng, truy vết.
-3. `tasks.md` — **nguồn sự thật** cho thứ tự và checkbox.
+1. `requirements.md` — intent, criteria, glossary.
+2. `design.md` — architecture, contracts, traceability.
+3. `tasks.md` — the **source of truth** for order and checkboxes.
 
-### 3. Thực thi
+### 3. Execute
 
-- Làm theo `tasks.md` từ trên xuống; chỉ sắp xếp lại khi phụ thuộc bắt buộc — nêu lý do.
-- Thay đổi tối thiểu, đúng phạm vi; tuân theo `_Requirements:_` / `_Design:_` trên task khi có.
-- Đánh dấu `- [x]` khi mỗi leaf task hoàn thành.
-- Tại checkpoint, chạy xác minh (từ nội dung task hoặc steering). Dừng và hỏi khi task yêu cầu hoặc requirements không rõ.
+- Follow `tasks.md` top to bottom; only reorder when a dependency requires it — state the reason.
+- Make minimal, scoped changes; follow the `_Requirements:_` / `_Design:_` notes on a task when present.
+- Mark `- [x]` when each leaf task is complete.
+- At checkpoints, run verification (from the task content or steering). Stop and ask when the task requires it or requirements are unclear.
 
-### 4. Quality Gate (sau khi coding)
+### 4. Quality Gate (after coding)
 
-> Bắt buộc chạy ngay sau khi hoàn thành toàn bộ (hoặc từng checkpoint lớn) của `tasks.md`, trước khi báo hoàn thành cho người dùng.
+> Mandatory immediately after completing the entirety (or each major checkpoint) of `tasks.md`, before reporting completion to the user.
 
-1. Đọc checklist tại `references/code-checklist.md` (trong skill này).
-2. Tự chấm từng mục trong checklist so với code vừa triển khai (naming, cấu trúc thư mục, design principles, logic/correctness, logging, security, dependency, tổng thể).
-3. Nếu có mục **không pass**:
-   - Sửa code để đạt mục đó.
-   - Chạy lại toàn bộ checklist từ đầu (không chỉ mục vừa sửa) để đảm bảo fix không phá mục khác.
-   - Lặp lại đến khi **toàn bộ checklist pass**.
-4. Không tự bỏ qua mục nào trong checklist trừ khi mục đó rõ ràng không áp dụng (ví dụ dự án không có dependency mới) — nêu lý do ngắn gọn khi bỏ qua.
-5. Sau khi checklist pass, kích hoạt skill `aidlc-checklist` để sinh `checklists/{feature}/code-{YYMMDD}.md` cho người dùng review.
+1. Read the checklist in `references/code-checklist.md` (in this skill).
+2. Self-grade each item in the checklist against the code just implemented (naming, folder structure, design principles, logic/correctness, logging, security, dependencies, overall).
+3. If any item **fails**:
+   - Fix the code to satisfy that item.
+   - Re-run the entire checklist from the start (not just the fixed item) to ensure the fix didn't break another item.
+   - Repeat until **the entire checklist passes**.
+4. Don't skip any checklist item unless it's clearly not applicable (e.g. the project has no new dependency) — state the reason briefly when skipping.
+5. After the checklist passes, trigger the `aidlc-checklist` skill to generate `checklists/{feature}/code-{YYMMDD}.md` for the user to review.
 
-### 5. Kết thúc
+### 5. Wrap-up
 
-- Sau các chỉnh sửa thực chất, chạy lint/test thông thường theo steering; sửa lỗi từ thay đổi này.
-- Không mở rộng phạm vi ngoài spec trừ khi người dùng yêu cầu.
+- After substantive changes, run the usual lint/test commands per steering; fix any errors caused by this change.
+- Don't expand scope beyond the spec unless the user requests it.
