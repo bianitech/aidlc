@@ -44,7 +44,9 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Template:** `templates/requirements.md`
 
-**Cấu trúc cốt lõi:** Mỗi User Story là đơn vị tự chứa (self-contained) gồm: persona, action, value, rules áp dụng (`BR-XXX` / `GBR-XXX` ref), acceptance criteria (`GIVEN/WHEN/THEN`), và UI/UX notes. Traceability Matrix tổng hợp mapping story → rules → data → integrations.
+**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/{spec-name}/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec (nhiều actor/device/module); `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Brief).
+
+**Cấu trúc cốt lõi:** Mỗi User Story là đơn vị tự chứa (self-contained) gồm: persona, action, value, rules áp dụng (`BR-XXX` / `GBR-XXX` ref), acceptance criteria (`GIVEN/WHEN/THEN`), và UI/UX notes. Traceability Matrix tổng hợp mapping story → rules → data → integrations. Nếu có Upstream document, rule/validation đã có trong tài liệu gốc dùng reference `{SRC}:{ID}` kèm tóm tắt 1 dòng — không rewrite.
 
 **Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán; thuật ngữ theo `product.md`; scope/out-of-scope rõ ràng; không duplicate thông tin giữa các section.
 

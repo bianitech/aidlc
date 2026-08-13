@@ -1,5 +1,5 @@
 ---
-version: 2.1.0
+version: 2.2.0
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -19,6 +19,10 @@ reviewed-at:
 >   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án
 > - **AI generating this file:** Mỗi User Story là đơn vị tự chứa (self-contained): behavior + rules + AC + UI notes. Không lặp thông tin ở section khác.
+> - **AI generating this file — Upstream Source (SRS/Basic Design):** Nếu input là tài liệu **đã approved, ổn định, có ID cố định** (SRS từ skill `aidlc-srs`, Basic Design, hoặc tương đương — không phải ticket/note nháp) → dùng cơ chế **reference, không rewrite**: `{SRC}:{ID} (ref): [tóm tắt 1 dòng]`. Nếu input là brief/ticket/note thông thường (chưa qua review, có thể đổi/xóa) → viết đầy đủ như bình thường, không dùng reference.
+>   - **Matrix/bảng** (Traceability Matrix): ID-only được phép — bảng dùng để tra cứu, không cần tự chứa nghĩa.
+>   - **Narrative** (Rules trong User Story, Validation, NFR): luôn kèm tóm tắt 1 dòng sau `(ref)` — không để bare ID, tránh bắt dev mở tài liệu gốc mới hiểu được.
+>   - Khai báo nguồn upstream và scope slice (phần nào của tài liệu gốc thuộc spec này) ở Section 1 (Brief).
 > - **AI generating this file:** Scale theo complexity. Feature nhỏ có thể dùng 1–2 stories, bỏ Data/NFR/Integrations nếu không chạm tới.
 > - **AI reading this file (khi execute tasks):** Đây là source of truth cho WHAT và WHY. Mỗi User Story đủ context để implement mà không cần cross-reference nhiều section.
 > - **Sections `[REQUIRED]`:** Phải có trước khi tạo `design.md`.
@@ -41,6 +45,17 @@ AI expand từ section này ra toàn bộ file.
 **Mô tả ngắn:**
 
 **Constraints / edge cases đã biết:**
+
+**Upstream source** *(bỏ nếu không có SRS/Basic Design làm input)*
+
+<!--
+Chỉ điền khi input là tài liệu đã approved, ổn định, ID cố định (không phải ticket/note nháp).
+Từ đây, User Stories/Rules/Validation phía dưới dùng cơ chế reference (ID + tóm tắt 1 dòng),
+không rewrite lại nội dung đã có ở tài liệu gốc.
+-->
+
+- **Tài liệu:** [SRS / Basic Design] — [đường dẫn file, VD: `docs/srs/{spec-name}/srs.md`]
+- **Phạm vi lấy (scope slice):** [spec này implement phần nào của tài liệu gốc — VD: chỉ role Admin, chỉ FR-03/FR-05, không bao gồm mobile]
 
 ---
 
@@ -78,12 +93,17 @@ Rule riêng feature dùng BR-XXX. Global rule reference GBR-XXX kèm giải thí
 Chỉ ghi business logic/decision rule ở đây (có thể multi-field, có side effect,
 cần backend enforce). Field-level input check (format, required, unique...) ghi
 ở Section 4 (Validation) — không lặp lại cùng một rule ở cả 2 nơi.
+Nếu có Upstream source (Section 1): rule đã tồn tại trong SRS/Basic Design thì
+reference — KHÔNG mint BR-XXX mới trùng ý. Format: {SRC}:{ID} (ref): [tóm tắt 1
+dòng, không copy nguyên văn Note/Source của tài liệu gốc]. Chỉ mint BR-XXX mới
+cho rule thực sự spec-only (không có trong tài liệu gốc).
 -->
 
 - BR-001: [mô tả] — `HARD` | `SOFT`
 - GBR-XXX (ref): [cách áp dụng trong story này]
+- SRS:BR-002 (ref): [tóm tắt 1 dòng — VD "Sai mật khẩu 5 lần → khóa 30 phút"] <!-- chỉ dùng khi có Upstream source -->
 
-**Acceptance Criteria:**
+**Acceptance Criteria:** <!-- Nếu có Upstream source: chuyển thể 1:1 từ Main Flow/Alternative-Error của FR tương ứng — không đổi logic, chỉ đổi format sang Gherkin. Ghi rõ nguồn ở dòng comment ngay dưới, VD "Derived từ SRS:FR-03". -->
 
 ```gherkin
 GIVEN [context]
@@ -124,6 +144,9 @@ Bỏ toàn bộ section này nếu feature không đọc/ghi/thay đổi data.
 Chỉ field-level input check (format, required, min/max, unique...).
 Business logic/decision rule (multi-field, side effect) đã ghi ở Rules
 trong User Story tương ứng — không lặp lại ở đây.
+Nếu có Upstream source (Section 1): validation đã có trong SRS (VAL-XX/ERR-XXX)
+thì reference thay vì rewrite — cột Rule ghi "{SRC}:VAL-XX (ref): [tóm tắt 1
+dòng]" thay vì lặp lại chi tiết Trigger/Condition đầy đủ.
 -->
 
 | Field | Rule | Error message |
@@ -169,11 +192,14 @@ toàn feature khi design.md thiết kế performance/caching/security.
 <!--
 Bảng tổng hợp cho AI verify coverage và cho design.md/tasks.md reference.
 User skim nhanh để thấy bức tranh toàn cảnh.
+Cột Upstream Ref: chỉ điền khi có Upstream source (Section 1) — ID-only được
+phép ở đây (bảng dùng để tra cứu, không cần tự chứa nghĩa như phần narrative).
+Bỏ cột này nếu feature không có Upstream source.
 -->
 
-| US     | Rules áp dụng    | Data entities | Integrations | NFR |
-| ------ | ---------------- | ------------- | ------------ | --- |
-| US-001 | BR-001, GBR-XXX  |               |              |     |
+| US     | Rules áp dụng    | Data entities | Integrations | NFR | Upstream Ref |
+| ------ | ---------------- | ------------- | ------------ | --- | ------------ |
+| US-001 | BR-001, GBR-XXX  |               |              |     | SRS:FR-03    |
 
 ---
 
