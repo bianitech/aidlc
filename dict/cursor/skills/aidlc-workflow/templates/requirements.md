@@ -36,14 +36,8 @@ status: draft
 ## 1. Introduction `[REQUIRED]`
 
 <!--
-A continuous prose paragraph (2–10 sentences): what this feature does (goal), which layer/scope
-it belongs to, and the most important constraints to respect. NO bullets, NO sub-headings.
-Dev can write a rough draft; AI expands from here to the entire file.
-
-E.g.: "Add an Organization management screen on the frontend SPA, replace the
-'Projects' header with a 'Workspaces' dropdown, permission-based on memberships model.
-Feature belongs to the frontend layer — only consumes existing Admin API, does not create
-new backend endpoints."
+Provide a clear and concise summary of this feature. Explain the problem it solves
+and why it is needed. This section should be at most 2-3 paragraphs.
 -->
 
 
@@ -88,10 +82,8 @@ Remove this entire section if the feature has no unique terms.
 ## 3. Scope `[REQUIRED]`
 
 <!--
-Only list what is in scope. Anything not in this list is considered out of scope —
-no separate Out-of-scope section needed.
-If there are items easily mistaken as in-scope but actually not covered, clarify in
-Introduction (constraints) or Open Questions.
+Only list what is in scope.
+If there are items easily mistaken as in-scope but actually not covered, clarify in Out of Scope or Open Questions.
 -->
 
 -
@@ -118,9 +110,9 @@ min/max) — write directly in the criterion, do not create a separate section.
 
 ### Requirement 1: [Requirement title]
 
-**Rules:** <!-- ONLY when Upstream source exists (Section 1). E.g.: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Content already fully specified at these IDs must not be rewritten into Acceptance Criteria. Omit this line entirely if no upstream. -->
-
 **User Story:** As a [persona from product.md], I want to [specific action], so that [value delivered].
+
+**Rules:** <!-- ONLY when Upstream source exists (Section 1). E.g.: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Content already fully specified at these IDs must not be rewritten into Acceptance Criteria. Omit this line entirely if no upstream. -->
 
 #### Acceptance Criteria
 

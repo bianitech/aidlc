@@ -36,16 +36,8 @@ status: draft
 ## 1. Introduction `[REQUIRED]`
 
 <!--
-Đoạn văn xuôi liền mạch (2–10 câu): feature này làm gì (mục tiêu), thuộc layer/phạm vi
-nào, và ràng buộc lớn nhất phải tôn trọng. KHÔNG bullet, KHÔNG sub-heading.
-Dev có thể viết nháp; AI expand từ đây ra toàn bộ file.
-
-VD: "Bổ sung màn hình quản lý Organization trên frontend SPA, thay header
-'Projects' bằng 'Workspaces' dropdown, phân quyền theo memberships model.
-Feature thuộc layer frontend — chỉ consume Admin API có sẵn, không tạo backend
-endpoint mới."
+Hãy cung cấp một bản tóm tắt rõ ràng và súc tích về tính năng này. Hãy giải thích vấn đề mà tính năng này giải quyết và lý do tại sao nó lại cần thiết. Phần này nên gói gọn trong tối đa 2-3 đoạn văn.
 -->
-
 
 
 **Upstream source** *(bỏ dòng này và block dưới nếu không có SRS/Basic Design làm input)*
@@ -88,10 +80,8 @@ Bỏ toàn bộ section nếu feature không có term riêng.
 ## 3. Scope `[REQUIRED]`
 
 <!--
-Chỉ liệt kê những gì thuộc phạm vi. Mọi thứ không có trong danh sách này
-đều được coi là ngoài phạm vi — không cần section Out-of-scope.
-Nếu có hạng mục dễ bị hiểu là in-scope nhưng thực tế không làm, ghi rõ ở
-Introduction (ràng buộc) hoặc Open Questions.
+Chỉ liệt kê những gì thuộc phạm vi.
+Nếu có hạng mục dễ bị hiểu là in-scope nhưng thực tế không làm, ghi rõ ở Out of Scope hoặc Open Questions.
 -->
 
 -
@@ -118,9 +108,9 @@ min/max) — viết trực tiếp trong criterion, không tách section riêng.
 
 ### Requirement 1: [Tiêu đề requirement]
 
-**Rules:** <!-- CHỈ khi có Upstream source (Section 1). VD: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Nội dung đã đặc tả đủ ở các ID này thì không viết lại xuống Acceptance Criteria. Bỏ hẳn dòng này nếu không có upstream. -->
-
 **User Story:** As a [persona từ product.md], I want to [hành động cụ thể], so that [giá trị mang lại].
+
+**Rules:** <!-- CHỈ khi có Upstream source (Section 1). VD: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Nội dung đã đặc tả đủ ở các ID này thì không viết lại xuống Acceptance Criteria. Bỏ hẳn dòng này nếu không có upstream. -->
 
 #### Acceptance Criteria
 
