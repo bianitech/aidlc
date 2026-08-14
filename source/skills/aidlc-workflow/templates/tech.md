@@ -7,6 +7,7 @@ author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # tech.md — Tech Stack & Coding Standards

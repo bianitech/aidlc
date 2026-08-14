@@ -1,13 +1,13 @@
 ---
 name: requirements-{feature-slug}
-version: 1.1.0
+version: 1.0.0
 description: {Tóm tắt 1 câu feature này làm gì — không lặp lại nội dung Introduction}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
-status: draft
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # requirements.md — Feature Requirements

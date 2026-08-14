@@ -1,12 +1,13 @@
 ---
 name: tasks-{feature-slug}
-version: 1.3.0
+version: 1.0.0
 description: {Tóm tắt 1 câu phạm vi implementation plan — không lặp lại nội dung Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # tasks.md — Implementation Plan
