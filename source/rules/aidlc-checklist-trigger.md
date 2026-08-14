@@ -1,4 +1,5 @@
 ---
+version: 1.0.0
 description: Trigger aidlc-checklist to create review checklist files after steering, spec, code generation, or test case generation
 alwaysApply: true
 ---

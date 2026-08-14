@@ -1,4 +1,5 @@
 ---
+version: 1.0.0
 description: >-
   Trigger aidlc-workflow cho cả steering cấp dự án và spec cấp tính năng.
   Route nội bộ đến steering-flow hoặc spec-flow dựa trên ý định người dùng.

@@ -1,4 +1,5 @@
 ---
+version: 1.0.0
 description: Trigger aidlc-srs skill to generate SRS document when user requests software requirements specification, screen specification, or functional requirements
 alwaysApply: true
 ---

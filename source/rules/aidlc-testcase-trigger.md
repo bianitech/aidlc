@@ -1,4 +1,5 @@
 ---
+version: 1.0.0
 description: Trigger aidlc-test-case skill to generate test cases after spec completion, fix bug, code generation, or user request
 alwaysApply: true
 ---
