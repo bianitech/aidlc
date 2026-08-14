@@ -1,0 +1,108 @@
+1. Overview (Nhìn toàn hệ thống - high-level)
+    1.1 Product Perspective: (Hệ thống này là gì? Nó nằm ở đâu trong tổng thể? Nó tương tác với những hệ thống nào?)
+    1.2 Product Functions: (Danh sách tên chức năng, không đặc tả chi tiết.)
+    1.3 Definitions: (Dùng để định nghĩa các thuật ngữ, khái niệm nghiệp vụ và từ chuyên môn được sử dụng trong tài liệu)
+	1.4 Navigation
+		URL: (chỉ dành cho web)
+		Menu: (Bỏ trống nếu không có. VD: Left menu > List product)
+		Screen Flow (Có thể vào được màn hình này từ đâu):
+	1.5 Access Control:
+    	Authentication: (Có yêu cầu đăng nhập hay không)
+		Authorization: (Quyền hạn / role cần thiết để có thể truy cập)
+    1.6 References
+
+2. Business Rules (Mô tả quy tắc nghiệp vụ - Là yêu cầu quan trọng của khách hàng)
+	BR-001:
+		Rule: (VD: Nếu đăng nhập sai 5 lần → Khóa tài khoản 30 phút.)
+		Note:
+
+3. UI Specification
+    Wireframe
+		WF-01:
+			Desc:
+			Version: (VD: 1.2)
+			Reference / Image: (url, đường dẫn đến file Wireframe hoặc show ảnh trên markdown bằng `![Mô tả ảnh](ten-anh.png)`)
+
+	UI Components
+		UI-01:
+			Desc:
+			Label:
+			Value: (Mô tả về dữ liệu, nguồn dữ liệu VD: dữ liệu mặc định khi hiển thị là "XXXX" danh sách dropdown item lấy từ ...)
+			Control type: (VD: text, input, checkbox, ...)
+			Format: (VD: YYYY-MM-DD)
+			Behavior: (Các sự kiện gán với element này, bao gồm cả sự kiện load / init data nếu có. VD: FR-XX (Refer đến [Functional Requirements] nếu có))
+			Note:
+		...
+
+    Validations
+		VAL-01:
+			UI Components:  (Áp dụng cho control nào)
+			Trigger: (Validate khi nào)
+			Condition: (Điều kiện validate)
+			Error Message: (Refer đến ID trong Error Messages)
+			Note:
+		...
+
+    Error Messages
+		ERR-001:
+			Message: 
+			Note:
+		...
+
+4. Functional Requirements (Chi tiết từng chức năng. Mô tả luồng xử lý)
+    FR-01
+		Trigger:
+		Main Flow: (* Tham chiếu đến các Business Rule khi cần)
+		Note: 
+	...
+	(Không tách thêm mục UI Behavior ra thành 1 mục riêng để giảm phân tán logic)
+	(Không tách thêm mục Acceptance Criteria (tiêu chí kiểm thử / nghiệm thu) ra thành 1 mục riêng để giảm overlap nội dung)
+
+5. Non-functional Requirements (optional)
+    Performance
+		PERF-01:
+			Scenario: (Tình huống, VD: Export Excel, Concurrent Users, Concurrent Users)
+			Requirement:
+			Note:
+		...
+
+    Security
+		SEC-01:
+			Category:
+			Requirement:
+			Note:
+		...
+
+    Logging & Auditing
+		LOG-01:
+			Event:
+			Data:
+			Retention: (Thời gian lưu)
+			Note:
+		...
+
+	Monitoring & Alerting
+		MON-01:
+			Metric: (VD: login) 
+			Condition: (VD: fail >= 5 lần)
+			Alert Level: (VD: Warning)
+			Alert Channel: (VD: Email)
+			Scope:
+		...
+
+    Availability (Các yêu cầu về backup, resolve, Reliability, Scalability cũng được viết ở mục này)
+		AVL-01:
+			Requirement:
+			Note:
+		...
+
+    Compatibility:
+		CMP-01:
+			Name: (Device, Broswer, ... name)
+			Version:
+			Support: (Fully/Partially)
+			Note:
+		...
+	(Những hạn mục không có thì ẩn đi)
+
+6. Appendix (Luôn có mục này, không có nội dung thì bỏ trống phần nội dung)

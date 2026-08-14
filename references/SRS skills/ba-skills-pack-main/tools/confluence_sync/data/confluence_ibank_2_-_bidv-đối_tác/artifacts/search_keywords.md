@@ -1,0 +1,509 @@
+# Keywords — iBank 2 - BIDV-Đối tác
+
+Danh sách phẳng để AI tìm nhanh khi gặp CROSS-REF:
+
+- **Ibank 2.0** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/overview
+- **Mindmap logic check luồng đăng nhập** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/331974362/Mindmap+logic+check+lu+ng+ng+nh+p
+- **3. Quản lý icon dịch vụ TTHĐ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/390332733/3.+Qu+n+l+icon+d+ch+v+TTH
+- **2. Phê duyệt yêu cầu đổi thiết bị Smart OTP** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/394789854/2.+Ph+duy+t+y+u+c+u+i+thi+t+b+Smart+OTP
+- **11.2.  Logic Đăng nhập trên kênh ERP (Web/app flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/422445674/11.2.+Logic+ng+nh+p+tr+n+k+nh+ERP+Web+app+flow
+- **1. API Lấy danh sách Loại dịch vụ - ERP (Web/App Flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/425034351/1.+API+L+y+danh+s+ch+Lo+i+d+ch+v+-+ERP+Web+App+Flow
+- **RSD - Tổng quan Module (Cấp 2) - Đơn vị chấp nhận thanh toán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/429490394/RSD+-+T+ng+quan+Module+C+p+2+-+n+v+ch+p+nh+n+thanh+to+n
+- **6.2 Đăng ký người dùng với CIF hiện hữu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008242/6.2+ng+k+ng+i+d+ng+v+i+CIF+hi+n+h+u
+- **MH đăng ký thông tin chung người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008257/MH+ng+k+th+ng+tin+chung+ng+i+d+ng
+- **Màn hình đăng ký vai trò/nhóm quyền, dịch vụ cho người dùng CIF hiện hữu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008391/M+n+h+nh+ng+k+vai+tr+nh+m+quy+n+d+ch+v+cho+ng+i+d+ng+CIF+hi+n+h+u
+- **MH phân quyền tài khoản cho người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008504/MH+ph+n+quy+n+t+i+kho+n+cho+ng+i+d+ng
+- **MH đăng ký hạn mức người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008568/MH+ng+k+h+n+m+c+ng+i+d+ng
+- **MH đăng ký PTXT cho người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008627/MH+ng+k+PTXT+cho+ng+i+d+ng
+- **MH khai báo role, nhóm quyền người dùng (bỏ)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008679/MH+khai+b+o+role+nh+m+quy+n+ng+i+d+ng+b
+- **6.3 Chỉnh sửa người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008705/6.3+Ch+nh+s+a+ng+i+d+ng
+- **MH1: Thông tin chung** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008754/MH1+Th+ng+tin+chung
+- **MH2: Chỉnh sửa vai trò/nhóm quyền, dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008813/MH2+Ch+nh+s+a+vai+tr+nh+m+quy+n+d+ch+v
+- **MH3: Chỉnh sửa phân quyền tài khoản** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008857/MH3+Ch+nh+s+a+ph+n+quy+n+t+i+kho+n
+- **MH4: Chỉnh sửa hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008891/MH4+Ch+nh+s+a+h+n+m+c
+- **MH6: Chỉnh sửa PTXT** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008927/MH6+Ch+nh+s+a+PTXT
+- **6.4 Cấp lại mật khẩu, mở khóa và cấp lại mật khẩu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008981/6.4+C+p+l+i+m+t+kh+u+m+kh+a+v+c+p+l+i+m+t+kh+u
+- **6.5 Khóa, mở khóa, xóa người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435008996/6.5+Kh+a+m+kh+a+x+a+ng+i+d+ng
+- **6.6 Reset câu hỏi bảo mật người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009011/6.6+Reset+c+u+h+i+b+o+m+t+ng+i+d+ng
+- **7. Phê duyệt đăng ký - Dành cho KSV** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009026/7.+Ph+duy+t+ng+k+-+D+nh+cho+KSV
+- **Màn hình quản lý danh sách của KSV** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009041/M+n+h+nh+qu+n+l+danh+s+ch+c+a+KSV
+- **Xem chi tiết bản ghi chờ phê duyệt - Khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009224/Xem+chi+ti+t+b+n+ghi+ch+ph+duy+t+-+Kh+ch+h+ng
+- **Xem chi tiết bản ghi người dùng trạng thái Chờ duyệt** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009545/Xem+chi+ti+t+b+n+ghi+ng+i+d+ng+tr+ng+th+i+Ch+duy+t
+- **Phê duyệt bản ghi CIF trạng thái Chờ duyệt hoạt động** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009745/Ph+duy+t+b+n+ghi+CIF+tr+ng+th+i+Ch+duy+t+ho+t+ng
+- **Phê duyệt bản ghi người dùng trạng thái Chờ duyệt thêm mới** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009852/Ph+duy+t+b+n+ghi+ng+i+d+ng+tr+ng+th+i+Ch+duy+t+th+m+m+i
+- **Phê duyệt bản ghi Chờ duyệt Chỉnh sửa khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009912/Ph+duy+t+b+n+ghi+Ch+duy+t+Ch+nh+s+a+kh+ch+h+ng
+- **Phê duyệt thay đổi trạng thái khách hàng (Khoá, Xoá, Mở khoá)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435009954/Ph+duy+t+thay+i+tr+ng+th+i+kh+ch+h+ng+Kho+Xo+M+kho
+- **Phê duyệt bản ghi Chờ duyệt Chỉnh sửa người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010151/Ph+duy+t+b+n+ghi+Ch+duy+t+Ch+nh+s+a+ng+i+d+ng
+- **Phê duyệt bản ghi Cấp lại mật khẩu, Mở khóa và cấp lại mật khẩu người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010173/Ph+duy+t+b+n+ghi+C+p+l+i+m+t+kh+u+M+kh+a+v+c+p+l+i+m+t+kh+u+ng+i+d+ng
+- **Phê duyệt bản ghi chờ duyệt khóa, mở khóa, xóa người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010214/Ph+duy+t+b+n+ghi+ch+duy+t+kh+a+m+kh+a+x+a+ng+i+d+ng
+- **8. Quản lý kênh ERP** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010241/8.+Qu+n+l+k+nh+ERP
+- **Quản lý - Khai báo tham số iConnect** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010292/Qu+n+l+-+Khai+b+o+tham+s+iConnect
+- **8.1 Cấu hình Authentication** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010363/8.1+C+u+h+nh+Authentication
+- **Quản lý cấu hình Authentication** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010378/Qu+n+l+c+u+h+nh+Authentication
+- **Thêm mới/Xem/Chỉnh sửa cấu hình Authentication** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010492/Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+Authentication
+- **Loại cấu hình Basic Auth** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010532/Lo+i+c+u+h+nh+Basic+Auth
+- **Loại cấu hình Bearer Token** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010614/Lo+i+c+u+h+nh+Bearer+Token
+- **Loại cấu hình API Key** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010706/Lo+i+c+u+h+nh+API+Key
+- **Loại cấu hình Oauth1** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010808/Lo+i+c+u+h+nh+Oauth1
+- **Loại cấu hình Oauth2** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435010920/Lo+i+c+u+h+nh+Oauth2
+- **Loại cấu hình SFTP User/pass** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011042/Lo+i+c+u+h+nh+SFTP+User+pass
+- **Loại cấu hình SFTP Private key** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011134/Lo+i+c+u+h+nh+SFTP+Private+key
+- **8.2 Cấu hình mã hóa** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011241/8.2+C+u+h+nh+m+h+a
+- **Quản lý cấu hình mã hóa** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011271/Qu+n+l+c+u+h+nh+m+h+a
+- **Thêm mới/Xem/Chỉnh sửa cấu hình mã hóa** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011390/Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+m+h+a
+- **8.3 Cấu hình tham số kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011482/8.3+C+u+h+nh+tham+s+k+t+n+i
+- **Quản lý cấu hình tham số kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011512/Qu+n+l+c+u+h+nh+tham+s+k+t+n+i
+- **Thêm mới/Xem/Chỉnh sửa cấu hình tham số kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011636/Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+tham+s+k+t+n+i
+- **8.4 Cấu hình gói kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011748/8.4+C+u+h+nh+g+i+k+t+n+i
+- **Quản lý cấu hình gói kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011778/Qu+n+l+c+u+h+nh+g+i+k+t+n+i
+- **Thêm mới/Xem/Chỉnh sửa cấu hình gói kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011907/Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+g+i+k+t+n+i
+- **Quản lý - Khai báo nhóm kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435011964/Qu+n+l+-+Khai+b+o+nh+m+k+t+n+i
+- **Báo cáo kênh ERP** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012040/B+o+c+o+k+nh+ERP
+- **9. Báo cáo** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012067/9.+B+o+c+o
+- **9.1 Báo cáo đăng ký khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012082/9.1+B+o+c+o+ng+k+kh+ch+h+ng
+- **9.2 Báo cáo đăng ký người dùng khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012159/9.2+B+o+c+o+ng+k+ng+i+d+ng+kh+ch+h+ng
+- **9.3 Báo cáo lịch sử thay đổi khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012242/9.3+B+o+c+o+l+ch+s+thay+i+kh+ch+h+ng
+- **9.4 Báo cáo lịch sử thay đổi người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012367/9.4+B+o+c+o+l+ch+s+thay+i+ng+i+d+ng
+- **9.5 Báo cáo lịch sử đăng nhập người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012477/9.5+B+o+c+o+l+ch+s+ng+nh+p+ng+i+d+ng
+- **9.6 Báo cáo log request response hệ thống** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012550/9.6+B+o+c+o+log+request+response+h+th+ng
+- **10. E-form** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435012607/10.+E-form
+- **10.1 Bước 0: Màn hình hướng dẫn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013055/10.1+B+c+0+M+n+h+nh+h+ng+d+n
+- **10.2 Bước 1: Khai báo thông tin khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013114/10.2+B+c+1+Khai+b+o+th+ng+tin+kh+ch+h+ng
+- **10.3 Bước 2: Khai báo thông tin dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013182/10.3+B+c+2+Khai+b+o+th+ng+tin+d+ch+v
+- **10.3.1 Luồng cơ bản** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013205/10.3.1+Lu+ng+c+b+n
+- **10.3.1.1 Đăng ký dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013220/10.3.1.1+ng+k+d+ch+v
+- **10.3.1.2 Đăng ký người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013281/10.3.1.2+ng+k+ng+i+d+ng
+- **10.3.2 Luồng nâng cao** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013367/10.3.2+Lu+ng+n+ng+cao
+- **10.3.2.1 Đăng ký dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013382/10.3.2.1+ng+k+d+ch+v
+- **10.3.2.2 Đăng ký người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013438/10.3.2.2+ng+k+ng+i+d+ng
+- **10.4 Bước 3: Xác nhận thông tin đăng ký** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013494/10.4+B+c+3+X+c+nh+n+th+ng+tin+ng+k
+- **10.5 Bước 4: Kết quả đăng ký** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013558/10.5+B+c+4+K+t+qu+ng+k
+- **10.6 Chỉnh sửa e-form** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013631/10.6+Ch+nh+s+a+e-form
+- **Các trường thông tin khai báo tại E-form áp dụng cho luồng đăng ký mới** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013695/C+c+tr+ng+th+ng+tin+khai+b+o+t+i+E-form+p+d+ng+cho+lu+ng+ng+k+m+i
+- **11. Quản lý phí dịch vụ Ibank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013737/11.+Qu+n+l+ph+d+ch+v+Ibank
+- **11.1 RSD - Quản lý mã phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013849/11.1+RSD+-+Qu+n+l+m+ph
+- **11.2. RSD - Quản lý gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435013967/11.2.+RSD+-+Qu+n+l+g+i+ph
+- **11.2.1 RSD - Chức năng thêm mới gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435014098/11.2.1+RSD+-+Ch+c+n+ng+th+m+m+i+g+i+ph
+- **11.2.2 RSD - Chức năng chỉnh sửa gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435014241/11.2.2+RSD+-+Ch+c+n+ng+ch+nh+s+a+g+i+ph
+- **11.2.3 RSD - Chức năng Quản lý bản ghi gói phí đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435014394/11.2.3+RSD+-+Ch+c+n+ng+Qu+n+l+b+n+ghi+g+i+ph+ang+th+c+hi+n
+- **11.2.4 RSD - Chức năng vấn tin gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435014587/11.2.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph
+- **11.3. RSD - Quản lý gán gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435014729/11.3.+RSD+-+Qu+n+l+g+n+g+i+ph+-+kh+ch+h+ng
+- **11.3.1 RSD - Chức năng đăng ký gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435014865/11.3.1+RSD+-+Ch+c+n+ng+ng+k+g+i+ph+-+kh+ch+h+ng
+- **11.3.2 RSD - Chức năng hủy đăng ký gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435015094/11.3.2+RSD+-+Ch+c+n+ng+h+y+ng+k+g+i+ph+kh+ch+h+ng
+- **11.3.3 RSD - Chức năng quản lý bản ghi đăng ký/hủy đăng ký gói phí khách hàng đang thực hiện.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435015356/11.3.3+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng+ang+th+c+hi+n.
+- **11.3.4 RSD - Chức năng vấn tin gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435015676/11.3.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph+-+kh+ch+h+ng
+- **11.4 RSD - Chức năng vấn tin khách hàng đăng ký thu phí sau định kỳ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435015836/11.4+RSD+-+Ch+c+n+ng+v+n+tin+kh+ch+h+ng+ng+k+thu+ph+sau+nh+k
+- **11.5 RSD - Chức năng vấn tin khách hàng đăng ký khoán phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435016079/11.5+RSD+-+Ch+c+n+ng+v+n+tin+kh+ch+h+ng+ng+k+kho+n+ph
+- **11.6 RSD - Job xác định gói phí áp dụng cho khách hàng đầu ngày giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435016337/11.6+RSD+-+Job+x+c+nh+g+i+ph+p+d+ng+cho+kh+ch+h+ng+u+ng+y+giao+d+ch
+- **11.7 RSD - Job xác định lại gói phí cho khách hàng khi thay đổi đăng ký gói phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435016634/11.7+RSD+-+Job+x+c+nh+l+i+g+i+ph+cho+kh+ch+h+ng+khi+thay+i+ng+k+g+i+ph+.
+- **11.8 RSD - Logic tính phí giao dịch.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435016931/11.8+RSD+-+Logic+t+nh+ph+giao+d+ch.
+- **11.9 RSD - Quản lý thu phí thường niên tại iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435017253/11.9+RSD+-+Qu+n+l+thu+ph+th+ng+ni+n+t+i+iBank
+- **11.9.1 RSD - Tổng hợp bảng kê thu phí thường niên gửi sang chương trình thu phí tích hợp.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435017563/11.9.1+RSD+-+T+ng+h+p+b+ng+k+thu+ph+th+ng+ni+n+g+i+sang+ch+ng+tr+nh+thu+ph+t+ch+h+p.
+- **11.9.2 RSD - Đồng bộ kết quả thu phí thường niên từ chương trình thu phí tích hợp** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435017873/11.9.2+RSD+-+ng+b+k+t+qu+thu+ph+th+ng+ni+n+t+ch+ng+tr+nh+thu+ph+t+ch+h+p
+- **11.10 RSD - Quản lý thu phí thu sau định kỳ tại iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435018181/11.10+RSD+-+Qu+n+l+thu+ph+thu+sau+nh+k+t+i+iBank
+- **11.10.1 RSD - Tổng hợp dữ liệu phí thu sau định kỳ gửi sang chương trình thu phí tích hợp.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435018491/11.10.1+RSD+-+T+ng+h+p+d+li+u+ph+thu+sau+nh+k+g+i+sang+ch+ng+tr+nh+thu+ph+t+ch+h+p.
+- **11.10.2 RSD - Đồng bộ kết quả thu phí sau - định kỳ từ chương trình thu phí tích hợp** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435018797/11.10.2+RSD+-+ng+b+k+t+qu+thu+ph+sau+-+nh+k+t+ch+ng+tr+nh+thu+ph+t+ch+h+p
+- **11.11 RSD - Quản lý thu phí khoán tại iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435019105/11.11+RSD+-+Qu+n+l+thu+ph+kho+n+t+i+iBank
+- **11.11.1 RSD - Tổng hợp dữ liệu thu phí khoán gửi sang chương trình thu phí tích hợp.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435019415/11.11.1+RSD+-+T+ng+h+p+d+li+u+thu+ph+kho+n+g+i+sang+ch+ng+tr+nh+thu+ph+t+ch+h+p.
+- **11.11.2 RSD - Đồng bộ kết quả thu phí khoán từ chương trình thu phí tích hợp** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435019721/11.11.2+RSD+-+ng+b+k+t+qu+thu+ph+kho+n+t+ch+ng+tr+nh+thu+ph+t+ch+h+p
+- **11.12 RSD - Báo cáo phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435020029/11.12+RSD+-+B+o+c+o+ph
+- **11.12.1 RSD - Báo cáo bảng điều kiện phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435020343/11.12.1+RSD+-+B+o+c+o+b+ng+i+u+ki+n+ph
+- **11.12.2 RSD - Báo cáo phí thu ngay khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435020481/11.12.2+RSD+-+B+o+c+o+ph+thu+ngay+kh+ch+h+ng
+- **11.12.3 RSD - Báo cáo phí định kỳ thu sau** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435020639/11.12.3+RSD+-+B+o+c+o+ph+nh+k+thu+sau
+- **11.12.4 RSD - Báo cáo thu phí khoán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435020892/11.12.4+RSD+-+B+o+c+o+thu+ph+kho+n
+- **12. Quản lý người dùng ngân hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435021150/12.+Qu+n+l+ng+i+d+ng+ng+n+h+ng
+- **Đăng nhập BO iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435021559/ng+nh+p+BO+iBank
+- **Báo cáo audit người dùng ngân hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435021750/B+o+c+o+audit+ng+i+d+ng+ng+n+h+ng
+- **13. Tham số** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435021824/13.+Tham+s
+- **0. Danh mục đồng bộ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435021920/0.+Danh+m+c+ng+b
+- **1. Tham số cây sản phẩm/dịch vụ/chức năng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435021941/1.+Tham+s+c+y+s+n+ph+m+d+ch+v+ch+c+n+ng
+- **Release Notes - 2024.KH001_Ibank 2.0 - fe-bo-sit-20240524-1457 - May 24 20:52** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435022299/Release+Notes+-+2024.KH001_Ibank+2.0+-+fe-bo-sit-20240524-1457+-+May+24+20+52
+- **2. Tham số chi nhánh** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435022316/2.+Tham+s+chi+nh+nh
+- **3. Tham số loại tiền tệ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435022520/3.+Tham+s+lo+i+ti+n+t
+- **4. Tham số ngày nghỉ hệ thống/sản phẩm-dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435022768/4.+Tham+s+ng+y+ngh+h+th+ng+s+n+ph+m-d+ch+v
+- **5. Tham số giờ gián đoạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435023209/5.+Tham+s+gi+gi+n+o+n
+- **5. Tham số mã ngân hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435023665/5.+Tham+s+m+ng+n+h+ng
+- **7. Tham số tỷ giá ngoại tệ tham chiếu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435023919/7.+Tham+s+t+gi+ngo+i+t+tham+chi+u
+- **8. Quản lý gói hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435024210/8.+Qu+n+l+g+i+h+n+m+c
+- **8.1 Thêm mới gói hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435024483/8.1+Th+m+m+i+g+i+h+n+m+c
+- **8.2 Xem/chỉnh sửa gói hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435024530/8.2+Xem+ch+nh+s+a+g+i+h+n+m+c
+- **9. Khai báo User group** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435024577/9.+Khai+b+o+User+group
+- **10. Tham số chống trùng số tham chiếu giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435024799/10.+Tham+s+ch+ng+tr+ng+s+tham+chi+u+giao+d+ch
+- **11. Quản lý mã lỗi** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435024819/11.+Qu+n+l+m+l+i
+- **12. Khai báo role** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435025350/12.+Khai+b+o+role
+- **13. Quản lý gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435025411/13.+Qu+n+l+g+i+d+ch+v
+- **Tạo mới gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435025546/T+o+m+i+g+i+d+ch+v
+- **Chỉnh sửa gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435026273/Ch+nh+s+a+g+i+d+ch+v
+- **Phê duyệt gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435026680/Ph+duy+t+g+i+d+ch+v
+- **Quản lý danh sách gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435026853/Qu+n+l+danh+s+ch+g+i+d+ch+v
+- **To delete - Quản lý danh sách gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435027201/To+delete+-+Qu+n+l+danh+s+ch+g+i+d+ch+v
+- **14. Quản lý gói iBank tiêu chuẩn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435027244/14.+Qu+n+l+g+i+iBank+ti+u+chu+n
+- **Tạo mới gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435027350/T+o+m+i+g+i+iBank
+- **Chỉnh sửa gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435027937/Ch+nh+s+a+g+i+iBank
+- **2. Tài liệu thuê ngoài phát triển** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435035857/2.+T+i+li+u+thu+ngo+i+ph+t+tri+n
+- **Phê duyệt gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435126569/Ph+duy+t+g+i+iBank
+- **Quản lý danh sách gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435126694/Qu+n+l+danh+s+ch+g+i+iBank
+- **15. Nguyên tắc xử lý với các Tham số có hiệu lực tương lai** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127008/15.+Nguy+n+t+c+x+l+v+i+c+c+Tham+s+c+hi+u+l+c+t+ng+lai
+- **16. Tham số chung** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127023/16.+Tham+s+chung
+- **17. Tham số hệ thống** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127045/17.+Tham+s+h+th+ng
+- **[Phụ lục][CIMBACK_Tham số] Các yêu cầu dùng chung** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127082/Ph+l+c+CIMBACK_Tham+s+C+c+y+u+c+u+d+ng+chung
+- **Danh sách API_CIMBACK** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127131/Danh+s+ch+API_CIMBACK
+- **Danh sách API qua SOA** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127146/Danh+s+ch+API+qua+SOA
+- **API gọi SOA send email** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127163/API+g+i+SOA+send+email
+- **Định nghĩa các bảng liên quan và cách nhận diện trạng thái** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/435127185/nh+ngh+a+c+c+b+ng+li+n+quan+v+c+ch+nh+n+di+n+tr+ng+th+i
+- **RSD - Tổng quan Module (Cấp 2) - Dịch vụ cho chủ thẻ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437158116/RSD+-+T+ng+quan+Module+C+p+2+-+D+ch+v+cho+ch+th
+- **E form10. E-form** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437288994/E+form10.+E-form
+- **E form10.1 Bước 0: Màn hình hướng dẫn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289473/E+form10.1+B+c+0+M+n+h+nh+h+ng+d+n
+- **E form10.2 Bước 1: Khai báo thông tin khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289532/E+form10.2+B+c+1+Khai+b+o+th+ng+tin+kh+ch+h+ng
+- **E form10.3 Bước 2: Khai báo thông tin dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289600/E+form10.3+B+c+2+Khai+b+o+th+ng+tin+d+ch+v
+- **E form10.3.1 Luồng cơ bản** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289623/E+form10.3.1+Lu+ng+c+b+n
+- **E form10.3.1.1 Đăng ký dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289638/E+form10.3.1.1+ng+k+d+ch+v
+- **E form10.3.1.2 Đăng ký người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289699/E+form10.3.1.2+ng+k+ng+i+d+ng
+- **E form10.3.2 Luồng nâng cao** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289785/E+form10.3.2+Lu+ng+n+ng+cao
+- **E form10.3.2.1 Đăng ký dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289800/E+form10.3.2.1+ng+k+d+ch+v
+- **E form10.3.2.2 Đăng ký người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289856/E+form10.3.2.2+ng+k+ng+i+d+ng
+- **E form10.4 Bước 3: Xác nhận thông tin đăng ký** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289912/E+form10.4+B+c+3+X+c+nh+n+th+ng+tin+ng+k
+- **E form10.5 Bước 4: Kết quả đăng ký** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437289976/E+form10.5+B+c+4+K+t+qu+ng+k
+- **E form10.6 Xem/Chỉnh sửa e-form** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/437290049/E+form10.6+Xem+Ch+nh+s+a+e-form
+- **Đăng ký thiết bị nhận OTT** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/448398181/ng+k+thi+t+b+nh+n+OTT
+- **Khai báo Usergroup** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/496731216/Khai+b+o+Usergroup
+- **URD** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/496796382/URD
+- **CIMBACK** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/496894556/CIMBACK
+- **RSD** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/496960083/RSD
+- **2.4 Quản lý - Khai báo tham số iConnect** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497026349/2.4+Qu+n+l+-+Khai+b+o+tham+s+iConnect
+- **2. Tham số** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497190010/2.+Tham+s
+- **2.9. Quản lý gói iBank tiêu chuẩn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497223345/2.9.+Qu+n+l+g+i+iBank+ti+u+chu+n
+- **Thêm mới gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497223451/Th+m+m+i+g+i+iBank
+- **Chỉnh sửa gói ibank1** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497224035/Ch+nh+s+a+g+i+ibank1
+- **Xem chi tiết gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497224363/Xem+chi+ti+t+g+i+iBank
+- **Danh sách gói iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497224488/Danh+s+ch+g+i+iBank
+- **Thêm mới gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497224834/Th+m+m+i+g+i+d+ch+v
+- **[Tham số] Quản lý - Khai báo tham số iConnect** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497225703/Tham+s+Qu+n+l+-+Khai+b+o+tham+s+iConnect
+- **[Tham số] 8.1 Cấu hình Authentication** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497225774/Tham+s+8.1+C+u+h+nh+Authentication
+- **[Tham số] Quản lý cấu hình Authentication** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497225789/Tham+s+Qu+n+l+c+u+h+nh+Authentication
+- **[Tham số] Thêm mới/Xem/Chỉnh sửa cấu hình Authentication** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497225903/Tham+s+Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+Authentication
+- **[Tham số] Loại cấu hình Basic Auth** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497225943/Tham+s+Lo+i+c+u+h+nh+Basic+Auth
+- **[Tham số] Loại cấu hình Bearer Token** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226025/Tham+s+Lo+i+c+u+h+nh+Bearer+Token
+- **[Tham số] Loại cấu hình API Key** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226117/Tham+s+Lo+i+c+u+h+nh+API+Key
+- **[Tham số] Loại cấu hình Oauth1** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226219/Tham+s+Lo+i+c+u+h+nh+Oauth1
+- **[Tham số] Loại cấu hình Oauth2** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226331/Tham+s+Lo+i+c+u+h+nh+Oauth2
+- **[Tham số] Loại cấu hình SFTP User/pass** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226453/Tham+s+Lo+i+c+u+h+nh+SFTP+User+pass
+- **[Tham số] Loại cấu hình SFTP Private key** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226545/Tham+s+Lo+i+c+u+h+nh+SFTP+Private+key
+- **[Tham số] 8.2 Cấu hình mã hóa** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226652/Tham+s+8.2+C+u+h+nh+m+h+a
+- **[Tham số] Quản lý cấu hình mã hóa** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226682/Tham+s+Qu+n+l+c+u+h+nh+m+h+a
+- **[Tham số] Thêm mới/Xem/Chỉnh sửa cấu hình mã hóa** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226801/Tham+s+Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+m+h+a
+- **[Tham số] 8.3 Cấu hình tham số kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226893/Tham+s+8.3+C+u+h+nh+tham+s+k+t+n+i
+- **[Tham số] Quản lý cấu hình tham số kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497226923/Tham+s+Qu+n+l+c+u+h+nh+tham+s+k+t+n+i
+- **[Tham số] Thêm mới/Xem/Chỉnh sửa cấu hình tham số kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497227047/Tham+s+Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+tham+s+k+t+n+i
+- **[Tham số] 8.4 Cấu hình gói kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497227159/Tham+s+8.4+C+u+h+nh+g+i+k+t+n+i
+- **[Tham số] Quản lý cấu hình gói kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497227189/Tham+s+Qu+n+l+c+u+h+nh+g+i+k+t+n+i
+- **[Tham số] Thêm mới/Xem/Chỉnh sửa cấu hình gói kết nối** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497227318/Tham+s+Th+m+m+i+Xem+Ch+nh+s+a+c+u+h+nh+g+i+k+t+n+i
+- **2.5 Tham số mã ngân hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497227383/2.5+Tham+s+m+ng+n+h+ng
+- **2.7 Tham số hệ thống (Bỏ)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497227629/2.7+Tham+s+h+th+ng+B
+- **1. Quản lý danh sách yêu cầu đăng ký** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497254572/1.+Qu+n+l+danh+s+ch+y+u+c+u+ng+k
+- **1.1 Màn hình quản lý danh sách yêu cầu đăng ký_Chi nhánh** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497254957/1.1+M+n+h+nh+qu+n+l+danh+s+ch+y+u+c+u+ng+k+_Chi+nh+nh
+- **1.1.1 Quản lý danh sách yêu cầu_Chi nhánh** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497255267/1.1.1+Qu+n+l+danh+s+ch+y+u+c+u_Chi+nh+nh
+- **1.1.2 Chọn loại bản ghi khởi tạo** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497255627/1.1.2+Ch+n+lo+i+b+n+ghi+kh+i+t+o
+- **1.1.3 Khởi tạo yêu cầu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497255956/1.1.3+Kh+i+t+o+y+u+c+u
+- **1.1.3.1 Khởi tạo yêu cầu Thêm mới khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497256266/1.1.3.1+Kh+i+t+o+y+u+c+u+Th+m+m+i+kh+ch+h+ng
+- **1.1.3.2 Khởi tạo yêu cầu Thêm mới người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497256617/1.1.3.2+Kh+i+t+o+y+u+c+u+Th+m+m+i+ng+i+d+ng
+- **1.1.3.3 Khởi tạo yêu cầu Thay đổi thông tin khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497256964/1.1.3.3+Kh+i+t+o+y+u+c+u+Thay+i+th+ng+tin+kh+ch+h+ng
+- **1.1.3.4 Khởi tạo yêu cầu Thay đổi thông tin người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497257313/1.1.3.4+Kh+i+t+o+y+u+c+u+Thay+i+th+ng+tin+ng+i+d+ng
+- **1.1.4 Chỉnh sửa yêu cầu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497257655/1.1.4+Ch+nh+s+a+y+u+c+u
+- **1.1.4.1 Chỉnh sửa yêu cầu Thêm mới khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497257970/1.1.4.1+Ch+nh+s+a+y+u+c+u+Th+m+m+i+kh+ch+h+ng
+- **1.1.4.2 Chỉnh sửa yêu cầu Thêm mới người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497258314/1.1.4.2+Ch+nh+s+a+y+u+c+u+Th+m+m+i+ng+i+d+ng
+- **1.1.4.3 Chỉnh sửa yêu cầu Thay đổi thông tin khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497258671/1.1.4.3+Ch+nh+s+a+y+u+c+u+Thay+i+th+ng+tin+kh+ch+h+ng
+- **1.1.4.4 Chỉnh sửa yêu cầu Thay đổi thông tin người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497259033/1.1.4.4+Ch+nh+s+a+y+u+c+u+Thay+i+th+ng+tin+ng+i+d+ng
+- **1.1.5 Xem chi tiết yêu cầu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497259385/1.1.5+Xem+chi+ti+t+y+u+c+u
+- **1.1.5.1 Xem chi tiết yêu cầu Thêm mới khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497259710/1.1.5.1+Xem+chi+ti+t+y+u+c+u+Th+m+m+i+kh+ch+h+ng
+- **1.1.5.2 Xem chi tiết yêu cầu Thêm mới người dùng/Chỉnh sửa KH/ND** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497260051/1.1.5.2+Xem+chi+ti+t+y+u+c+u+Th+m+m+i+ng+i+d+ng+Ch+nh+s+a+KH+ND
+- **1.2 Màn hình quản lý danh sách yêu cầu đăng ký KH_Trụ sở chính** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497260407/1.2+M+n+h+nh+qu+n+l+danh+s+ch+y+u+c+u+ng+k+KH_Tr+s+ch+nh
+- **1.2.1 Quản lý danh sách yêu cầu_Trụ sở chính** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497260717/1.2.1+Qu+n+l+danh+s+ch+y+u+c+u_Tr+s+ch+nh
+- **1.2.2 Xử lý yêu cầu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497261075/1.2.2+X+l+y+u+c+u
+- **1.2.2.1 Xử lý yêu cầu Thêm mới khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497261390/1.2.2.1+X+l+y+u+c+u+Th+m+m+i+kh+ch+h+ng
+- **1.2.2.2 Xử lý yêu cầu Thêm mới người dùng/Chỉnh sửa KH/ND** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497261745/1.2.2.2+X+l+y+u+c+u+Th+m+m+i+ng+i+d+ng+Ch+nh+s+a+KH+ND
+- **[Fee] URD CIM BACK lv3 - 3. Quản lý phí dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497262173/Fee+URD+CIM+BACK+lv3+-+3.+Qu+n+l+ph+d+ch+v
+- **[Fee] 3.1- Cơ chế phân bổ phí thu sau** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497262891/Fee+3.1-+C+ch+ph+n+b+phi+thu+sau
+- **[Fee] 3.2 - Màn hình chỉnh sửa thu phí - chi tiết của dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497262928/Fee+3.2+-+M+n+h+nh+ch+nh+s+a+thu+ph+-+chi+ti+t+c+a+d+ch+v
+- **2.1. Quản lý gói hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263015/2.1.+Qu+n+l+g+i+h+n+m+c
+- **2.1.1 Thêm mới gói hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263288/2.1.1+Th+m+m+i+g+i+h+n+m+c
+- **2.1.2 Xem gói hạn mức** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263372/2.1.2+Xem+g+i+h+n+m+c
+- **[Fee ]11. Quản lý phí dịch vụ Ibank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263442/Fee+11.+Qu+n+l+ph+d+ch+v+Ibank
+- **[Fee ]11.1 RSD - Quản lý mã phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263554/Fee+11.1+RSD+-+Qu+n+l+m+ph
+- **[Fee ]11.2. RSD - Quản lý gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263672/Fee+11.2.+RSD+-+Qu+n+l+g+i+ph
+- **[Fee ]11.2.1 RSD - Chức năng thêm mới gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263803/Fee+11.2.1+RSD+-+Ch+c+n+ng+th+m+m+i+g+i+ph
+- **[Fee ]11.2.2 RSD - Chức năng chỉnh sửa gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497263946/Fee+11.2.2+RSD+-+Ch+c+n+ng+ch+nh+s+a+g+i+ph
+- **[Fee ]11.2.3 RSD - Chức năng Quản lý bản ghi gói phí đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497264099/Fee+11.2.3+RSD+-+Ch+c+n+ng+Qu+n+l+b+n+ghi+g+i+ph+ang+th+c+hi+n
+- **[Fee ]11.2.4 RSD - Chức năng vấn tin gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497264292/Fee+11.2.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph
+- **[Fee ]11.3. RSD - Quản lý gán gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497264434/Fee+11.3.+RSD+-+Qu+n+l+g+n+g+i+ph+-+kh+ch+h+ng
+- **2.2 Khai báo User group** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497264490/2.2+Khai+b+o+User+group
+- **[Fee ]11.3.1 RSD - Chức năng đăng ký gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497264609/Fee+11.3.1+RSD+-+Ch+c+n+ng+ng+k+g+i+ph+-+kh+ch+h+ng
+- **[Fee ]11.3.2 RSD - Chức năng hủy đăng ký gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497265041/Fee+11.3.2+RSD+-+Ch+c+n+ng+h+y+ng+k+g+i+ph+kh+ch+h+ng
+- **[Fee ]11.3.3 RSD - Chức năng quản lý bản ghi đăng ký/hủy đăng ký gói phí khách hàng đang thực hiện.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497265303/Fee+11.3.3+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng+ang+th+c+hi+n.
+- **[Fee ]11.3.4 RSD - Chức năng vấn tin gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497265623/Fee+11.3.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph+-+kh+ch+h+ng
+- **[Fee ][CR] 11.4 RSD - Quản lý hình thức thu phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497265783/Fee+CR+11.4+RSD+-+Qu+n+l+h+nh+th+c+thu+ph
+- **[Fee ]11.4.1 [New] RSD - Khai báo hình thức thu phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497266026/Fee+11.4.1+New+RSD+-+Khai+b+o+h+nh+th+c+thu+ph
+- **[Fee ]11.4 RSD - Chức năng vấn tin khách hàng đăng ký thu phí sau định kỳ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497266336/Fee+11.4+RSD+-+Ch+c+n+ng+v+n+tin+kh+ch+h+ng+ng+k+thu+ph+sau+nh+k
+- **[Fee ]11.5 RSD - Chức năng vấn tin khách hàng đăng ký khoán phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497266579/Fee+11.5+RSD+-+Ch+c+n+ng+v+n+tin+kh+ch+h+ng+ng+k+kho+n+ph
+- **[Fee ]11.4.2 [New] RSD - Chức năng quản lý bản ghi khai báo hình thức thu phí đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497266837/Fee+11.4.2+New+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+khai+b+o+h+nh+th+c+thu+ph+ang+th+c+hi+n
+- **[Fee ]11.6 RSD - Job xác định gói phí áp dụng cho khách hàng đầu ngày giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497267212/Fee+11.6+RSD+-+Job+x+c+nh+g+i+ph+p+d+ng+cho+kh+ch+h+ng+u+ng+y+giao+d+ch
+- **[Fee ]11.7 RSD - Job xác định lại gói phí cho khách hàng khi thay đổi đăng ký gói phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497267509/Fee+11.7+RSD+-+Job+x+c+nh+l+i+g+i+ph+cho+kh+ch+h+ng+khi+thay+i+ng+k+g+i+ph+.
+- **[Fee ]11.8 RSD - Logic tính phí giao dịch.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497267806/Fee+11.8+RSD+-+Logic+t+nh+ph+giao+d+ch.
+- **[Fee ]11.9 RSD - Quản lý thu phí thường niên tại iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497268128/Fee+11.9+RSD+-+Qu+n+l+thu+ph+th+ng+ni+n+t+i+iBank
+- **[Fee ]11.9.1 RSD - Tổng hợp bảng kê thu phí thường niên gửi sang chương trình thu phí tích hợp.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497268438/Fee+11.9.1+RSD+-+T+ng+h+p+b+ng+k+thu+ph+th+ng+ni+n+g+i+sang+ch+ng+tr+nh+thu+ph+t+ch+h+p.
+- **[Fee ]11.9.2 RSD - Đồng bộ kết quả thu phí thường niên/thu sau định kỳ/khoán phí từ chương trình thu phí tích hợp** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497268748/Fee+11.9.2+RSD+-+ng+b+k+t+qu+thu+ph+th+ng+ni+n+thu+sau+nh+k+kho+n+ph+t+ch+ng+tr+nh+thu+ph+t+ch+h+p
+- **[Fee ]11.10 RSD - Quản lý thu phí thu sau định kỳ tại iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497269056/Fee+11.10+RSD+-+Qu+n+l+thu+ph+thu+sau+nh+k+t+i+iBank
+- **[Fee ]11.10.1 RSD - Tổng hợp dữ liệu phí thu sau định kỳ gửi sang chương trình thu phí tích hợp.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497269366/Fee+11.10.1+RSD+-+T+ng+h+p+d+li+u+ph+thu+sau+nh+k+g+i+sang+ch+ng+tr+nh+thu+ph+t+ch+h+p.
+- **[Fee ]11.10.2 RSD - Đồng bộ kết quả thu phí sau - định kỳ từ chương trình thu phí tích hợp** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497269672/Fee+11.10.2+RSD+-+ng+b+k+t+qu+thu+ph+sau+-+nh+k+t+ch+ng+tr+nh+thu+ph+t+ch+h+p
+- **[Fee ]11.11 RSD - Quản lý thu phí khoán tại iBank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497269980/Fee+11.11+RSD+-+Qu+n+l+thu+ph+kho+n+t+i+iBank
+- **[Fee ]11.11.1 RSD - Tổng hợp dữ liệu thu phí khoán gửi sang chương trình thu phí tích hợp.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497270290/Fee+11.11.1+RSD+-+T+ng+h+p+d+li+u+thu+ph+kho+n+g+i+sang+ch+ng+tr+nh+thu+ph+t+ch+h+p.
+- **[Fee ]11.11.2 RSD - Đồng bộ kết quả thu phí khoán từ chương trình thu phí tích hợp** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497270596/Fee+11.11.2+RSD+-+ng+b+k+t+qu+thu+ph+kho+n+t+ch+ng+tr+nh+thu+ph+t+ch+h+p
+- **[Fee ]11.12 RSD - Báo cáo phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497270904/Fee+11.12+RSD+-+B+o+c+o+ph
+- **[Fee ]11.12.1 RSD - Báo cáo bảng điều kiện phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497271218/Fee+11.12.1+RSD+-+B+o+c+o+b+ng+i+u+ki+n+ph
+- **[Fee ]11.12.2 RSD - Báo cáo phí thu ngay khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497271356/Fee+11.12.2+RSD+-+B+o+c+o+ph+thu+ngay+kh+ch+h+ng
+- **[Fee ]11.12.3 RSD - Báo cáo phí định kỳ thu sau** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497271514/Fee+11.12.3+RSD+-+B+o+c+o+ph+nh+k+thu+sau
+- **[Fee ]11.12.4 RSD - Báo cáo thu phí khoán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497271767/Fee+11.12.4+RSD+-+B+o+c+o+thu+ph+kho+n
+- **CIMBACK 9. Báo cáo** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272099/CIMBACK+9.+B+o+c+o
+- **CIMBACK 9.1 Báo cáo đăng ký khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272114/CIMBACK+9.1+B+o+c+o+ng+k+kh+ch+h+ng
+- **CIMBACK 9.2 Báo cáo người dùng khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272191/CIMBACK+9.2+B+o+c+o+ng+i+d+ng+kh+ch+h+ng
+- **CIMBACK 9.3 Báo cáo lịch sử thay đổi khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272274/CIMBACK+9.3+B+o+c+o+l+ch+s+thay+i+kh+ch+h+ng
+- **CIMBACK 9.4 Báo cáo lịch sử thay đổi người dùng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272399/CIMBACK+9.4+B+o+c+o+l+ch+s+thay+i+ng+i+d+ng
+- **CIMBACK 9.5 Báo cáo đăng nhập** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272509/CIMBACK+9.5+B+o+c+o+ng+nh+p
+- **CIMBACK 9.6 Báo cáo log request response hệ thống** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272582/CIMBACK+9.6+B+o+c+o+log+request+response+h+th+ng
+- **2.6 Tham số tỷ giá ngoại tệ tham chiếu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497272648/2.6+Tham+s+t+gi+ngo+i+t+tham+chi+u
+- **2.10. Quản lý gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497320577/2.10.+Qu+n+l+g+i+d+ch+v
+- **2.3 Quản lý - Khai báo nhóm kết nối iConnect** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497320701/2.3+Qu+n+l+-+Khai+b+o+nh+m+k+t+n+i+iConnect
+- **Chỉnh sửa gói dịch vụ 1** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497320770/Ch+nh+s+a+g+i+d+ch+v+1
+- **Chi tiết gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497321152/Chi+ti+t+g+i+d+ch+v
+- **Danh sách gói dịch vụ** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497321312/Danh+s+ch+g+i+d+ch+v
+- **CIMBACK Báo cáo lịch sử người dùng ngân hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497321640/CIMBACK+B+o+c+o+l+ch+s+ng+i+d+ng+ng+n+h+ng
+- **2.8 Quản lý mã lỗi (bỏ)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497321708/2.8+Qu+n+l+m+l+i+b
+- **Tham số giá trị giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/497353598/Tham+s+gi+tr+giao+d+ch
+- **BIDV & FSOFT Collaboration** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/506396819/BIDV+FSOFT+Collaboration
+- **[Fee] 11.2. RSD - Quản lý gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/509938307/Fee+11.2.+RSD+-+Qu+n+l+g+i+ph
+- **[Fee] 11.2.1 RSD - Chức năng thêm mới gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/509938438/Fee+11.2.1+RSD+-+Ch+c+n+ng+th+m+m+i+g+i+ph
+- **[Fee] 11.2.2 RSD - Chức năng chỉnh sửa gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/509938643/Fee+11.2.2+RSD+-+Ch+c+n+ng+ch+nh+s+a+g+i+ph
+- **[Fee] 11.2.3 RSD - Chức năng Quản lý bản ghi gói phí đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/509938831/Fee+11.2.3+RSD+-+Ch+c+n+ng+Qu+n+l+b+n+ghi+g+i+ph+ang+th+c+hi+n
+- **[Fee] 11.2.4 RSD - Chức năng vấn tin gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/509939091/Fee+11.2.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph
+- **[Fee] 11.1 RSD - Quản lý mã phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/510230529/Fee+11.1+RSD+-+Qu+n+l+m+ph
+- **CIMBACK_TL PTTK_API** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/511377433/CIMBACK_TL+PTTK_API
+- **CIMBACK_ext_Meeting note sprint** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/511444476/CIMBACK_ext_Meeting+note+sprint
+- **CIMBACK_Thuê ngoài** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/511541252/CIMBACK_Thu+ngo+i
+- **[PTTK] Quản lý mã phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/511541975/PTTK+Qu+n+l+m+ph
+- **[Fee] 11.2.1 RSD - Chức năng thêm mới gói phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/511607503/Fee+11.2.1+RSD+-+Ch+c+n+ng+th+m+m+i+g+i+ph+.
+- **[Fee] 11.2.2 RSD - Chức năng chỉnh sửa gói phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/511607738/Fee+11.2.2+RSD+-+Ch+c+n+ng+ch+nh+s+a+g+i+ph+.
+- **Quản lý gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512197166/Qu+n+l+g+i+ph
+- **Quản lý danh sách gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512197300/Qu+n+l+danh+s+ch+g+i+ph
+- **Quản lý danh sách mã phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512197333/Qu+n+l+danh+s+ch+m+ph
+- **API Đẩy duyệt gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512197503/API+y+duy+t+g+i+ph
+- **CIMBACK_Report phía BIDV** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512199631/CIMBACK_Report+ph+a+BIDV
+- **API Lấy danh sách chi nhánh** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512229887/API+L+y+danh+s+ch+chi+nh+nh
+- **API Lấy thông tin điều kiện phí của gói phí hệ thống** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512229969/API+L+y+th+ng+tin+i+u+ki+n+ph+c+a+g+i+ph+h+th+ng
+- **Thiết kế Database** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512229992/Thi+t+k+Database
+- **Quy định, hướng dẫn DEV** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512393217/Quy+nh+h+ng+d+n+DEV
+- **Quy định thiết kế API** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512425985/Quy+nh+thi+t+k+API
+- **Cách test API Domain Service** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512426007/C+ch+test+API+Domain+Service
+- **API Chi tiết gói phí lấy theo bảng process** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512426029/API+Chi+ti+t+g+i+ph+l+y+theo+b+ng+process
+- **API Lưu nháp/đẩy duyệt thông tin gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512622593/API+L+u+nh+p+y+duy+t+th+ng+tin+g+i+ph
+- **[Fee] 11.2.4 RSD - Chức năng vấn tin gói phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512657939/Fee+11.2.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph+.
+- **[Fee] 11.3.1 RSD - Chức năng đăng ký gói phí - khách hàng.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/512658298/Fee+11.3.1+RSD+-+Ch+c+n+ng+ng+k+g+i+ph+-+kh+ch+h+ng.
+- **Template PTTK API** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/514753951/Template+PTTK+API
+- **[Fee] 11.3.2 RSD - Chức năng hủy đăng ký gói phí khách hàng.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/514918807/Fee+11.3.2+RSD+-+Ch+c+n+ng+h+y+ng+k+g+i+ph+kh+ch+h+ng.
+- **API Danh sách mã gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/515015527/API+Danh+s+ch+m+g+i+ph
+- **Track Cắt HTML/CSS** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/516063273/Track+C+t+HTML+CSS
+- **API Truy vấn chi tiết gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/516390939/API+Truy+v+n+chi+ti+t+g+i+ph
+- **[Fee] 11.3.3 RSD - Chức năng quản lý bản ghi đăng ký/hủy đăng ký gói phí khách hàng đang thực hiện.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/516391141/Fee+11.3.3+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng+ang+th+c+hi+n.
+- **API Truy vấn thông tin các gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/516587533/API+Truy+v+n+th+ng+tin+c+c+g+i+ph
+- **ACCOUNT SERVICE_Meeting note các sprint** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/517899492/ACCOUNT+SERVICE_Meeting+note+c+c+sprint
+- **2024-10-17 Meeting notes_Kickoff dự án Account Service** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518030221/2024-10-17+Meeting+notes_Kickoff+d+n+Account+Service
+  Tags: meeting-notes
+- **[AS]_[EXT]_TÀI LIỆU PTTK** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518063271/AS+_+EXT+_T+I+LI+U+PTTK
+- **Daily Meeting BIDV_20241017** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518291675/Daily+Meeting+BIDV_20241017
+- **ACCOUNT SERVICE** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518325518/ACCOUNT+SERVICE
+- **[AS]_[EXT]_Các tài liệu bàn giao theo sprint** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518325553/AS+_+EXT+_C+c+t+i+li+u+b+n+giao+theo+sprint
+- **[Fee] 11.3.4 RSD - Chức năng vấn tin gói phí - khách hàng.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518422577/Fee+11.3.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph+-+kh+ch+h+ng.
+- **Report Sprint 1[ Thuê ngoài]** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518455998/Report+Sprint+1+Thu+ngo+i
+- **[Fee] 11.2.3 RSD - Chức năng Quản lý bản ghi gói phí đang thực hiện.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/518554094/Fee+11.2.3+RSD+-+Ch+c+n+ng+Qu+n+l+b+n+ghi+g+i+ph+ang+th+c+hi+n.
+- **Service check PTXT (nhà thầu)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/519930914/Service+check+PTXT+nh+th+u
+- **Service check PTXT Xác thực giao dịch bằng PTXT Smart OTP** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/519930929/Service+check+PTXT+X+c+th+c+giao+d+ch+b+ng+PTXT+Smart+OTP
+- **Service check PTXT Xác thực giao dịch bằng PTXT CKS** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/519931079/Service+check+PTXT+X+c+th+c+giao+d+ch+b+ng+PTXT+CKS
+- **CIMBACK_ext_Q&A** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520356388/CIMBACK_ext_Q+A
+- **[UIUX]RSD Account service lv 3 - Tiền gửi có kỳ hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520814594/UIUX+RSD+Account+service+lv+3+-+Ti+n+g+i+c+k+h+n
+- **[UIUX]1. Chức năng tại BO** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520814609/UIUX+1.+Ch+c+n+ng+t+i+BO
+- **[UIUX]1.1 Tham số tiền gửi có kỳ hạn tại iBank BO** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520814624/UIUX+1.1+Tham+s+ti+n+g+i+c+k+h+n+t+i+iBank+BO
+- **[UIUX]1.2. Báo cáo giao dịch TGCKH tại BO** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520815170/UIUX+1.2.+B+o+c+o+giao+d+ch+TGCKH+t+i+BO
+- **[UIUX]2. Chức năng tại FO** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520815360/UIUX+2.+Ch+c+n+ng+t+i+FO
+- **[UIUX]2.1 Giao dịch gửi TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520815382/UIUX+2.1+Giao+d+ch+g+i+TGCKH
+- **[UIUX]A. Luồng khởi tạo GD gửi TGCKH, từ menu TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520815397/UIUX+A.+Lu+ng+kh+i+t+o+GD+g+i+TGCKH+t+menu+TGCKH
+- **[UIUX]Logic reset thông tin khi tạo giao dịch TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816066/UIUX+Logic+reset+th+ng+tin+khi+t+o+giao+d+ch+TGCKH
+- **[UIUX]Dự thảo các thay đổi liên quan đến UI có ảnh hưởng đến luồng khởi tạo TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816081/UIUX+D+th+o+c+c+thay+i+li+n+quan+n+UI+c+nh+h+ng+n+lu+ng+kh+i+t+o+TGCKH
+- **[UIUX]B. Luồng khởi tạo GD gửi TGCKH ngày hiện tại, từ vấn tin lãi suất Utilities** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816163/UIUX+B.+Lu+ng+kh+i+t+o+GD+g+i+TGCKH+ng+y+hi+n+t+i+t+v+n+tin+l+i+su+t+Utilities
+- **[UIUX]B. Luồng khởi tạo GD gửi TGCKH ngày hiện tại, từ copy giao dịch báo cáo giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816427/UIUX+B.+Lu+ng+kh+i+t+o+GD+g+i+TGCKH+ng+y+hi+n+t+i+t+copy+giao+d+ch+b+o+c+o+giao+d+ch
+- **[UIUX]2.2 Giao dịch rút TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816610/UIUX+2.2+Giao+d+ch+r+t+TGCKH
+- **[UIUX]A. Luồng rút TGCKH từ menu TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816625/UIUX+A.+Lu+ng+r+t+TGCKH+t+menu+TGCKH
+- **[UIUX]Logic reset thông tin rút TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816864/UIUX+Logic+reset+th+ng+tin+r+t+TGCKH
+- **[UIUX]B. Luồng rút TGCKH từ vấn tin tài khoản** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816879/UIUX+B.+Lu+ng+r+t+TGCKH+t+v+n+tin+t+i+kho+n
+- **[UIUX]2.3 Báo cáo và xử lý giao dịch TGCKH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816972/UIUX+2.3+B+o+c+o+v+x+l+giao+d+ch+TGCKH
+- **[UIUX]A. Báo cáo và xử lý giao dịch gửi tiền - FO** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520816987/UIUX+A.+B+o+c+o+v+x+l+giao+d+ch+g+i+ti+n+-+FO
+- **[UIUX]Màn hình báo cáo gửi tiền - tab báo cáo giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520817193/UIUX+M+n+h+nh+b+o+c+o+g+i+ti+n+-+tab+b+o+c+o+giao+d+ch
+- **[UIUX]Màn hình báo cáo gửi tiền - tab báo cáo thu hồi lệnh hiệu lực tương lai** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520817392/UIUX+M+n+h+nh+b+o+c+o+g+i+ti+n+-+tab+b+o+c+o+thu+h+i+l+nh+hi+u+l+c+t+ng+lai
+- **[UIUX]Màn hình Quản lý giao dịch gửi tiền** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520817524/UIUX+M+n+h+nh+Qu+n+l+giao+d+ch+g+i+ti+n
+- **[UIUX]B. Báo cáo và xử lý giao dịch rút tiền - FO** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520817948/UIUX+B.+B+o+c+o+v+x+l+giao+d+ch+r+t+ti+n+-+FO
+- **[UIUX]Màn hình báo cáo rút tiền** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818009/UIUX+M+n+h+nh+b+o+c+o+r+t+ti+n
+- **[UIUX]Màn hình xử lý giao dịch rút tiền** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818223/UIUX+M+n+h+nh+x+l+giao+d+ch+r+t+ti+n
+- **[UIUX]3. Luồng ERP (Web/App flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818565/UIUX+3.+Lu+ng+ERP+Web+App+flow
+- **[UIUX]A. Luồng gửi tiền (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818580/UIUX+A.+Lu+ng+g+i+ti+n+ERP+WEB+APP+flow
+- **[UIUX]1. Tạo giao dịch gửi tiền (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818595/UIUX+1.+T+o+giao+d+ch+g+i+ti+n+ERP+WEB+APP+flow
+- **[UIUX]2. Phê duyệt giao dịch gửi tiền (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818647/UIUX+2.+Ph+duy+t+giao+d+ch+g+i+ti+n+ERP+WEB+APP+flow
+- **[UIUX]3. Thu hồi giao dịch hiệu lực tương lai (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818688/UIUX+3.+Thu+h+i+giao+d+ch+hi+u+l+c+t+ng+lai+ERP+WEB+APP+flow
+- **[UIUX]B. Luồng rút tiền (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818739/UIUX+B.+Lu+ng+r+t+ti+n+ERP+WEB+APP+flow
+- **[UIUX]1. Tạo giao dịch rút tiền (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818754/UIUX+1.+T+o+giao+d+ch+r+t+ti+n+ERP+WEB+APP+flow
+- **[UIUX]2. Phê duyệt giao dịch rút tiền (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818817/UIUX+2.+Ph+duy+t+giao+d+ch+r+t+ti+n+ERP+WEB+APP+flow
+- **[UIUX]C. Luồng vấn tin danh sách giao dịch (ERP WEB/APP flow)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818848/UIUX+C.+Lu+ng+v+n+tin+danh+s+ch+giao+d+ch+ERP+WEB+APP+flow
+- **[UIUX]4. Luồng ERP (H2H)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818890/UIUX+4.+Lu+ng+ERP+H2H
+- **[UIUX]A. Luồng gửi tiền (H2H)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818905/UIUX+A.+Lu+ng+g+i+ti+n+H2H
+- **[UIUX]B. Luồng rút tiền (H2H)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520818988/UIUX+B.+Lu+ng+r+t+ti+n+H2H
+- **[UIUX]5. Job hạch toán giao dịch hiệu lực tương lai** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520819030/UIUX+5.+Job+h+ch+to+n+giao+d+ch+hi+u+l+c+t+ng+lai
+- **[UIUX]6. Job retry giao dịch dưới số dư** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520819052/UIUX+6.+Job+retry+giao+d+ch+d+i+s+d
+- **[UIUX]7. Job cập nhật trạng thái giao dịch Hủy** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/520819118/UIUX+7.+Job+c+p+nh+t+tr+ng+th+i+giao+d+ch+H+y
+- **[Fee ][CR] 11.4 RSD - Quản lý hình thức thu phí (2)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522289204/Fee+CR+11.4+RSD+-+Qu+n+l+h+nh+th+c+thu+ph+2
+- **[Fee ]11.4.1 [New] RSD - Khai báo hình thức thu phí (2)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522289462/Fee+11.4.1+New+RSD+-+Khai+b+o+h+nh+th+c+thu+ph+2
+- **[Fee ]11.4.2 [New] RSD - Chức năng quản lý bản ghi khai báo hình thức thu phí đang thực hiện (2)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522289797/Fee+11.4.2+New+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+khai+b+o+h+nh+th+c+thu+ph+ang+th+c+hi+n+2
+- **[Fee ]11.4.3 [New] RSD - Chức năng vấn tin hình thức thu phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522290187/Fee+11.4.3+New+RSD+-+Ch+c+n+ng+v+n+tin+h+nh+th+c+thu+ph
+- **[Fee ]11.4.4 [New] RSD - Job xác định hình thức thu phí áp dụng cho khách hàng đầu ngày giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522290570/Fee+11.4.4+New+RSD+-+Job+x+c+nh+h+nh+th+c+thu+ph+p+d+ng+cho+kh+ch+h+ng+u+ng+y+giao+d+ch
+- **[Fee ]11.4.5 [New] RSD - Job cập nhật hình thức thu phí áp dụng cho khách hàng khi thay đổi khai báo** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522290875/Fee+11.4.5+New+RSD+-+Job+c+p+nh+t+h+nh+th+c+thu+ph+p+d+ng+cho+kh+ch+h+ng+khi+thay+i+khai+b+o
+- **[R1] /cimback/fee/fee-pkg-process/detail/1.0 - Truy vấn thông tin gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522748258/R1+cimback+fee+fee-pkg-process+detail+1.0+-+Truy+v+n+th+ng+tin+g+i+ph
+- **/cimback/fee/fee-pkg/list-code/1.0 - API truy vấn danh sách mã gói phí tại IBANK** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522781285/cimback+fee+fee-pkg+list-code+1.0+-+API+truy+v+n+danh+s+ch+m+g+i+ph+t+i+IBANK
+- **[Fee] 11.4.1 [New] RSD - Khai báo hình thức thu phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/522945620/Fee+11.4.1+New+RSD+-+Khai+b+o+h+nh+th+c+thu+ph+.
+- **Thu hồi giao dịch hiệu lực tương lai (H2H)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/523141310/Thu+h+i+giao+d+ch+hi+u+l+c+t+ng+lai+H2H
+- **CIMBACK_EXT_Meeting note_sprint 2** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524189697/CIMBACK_EXT_Meeting+note_sprint+2
+- **API Duyệt gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524222897/API+Duy+t+g+i+ph
+- **[R1] /cimback/fee/customer/find-by-cif/1.0 -  API truy vấn thông tin  khách hàng đăng ký IBANK** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524517940/R1+cimback+fee+customer+find-by-cif+1.0+-+API+truy+v+n+th+ng+tin+kh+ch+h+ng+ng+k+IBANK
+- **[R1] /cimback/fee/fee-pkg-customer/find-by-cif/1.0 -API kiểm tra đăng ký gói phí của khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524518616/R1+cimback+fee+fee-pkg-customer+find-by-cif+1.0+-API+ki+m+tra+ng+k+g+i+ph+c+a+kh+ch+h+ng
+- **2024-10-22 Meeting notes - Thống nhất testing process** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524550656/2024-10-22+Meeting+notes+-+Th+ng+nh+t+testing+process
+  Tags: meeting-notes
+- **Quản lý gói phí đang khai báo** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524550710/Qu+n+l+g+i+ph+ang+khai+b+o
+- **11.3.1_PTTK_Quản lý gói phí khách hàng đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524550731/11.3.1_PTTK_Qu+n+l+g+i+ph+kh+ch+h+ng+ang+th+c+hi+n
+- **2024-10-22 Meeting notes - Dev Process / Env** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/524551096/2024-10-22+Meeting+notes+-+Dev+Process+Env
+  Tags: meeting-notes
+- **API Hủy duyệt gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/525434886/API+H+y+duy+t+g+i+ph
+- **Temp Testcase/design** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527041074/Temp+Testcase+design
+- **Vấn tin** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527074014/V+n+tin
+- **Yêu cầu/Temp test BIDV** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527139142/Y+u+c+u+Temp+test+BIDV
+- **Masterdata Service** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527303174/Masterdata+Service
+- **Lấy danh sách tài khoản phân quyền** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527303191/L+y+danh+s+ch+t+i+kho+n+ph+n+quy+n
+- **Account Services** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527336623/Account+Services
+- **Temp Detail Test Plan IBANK2.0_Account service_NT: Sprint 2** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527466773/Temp+Detail+Test+Plan+IBANK2.0_Account+service_NT+Sprint+2
+- **Tiền gửi có kỳ hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527467023/Ti+n+g+i+c+k+h+n
+- **Temp Report Test ACC SERVICE: Sprint n** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527565195/Temp+Report+Test+ACC+SERVICE+Sprint+n
+- **AS- Cách test API Domain Service** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527597828/AS-+C+ch+test+API+Domain+Service
+- **Cây sản phẩm, chức năng mapping với Menu** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/527860021/C+y+s+n+ph+m+ch+c+n+ng+mapping+v+i+Menu
+- **[Fee] 11.4.2 [New] RSD - Chức năng quản lý bản ghi khai báo hình thức thu phí đang thực hiện.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/529924565/Fee+11.4.2+New+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+khai+b+o+h+nh+th+c+thu+ph+ang+th+c+hi+n.
+- **empty.......** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/529925264/empty.......
+- **empty...........** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/529925279/empty...........
+- **[Fee] 11.4.3 [New] RSD - Chức năng vấn tin hình thức thu phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/529925294/Fee+11.4.3+New+RSD+-+Ch+c+n+ng+v+n+tin+h+nh+th+c+thu+ph+.
+- **API đẩy duyệt khai báo đăng ký gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530121777/API+y+duy+t+khai+b+o+ng+k+g+i+ph+-+kh+ch+h+ng
+- **deleted** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530186996/deleted
+- **[Draf] API kiểm tra  đăng ký gói phí của khách hàng theo list** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530219972/Draf+API+ki+m+tra+ng+k+g+i+ph+c+a+kh+ch+h+ng+theo+list
+- **empty......** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530351150/empty......
+- **[Draf] API truy vấn khách hàng đăng ký iBank theo list** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530481589/Draf+API+truy+v+n+kh+ch+h+ng+ng+k+iBank+theo+list
+- **empty...** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530547120/empty...
+- **empty....** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530547134/empty....
+- **API view hình thức thu phí stable** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/530547200/API+view+h+nh+th+c+thu+ph+stable
+- **Account Service_VSI_Sprint 2_Daily meeting** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/532086866/Account+Service_VSI_Sprint+2_Daily+meeting
+- **Service Check Workflow (Transaction workflow Service)** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/532217936/Service+Check+Workflow+Transaction+workflow+Service
+- **Copy 17. Tham số hệ thống** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/534512343/Copy+17.+Tham+s+h+th+ng
+- **API vấn tin chi tiết tài khoản thanh toán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535430523/API+v+n+tin+chi+ti+t+t+i+kho+n+thanh+to+n
+- **API Xác định gói phí cho khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535462903/API+X+c+nh+g+i+ph+cho+kh+ch+h+ng
+- **API vấn tin chi tiết tài khoản tiền gửi có kỳ hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535463207/API+v+n+tin+chi+ti+t+t+i+kho+n+ti+n+g+i+c+k+h+n
+- **API chức năng Vấn Tin** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535495599/API+ch+c+n+ng+V+n+Tin
+- **API vấn tin danh sách tài khoản thanh toán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535528961/API+v+n+tin+danh+s+ch+t+i+kho+n+thanh+to+n
+- **API xuất file excel danh sách tài khoản thanh toán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535561630/API+xu+t+file+excel+danh+s+ch+t+i+kho+n+thanh+to+n
+- **API vấn tin danh sách tài khoản tiền gửi có kỳ hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535594545/API+v+n+tin+danh+s+ch+t+i+kho+n+ti+n+g+i+c+k+h+n
+- **API xuất file excel danh sách tài khoản tiền gửi có kỳ hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535659994/API+xu+t+file+excel+danh+s+ch+t+i+kho+n+ti+n+g+i+c+k+h+n
+- **API vấn tin lịch sử giao dịch tài khoản tiền gửi có kỳ hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535856006/API+v+n+tin+l+ch+s+giao+d+ch+t+i+kho+n+ti+n+g+i+c+k+h+n
+- **SonarQube Rules** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535920807/SonarQube+Rules
+- **API vấn tin lịch sử giao dịch tài khoản thanh toán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/535921527/API+v+n+tin+l+ch+s+giao+d+ch+t+i+kho+n+thanh+to+n
+- **UTILITIES_[EXT]_Các tài liệu bàn giao theo Sprint** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/537625128/UTILITIES_+EXT+_C+c+t+i+li+u+b+n+giao+theo+Sprint
+- **UTILITIES_Meeting note Module** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/537690742/UTILITIES_Meeting+note+Module
+- **UTILITIES_[EXT]_Tài liệu PTTK** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/537690752/UTILITIES_+EXT+_T+i+li+u+PTTK
+- **UTILITIES_Yêu cầu/Temp Test BIDV** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/537723394/UTILITIES_Y+u+c+u+Temp+Test+BIDV
+- **UTILITIES_Bàn giao Testcase thuê ngoài** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538051112/UTILITIES_B+n+giao+Testcase+thu+ngo+i
+- **UTILITIES** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538149405/UTILITIES
+- **UTILITIES_[EXT]_Master plan** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538215169/UTILITIES_+EXT+_Master+plan
+- **Tài liệu Bàn giao Testcase thuê ngoài** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538378260/T+i+li+u+B+n+giao+Testcase+thu+ngo+i
+- **11.4 RSD - Quản lý hình thức thu phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538869903/11.4+RSD+-+Qu+n+l+h+nh+th+c+thu+ph
+- **Quy định, hướng dẫn lập trình** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538870155/Quy+nh+h+ng+d+n+l+p+tr+nh
+- **Quy định về các service download file** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/538870173/Quy+nh+v+c+c+service+download+file
+- **AS** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/539985807/AS
+- **11.6 PTTK Job xác định gói phí cho khách hàng đầu ngày** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540018636/11.6+PTTK+Job+x+c+nh+g+i+ph+cho+kh+ch+h+ng+u+ng+y
+- **API Đẩy duyệt hình thức thu phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540050418/API+y+duy+t+h+nh+th+c+thu+ph
+- **Project Knowledge** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540051581/Project+Knowledge
+- **empty** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540115203/empty
+- **empty.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540148299/empty.
+- **CNR** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540215377/CNR
+- **API view chỉnh sửa hình thức thu phí đang xử lý** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540246819/API+view+ch+nh+s+a+h+nh+th+c+thu+ph+ang+x+l
+- **empty..** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540442793/empty..
+- **Sprint 2** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540508508/Sprint+2
+- **Report Test** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540606482/Report+Test
+- **[UIUX] Màn hình Quản lý giao dịch rút tiền** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540606595/UIUX+M+n+h+nh+Qu+n+l+giao+d+ch+r+t+ti+n
+- **Detail Test Plan** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540639327/Detail+Test+Plan
+- **Testcase/design** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540639402/Testcase+design
+- **Common** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/540804175/Common
+- **11.8 PTTK Service tính phí giao dịch** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/542408705/11.8+PTTK+Service+t+nh+ph+giao+d+ch
+  Tags: approved
+- **11.2.1 RSD - Chức năng thêm mới gói phí.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/542508859/11.2.1+RSD+-+Ch+c+n+ng+th+m+m+i+g+i+ph+.
+- **Concept chung các màn hình popup, thông báo thực hiện, lưới dữ liệu.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/542835336/Concept+chung+c+c+m+n+h+nh+popup+th+ng+b+o+th+c+hi+n+l+i+d+li+u.
+- **Lấy danh sách gói phí đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/543326225/L+y+danh+s+ch+g+i+ph+ang+th+c+hi+n
+- **API truy vấn điều kiện phí gói hệ thống** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/543490055/API+truy+v+n+i+u+ki+n+ph+g+i+h+th+ng
+- **API truy vấn danh sách bản ghi đăng ký/hủy đăng ký gói phí - khách hàng đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/544801705/API+truy+v+n+danh+s+ch+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+-+kh+ch+h+ng+ang+th+c+hi+n
+- **API truy vấn  chi tiết bản ghi đăng ký/hủy đăng ký gói phí khách hàng đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545096559/API+truy+v+n+chi+ti+t+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng+ang+th+c+hi+n
+- **[DELETE] CN đăng ký gói phí - KH: API truy vấn KH đăng ký Ibank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545259875/DELETE+CN+ng+k+g+i+ph+-+KH+API+truy+v+n+KH+ng+k+Ibank
+- **[DELETE] CN hủy đăng ký gói phí - KH: API truy vấn KH đăng ký Ibank** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545259888/DELETE+CN+h+y+ng+k+g+i+ph+-+KH+API+truy+v+n+KH+ng+k+Ibank
+- **[DELETE] CN đăng ký gói phí - KH: API truy vấn KH đăng ký Ibank theo List** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545259900/DELETE+CN+ng+k+g+i+ph+-+KH+API+truy+v+n+KH+ng+k+Ibank+theo+List
+- **11.3.2_PTTK_Chức năng hủy đăng ký gói phí khách hàng.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545423598/11.3.2_PTTK_Ch+c+n+ng+h+y+ng+k+g+i+ph+kh+ch+h+ng.
+- **[DELETE] CN đăng ký gói phí - KH: API kiểm tra đăng ký gói phí của KH theo List** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545423623/DELETE+CN+ng+k+g+i+ph+-+KH+API+ki+m+tra+ng+k+g+i+ph+c+a+KH+theo+List
+- **[DELETE] CN hủy đăng ký gói phí - KH: API kiểm tra KH đã đăng ký gói phí theo List** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545423635/DELETE+CN+h+y+ng+k+g+i+ph+-+KH+API+ki+m+tra+KH+ng+k+g+i+ph+theo+List
+- **11.3 RSD - Quản lý gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545523103/11.3+RSD+-+Qu+n+l+g+i+ph+kh+ch+h+ng
+- **[DELETE] CN đăng ký gói phí - KH: API kiểm tra đăng ký gói phí của KH** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545523114/DELETE+CN+ng+k+g+i+ph+-+KH+API+ki+m+tra+ng+k+g+i+ph+c+a+KH
+- **[DELETE] CN hủy đăng ký gói phí - KH: API kiểm tra KH đã đăng ký gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545523138/DELETE+CN+h+y+ng+k+g+i+ph+-+KH+API+ki+m+tra+KH+ng+k+g+i+ph
+- **[DELETE] CN hủy đăng ký gói phí - KH: API truy vấn KH đăng ký Ibank theo List** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545523311/DELETE+CN+h+y+ng+k+g+i+ph+-+KH+API+truy+v+n+KH+ng+k+Ibank+theo+List
+- **[AS]_DATA TEST** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545652922/AS+_DATA+TEST
+- **11.3.3 RSD - Chức năng quản lý bản ghi đăng ký/hủy đăng ký gói phí khách hàng đang thực hiện** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/545685773/11.3.3+RSD+-+Ch+c+n+ng+qu+n+l+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng+ang+th+c+hi+n
+- **API hủy duyệt bản ghi đăng ký, hủy đăng ký gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/546537529/API+h+y+duy+t+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng
+- **API phê duyệt bản ghi đăng ký, hủy đăng ký gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/546603038/API+ph+duy+t+b+n+ghi+ng+k+h+y+ng+k+g+i+ph+kh+ch+h+ng
+- **11.3.4 RSD - Chức năng vấn tin gói phí - khách hàng.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/546603065/11.3.4+RSD+-+Ch+c+n+ng+v+n+tin+g+i+ph+-+kh+ch+h+ng.
+- **API truy vấn thông tin gói phí - khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/546897966/API+truy+v+n+th+ng+tin+g+i+ph+-+kh+ch+h+ng
+- **[NEW] API kiểm tra đăng ký gói phí của khách hàng theo lô** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/546930689/NEW+API+ki+m+tra+ng+k+g+i+ph+c+a+kh+ch+h+ng+theo+l
+- **[NEW] API kiểm tra đăng ký gói phí của khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/546963457/NEW+API+ki+m+tra+ng+k+g+i+ph+c+a+kh+ch+h+ng
+- **Tham số** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547163547/Tham+s
+- **[NEW]  API lưu thông tin khách hàng đăng ký gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547554095/NEW+API+l+u+th+ng+tin+kh+ch+h+ng+ng+k+g+i+ph
+- **Tham số xử lý giao dịch thủ công.** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547554862/Tham+s+x+l+giao+d+ch+th+c+ng.
+- **Utilities_thuê ngoài- Danh sách API** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547718560/Utilities_thu+ngo+i-+Danh+s+ch+API
+- **[NEW] API truy vấn khách hàng đăng ký Ibank & kiểm tra đăng ký gói phí của khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547817195/NEW+API+truy+v+n+kh+ch+h+ng+ng+k+Ibank+ki+m+tra+ng+k+g+i+ph+c+a+kh+ch+h+ng
+- **API xuất file excel danh sách lịch sử giao dịch tài khoản thanh toán** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547817622/API+xu+t+file+excel+danh+s+ch+l+ch+s+giao+d+ch+t+i+kho+n+thanh+to+n
+- **Đồng bộ danh mục tham số** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547817639/ng+b+danh+m+c+tham+s
+- **API xuất file excel danh sách lịch sử giao dịch tài khoản tiền gửi có kì hạn** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547817755/API+xu+t+file+excel+danh+s+ch+l+ch+s+giao+d+ch+t+i+kho+n+ti+n+g+i+c+k+h+n
+- **[NEW]  API đẩy duyệt bản ghi đăng ký gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547914739/NEW+API+y+duy+t+b+n+ghi+ng+k+g+i+ph+kh+ch+h+ng
+- **[NEW]  API truy vấn khách hàng đăng ký Ibank & kiểm tra đăng ký gói phí của khách hàng theo lô** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547914755/NEW+API+truy+v+n+kh+ch+h+ng+ng+k+Ibank+ki+m+tra+ng+k+g+i+ph+c+a+kh+ch+h+ng+theo+l
+- **[NEW]  API lưu thông tin khách hàng huỷ đăng ký gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547915317/NEW+API+l+u+th+ng+tin+kh+ch+h+ng+hu+ng+k+g+i+ph
+- **[NEW]  API đẩy duyệt bản ghi huỷ đăng ký gói phí khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/547915440/NEW+API+y+duy+t+b+n+ghi+hu+ng+k+g+i+ph+kh+ch+h+ng
+- **DEV_Thiết kế chi tiết gửi thông báo tới khách hàng** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549847800/DEV_Thi+t+k+chi+ti+t+g+i+th+ng+b+o+t+i+kh+ch+h+ng
+- **Report Sprint 1[Thuê ngoài]** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549847825/Report+Sprint+1+Thu+ngo+i
+- **Report Sprint 2 [Thuê ngoài]** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549847837/Report+Sprint+2+Thu+ngo+i
+- **Temp Detail Test Plan IBANK2.0_UTILITIES_NT: Sprint 2** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549879967/Temp+Detail+Test+Plan+IBANK2.0_UTILITIES_NT+Sprint+2
+- **Temp Report Test UTILITIES: Sprint n** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549879984/Temp+Report+Test+UTILITIES+Sprint+n
+- **API vấn tin danh sách tài khoản tiền vay** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549880164/API+v+n+tin+danh+s+ch+t+i+kho+n+ti+n+vay
+- **Transaction workflow Service** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549880358/Transaction+workflow+Service
+- **ACCOUNTSERVICE_Thuê ngoài_Tài liệu test** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/549978959/ACCOUNTSERVICE_Thu+ngo+i_T+i+li+u+test
+- **Lấy chi tiết gói phí đang xử lý** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550273553/L+y+chi+ti+t+g+i+ph+ang+x+l
+- **Lưu nháp, đẩy duyệt gói phí** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550306344/L+u+nh+p+y+duy+t+g+i+ph
+- **Temp Testcase/design UTILITIES** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550732313/Temp+Testcase+design+UTILITIES
+- **Report Sprint 2 [ Thuê ngoài]** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550732360/Report+Sprint+2+Thu+ngo+i
+- **2024-11-05 Review Master plan** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550764722/2024-11-05+Review+Master+plan
+  Tags: meeting-notes
+- **DEV_Thiết kế database** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550830431/DEV_Thi+t+k+database
+- **[AS]_[EXT]_Quản trị module** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/550896280/AS+_+EXT+_Qu+n+tr+module
+- **UTILITIES_DEV_Thiết kế chi tiết** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/551027063/UTILITIES_DEV_Thi+t+k+chi+ti+t
+- **API xuất excel chi tiết tài khoản tiền vay** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/553091114/API+xu+t+excel+chi+ti+t+t+i+kho+n+ti+n+vay
+- **Coding Convention Angular** → https://bidv-vn.atlassian.net/wiki/spaces/IBANK2/pages/553157116/Coding+Convention+Angular

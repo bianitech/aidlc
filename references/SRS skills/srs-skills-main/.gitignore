@@ -1,0 +1,23 @@
+# Word template — binary, org-specific, stays local
+templates/reference.docx
+
+# Client project workspaces — local only, this repo is public
+projects/
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+dist/
+build/
+
+# Stale local mirror of the finance engine (canonical: C:\wamp64\www\chwezi-accounting-doctrine; never commit)
+/doctrine/
+
+# Local-only: client-system documentation alignment analysis (not for public repo)
+docs/alignment-2026-06/
