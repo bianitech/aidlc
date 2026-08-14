@@ -1,6 +1,6 @@
 ---
 name: design-{feature-slug}
-version: 1.0.0
+version: 1.3.0
 description: {Tóm tắt 1 câu approach kỹ thuật của feature — không lặp lại nội dung Section 1 Design Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
@@ -54,11 +54,24 @@ Phải trả lời: implement cái gì, theo pattern nào, tại sao chọn appr
 
 **Decisions & trade-offs:**
 
-<!-- Ghi lại các quyết định design quan trọng và lý do — agent không được tự thay đổi những quyết định này -->
+<!--
+Ghi lại các quyết định design quan trọng và lý do — agent không được tự thay đổi những quyết định này.
+Chỉ dùng format 4 mục (Bối cảnh/Phương án/Quyết định/Lý do) dưới đây cho quyết định
+thiết kế QUAN TRỌNG có ≥ 2 phương án thực sự được cân nhắc. Quyết định hiển nhiên
+(không có phương án khác đáng kể để so sánh) vẫn ghi 1 dòng dạng
+"- **Quyết định:** [nội dung] — **Lý do:** [nội dung]" như trước, không cần đủ 4 mục.
+-->
 
-| Quyết định | Lý do | Alternatives đã bỏ qua |
-| ---------- | ----- | ---------------------- |
-|            |       |                        |
+**Decision: [Tên ngắn quyết định]**
+
+- **Bối cảnh (Context):** [Vấn đề/constraint cần quyết định, tại sao cần quyết định này]
+- **Phương án đã xét (Options):**
+  1. [Phương án 1]
+  2. [Phương án 2]
+- **Quyết định (Decision):** [Phương án được chọn]
+- **Lý do (Rationale):** [Vì sao chọn phương án này, vì sao loại các phương án khác]
+
+<!-- Lặp lại block trên cho mỗi quyết định quan trọng khác. -->
 
 ---
 

@@ -37,11 +37,11 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 | Bước | Hành động của Agent | Hành động của Người dùng |
 |------|---------------------|--------------------------|
 | 1 | Tạo/cập nhật `product.md`. | Review, trả lời câu hỏi mở. **Xác nhận trước khi sang tech.md.** |
-| 1.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
+| 1.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/steering-quality-checklist.md`). Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 | 2 | Tạo/cập nhật `tech.md` từ `product.md` đã xác nhận. | Review, trả lời câu hỏi mở. **Xác nhận trước khi sang structure.md.** |
-| 2.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review bắt buộc cho large complexity. Ghi chú issues đã giải quyết. | — |
+| 2.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/steering-quality-checklist.md`). Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 | 3 | Tạo/cập nhật `structure.md` từ `tech.md` đã xác nhận. | Review. **Xác nhận khi sẵn sàng.** |
-| 3.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review bắt buộc cho large complexity. Ghi chú issues đã giải quyết. | — |
+| 3.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/steering-quality-checklist.md`). Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 
 Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muốn tiến tiếp hay hoàn thành gate còn thiếu.
 

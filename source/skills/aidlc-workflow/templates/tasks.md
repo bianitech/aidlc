@@ -1,6 +1,6 @@
 ---
 name: tasks-{feature-slug}
-version: 1.0.0
+version: 1.3.0
 description: {Tóm tắt 1 câu phạm vi implementation plan — không lặp lại nội dung Overview}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
@@ -76,54 +76,9 @@ PHÂN VAI 3 TẦNG VERIFY (không lặp nội dung giữa các tầng):
 - **Final Verification Checklist** (cuối file): hành vi của TOÀN BỘ feature đúng theo
   requirements khi các phần đã ghép lại — dựa trên acceptance criteria, không dựa trên
   "đã implement" (đó là việc của Checkpoint).
-
-─── GỢI Ý THỨ TỰ TASK THEO LOẠI DỰ ÁN ────────────────────────────────────────
-
-Backend API (Layered):
-  Task 1: Database / Migration
-  Task 2: Repository / Data Access
-  Task 3: DTOs / Validation
-  Task 4: Service / Business Logic
-  Task 5: Controller / API Layer
-  Task 6: Module Wiring / DI Registration
-  Task 7: Tests [OPTIONAL]
-  Task 8: Integration / External Services [OPTIONAL]
-
-Frontend SPA (Feature-based):
-  Task 1: Types / Interfaces  ← dùng term từ product.md Glossary
-  Task 2: API Layer           ← API call functions
-  Task 3: State / Store       ← Redux slice / Zustand / hook
-  Task 4: Components          ← UI components của feature
-  Task 5: Page / Route        ← kết nối vào router, export index.ts
-  Task 6: Tests [OPTIONAL]
-
-SSR Web App (Next.js / Nuxt):
-  Task 1: Types / Interfaces
-  Task 2: Server-side Logic   ← server/services/
-  Task 3: Server Components   ← data fetching
-  Task 4: Client Components   ← interactivity
-  Task 5: Page / Route        ← app/[route]/page.tsx
-  Task 6: API Route / Server Action [OPTIONAL]
-  Task 7: Tests [OPTIONAL]
-
-Mobile App — Flutter (Clean Architecture):
-  Task 1: Domain Layer        ← Entity, Repository interface, UseCase
-  Task 2: Data Layer          ← Model, DataSource, Repository impl
-  Task 3: Presentation        ← BLoC/ViewModel, Widgets, Page
-  Task 4: DI / Routes         ← register get_it, add routes
-  Task 5: Tests [OPTIONAL]
-
-Mobile App — Native (Swift / Kotlin / Java / Objective-C):
-  Task 1: Model / Entity
-  Task 2: Repository / DataSource
-  Task 3: ViewModel / Presenter
-  Task 4: View / Screen       ← ViewController / Fragment / Activity
-  Task 5: DI / Navigation     ← register DI, add navigation
-  Task 6: Tests [OPTIONAL]
-
-Xóa comment này sau khi chọn thứ tự phù hợp với project type.
-────────────────────────────────────────────────────────────────────────────────
 -->
+
+Xem `references/task-sequencing.md` để chọn thứ tự Task group phù hợp loại dự án trước khi soạn Task List.
 
 ---
 
@@ -412,6 +367,8 @@ Agent ghi vào đây nếu:
 Format:
 [YYYY-MM-DD] [TASK-X.Y] [DEVIATION / ISSUE / QUESTION]: [Mô tả]
 -->
+
+Xem `references/troubleshooting.md`
 
 | Ngày | Task | Loại                         | Mô tả |
 | ---- | ---- | ---------------------------- | ----- |

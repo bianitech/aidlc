@@ -2,6 +2,35 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.0.0]
+
+### Changed
+
+- **BREAKING** — `SKILL.md` tách phần chi tiết (frontmatter/versioning convention, quy trình
+  cross-model review, checklist thao tác) sang các file `references/*.md` mới; SKILL.md chỉ
+  giữ vai trò điều hướng + tóm tắt.
+- `spec-flow.md` tách bảng pattern EARS và gợi ý thứ tự task sang `references/`.
+- `templates/design.md` Section 1 đổi sang decision documentation pattern
+  (Bối cảnh/Phương án/Quyết định/Lý do) cho quyết định thiết kế quan trọng.
+- `templates/tasks.md` tách khối "gợi ý thứ tự task theo loại dự án" sang
+  `references/task-sequencing.md`.
+
+### Added
+
+- `references/output-conventions.md`, `references/cross-model-review.md`,
+  `references/spec-quality-checklist.md`, `references/steering-quality-checklist.md`,
+  `references/ears-patterns.md`, `references/task-sequencing.md`,
+  `references/troubleshooting.md`.
+- Hướng dẫn xử lý khi spec lệch thực tế hoặc task bị block bởi dependency
+  (`references/troubleshooting.md`), tham chiếu từ `templates/tasks.md` § Notes/Deviations.
+- Gợi ý edge case khi viết acceptance criteria (`references/ears-patterns.md`).
+
+### Removed
+
+- Không loại bỏ hành vi nào đã xác nhận — mọi nội dung bị "bỏ" khỏi vị trí cũ đều được
+  di chuyển nguyên vẹn sang file `references/` mới (xem `design.md` của spec
+  `aidlc-workflow-optimization` để đối chiếu chi tiết).
+
 ## [2.0.0]
 
 ### Changed

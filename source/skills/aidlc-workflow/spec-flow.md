@@ -50,13 +50,7 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 Mỗi requirement theo đúng thứ tự: heading `### Requirement N: <tiêu đề>` → `**Rules:**` (chỉ khi có upstream, trỏ `BR-XXX`/`FR-XX`/`VAL-XX` của tài liệu gốc; không có upstream thì bỏ hẳn dòng này) → `**User Story:**` (As a / I want to / so that) → `#### Acceptance Criteria` dạng list đánh số theo **EARS**:
 
-| Pattern | Cấu trúc | Dùng khi |
-| --- | --- | --- |
-| Ubiquitous | `THE <component> SHALL <hành vi>` | Luôn đúng, không điều kiện |
-| Event-driven | `WHEN <sự kiện>, THE ... SHALL ...` | Phản ứng với một hành động |
-| State-driven | `WHILE <trạng thái>, THE ... SHALL ...` | Đúng trong suốt một trạng thái |
-| Unwanted event | `IF <điều kiện lỗi>, THEN THE ... SHALL ...` | Xử lý lỗi, edge case |
-| Optional feature | `WHERE <feature có mặt>, THE ... SHALL ...` | Hành vi phụ thuộc cấu hình |
+Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.
 
 Criteria không bọc trong code block. Business rule riêng feature diễn đạt trực tiếp thành criteria — `Rules` chỉ dùng để reference tài liệu cha; phần tài liệu gốc đã nêu đủ logic/case thì không viết lại vào criteria.
 
@@ -65,6 +59,8 @@ Criteria không bọc trong code block. Business rule riêng feature diễn đ�
 **Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được, kể cả field-level validation); component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section.
 
 **Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion.
+
+**Context tối thiểu trước khi soạn draft:** Khi yêu cầu high-level từ người dùng thiếu context tối thiểu — persona/actor chính, stack hoặc component liên quan, ràng buộc lớn (business rule, hiệu năng, bảo mật...) — agent hỏi lại người dùng 1 lượt để bổ sung các điểm còn thiếu trước khi soạn draft `requirements.md`, thay vì tự đoán rồi để người dùng phát hiện sai ở Bước 1 (xem `## Giai đoạn A`). Nếu người dùng không có thông tin bổ sung, agent nêu rõ giả định đã dùng ngay trong `Introduction` của draft.
 
 ---
 
@@ -89,6 +85,8 @@ Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`,
 Mỗi leaf task có `File`, `What`, `Refs`, và `Verify`.
 
 **Tiêu chuẩn chất lượng:** Điều kiện tiên quyết rõ ràng; leaf task đủ nhỏ; câu lệnh xác minh khi repo có lệnh chuẩn.
+
+Xem chiến lược sắp thứ tự task tại `references/task-sequencing.md` khi soạn `tasks.md`.
 
 ---
 
@@ -115,13 +113,14 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 - Thay đổi tối thiểu, đúng phạm vi; tuân theo `_Requirements:_` / `_Design:_` trên task khi có.
 - Đánh dấu `- [x]` khi mỗi leaf task hoàn thành.
 - Tại checkpoint, chạy xác minh (từ nội dung task hoặc steering). Dừng và hỏi khi task yêu cầu hoặc requirements không rõ.
+- Khi task bị block hoặc spec lệch thực tế lúc triển khai, xem `references/troubleshooting.md`.
 
 ### 4. Quality Gate (sau khi coding)
 
 > Bắt buộc chạy ngay sau khi hoàn thành toàn bộ (hoặc từng checkpoint lớn) của `tasks.md`, trước khi báo hoàn thành cho người dùng.
 
 1. Đọc checklist tại `references/code-checklist.md` (trong skill này).
-2. Tự chấm từng mục trong checklist so với code vừa triển khai (naming, cấu trúc thư mục, design principles, logic/correctness, logging, security, dependency, tổng thể).
+2. Tự chấm từng mục trong checklist so với code vừa triển khai (naming, cấu trúc thư mục, design principles, logic/correctness, logging, security, dependency).
 3. Nếu có mục **không pass**:
    - Sửa code để đạt mục đó.
    - Chạy lại toàn bộ checklist từ đầu (không chỉ mục vừa sửa) để đảm bảo fix không phá mục khác.

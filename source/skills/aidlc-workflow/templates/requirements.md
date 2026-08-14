@@ -1,6 +1,6 @@
 ---
 name: requirements-{feature-slug}
-version: 1.0.0
+version: 1.1.0
 description: {Tóm tắt 1 câu feature này làm gì — không lặp lại nội dung Introduction}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
@@ -107,16 +107,9 @@ CẤU TRÚC MỖI REQUIREMENT (đúng thứ tự):
   **User Story:**       ← As a / I want to / so that
   #### Acceptance Criteria  ← list đánh số, EARS, KHÔNG bọc code block
 
-CÚ PHÁP EARS:
-  | Pattern         | Cấu trúc                                  | Dùng khi                        |
-  | --------------- | ----------------------------------------- | ------------------------------- |
-  | Ubiquitous      | THE <component> SHALL <hành vi>           | Luôn đúng, không điều kiện      |
-  | Event-driven    | WHEN <sự kiện>, THE ... SHALL ...         | Phản ứng với một hành động      |
-  | State-driven    | WHILE <trạng thái>, THE ... SHALL ...     | Đúng trong suốt một trạng thái  |
-  | Unwanted event  | IF <điều kiện lỗi>, THEN THE ... SHALL ...| Xử lý lỗi, edge case            |
-  | Optional feature| WHERE <feature có mặt>, THE ... SHALL ... | Hành vi phụ thuộc cấu hình      |
+Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.
 
-  <component> lấy đúng tên đã định nghĩa ở Section 2 (Glossary).
+<component> lấy đúng tên đã định nghĩa ở Section 2 (Glossary).
 
 Mỗi criterion phải kiểm tra được mà không cần đoán: nêu rõ điều kiện, component,
 và kết quả quan sát được. Bao gồm cả field-level validation (required, format,
