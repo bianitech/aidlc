@@ -1,40 +1,41 @@
 ---
-name: product-{project name, kebab-case}
+name: product-{project-name, kebab-case}
 version: 1.0.0
-description: {1-sentence summary of what the product/project is — don't repeat the content of Section 1 Product Overview}
-based-on: {document path / URL}
+description: {One-sentence summary of what the product/project is — do not repeat Section 1 Product Overview content}
+based-on: {Document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # product.md — Domain & Business Knowledge
 
 > **Agent Instructions:**
 >
-> - Read this file **first**, before writing business logic, naming entities, or implementing a flow.
-> - This is the **source of truth** for the approved domain language. On conflict with existing code/documentation → stop, report the mismatch, don't pick a winner unilaterally.
-> - Encountering a term not in **Section 3 (Glossary)** → stop and ask, don't infer it yourself.
-> - When naming modules, folders, classes → use the exact term from **Section 3 (Glossary)**, cross-checked with `structure.md`.
-> - This file describes **WHAT** (domain, entities, general rules) — **HOW** to implement each feature is in the spec (`requirements.md` → `design.md` → `tasks.md`). Don't look for step-by-step instructions here.
-> - Global business rules in this file use ID `GBR-XXX`. Feature specs express feature-specific rules as acceptance criteria (EARS) and only reference `GBR-XXX`, without duplicating them.
-> - `[REQUIRED]` = must be fully filled in. `[OPTIONAL]` = fill in only if applicable.
+> - Read this file **first**, before writing business logic, naming entities, or implementing flows.
+> - This is the **source of truth** for approved domain language. When conflicting with existing code/documentation → stop, report the mismatch, do not pick a winner.
+> - Encounter a term not in **Section 3 (Glossary)** → stop and ask, do not infer.
+> - When naming modules, folders, classes → use the exact terms from **Section 3 (Glossary)**, cross-reference with `structure.md`.
+> - This file describes **WHAT** (domain, entities, general rules) — **HOW** to implement each feature is in spec files (`requirements.md` → `design.md` → `tasks.md`). Do not look for step-by-step instructions here.
+> - Global business rules in this file use IDs `GBR-XXX`. Feature specs express feature-specific rules as acceptance criteria (EARS) and only reference `GBR-XXX`, without duplicating.
+> - `[REQUIRED]` = must be filled completely. `[OPTIONAL]` = only fill when applicable.
 
 ---
 
 ## 1. Product Overview `[REQUIRED]`
 
 <!--
-3-5 sentences. Goal: the AI understands the "big picture" — what the product does, for whom, and why it exists.
-Don't write a feature list, don't write implementation detail.
+3–5 sentences. Goal: AI understands the "big picture" — what the product does, for whom, why it exists.
+Do not list features, do not include implementation details.
 -->
 
 **Product:** <!-- Name -->
 
-**Description:** <!-- What the product does, for whom, why it exists -->
+**Description:** <!-- What it does, for whom, why it exists -->
 
-**Problem statement:** <!-- The specific problem being solved -->
+**Problem statement:** <!-- Specific problem being solved -->
 
 **Philosophy / Core values:** <!-- Design principles / measurable values -->
 
@@ -44,12 +45,12 @@ Don't write a feature list, don't write implementation detail.
 
 <!--
 List who interacts with the system and their general permissions.
-Don't write detailed access control rules (belongs to each feature's auth spec).
+Do not include detailed access control rules (those belong in auth spec for each feature).
 -->
 
-| Actor | Description | General permissions | Not allowed to do |
-| ----- | ----- | ------------------- | -------------- |
-|       |       |                     |                |
+| Actor | Description | General permissions | Cannot do |
+| ----- | ----------- | ------------------- | --------- |
+|       |             |                     |           |
 
 ---
 
@@ -57,93 +58,93 @@ Don't write detailed access control rules (belongs to each feature's auth spec).
 
 <!--
 This is the MOST IMPORTANT section.
-The AI MUST use these exact terms in: variable names, class names, function names, API endpoints, DB columns.
-- Use English for code identifiers, and the primary spoken language for descriptions.
-- When there are multiple ways to say something → pick one canonical term, list forbidden aliases in the last column.
+AI MUST use these exact terms in: variable names, class names, function names, API endpoints, DB columns.
+- Use English for code identifiers, Vietnamese for descriptions.
+- When multiple terms exist → pick one canonical term, list banned aliases in the last column.
 -->
 
 ### Canonical Terms
 
-| Term (EN) | Meaning | Short definition | Forbidden alias |
-| --------- | ---------- | --------------- | ------------ |
-|           |            |                 |              |
+| Term (EN) | Meaning | Short definition | Banned aliases |
+| --------- | ------- | --------------- | -------------- |
+|           |         |                 |                |
 
 ### Forbidden Terms
 
 | Forbidden term | Use instead | Reason |
-| --------- | -------------- | ----- |
-|           |                |       |
+| -------------- | ----------- | ------ |
+|                |             |        |
 
 ---
 
 ## 4. Domain Scope `[REQUIRED]`
 
 <!--
-Define clear boundaries so the AI doesn't add features outside the scope.
-Note external integrations so the AI knows the boundary when calling/receiving data from other systems.
+Define clear boundaries so AI does not add features outside scope.
+List external integrations so AI knows boundaries when calling/receiving data from other systems.
 -->
 
 **In-scope** — this system is responsible for:
 -
 
-**Out-of-scope** — this system does NOT do:
+**Out-of-scope** — this system does NOT handle:
 -
 
 **External integrations:** *(remove if none)*
 
 | System | Role | Interaction direction |
-| -------- | ------- | --------------- |
-|          |         |                 |
+| ------ | ---- | -------------------- |
+|        |      |                      |
 
 ---
 
 ## 5. Entity Map `[REQUIRED]`
 
 <!--
-Goal: the AI knows which entities exist, how they relate to each other, and which states are valid.
+Goal: AI knows which entities exist, how they relate, and which states are valid.
 This is a HIGH-LEVEL domain map — not a DB schema, not a per-feature design.
 
-Only write:
+Only include:
 ✅ Entity name + short description (1 sentence)
-✅ State lifecycle if the entity has state (draft / active / archived...)
-✅ Relationship and cardinality between entities
+✅ State lifecycle if entity has states (draft / active / archived...)
+✅ Relationships and cardinality between entities
 
-Don't write here:
-❌ Detailed attribute table → belongs to DB schema / feature spec
-❌ Detailed transition rules (who can transition to which state, under what conditions) → belongs to feature spec
-❌ Per-attribute validation rules → belongs to feature spec
-❌ Feature-specific business rules → belongs in Section 6 only if the rule spans multiple features
+Do NOT include here:
+❌ Detailed attribute tables → belong in DB schema / feature spec
+❌ Detailed transition rules (who can transition which state, conditions) → belong in feature spec
+❌ Per-attribute validation rules → belong in feature spec
+❌ Business rules specific to 1 feature → belong in Section 6 only when rule spans multiple features
 -->
 
 ### Entities
 
 | Entity | Description | States (if any) |
-| ------ | ----- | --------------- |
-|        |       |                 |
+| ------ | ----------- | --------------- |
+|        |             |                 |
 
 ### Relationships
 
 <!--
-Use short ERD notation or a table.
+Use concise ERD notation or a table.
 -->
 
 | Relationship | Cardinality | Notes |
-| ------------ | ----------- | ------- |
-|              |             |         |
+| ------------ | ----------- | ----- |
+|              |             |       |
 
 ---
 
 ## 6. Global Business Rules `[OPTIONAL]`
 
 <!--
-Only record rules here that apply ACROSS multiple features — rules the AI needs to remember in EVERY context.
+Only include rules that apply ACROSS multiple features — rules AI needs to remember in ALL contexts.
 Each rule must have a stable ID `GBR-XXX`.
 Feature specs in context/specs express feature-specific rules as acceptance criteria (EARS) and reference `GBR-XXX` when needed.
 
-Good example: "Every entity must have createdBy and updatedBy", "Soft delete applies system-wide"
-Bad example: "Email must be unique on registration" (belongs to auth spec), "Order cannot be cancelled after SHIPPED" (belongs to order spec)
+Correct examples: "All entities must have createdBy and updatedBy", "Soft delete applies system-wide"
+Wrong examples: "Email must be unique when registering" (belongs in auth spec), "Order cannot be cancelled after SHIPPED" (belongs in order spec)
 
-If a rule only applies to 1 feature → record it in that feature's spec, not here.
+If a rule only applies to 1 feature → put it in that feature's spec, not here.
 -->
 
 | ID | Rule | Applies to | Feature specs reference |
@@ -155,18 +156,18 @@ If a rule only applies to 1 feature → record it in that feature's spec, not he
 ## 7. Core Business Flows `[OPTIONAL]`
 
 <!--
-Only fill in when a flow is important at the WHOLE-PROJECT level — the AI needs to know it EXISTS so it doesn't invent a different flow.
+Only fill when a flow is important at the PROJECT-WIDE level — AI needs to know it EXISTS so it doesn't invent a different flow.
 
-Conditions to record here:
-✅ Flow spans multiple modules (the AI needs to know the boundary between modules)
-✅ Flow has a special precondition the AI needs to remember across all features
+Conditions for including here:
+✅ Flow spans multiple modules (AI needs to know boundaries between modules)
+✅ Flow has special preconditions AI needs to remember across all features
 
-Don't write here:
-❌ Step-by-step of the flow → belongs to design.md in that feature's spec
-❌ Detailed happy path / exception path → belongs to design.md in that feature's spec
-❌ Flow relevant to only 1 feature → belongs to that feature's spec, not here
+Do NOT include here:
+❌ Step-by-step of the flow → belongs in design.md in that feature's spec
+❌ Detailed happy path / exception paths → belongs in design.md in that feature's spec
+❌ Flow only related to 1 feature → belongs in that feature's spec, not here
 
-The "Spec" column points to the spec file where the flow's full detail is described.
+The "Spec" column points to the spec file where flow details are fully described.
 -->
 
 | Flow | Actor | Trigger | Outcome | Spec |
@@ -178,8 +179,8 @@ The "Spec" column points to the spec file where the flow's full detail is descri
 ## 8. Open Questions `[REQUIRED]`
 
 <!--
-Record questions needing user confirmation before product.md is considered approved.
-If there are none: write "None."
+Questions needing user confirmation before considering product.md as approved.
+If none remain: write "None."
 -->
 
 -

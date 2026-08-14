@@ -1,33 +1,34 @@
 ---
-name: structure-{project name, kebab-case}
+name: structure-{project-name, kebab-case}
 version: 1.0.0
-description: {1-sentence summary — project type + main architecture pattern, don't repeat the content of Section 1 Architecture Overview}
-based-on: {document path / URL}
+description: {One-sentence summary — project type + main architecture pattern, do not repeat Section 1 Architecture Overview content}
+based-on: {Document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # structure.md — Architecture & Directory Structure
 
 > **Agent Instructions:**
 >
-> - When creating a new file → check **Section 6 (File Placement Rules)**.
-> - When importing a module → check **Section 5 (Import & Dependency Rules)** to avoid circular dependencies.
-> - When naming a file/folder → check **Section 6 (Naming Conventions)**.
-> - When adding a new feature → use **Section 10 (Feature Scaffolding)** to lay out files per pattern; the detailed implementation order lives in the feature spec's `tasks.md`.
-> - When naming a module/folder → use the exact term from `product.md` Section 3 (Glossary) — don't invent names.
-> - When writing code in a file → follow the coding standards in `tech.md` Section 3.
-> - This file defines **WHERE** (structure, file location, dependency) — business domain is in `product.md`, coding standards are in `tech.md`.
-> - `[REQUIRED]` = must be fully filled in. `[OPTIONAL]` = fill in only if applicable.
+> - When creating new files → check **Section 6 (File Placement Rules)**.
+> - When importing modules → check **Section 5 (Import & Dependency Rules)** to avoid circular dependencies.
+> - When naming files/folders → check **Section 6 (Naming Conventions)**.
+> - When adding a new feature → use **Section 10 (Feature Scaffolding)** to set up the file skeleton per pattern; detailed implementation order is in `tasks.md` of the feature spec.
+> - When naming modules/folders → use exact terms from `product.md` Section 3 (Glossary) — do not invent names.
+> - When writing code in files → follow coding standards in `tech.md` Section 3.
+> - This file defines **WHERE** (structure, file locations, dependencies) — business domain is in `product.md`, coding standards are in `tech.md`.
+> - `[REQUIRED]` = must be filled completely. `[OPTIONAL]` = only fill when applicable.
 
 ---
 
 ## 0. Project Type `[REQUIRED]`
 
 <!--
-Declare the project type so the agent reads the correct context in the sections below.
+Declare the project type so agent reads correct context in subsequent sections.
 -->
 
 ```
@@ -49,14 +50,14 @@ Style:    [Layered | Clean Architecture | DDD | Hexagonal | MVC | MVVM | BLoC | 
 **Rationale:**
 
 <!--
-Example: "Modular Monolith + Layered. Small team < 5 devs, low traffic in the early phase.
-Modules are decoupled so a microservice can be extracted later if needed to scale."
+Example: "Modular Monolith + Layered. Small team < 5 devs, low traffic in early phase.
+Modules are separated so they can be extracted to microservices later if scaling is needed."
 -->
 
 ### Architecture Diagram
 
 <!--
-Text diagram showing the main components and data flow direction.
+Text diagram showing main components and data flow direction.
 
 Backend:
   [Client] → [API Gateway] → [App Server: Module A, Module B, Shared] → [DB | Cache | Queue]
@@ -78,34 +79,34 @@ Desktop (Electron/Tauri):
 -->
 
 ```
-[Fill in the actual diagram]
+[Fill with actual diagram]
 ```
 
 ### Main Components
 
 | Component | Role | Technology |
-| --------- | ------- | ---------- |
-|           |         |            |
+| --------- | ---- | ---------- |
+|           |      |            |
 
 ---
 
 ## 2. Directory Structure `[REQUIRED]`
 
 <!--
-MUST have an inline comment explaining the purpose of each folder.
-Replace the tree below with the project's actual structure — keep the `# [description]` comment on each line.
+MUST have inline comments explaining the purpose of each folder.
+Replace the tree below with the actual project structure — keep `# [description]` comments on each line.
 
-⚠️ LISTING DEPTH RULE:
-- List down to the FOLDER level, don't list files for each feature.
-- Use `[domain]/` or `[feature]/` as a placeholder for feature modules — don't enumerate every feature.
-- Only list files that are CORE INFRASTRUCTURE files (main.ts, app.tsx, pubspec.yaml...).
-- Feature-specific files (UserController, OrderService...) are a byproduct of following this structure — don't declare them here.
+⚠️ LISTING DEPTH RULES:
+- List to FOLDER level, do not list individual feature files.
+- Use `[domain]/` or `[feature]/` as placeholder for feature modules — do not enumerate each feature.
+- Only list files when they are CORE INFRASTRUCTURE files (main.ts, app.tsx, pubspec.yaml...).
+- Feature-specific files (UserController, OrderService...) are products of following this structure — not declared here.
 
-✅ CORRECT (list the folder skeleton + placeholder):
+✅ CORRECT (list folder skeleton + placeholder):
   src/modules/[domain]/       # Each domain has structure: controllers/ services/ repositories/
   src/shared/
 
-❌ WRONG (listing feature-specific files):
+❌ WRONG (list feature-specific files):
   src/modules/auth/controllers/UserController.ts
   src/modules/auth/services/AuthService.ts
 
@@ -178,7 +179,7 @@ project-root/
 │   │       ├── data/             # datasources/ models/ repositories/
 │   │       ├── domain/           # entities/ repositories/ usecases/
 │   │       └── presentation/     # bloc/ pages/ widgets/
-│   ├── core/                     # App-wide shared code
+│   ├── core/                     # Shared across entire app
 │   │   ├── network/
 │   │   ├── storage/
 │   │   ├── error/
@@ -196,41 +197,41 @@ project-root/
 ├── src/
 │   ├── main/                     # Main process
 │   │   ├── ipc/                  # IPC handlers
-│   │   ├── services/             # Native services (infrastructure, don't list individual service files)
+│   │   ├── services/             # Native services (infrastructure, do not list individual service files)
 │   │   └── database/
 │   ├── renderer/                 # Renderer process (Web app — use Template B)
-│   └── preload/                  # Safe bridge between main and renderer
+│   └── preload/                  # Secure bridge between main and renderer
 ├── resources/
 └── package.json
 -->
 
 ```
-[Replace with the actual directory tree — delete the template comments above after choosing]
+[Replace with actual directory tree — delete template comments above after choosing]
 ```
 
 ### Key Rules
 
-- [Rule 1 — e.g.: "Each business domain = 1 folder under modules/"]
-- [Rule 2 — e.g.: "A feature only exports via index.ts — no deep imports into internal files"]
+- [Rule 1 — e.g.: "Each business domain = 1 folder in modules/"]
+- [Rule 2 — e.g.: "Feature only exports via index.ts — do not import deep into internal files"]
 
 ---
 
 ## 3. Module Responsibilities `[REQUIRED]`
 
 <!--
-The agent uses this section to know which module to implement a new feature into.
+Agent uses this section to know which module to implement new features in.
 -->
 
-| Module / Feature | Does what                           | Does NOT do          | Dependencies                    |
-| ---------------- | -------------------------------- | ---------------------- | -------------------------------- |
-| `auth`           |                                  |                       |                                 |
-| `shared`         | Shared utilities, components | Domain-specific business logic | Must not depend on any feature |
-|                  |                                  |                       |                                 |
+| Module / Feature | Does                             | Does NOT do            | Dependencies                    |
+| ---------------- | -------------------------------- | ---------------------- | ------------------------------- |
+| `auth`           |                                  |                        |                                 |
+| `shared`         | Utilities, shared components     | Domain-specific logic  | Does not depend on any feature  |
+|                  |                                  |                        |                                 |
 
 ### Dependency Graph
 
 <!--
-Rule: dependencies must form a DAG — no cycles.
+Rule: dependency must be a DAG — no cycles.
 
 Backend:  [auth] → [users] → [shared]
 Frontend: [checkout] → [cart] → [shared]
@@ -238,7 +239,7 @@ Mobile:   [presentation] → [domain] ← [data]
 -->
 
 ```
-[Draw the actual dependency graph]
+[Draw actual dependency graph]
 ```
 
 ---
@@ -246,8 +247,8 @@ Mobile:   [presentation] → [domain] ← [data]
 ## 4. Layer Definitions `[REQUIRED]`
 
 <!--
-The agent uses this section to know which layer to put logic in.
-Choose the appropriate model, remove the unused ones.
+Agent uses this section to know which layer to place logic in.
+Choose the appropriate model, delete unused parts.
 
 ─── Backend (Layered) ────────────────────────────────────────
 Controller → Service → Repository → Database
@@ -276,12 +277,12 @@ Data         | Repository impl, DataSource    | UI logic, business rules
 -->
 
 ```
-[Fill in the actual layer diagram]
+[Fill with actual layer diagram]
 ```
 
 | Layer | Contains | Does NOT contain |
-| ----- | ------- | ------------- |
-|       |         |               |
+| ----- | -------- | ---------------- |
+|       |          |                  |
 
 **Dependency direction:**
 
@@ -302,7 +303,7 @@ Data         | Repository impl, DataSource    | UI logic, business rules
 import { UserService } from '@/features/users';
 import { Button } from '@/shared/components/Button';
 
-// ✅ Relative imports only within the same module/folder
+// ✅ Relative imports only within same module/folder
 import { CreateUserDto } from './dto/create-user.dto';
 
 // ❌ Deep relative path cross-module
@@ -324,7 +325,7 @@ import { UserService } from '../../../features/users/services/user.service';
 ### Dependency Matrix
 
 <!--
-Fill in the actual module/feature names.
+Fill with actual module/feature names.
 -->
 
 ```
@@ -333,7 +334,7 @@ feat_A           -       ?      ✅      ✅
 feat_B           ❌      -      ✅      ✅
 shared           ❌      ❌     -       ✅
 
-✅ can import | ❌ cannot import | ? fill in later
+✅ can import | ❌ cannot import | ? fill later
 ```
 
 ```bash
@@ -346,7 +347,7 @@ shared           ❌      ❌     -       ✅
 ## 6. File & Folder Naming `[REQUIRED]`
 
 <!--
-Fill in the convention appropriate to the project type.
+Fill with conventions matching the project type.
 -->
 
 ```
@@ -361,21 +362,21 @@ Test files (Dart):       [name]_test.dart         user_repository_test.dart
 **File Placement Rules:**
 
 | File type | Location | Naming pattern | Example |
-| --------- | ----- | -------------- | ----- |
-|           |       |                |       |
+| --------- | -------- | -------------- | ------- |
+|           |          |                |         |
 
 <!--
-─── Backend suggestions ──────────────────────────────────────────────────────────
+─── Backend suggestions ──────────────────────────────────────────────────────
 | Controller      | src/modules/[domain]/controllers/   | [domain].controller.ts    |
 | Service         | src/modules/[domain]/services/      | [domain].service.ts       |
 | Repository      | src/modules/[domain]/repositories/  | [domain].repository.ts    |
 | DTO             | src/modules/[domain]/dto/           | [action]-[domain].dto.ts  |
 | Entity          | src/modules/[domain]/entities/      | [domain].entity.ts        |
 | DB Migration    | src/database/migrations/            | [timestamp]_[desc].ts     |
-| Unit Test       | Next to the source file             | [filename].spec.ts        |
+| Unit Test       | Next to source file                 | [filename].spec.ts        |
 | E2E Test        | test/[domain]/                      | [domain].e2e-spec.ts      |
 
-─── Frontend SPA suggestions ─────────────────────────────────────────────────────
+─── Frontend SPA suggestions ────────────────────────────────────────────────
 | Page            | src/features/[feat]/pages/          | [Name]Page.tsx            |
 | Component (feat)| src/features/[feat]/components/     | [Name].tsx                |
 | Component (shared)| src/shared/components/            | [Name].tsx                |
@@ -385,7 +386,7 @@ Test files (Dart):       [name]_test.dart         user_repository_test.dart
 | API call        | src/features/[feat]/api/            | [feat].api.ts             |
 | Feature barrel  | src/features/[feat]/                | index.ts                  |
 
-─── Mobile Flutter suggestions ───────────────────────────────────────────────────
+─── Mobile Flutter suggestions ──────────────────────────────────────────────
 | Widget          | lib/features/[feat]/presentation/widgets/   | [Name]Widget.dart      |
 | Page            | lib/features/[feat]/presentation/pages/     | [name]_page.dart       |
 | BLoC            | lib/features/[feat]/presentation/bloc/      | [name]_bloc.dart       |
@@ -402,7 +403,7 @@ Test files (Dart):       [name]_test.dart         user_repository_test.dart
 ```
 project-root/
 ├── .env                    # Local values — DO NOT commit
-├── .env.example            # Template — MUST commit, update when adding a var
+├── .env.example            # Template — MUST commit, update when adding vars
 └── .env.test               # Test env — can commit (no secrets)
 ```
 
@@ -416,12 +417,12 @@ project-root/
 **Config access:**
 
 ```typescript
-// ✅ Read via an abstraction — don't read process.env directly in business code
+// ✅ Read via abstraction — do not read process.env directly in business code
 const dbUrl = configService.get<string>('database.url');           // NestJS
 const apiUrl = import.meta.env.VITE_API_URL;                       // Vite/React (API layer only)
 const apiUrl = const String.fromEnvironment('API_URL');            // Flutter
 
-// ❌ process.env.DATABASE_URL in a service/component — only allowed in config files
+// ❌ process.env.DATABASE_URL in service/component — only allowed in config files
 ```
 
 ---
@@ -439,12 +440,12 @@ test/[feat]/
 
 ─── Flutter ─────────────────────────────────────────────────────
 lib/features/[feat]/domain/usecases/get_user.dart
-test/features/[feat]/domain/usecases/get_user_test.dart  ← Mirrors lib/ structure
+test/features/[feat]/domain/usecases/get_user_test.dart  ← Mirror lib/ structure
 ```
 
 | Category     | Scope                 | Mock                        |
 | ------------ | --------------------- | --------------------------- |
-| Unit         | Single class/function | Mock all dependencies    |
+| Unit         | Single class/function | Mock all dependencies       |
 | Integration  | Module + real infra   | Mock external HTTP          |
 | E2E / Widget | Full flow             | Mock external services only |
 
@@ -453,7 +454,8 @@ test/features/[feat]/domain/usecases/get_user_test.dart  ← Mirrors lib/ struct
 ## 9. Logging & Monitoring `[REQUIRED]`
 
 <!--
-Adjust per project type. Backend/API needs request tracing; frontend/mobile/desktop needs screen/action context, crash reporting, or appropriate telemetry.
+Adjust per project type. Backend/API needs request tracing; frontend/mobile/desktop
+needs screen/action context, crash reporting or appropriate telemetry.
 -->
 
 ```json
@@ -468,9 +470,9 @@ Adjust per project type. Backend/API needs request tracing; frontend/mobile/desk
 }
 ```
 
-- Backend/API: every HTTP request must have a `requestId` (UUID) at entry, passed through the whole lifecycle; response header `X-Request-Id`
-- Frontend/mobile/desktop: logs must have screen/route/action context and a correlation id when calling the backend
-- Background jobs/workers: logs must have job id, queue/topic, retry count, and a correlation id if applicable
+- Backend/API: each HTTP request must have `requestId` (UUID) at entry, passed through entire lifecycle; response header `X-Request-Id`
+- Frontend/mobile/desktop: logs must have screen/route/action context and correlation id when calling backend
+- Background jobs/workers: logs must have job id, queue/topic, retry count, and correlation id if available
 
 ```
 Development:  stdout / console
@@ -482,80 +484,81 @@ Production:   [CloudWatch | Datadog | ELK | Firebase Crashlytics | Sentry]
 ## 10. Feature Scaffolding `[REQUIRED]`
 
 <!--
-After filling in Section 0 (Project Type), uncomment the matching checklist below and delete the unused ones.
-This checklist only describes the file-placement scaffolding/pattern for the project type.
-It does NOT replace an implementation plan; task order, concrete file lists, API/data design, test cases, and acceptance criteria belong to `context/specs/<feature-slug>/tasks.md` + `design.md`.
-The checklist must be plain text, no comments.
+After filling Section 0 (Project Type), uncomment the correct checklist below and delete unused types.
+This checklist only describes scaffolding/file placement pattern per project type.
+It does NOT replace the implementation plan; task order, specific file lists, API/data design,
+test cases and acceptance criteria belong in `context/specs/<feature-slug>/tasks.md` + `design.md`.
+Checklist must be in plain text, not comments.
 -->
 
 <!--
-⚠️ INSTRUCTIONS FOR FILLING IN THE TEMPLATE:
-1. Check the Project Type declared in Section 0
-2. Copy the matching checklist below out of the comment block
-3. Delete the unused checklists
-4. Delete this comment block once done
+⚠️ INSTRUCTIONS FOR FILLING THIS TEMPLATE:
+1. See Project Type declared in Section 0
+2. Copy the matching checklist below outside the comment block
+3. Delete checklists that don't apply
+4. Delete this comment block after completion
 -->
 
 <!-- ─── Backend API ─────────────────────────────────────────────────
-### Scaffold a new feature — Backend API
+### Scaffold new feature — Backend API
 
 - [ ] 1. Determine which module it belongs to (`product.md` Section 5 — Entity Map)
-- [ ] 2. Create the folder/layer shell per Section 2 and Section 4
-- [ ] 3. Place DTO/entity/repository/service/controller per Section 6 when `design.md` requires it
-- [ ] 4. Register the module/barrel per project convention
-- [ ] 5. Place test files per Section 8 when `tasks.md` requires it
-- [ ] 6. Update `.env.example` if the feature spec adds an env var
+- [ ] 2. Create folder/layer shell per Section 2 and Section 4
+- [ ] 3. Place DTO/entity/repository/service/controller per Section 6 when `design.md` requires
+- [ ] 4. Register module/barrel per project convention
+- [ ] 5. Place test files per Section 8 when `tasks.md` requires
+- [ ] 6. Update `.env.example` if feature spec adds env vars
 -->
 
 <!-- ─── Frontend SPA ──────────────────────────────────────────────
-### Scaffold a new feature — Frontend SPA
+### Scaffold new feature — Frontend SPA
 
-- [ ] 1. Determine the feature folder (Section 2 — Directory Structure)
-- [ ] 2. Create shell folders for components/hooks/store/api/types per Section 2 if the feature spec needs it
+- [ ] 1. Determine feature folder (Section 2 — Directory Structure)
+- [ ] 2. Create shell folders for components/hooks/store/api/types per Section 2 if feature spec needs
 - [ ] 3. Place page/component/hook/store/api files per Section 6
-- [ ] 4. Export via the feature `index.ts` if the project uses barrels
-- [ ] 5. Place test files per Section 8 when `tasks.md` requires it
+- [ ] 4. Export via feature `index.ts` if project uses barrels
+- [ ] 5. Place test files per Section 8 when `tasks.md` requires
 -->
 
 <!-- ─── SSR Web App (Next.js / Nuxt / Remix) ─────────────────────
-### Scaffold a new feature — SSR Web App
+### Scaffold new feature — SSR Web App
 
-- [ ] 1. Create the feature module (Section 2 — Directory Structure)
+- [ ] 1. Create feature module (Section 2 — Directory Structure)
 - [ ] 2. Place server-side/client-side files per layer and route convention
-- [ ] 3. Create the API route/server action shell when `design.md` requires it
-- [ ] 4. Place test files per Section 8 when `tasks.md` requires it
+- [ ] 3. Create API route/server action shell when `design.md` requires
+- [ ] 4. Place test files per Section 8 when `tasks.md` requires
 -->
 
 <!-- ─── Mobile App (Flutter / React Native) ──────────────────────
-### Scaffold a new feature — Mobile App
+### Scaffold new feature — Mobile App
 
-- [ ] 1. Create shell folders for domain/data/presentation per Section 2
-- [ ] 2. Place Entity/UseCase/Repository/Model/BLoC/Page/Widget per Section 6 when `design.md` requires it
-- [ ] 3. Register DI/routes per project convention if the feature spec requires it
-- [ ] 4. Place unit/widget tests per Section 8 when `tasks.md` requires it
+- [ ] 1. Create shell folders domain/data/presentation per Section 2
+- [ ] 2. Place Entity/UseCase/Repository/Model/BLoC/Page/Widget per Section 6 when `design.md` requires
+- [ ] 3. Register DI/routes per project convention if feature spec requires
+- [ ] 4. Place unit/widget tests per Section 8 when `tasks.md` requires
 -->
 
 <!-- ─── Mobile App (Swift / Kotlin / Java / Objective-C) ─────────
-### Scaffold a new feature — Native Mobile
+### Scaffold new feature — Native Mobile
 
-- [ ] 1. Place Model/Entity/Repository/ViewModel/View per project convention when `design.md` requires it
-- [ ] 2. Register DI/navigation per convention if the feature spec requires it
-- [ ] 3. Place unit/UI tests per Section 8 when `tasks.md` requires it
+- [ ] 1. Place Model/Entity/Repository/ViewModel/View per project convention when `design.md` requires
+- [ ] 2. Register DI/navigation per convention if feature spec requires
+- [ ] 3. Place unit/UI tests per Section 8 when `tasks.md` requires
 -->
 
-### Adding a new module
+### Add new module
 
-- [ ] 1. Create the folder per the Section 2 structure
+- [ ] 1. Create folder per Section 2 structure
 - [ ] 2. Determine dependencies with other modules (update Section 3 & 5)
-- [ ] 3. Create the barrel file / module definition
-- [ ] 4. Follow the "Scaffold a new feature" checklist for the first item
+- [ ] 3. Create barrel file / module definition
+- [ ] 4. Follow "Scaffold new feature" checklist for the first item
 
-### Refactoring
+### Refactor
 
-- [ ] 1. Ensure tests cover the code about to be refactored
+- [ ] 1. Ensure tests cover code about to be refactored
 - [ ] 2. Refactor in small steps — not many files at once
 - [ ] 3. Run tests after each step
-- [ ] 4. Update this file if the structure changes
+- [ ] 4. Update this file if structure changes
 - [ ] 5. Check import rules after refactoring (Section 5)
 
 ---
@@ -581,14 +584,14 @@ project-root/
 
 ## 12. Quick Reference `[OPTIONAL]`
 
-| I want to...           | Do this                                   |
-| --------------------- | ----------------------------------------- |
-| Add a new feature      | Use Section 10 to scaffold; follow `tasks.md` to implement |
-| Know where to put file X | Section 6 File Placement Rules           |
-| Import from another module | Section 5 Dependency Matrix              |
-| Add an env var          | Add it to `.env.example` + tech.md        |
-| Add a DB table/column  | Migration in `database/migrations/`   |
-| Debug a request         | Find `X-Request-Id` in the response header |
+| I want to...              | What to do                                |
+| ------------------------- | ----------------------------------------- |
+| Add a new feature         | Use Section 10 to scaffold; follow `tasks.md` to implement |
+| Know where to put file X  | Section 6 File Placement Rules            |
+| Import from another module| Section 5 Dependency Matrix               |
+| Add an env var            | Add to `.env.example` + tech.md           |
+| Add a DB table/column     | Migration in `database/migrations/`       |
+| Debug a request           | Find `X-Request-Id` in response header    |
 
 ### Module ↔ Business Domain
 
@@ -602,8 +605,8 @@ project-root/
 ## 13. Open Questions `[REQUIRED]`
 
 <!--
-Record questions needing user confirmation before structure.md is considered approved.
-If there are none: write "None."
+Questions needing user confirmation before considering structure.md as approved.
+If none remain: write "None."
 -->
 
 -
