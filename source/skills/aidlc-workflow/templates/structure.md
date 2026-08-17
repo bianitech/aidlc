@@ -489,56 +489,41 @@ Nó KHÔNG thay thế implementation plan; thứ tự task, file list cụ thể
 Checklist phải ở dạng plain text, không comment.
 -->
 
+### Scaffold feature mới
+
+> Uncomment checklist phù hợp với Project Type (Section 0) bên dưới, xóa các loại không dùng, rồi xóa comment block `<!-- ... -->` này.
+
 <!--
-⚠️ HƯỚNG DẪN CHO NGƯỜI ĐIỀN TEMPLATE:
-1. Xem Project Type đã khai báo ở Section 0
-2. Copy checklist tương ứng bên dưới ra ngoài comment block
-3. Xóa các checklist không dùng
-4. Xóa comment block này sau khi hoàn tất
--->
+⚠️ HƯỚNG DẪN: Copy checklist tương ứng với project type ra ngoài comment block phía dưới.
 
-<!-- ─── Backend API ─────────────────────────────────────────────────
-### Scaffold feature mới — Backend API
-
+─── Backend API ─────────────────────────────────────────────────
 - [ ] 1. Xác định thuộc module nào (`product.md` Section 5 — Entity Map)
 - [ ] 2. Tạo folder/layer shell theo Section 2 và Section 4
 - [ ] 3. Đặt DTO/entity/repository/service/controller theo Section 6 khi `design.md` yêu cầu
 - [ ] 4. Register module/barrel theo convention của project
 - [ ] 5. Đặt test files theo Section 8 khi `tasks.md` yêu cầu
 - [ ] 6. Update `.env.example` nếu feature spec thêm env var
--->
 
-<!-- ─── Frontend SPA ──────────────────────────────────────────────
-### Scaffold feature mới — Frontend SPA
-
+─── Frontend SPA ──────────────────────────────────────────────
 - [ ] 1. Xác định feature folder (Section 2 — Directory Structure)
 - [ ] 2. Tạo shell folders cho components/hooks/store/api/types theo Section 2 nếu feature spec cần
 - [ ] 3. Đặt page/component/hook/store/api files theo Section 6
 - [ ] 4. Export qua feature `index.ts` nếu project dùng barrel
 - [ ] 5. Đặt test files theo Section 8 khi `tasks.md` yêu cầu
--->
 
-<!-- ─── SSR Web App (Next.js / Nuxt / Remix) ─────────────────────
-### Scaffold feature mới — SSR Web App
-
+─── SSR Web App (Next.js / Nuxt / Remix) ─────────────────────
 - [ ] 1. Tạo feature module (Section 2 — Directory Structure)
 - [ ] 2. Đặt server-side/client-side files theo layer và route convention
 - [ ] 3. Tạo API route/server action shell khi `design.md` yêu cầu
 - [ ] 4. Đặt test files theo Section 8 khi `tasks.md` yêu cầu
--->
 
-<!-- ─── Mobile App (Flutter / React Native) ──────────────────────
-### Scaffold feature mới — Mobile App
-
+─── Mobile App (Flutter / React Native) ──────────────────────
 - [ ] 1. Tạo shell folders domain/data/presentation theo Section 2
 - [ ] 2. Đặt Entity/UseCase/Repository/Model/BLoC/Page/Widget theo Section 6 khi `design.md` yêu cầu
 - [ ] 3. Register DI/routes theo convention của project nếu feature spec yêu cầu
 - [ ] 4. Đặt unit/widget tests theo Section 8 khi `tasks.md` yêu cầu
--->
 
-<!-- ─── Mobile App (Swift / Kotlin / Java / Objective-C) ─────────
-### Scaffold feature mới — Native Mobile
-
+─── Mobile App (Swift / Kotlin / Java / Objective-C) ─────────
 - [ ] 1. Đặt Model/Entity/Repository/ViewModel/View theo convention của project khi `design.md` yêu cầu
 - [ ] 2. Register DI/navigation theo convention nếu feature spec yêu cầu
 - [ ] 3. Đặt unit/UI tests theo Section 8 khi `tasks.md` yêu cầu

@@ -24,8 +24,9 @@ status: draft
 > - **AI generating this file:** Mọi design decision phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không thêm scope không có trong requirements.
 > - **AI generating this file:** Nếu design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
 > - **AI generating this file:** Scale theo complexity. Feature nhỏ dùng design tối giản; chỉ giữ sections có bằng chứng từ requirements hoặc steering.
+- **AI generating this file:** Dùng PHẢI (bắt buộc implement) vs NÊN (recommended) rõ ràng khi mô tả behavior. Khi liên quan persistence: ghi thứ tự migration và cách rollback.
 > - **AI reading this file (khi execute tasks):** Đây là source of truth cho HOW. Implement đúng theo spec — không tự sáng tạo solution khác trừ khi spec không feasible, và phải note lại.
-> - **Sections `[REQUIRED]`:** Phải có trước khi tạo `tasks.md`.
+> - **Sections `[REQUIRED]`:** Phải điền đầy đủ trước khi trình người dùng review. Agent không bắt đầu tạo `tasks.md` cho đến khi `design.md` có `Status: Approved` hoặc người dùng xác nhận rõ trong chat.
 > - **Sections `[OPTIONAL]`:** Bỏ nếu không applicable.
 
 ---

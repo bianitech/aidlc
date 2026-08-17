@@ -28,11 +28,11 @@ Chỉ tiến khi người dùng **xác nhận rõ ràng** artifact hiện tại.
 | Bước | Hành động của agent | Hành động của người dùng |
 |------|---------------------|--------------------------|
 | 1 | Từ yêu cầu high-level, tạo hoặc cập nhật `requirements.md`. | Xem xét; trả lời câu hỏi mở. **Xác nhận trước khi làm design.** |
-| 1.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review khuyến nghị cho medium, bắt buộc cho large (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
+| 1.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/spec-quality-checklist.md`). Cross-model review khuyến nghị cho medium, bắt buộc cho large (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 | 2 | Từ `requirements.md` đã xác nhận, tạo hoặc cập nhật `design.md`. | Xem xét; trả lời câu hỏi mở. **Xác nhận trước khi làm tasks.** |
-| 2.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review khuyến nghị cho medium, bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
+| 2.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/spec-quality-checklist.md`). Cross-model review khuyến nghị cho medium, bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
 | 3 | Từ `design.md` đã xác nhận, tạo hoặc cập nhật `tasks.md`. | Xem xét. **Xác nhận khi sẵn sàng triển khai.** |
-| 3.Q | **Cổng chất lượng:** Chạy self-review checklist. Cross-model review bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
+| 3.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/spec-quality-checklist.md`). Cross-model review bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
 
 Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa có design), cảnh báo ngắn gọn và hỏi có nên tiếp tục hay hoàn thành bước còn thiếu.
 
@@ -42,25 +42,17 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Mục đích:** Ý định có thể thực thi — đủ rõ để suy ra test và truy vết triển khai.
 
-**Template:** `templates/requirements.md`
+**Template:** `templates/requirements.md` — nguồn sự thật duy nhất cho cấu trúc section, thứ tự field, và hướng dẫn từng mục.
 
-**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/{spec-name}/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec (nhiều actor/device/module); `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Introduction).
+**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/<feature-slug>/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec; `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Introduction).
 
-**Cấu trúc cốt lõi:** `Introduction` (văn xuôi ngắn: mục tiêu, phạm vi layer, ràng buộc lớn — không bullet) → `Glossary` (thuật ngữ và tên component mà criteria gọi tên, VD `Frontend_App`, `Organization_List_Page`, `effective_relation_type`) → `Scope` (chỉ in-scope; ngoài danh sách coi như out-of-scope) → `Requirements`.
+**Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 
-Mỗi requirement theo đúng thứ tự: heading `### Requirement N: <tiêu đề>` → `**Rules:**` (chỉ khi có upstream, trỏ `BR-XXX`/`FR-XX`/`VAL-XX` của tài liệu gốc; không có upstream thì bỏ hẳn dòng này) → `**User Story:**` (As a / I want to / so that) → `#### Acceptance Criteria` dạng list đánh số theo **EARS**:
-
-Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.
-
-Criteria không bọc trong code block. Business rule riêng feature diễn đạt trực tiếp thành criteria — `Rules` chỉ dùng để reference tài liệu cha; phần tài liệu gốc đã nêu đủ logic/case thì không viết lại vào criteria.
-
-**Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — thuộc `design.md`.
-
-**Tiêu chuẩn chất lượng:** Mỗi tiêu chí chấp nhận đều kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được, kể cả field-level validation); component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section.
+**Tiêu chuẩn chất lượng:** Mỗi acceptance criterion kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được); kể cả field-level validation trừ khi đã đặc tả đủ ở tài liệu upstream. Component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section. Xem bảng EARS pattern tại `references/ears-patterns.md`.
 
 **Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion.
 
-**Context tối thiểu trước khi soạn draft:** Khi yêu cầu high-level từ người dùng thiếu context tối thiểu — persona/actor chính, stack hoặc component liên quan, ràng buộc lớn (business rule, hiệu năng, bảo mật...) — agent hỏi lại người dùng 1 lượt để bổ sung các điểm còn thiếu trước khi soạn draft `requirements.md`, thay vì tự đoán rồi để người dùng phát hiện sai ở Bước 1 (xem `## Giai đoạn A`). Nếu người dùng không có thông tin bổ sung, agent nêu rõ giả định đã dùng ngay trong `Introduction` của draft.
+**Context tối thiểu trước khi soạn draft:** Khi yêu cầu high-level từ người dùng thiếu context tối thiểu — persona/actor chính, stack hoặc component liên quan, ràng buộc lớn (business rule, hiệu năng, bảo mật...) — agent hỏi lại người dùng 1 lượt để bổ sung các điểm còn thiếu trước khi soạn draft, thay vì tự đoán rồi để người dùng phát hiện sai ở Bước 1. Nếu người dùng không có thông tin bổ sung, agent nêu rõ giả định đã dùng ngay trong `Introduction` của draft.
 
 ---
 
@@ -68,11 +60,11 @@ Criteria không bọc trong code block. Business rule riêng feature diễn đ�
 
 **Mục đích:** Bản thiết kế có thể truy vết đến requirements đã approved và steering.
 
-**Template:** `templates/design.md`
+**Template:** `templates/design.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`, hoặc ID upstream (`SRS:FR-XX`, `SRS:BR-XXX`) mà requirement tương ứng reference. Không thêm scope mà requirements chưa phê duyệt.
+**Đầu vào:** `requirements.md` đã approved + steering files. Thứ tự đọc steering chi tiết xem blockquote đầu `templates/design.md`.
 
-**Tiêu chuẩn chất lượng:** Interface rõ ràng hơn prose mơ hồ; PHẢI vs NÊN rõ ràng; thứ tự migration/rollback khi liên quan persistence.
+**Tiêu chuẩn chất lượng:** Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference. Không thêm scope mà requirements chưa phê duyệt. Interface rõ ràng hơn prose mơ hồ; PHẢI vs NÊN rõ ràng; thứ tự migration/rollback khi liên quan persistence.
 
 ---
 
@@ -80,13 +72,11 @@ Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`,
 
 **Mục đích:** Checklist sắp thứ tự công việc gắn với requirements/design.
 
-**Template:** `templates/tasks.md`
+**Template:** `templates/tasks.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục. Xem `references/task-sequencing.md` để chọn thứ tự task group phù hợp loại dự án.
 
-Mỗi leaf task có `File`, `What`, `Refs`, và `Verify`.
+**Đầu vào:** `requirements.md` đã approved + `design.md` đã approved.
 
-**Tiêu chuẩn chất lượng:** Điều kiện tiên quyết rõ ràng; leaf task đủ nhỏ; câu lệnh xác minh khi repo có lệnh chuẩn.
-
-Xem chiến lược sắp thứ tự task tại `references/task-sequencing.md` khi soạn `tasks.md`.
+**Tiêu chuẩn chất lượng:** Điều kiện tiên quyết rõ ràng; leaf task đủ nhỏ; câu lệnh xác minh khi repo có lệnh chuẩn. Mỗi task truy vết về requirement hoặc section design tương ứng.
 
 ---
 
@@ -120,13 +110,13 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 > Bắt buộc chạy ngay sau khi hoàn thành toàn bộ (hoặc từng checkpoint lớn) của `tasks.md`, trước khi báo hoàn thành cho người dùng.
 
 1. Đọc checklist tại `references/code-checklist.md` (trong skill này).
-2. Tự chấm từng mục trong checklist so với code vừa triển khai (naming, cấu trúc thư mục, design principles, logic/correctness, logging, security, dependency).
+2. Tự chấm từng mục trong checklist so với code vừa triển khai.
 3. Nếu có mục **không pass**:
    - Sửa code để đạt mục đó.
    - Chạy lại toàn bộ checklist từ đầu (không chỉ mục vừa sửa) để đảm bảo fix không phá mục khác.
    - Lặp lại đến khi **toàn bộ checklist pass**.
 4. Không tự bỏ qua mục nào trong checklist trừ khi mục đó rõ ràng không áp dụng (ví dụ dự án không có dependency mới) — nêu lý do ngắn gọn khi bỏ qua.
-5. Sau khi checklist pass, kích hoạt skill `aidlc-checklist` để sinh `checklists/{feature}/code-{YYMMDD}.md` cho người dùng review.
+5. Sau khi checklist pass, kích hoạt skill `aidlc-checklist` để sinh `checklists/<feature-slug>/code-{YYMMDD}.md` cho người dùng review.
 
 ### 5. Kết thúc
 

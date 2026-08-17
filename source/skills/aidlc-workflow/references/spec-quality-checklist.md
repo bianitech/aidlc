@@ -32,9 +32,8 @@
 
 ## 5. Soạn thảo Spec — checklist thao tác
 
-- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự Rules (nếu có upstream) → User Story → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
-- [ ] `requirements.md` không chứa schema/endpoint contract/component tree — những nội dung đó thuộc `design.md`.
-- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: dùng `**Rules:**` trỏ ID tài liệu gốc, không rewrite lại logic/case đã đặc tả đủ ở đó. Không có upstream thì bỏ hẳn dòng `Rules`.
+- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự User Story → Rules (nếu có upstream) → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
+- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: dùng `**Rules:**` trỏ ID tài liệu gốc (`SRS:FR-03`, `SRS:BR-002`...), không rewrite lại logic/case đã đặc tả đủ ở đó. Không có upstream thì bỏ hẳn dòng `Rules`.
 - [ ] Design truy vết đến requirements/GBR; tasks sắp thứ tự và truy vết.
 - [ ] Độ sâu phù hợp complexity; không sinh section/task không có bằng chứng.
 - [ ] Không còn placeholder/comment template; output cuối không chứa `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
@@ -46,4 +45,5 @@
 - [ ] Đã đọc và tuân theo steering.
 - [ ] Đã tham khảo requirements và design; `tasks.md` điều phối thứ tự.
 - [ ] Checkbox được cập nhật; xác minh tại checkpoint/cuối đã chạy.
-- [ ] **Quality Gate:** Đã tự check code theo `references/code-checklist.md`; mọi mục pass trước khi báo hoàn thành (xem `spec-flow.md` § Quality Gate).
+- [ ] **Quality Gate:** Đã tự check code theo `references/code-checklist.md`; mọi mục pass trước khi báo hoàn thành.
+- [ ] **Kích hoạt skill `aidlc-checklist`** để sinh `checklists/{feature}/code-{YYMMDD}.md` cho người dùng review (xem `spec-flow.md` § Quality Gate bước 5).

@@ -21,13 +21,13 @@ status: draft
 >   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án
 > - **AI generating this file:** File này chỉ đặc tả **WHAT** và **WHY**. Không viết schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
-> - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): rules (nếu có upstream) + user story + acceptance criteria. Không lặp thông tin ở section khác.
+> - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): user story + rules (nếu có upstream) + acceptance criteria. Không lặp thông tin ở section khác.
 > - **AI generating this file:** Acceptance criteria viết theo **EARS** (bảng pattern ở Section 4), dạng danh sách đánh số — **không bọc trong code block**.
-> - **AI generating this file — Upstream Source (SRS/Basic Design):** Nếu input là tài liệu **đã approved, ổn định, có ID cố định** (SRS từ skill `aidlc-srs`, Basic Design, hoặc tương đương — không phải ticket/note nháp) → dùng `**Rules:**` để trỏ tới `BR-XXX` / `FR-XX` / `VAL-XX` / `ERR-XXX` của tài liệu gốc. **Nội dung đã nêu đủ logic và case ở tài liệu gốc thì KHÔNG viết lại vào acceptance criteria** — chỉ reference; criteria khi đó chỉ bổ sung phần tài liệu gốc chưa nói (VD: hành vi UI cụ thể của spec này). Nếu input là brief/ticket/note thông thường (chưa qua review, có thể đổi/xóa) → **bỏ dòng `Rules`**, viết acceptance criteria đầy đủ như bình thường.
+> - **AI generating this file — Upstream Source (SRS/Basic Design):** Nếu input là tài liệu **đã approved, ổn định, có ID cố định** (SRS từ skill `aidlc-srs`, Basic Design, hoặc tương đương — không phải ticket/note nháp) → dùng `**Rules:**` để trỏ tới ID tài liệu gốc dạng `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`, `SRS:ERR-XXX`. **Nội dung đã nêu đủ logic và case ở tài liệu gốc thì KHÔNG viết lại vào acceptance criteria** — chỉ reference; criteria khi đó chỉ bổ sung phần tài liệu gốc chưa nói (VD: hành vi UI cụ thể của spec này). Nếu input là brief/ticket/note thông thường (chưa qua review, có thể đổi/xóa) → **bỏ dòng `Rules`**, viết acceptance criteria đầy đủ như bình thường.
 > - **AI generating this file:** Scale theo complexity. Feature nhỏ có thể dùng 1–2 requirements, bỏ Glossary/NFR/Integrations nếu không chạm tới.
 > - **AI reading this file (khi execute tasks):** Đây là source of truth cho WHAT và WHY. Mỗi requirement đủ context để implement mà không cần cross-reference nhiều section.
 > - **Truy vết:** `design.md` / `tasks.md` trỏ về requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion. Số thứ tự requirement giữ ổn định — thêm requirement mới thì nối tiếp, không đánh số lại.
-> - **Sections `[REQUIRED]`:** Phải có trước khi tạo `design.md`.
+> - **Sections `[REQUIRED]`:** Phải điền đầy đủ trước khi trình người dùng review. Agent không bắt đầu tạo `design.md` cho đến khi `requirements.md` có `Status: Approved` hoặc người dùng xác nhận rõ trong chat.
 > - **Sections có điều kiện:** Chỉ thêm khi applicable — không để section trống gây noise.
 > - Trước khi trình review: xóa placeholder chưa điền, comment template, section không dùng.
 
@@ -36,7 +36,7 @@ status: draft
 ## 1. Introduction `[REQUIRED]`
 
 <!--
-Hãy cung cấp một bản tóm tắt rõ ràng và súc tích về tính năng này. Hãy giải thích vấn đề mà tính năng này giải quyết và lý do tại sao nó lại cần thiết. Phần này nên gói gọn trong tối đa 2-3 đoạn văn.
+Tóm tắt rõ ràng và súc tích về tính năng này: vấn đề cần giải quyết, lý do cần thiết, và phạm vi feature (nếu lấy từ SRS/BD thì khai báo scope slice ở đây). Tối đa 2-3 đoạn văn.
 -->
 
 
@@ -93,8 +93,8 @@ Nếu có hạng mục dễ bị hiểu là in-scope nhưng thực tế không l
 <!--
 CẤU TRÚC MỖI REQUIREMENT (đúng thứ tự):
   ### Requirement N: <tiêu đề>
-  **Rules:**            ← chỉ khi có Upstream source; bỏ dòng này nếu không có
   **User Story:**       ← As a / I want to / so that
+  **Rules:**            ← chỉ khi có Upstream source; bỏ dòng này nếu không có
   #### Acceptance Criteria  ← list đánh số, EARS, KHÔNG bọc code block
 
 Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.

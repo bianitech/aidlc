@@ -85,7 +85,7 @@ The gating rules in both flows **take precedence over** any boilerplate directiv
 
 - One primary language per folder; follow existing files.
 - Keep requirement numbering and IDs (`GBR-XXX`) stable; append new ones, avoid renumbering. Trace requirements with `Requirement N`, or `Requirement N.M` when pointing to a specific acceptance criterion.
-- **Upstream document (SRS/Basic Design):** When `requirements.md` is created from an approved/stable document with fixed IDs (SRS from skill `aidlc-srs`, Basic Design), each requirement uses a `**Rules:**` line pointing to the source document IDs (e.g., `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`). Content already fully specified in the source document **is not rewritten** into acceptance criteria — only referenced; acceptance criteria only supplement what the source document does not cover. Input in the form of tickets/notes without review should omit the `Rules` line entirely — write full acceptance criteria as usual. See the blockquote at the top of `templates/requirements.md` for details.
+- **Upstream document (SRS/Basic Design):** See the blockquote at the top of `templates/requirements.md` for details on using `**Rules:**`.
 - Each file has an `Open Questions` section; write `None.` when clear.
 - Each file begins with agent instructions in a blockquote.
 - See frontmatter details at `references/output-conventions.md`.
@@ -126,7 +126,7 @@ See detailed gate process at `references/cross-model-review.md`.
 - `design.md` → `context/specs/<slug>/design.md`
 - `tasks.md` → `context/specs/<slug>/tasks.md`
 
-Output Versioning rules: see `references/output-conventions.md`.
+Frontmatter and Output Versioning: see `references/output-conventions.md`.
 
 ---
 

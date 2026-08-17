@@ -15,7 +15,7 @@ status: draft
 > **How to use this file:**
 >
 > - **Input:** `requirements.md` (approved) + `design.md` (approved).
-> - **AI generating this file:** Read `requirements.md`, `design.md`, and steering thoroughly first. Each task must trace to `Requirement N`, `GBR-XXX`, or upstream ID that the requirement references (e.g.: `SRS:FR-03`). Do not add tasks outside scope.
+> - **AI generating this file:** Read `requirements.md`, `design.md`, and steering thoroughly first. Each task must trace to `Requirement N`, `GBR-XXX`, or upstream ID that the requirement references (e.g.: `SRS:FR-03`). Do not add tasks outside scope. See `references/task-sequencing.md` to choose the appropriate Task group ordering for the project type.
 > - **AI generating this file:** Only create task groups with evidence from design.md/tasks needed. Small features should have short checklists; do not create Database/API/Tests/Migration groups if design does not require them.
 > - **AI executing tasks:** Execute each subtask in order. After each subtask, self-verify per the documented criteria. Do not skip. Do not invent alternative implementations unless spec is not feasible — must note clearly.
 > - **AI executing tasks:** If a task/design requires breaking steering on naming/stack/folder/security/coding standards, stop and ask the user first.
@@ -78,8 +78,6 @@ TEMPLATE FOR EACH SUBTASK:
   requirements when all parts are assembled — based on acceptance criteria, not based on
   "was implemented" (that's what Checkpoint covers).
 -->
-
-See `references/task-sequencing.md` to choose the appropriate Task group ordering for the project type before composing the Task List.
 
 ---
 

@@ -32,9 +32,8 @@
 
 ## 5. Spec Drafting — Operation Checklist
 
-- [ ] Requirements are numbered `Requirement N` and testable; each requirement follows the exact order Rules (if upstream) → User Story → Acceptance Criteria. Criteria follow EARS as a numbered list (not in code blocks), components named per Glossary. `GBR-XXX` only references global rules.
-- [ ] `requirements.md` does not contain schema/endpoint contract/component tree — that content belongs in `design.md`.
-- [ ] If an Upstream document (SRS/Basic Design) is approved: use `**Rules:**` pointing to source document IDs, without rewriting logic/cases already fully specified there. Without upstream, omit the `Rules` line entirely.
+- [ ] Requirements are numbered `Requirement N` and testable; each requirement follows the exact order User Story → Rules (if upstream) → Acceptance Criteria. Criteria follow EARS as a numbered list (not in code blocks), components named per Glossary. `GBR-XXX` only references global rules.
+- [ ] If an Upstream document (SRS/Basic Design) is approved: use `**Rules:**` pointing to source document IDs (`SRS:FR-03`, `SRS:BR-002`...), without rewriting logic/cases already fully specified there. Without upstream, omit the `Rules` line entirely.
 - [ ] Design traces to requirements/GBR; tasks are ordered and traceable.
 - [ ] Depth matches complexity; no sections/tasks generated without evidence.
 - [ ] No remaining placeholder/template comments; final output does not contain `[path/to/file]`, `[Fill ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
@@ -46,4 +45,5 @@
 - [ ] Steering has been read and followed.
 - [ ] Requirements and design have been consulted; `tasks.md` governs the order.
 - [ ] Checkboxes are updated; verification at checkpoints/end has been run.
-- [ ] **Quality Gate:** Code self-checked against `references/code-checklist.md`; all items pass before reporting completion (see `spec-flow.md` § Quality Gate).
+- [ ] **Quality Gate:** Code self-checked against `references/code-checklist.md`; all items pass before reporting completion.
+- [ ] **Activate skill `aidlc-checklist`** to generate `checklists/{feature}/code-{YYMMDD}.md` for user review (see `spec-flow.md` § Quality Gate step 5).

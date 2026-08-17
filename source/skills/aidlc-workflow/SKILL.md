@@ -84,7 +84,7 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 
 - Một ngôn ngữ chính cho mỗi folder; theo các file hiện có.
 - Giữ số thứ tự requirement và ID (`GBR-XXX`) ổn định; thêm mới thì nối tiếp, tránh đánh số lại. Truy vết requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần trỏ đúng một acceptance criterion.
-- **Upstream document (SRS/Basic Design):** Khi `requirements.md` được tạo từ tài liệu đã approved/ổn định/ID cố định (SRS từ skill `aidlc-srs`, Basic Design), mỗi requirement dùng dòng `**Rules:**` trỏ tới ID tài liệu gốc (VD: `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`). Nội dung đã đặc tả đủ logic/case ở tài liệu gốc thì **không viết lại** vào acceptance criteria — chỉ reference; acceptance criteria chỉ bổ sung phần tài liệu gốc chưa nói. Input dạng ticket/note chưa qua review thì bỏ hẳn dòng `Rules` — viết acceptance criteria đầy đủ như thường. Chi tiết xem blockquote đầu `templates/requirements.md`.
+- **Upstream document (SRS/Basic Design):** Xem chi tiết quy tắc dùng `**Rules:**` trong blockquote đầu `templates/requirements.md`.
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
 - Xem chi tiết frontmatter tại `references/output-conventions.md`.
@@ -125,7 +125,7 @@ Xem chi tiết quy trình gate tại `references/cross-model-review.md`.
 - `design.md` → `context/specs/<slug>/design.md`
 - `tasks.md` → `context/specs/<slug>/tasks.md`
 
-Quy tắc Output Versioning: xem `references/output-conventions.md`.
+Frontmatter và Output Versioning: xem `references/output-conventions.md`.
 
 ---
 

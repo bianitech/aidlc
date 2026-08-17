@@ -15,7 +15,7 @@ status: draft
 > **Cách dùng file này:**
 > 
 > - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved).
-> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không tự thêm task ngoài scope.
+> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không tự thêm task ngoài scope. Xem `references/task-sequencing.md` để chọn thứ tự Task group phù hợp loại dự án.
 > - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
 > - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
 > - **AI executing tasks:** Nếu task/design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
@@ -78,8 +78,6 @@ PHÂN VAI 3 TẦNG VERIFY (không lặp nội dung giữa các tầng):
   requirements khi các phần đã ghép lại — dựa trên acceptance criteria, không dựa trên
   "đã implement" (đó là việc của Checkpoint).
 -->
-
-Xem `references/task-sequencing.md` để chọn thứ tự Task group phù hợp loại dự án trước khi soạn Task List.
 
 ---
 

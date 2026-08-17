@@ -491,56 +491,41 @@ test cases and acceptance criteria belong in `context/specs/<feature-slug>/tasks
 Checklist must be in plain text, not comments.
 -->
 
+### Scaffold new feature
+
+> Uncomment the checklist matching your Project Type (Section 0) below, delete unused types, then delete the `<!-- ... -->` comment block.
+
 <!--
-⚠️ INSTRUCTIONS FOR FILLING THIS TEMPLATE:
-1. See Project Type declared in Section 0
-2. Copy the matching checklist below outside the comment block
-3. Delete checklists that don't apply
-4. Delete this comment block after completion
--->
+⚠️ INSTRUCTIONS: Copy the checklist matching your project type outside the comment block below.
 
-<!-- ─── Backend API ─────────────────────────────────────────────────
-### Scaffold new feature — Backend API
-
+─── Backend API ─────────────────────────────────────────────────
 - [ ] 1. Determine which module it belongs to (`product.md` Section 5 — Entity Map)
 - [ ] 2. Create folder/layer shell per Section 2 and Section 4
 - [ ] 3. Place DTO/entity/repository/service/controller per Section 6 when `design.md` requires
 - [ ] 4. Register module/barrel per project convention
 - [ ] 5. Place test files per Section 8 when `tasks.md` requires
 - [ ] 6. Update `.env.example` if feature spec adds env vars
--->
 
-<!-- ─── Frontend SPA ──────────────────────────────────────────────
-### Scaffold new feature — Frontend SPA
-
+─── Frontend SPA ──────────────────────────────────────────────
 - [ ] 1. Determine feature folder (Section 2 — Directory Structure)
 - [ ] 2. Create shell folders for components/hooks/store/api/types per Section 2 if feature spec needs
 - [ ] 3. Place page/component/hook/store/api files per Section 6
 - [ ] 4. Export via feature `index.ts` if project uses barrels
 - [ ] 5. Place test files per Section 8 when `tasks.md` requires
--->
 
-<!-- ─── SSR Web App (Next.js / Nuxt / Remix) ─────────────────────
-### Scaffold new feature — SSR Web App
-
+─── SSR Web App (Next.js / Nuxt / Remix) ─────────────────────
 - [ ] 1. Create feature module (Section 2 — Directory Structure)
 - [ ] 2. Place server-side/client-side files per layer and route convention
 - [ ] 3. Create API route/server action shell when `design.md` requires
 - [ ] 4. Place test files per Section 8 when `tasks.md` requires
--->
 
-<!-- ─── Mobile App (Flutter / React Native) ──────────────────────
-### Scaffold new feature — Mobile App
-
+─── Mobile App (Flutter / React Native) ──────────────────────
 - [ ] 1. Create shell folders domain/data/presentation per Section 2
 - [ ] 2. Place Entity/UseCase/Repository/Model/BLoC/Page/Widget per Section 6 when `design.md` requires
 - [ ] 3. Register DI/routes per project convention if feature spec requires
 - [ ] 4. Place unit/widget tests per Section 8 when `tasks.md` requires
--->
 
-<!-- ─── Mobile App (Swift / Kotlin / Java / Objective-C) ─────────
-### Scaffold new feature — Native Mobile
-
+─── Mobile App (Swift / Kotlin / Java / Objective-C) ─────────
 - [ ] 1. Place Model/Entity/Repository/ViewModel/View per project convention when `design.md` requires
 - [ ] 2. Register DI/navigation per convention if feature spec requires
 - [ ] 3. Place unit/UI tests per Section 8 when `tasks.md` requires

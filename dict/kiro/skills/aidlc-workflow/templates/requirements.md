@@ -21,13 +21,13 @@ status: draft
 >   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, do not duplicate
 >   - `structure.md` Section 0 (Project Type) → identify the project type
 > - **AI generating this file:** This file specifies only **WHAT** and **WHY**. Do not write schema, endpoint contract, component tree, algorithms — those belong in `design.md`.
-> - **AI generating this file:** Each requirement is a self-contained unit: rules (if upstream exists) + user story + acceptance criteria. Do not repeat information across sections.
+> - **AI generating this file:** Each requirement is a self-contained unit: user story + rules (if upstream exists) + acceptance criteria. Do not repeat information across sections.
 > - **AI generating this file:** Acceptance criteria are written in **EARS** format (pattern table in Section 4), as numbered lists — **not wrapped in code blocks**.
-> - **AI generating this file — Upstream Source (SRS/Basic Design):** If input is an **approved, stable document with fixed IDs** (SRS from skill `aidlc-srs`, Basic Design, or equivalent — not a ticket/draft note) → use `**Rules:**` to reference `BR-XXX` / `FR-XX` / `VAL-XX` / `ERR-XXX` from the source document. **Content already fully specified in the source document MUST NOT be rewritten into acceptance criteria** — only reference it; criteria then only supplement what the source document hasn't covered (e.g., specific UI behavior for this spec). If input is a regular brief/ticket/note (not reviewed, may change/be deleted) → **omit the `Rules` line entirely**, write acceptance criteria in full as usual.
+> - **AI generating this file — Upstream Source (SRS/Basic Design):** If input is an **approved, stable document with fixed IDs** (SRS from skill `aidlc-srs`, Basic Design, or equivalent — not a ticket/draft note) → use `**Rules:**` to reference source document IDs in the format `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`, `SRS:ERR-XXX`. **Content already fully specified in the source document MUST NOT be rewritten into acceptance criteria** — only reference it; criteria then only supplement what the source document hasn't covered (e.g., specific UI behavior for this spec). If input is a regular brief/ticket/note (not reviewed, may change/be deleted) → **omit the `Rules` line entirely**, write acceptance criteria in full as usual.
 > - **AI generating this file:** Scale to complexity. Small features may use 1–2 requirements, skip Glossary/NFR/Integrations if not applicable.
 > - **AI reading this file (when executing tasks):** This is the source of truth for WHAT and WHY. Each requirement has enough context to implement without extensive cross-referencing.
 > - **Traceability:** `design.md` / `tasks.md` reference requirements via `Requirement N`, or `Requirement N.M` when pointing to a specific acceptance criterion. Requirement numbering stays stable — new requirements are appended, never renumbered.
-> - **Sections marked `[REQUIRED]`:** Must be present before creating `design.md`.
+> - **Sections marked `[REQUIRED]`:** Must be fully filled before presenting for user review. Agent does not begin creating `design.md` until `requirements.md` has `Status: Approved` or the user explicitly confirms in chat.
 > - **Conditional sections:** Only add when applicable — do not leave empty sections as noise.
 > - Before presenting for review: remove unfilled placeholders, template comments, unused sections.
 
@@ -36,8 +36,9 @@ status: draft
 ## 1. Introduction `[REQUIRED]`
 
 <!--
-Provide a clear and concise summary of this feature. Explain the problem it solves
-and why it is needed. This section should be at most 2-3 paragraphs.
+Provide a clear and concise summary of this feature: problem it solves, why it is needed,
+and feature scope (if derived from SRS/Basic Design, declare the scope slice here).
+At most 2-3 paragraphs.
 -->
 
 
@@ -95,8 +96,8 @@ If there are items easily mistaken as in-scope but actually not covered, clarify
 <!--
 STRUCTURE OF EACH REQUIREMENT (in this exact order):
   ### Requirement N: <title>
-  **Rules:**            ← only when Upstream source exists; omit this line entirely if none
   **User Story:**       ← As a / I want to / so that
+  **Rules:**            ← only when Upstream source exists; omit this line entirely if none
   #### Acceptance Criteria  ← numbered list, EARS, NOT wrapped in code block
 
 See EARS pattern table and edge case suggestions at `references/ears-patterns.md`.

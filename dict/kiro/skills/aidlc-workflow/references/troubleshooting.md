@@ -13,3 +13,7 @@ Apply based on the degree of divergence. In all cases, record in the "Notes / De
 - **Missing prerequisite task due to incorrect ordering** (current task needs results from a task not yet done, due to misordered task list): do the prerequisite task first, record 1 line of type `DEVIATION` in Notes/Deviations explaining the reason for reordering, then update the order for similar remaining tasks in the task list.
 - **Task too large, partially blocked** (part of a subtask depends on a condition not yet ready, the rest can be done immediately): split the current task into smaller subtasks following the rule "each subtask does only 1 thing" (see `templates/tasks.md`), do the unblocked part first, record 1 line of type `DEVIATION` describing the task split.
 - **Depends on an undecided matter** (task needs a design decision that `design.md` hasn't clarified or hasn't been approved): stop, record 1 line of type `QUESTION` in Notes/Deviations, ask the user — do not guess or make new design decisions outside the scope of the approved `design.md`.
+
+## 3. When a task requires violating steering
+
+If implementing the spec correctly would break steering on naming, stack, folder/layer, security, or coding standards: **stop immediately**, do not self-adjust steering. Record 1 line of type `QUESTION` in Notes/Deviations describing the specific conflict (what the spec says, what steering says), then ask the user to confirm the resolution direction — either update the spec, update steering, or accept an intentional exception.

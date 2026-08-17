@@ -51,19 +51,9 @@ Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muố
 
 **Mục đích:** Business domain, entities, actors và ngôn ngữ thống nhất mà AI phải dùng. Steering ở mức toàn dự án — không đi vào detail của từng tính năng.
 
-**Template:** `templates/product.md`
+**Template:** `templates/product.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-**Sections mặc định:**
-1. Tổng quan sản phẩm
-2. Actors & phân quyền
-3. Ngôn ngữ thống nhất & bảng thuật ngữ
-4. Phạm vi domain
-5. Bản đồ entity
-6. Global business rules `GBR-XXX`
-7. Core business flows
-8. Open Questions
-
-**Tiêu chuẩn chất lượng:** Bảng thuật ngữ là chuẩn duy nhất; entity map chỉ có tên, lifecycle state và relationship; global rules áp dụng xuyên suốt nhiều feature.
+**Tiêu chuẩn chất lượng:** Bảng thuật ngữ là chuẩn duy nhất; entity map chỉ có tên, lifecycle state và relationship; global rules (`GBR-XXX`) áp dụng xuyên suốt nhiều feature — không ghi rule chỉ áp dụng cho một feature.
 
 ---
 
@@ -71,20 +61,9 @@ Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muố
 
 **Mục đích:** Stack, tiêu chuẩn coding, forbidden patterns, quy tắc security — ràng buộc cho toàn bộ code.
 
-**Template:** `templates/tech.md`
+**Template:** `templates/tech.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-**Sections mặc định:**
-1. Tech stack
-2. Thư viện được phép dùng
-3. Tiêu chuẩn coding
-4. Forbidden patterns
-5. Tiêu chuẩn security
-6. Definition of done
-7. Tiêu chuẩn testing
-8. Code examples
-9. Open Questions
-
-Ví dụ phải là pattern tổng quát, không phải thiết kế của feature.
+**Tiêu chuẩn chất lượng:** Ví dụ phải là pattern tổng quát, không phải thiết kế của feature. Forbidden patterns ghi cụ thể — không phải nguyên tắc trừu tượng.
 
 ---
 
@@ -92,13 +71,9 @@ Ví dụ phải là pattern tổng quát, không phải thiết kế của featu
 
 **Mục đích:** Kiến trúc, cấu trúc thư mục, trách nhiệm module, quy tắc import và dependency direction.
 
-**Template:** `templates/structure.md`
+**Template:** `templates/structure.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-`structure.md` liệt kê folder skeleton và file infrastructure cốt lõi. File của từng feature là sản phẩm của việc tuân theo cấu trúc — không liệt kê ở đây.
-
-**Sections mặc định:** 0-13: loại dự án, kiến trúc, cấu trúc thư mục, module responsibilities, layer definitions, import/dependency, naming/placement, config, testing, logging, feature scaffolding, deployment, quick reference, open questions.
-
-Feature scaffolding là placement pattern, không phải implementation plan. `tasks.md` là source of truth cho công việc cụ thể.
+**Tiêu chuẩn chất lượng:** Liệt kê folder skeleton và file infrastructure cốt lõi — không liệt kê file của từng feature. Feature scaffolding là placement pattern, không phải implementation plan; `tasks.md` là source of truth cho công việc cụ thể.
 
 ---
 

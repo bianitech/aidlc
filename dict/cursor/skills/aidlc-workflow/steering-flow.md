@@ -51,19 +51,9 @@ If the user skips a gate, warn briefly and ask whether to proceed or complete th
 
 **Purpose:** Business domain, entities, actors, and the unified language the AI must use. Steering at the project level — does not go into detail for individual features.
 
-**Template:** `templates/product.md`
+**Template:** `templates/product.md` — sole source of truth for section structure and per-section instructions.
 
-**Default sections:**
-1. Product Overview
-2. Actors & permissions
-3. Ubiquitous Language & Glossary
-4. Domain Scope
-5. Entity Map
-6. Global business rules `GBR-XXX`
-7. Core business flows
-8. Open Questions
-
-**Quality standards:** Glossary is the single standard; entity map only contains names, lifecycle states, and relationships; global rules apply across multiple features.
+**Quality standards:** Glossary is the single standard; entity map only contains names, lifecycle states, and relationships; global rules (`GBR-XXX`) apply across multiple features — do not record rules that only apply to one feature.
 
 ---
 
@@ -71,20 +61,9 @@ If the user skips a gate, warn briefly and ask whether to proceed or complete th
 
 **Purpose:** Stack, coding standards, forbidden patterns, security rules — constraints for all code.
 
-**Template:** `templates/tech.md`
+**Template:** `templates/tech.md` — sole source of truth for section structure and per-section instructions.
 
-**Default sections:**
-1. Tech stack
-2. Approved libraries
-3. Coding standards
-4. Forbidden patterns
-5. Security standards
-6. Definition of done
-7. Testing standards
-8. Code examples
-9. Open Questions
-
-Examples must be generic patterns, not feature-specific designs.
+**Quality standards:** Examples must be generic patterns, not feature-specific designs. Forbidden patterns must be specific — not abstract principles.
 
 ---
 
@@ -92,13 +71,9 @@ Examples must be generic patterns, not feature-specific designs.
 
 **Purpose:** Architecture, directory structure, module responsibilities, import rules, and dependency direction.
 
-**Template:** `templates/structure.md`
+**Template:** `templates/structure.md` — sole source of truth for section structure and per-section instructions.
 
-`structure.md` lists the folder skeleton and core infrastructure files. Feature-specific files are products of following the structure — not listed here.
-
-**Default sections:** 0-13: project type, architecture, directory structure, module responsibilities, layer definitions, import/dependency, naming/placement, config, testing, logging, feature scaffolding, deployment, quick reference, open questions.
-
-Feature scaffolding is a placement pattern, not an implementation plan. `tasks.md` is the source of truth for specific work.
+**Quality standards:** Lists the folder skeleton and core infrastructure files — do not list feature-specific files. Feature scaffolding is a placement pattern, not an implementation plan; `tasks.md` is the source of truth for specific work.
 
 ---
 

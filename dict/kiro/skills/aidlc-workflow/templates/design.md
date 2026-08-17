@@ -24,8 +24,9 @@ status: draft
 > - **AI generating this file:** Every design decision must trace to `Requirement N`, `GBR-XXX`, or upstream ID that the requirement references (e.g.: `SRS:FR-03`). Do not add scope not in requirements.
 > - **AI generating this file:** If design needs to break steering on naming/stack/folder/security/coding standards, stop and ask the user first.
 > - **AI generating this file:** Scale to complexity. Small features use minimal design; only keep sections with evidence from requirements or steering.
+> - **AI generating this file:** Use MUST (required to implement) vs SHOULD (recommended) explicitly when describing behavior. When persistence is involved: document migration order and rollback method.
 > - **AI reading this file (when executing tasks):** This is the source of truth for HOW. Implement exactly per spec — do not invent alternative solutions unless spec is not feasible, and must note the deviation.
-> - **Sections marked `[REQUIRED]`:** Must be present before creating `tasks.md`.
+> - **Sections marked `[REQUIRED]`:** Must be fully filled before presenting for user review. Agent does not begin creating `tasks.md` until `design.md` has `Status: Approved` or the user explicitly confirms in chat.
 > - **Sections marked `[OPTIONAL]`:** Remove if not applicable.
 
 ---
