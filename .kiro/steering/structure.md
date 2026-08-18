@@ -26,11 +26,6 @@ ai-skills/
 │   └── kiro/                # Kiro IDE
 │       ├── steering/        # File .md với YAML front-matter
 │       └── skills/          # Thư mục skill mirror
-│
-├── prompts/                   # Prompt cho AI agent (vd: hướng dẫn sync)
-├── .kiro/                     # Cấu hình workspace Kiro
-│   ├── skills/              # Skill Kiro đang hoạt động cho workspace này
-│   └── steering/            # Steering Kiro đang hoạt động cho workspace này
 └── tmp/                       # File tạm (gitignored)
 ```
 
