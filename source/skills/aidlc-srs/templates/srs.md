@@ -68,7 +68,9 @@ reviewed-at:
 
 - **Desc:**
 - **Version:** <!-- VD: 1.0 -->
-- **Reference / Image:** <!-- URL, đường dẫn file, hoặc `![Mô tả](ten-anh.png)` -->
+- **Format:** <!-- HTML / IMAGE / Figma / PDF / ... -->
+- **Reference / Image:** <!-- File được copy vào cùng thư mục với srs.md. Dùng markdown image cho ảnh: `![Mô tả](file.ext)`; markdown link cho định dạng khác: `[file.ext](file.ext)`. HTML: trỏ tới bản _marked.html đã được đánh dấu component ID. -->
+- **Note:**
 
 ### UI Components
 

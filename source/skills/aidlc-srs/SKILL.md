@@ -1,6 +1,6 @@
 ---
 name: aidlc-srs
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -61,6 +61,56 @@ python3 <skill-dir>/scripts/generate_doc.py docs/srs/{spec-name}/srs.md [output.
 - Nếu không chỉ định `output.docx`, file docx sẽ được tạo cùng thư mục với file `.md` (VD: `docs/srs/{spec-name}/srs.docx`).
 - Script yêu cầu package `python-docx`. Nếu chưa có → chạy `pip install python-docx` trước.
 
+## Đánh dấu UI Component ID vào Wireframe
+
+Khi user cung cấp file wireframe, skill **tự động xử lý** — không hỏi xác nhận:
+
+1. **Copy** file wireframe vào thư mục output `docs/srs/{spec-name}/`.
+2. **HTML:** Chạy `scripts/mark_component_ids.py` tự động trên file đã copy → sinh `{name}_marked.html` trong cùng thư mục.
+3. **Định dạng khác:** Copy file, hiển thị thông báo hướng dẫn đánh dấu thủ công.
+4. **`Reference / Image`** trong mục Wireframe luôn trỏ tới file đã copy, theo đúng cú pháp markdown:
+   - Ảnh (png, jpg, gif, svg, webp): `![Desc](filename.ext)`
+   - Các định dạng khác (html, pdf…): `[filename.ext](filename.ext)`
+
+### HTML wireframe — Quy trình tự động (AI agent thực hiện toàn bộ)
+
+**Bước 1 — Inject `data-component-id` vào HTML:**
+
+AI agent đọc file HTML và danh sách UI components đã xác định trong SRS, sau đó tự map và thêm thuộc tính `data-component-id="UI-NN"` vào đúng element tương ứng — dựa trên label, loại control, vị trí, và ngữ cảnh HTML. Không hỏi user, không yêu cầu user chỉnh sửa thủ công.
+
+Ví dụ kết quả sau khi AI inject:
+
+```html
+<input  data-component-id="UI-01" type="email" placeholder="Email" />
+<button data-component-id="UI-05">Đăng ký</button>
+<div    data-component-id="UI-03" class="avatar">...</div>
+```
+
+**Bước 2 — Chạy marking script:**
+
+```bash
+python3 <skill-dir>/scripts/mark_component_ids.py \
+  docs/srs/{spec-name}/{wireframe}.html \
+  docs/srs/{spec-name}/{wireframe}_marked.html
+```
+
+- Script tìm tất cả element có `data-component-id`, thêm nhãn (chữ đỏ, nền trắng, box-shadow, border-radius tròn, position absolute phía trên element).
+- `Reference / Image` trỏ tới `{wireframe}_marked.html`.
+- Yêu cầu: `pip install beautifulsoup4`
+
+### Wireframe dạng khác (IMAGE, Figma, PDF…)
+
+Copy file vào output dir, sau đó hiển thị thông báo:
+
+> ⚠️ **Wireframe không phải HTML — cần đánh dấu thủ công**
+>
+> Vui lòng đánh dấu UI Component ID trực tiếp vào wireframe:
+> - **Figma:** Dùng annotation hoặc sticky note, ghi `UI-NN` lên component tương ứng.
+> - **IMAGE:** Dùng công cụ chỉnh sửa ảnh (Preview, Canva, Photoshop…) để thêm text label `UI-NN`.
+> - **PDF:** Dùng Adobe Acrobat hoặc công cụ PDF comment để thêm annotation `UI-NN`.
+
+---
+
 ## Template
 
 Sử dụng template tại `./templates/srs.md`  (đường dẫn tương đối từ SKILL.md) trong thư mục skill này.
@@ -117,6 +167,8 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
 - UI field có range/limit nhưng không có validation tương ứng trong mục Validations
 - BR hoặc FR không có Source (không biết requirement từ đâu ra)
+- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/srs/{spec-name}/` — phải copy trước, reference sau
+- Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
 
 ---
 
@@ -221,7 +273,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Source:** ghi rõ nguồn gốc rule (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`)
 
 #### Mục 3 — UI Specification
-- **Wireframe:** WF-NN, desc, version, reference/image
+- **Wireframe:** WF-NN, desc, version. Copy file wireframe vào `docs/srs/{spec-name}/` ngay khi viết mục này. HTML → AI tự inject `data-component-id` vào từng element rồi chạy `mark_component_ids.py` (không hỏi). `Reference / Image` phải là markdown link/image trỏ tới file đã copy: ảnh dùng `![Desc](file.ext)`, định dạng khác dùng `[file.ext](file.ext)`.
 - **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
 - **Validations:** VAL-NN với đủ: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
 - **Error Messages:** ERR-NNN với Message + Note
