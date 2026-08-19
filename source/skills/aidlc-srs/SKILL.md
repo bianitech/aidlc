@@ -65,12 +65,12 @@ python3 <skill-dir>/scripts/generate_doc.py docs/srs/{spec-name}/srs.md [output.
 
 Khi user cung cấp file wireframe, skill **tự động xử lý** — không hỏi xác nhận:
 
-1. **Copy** file wireframe vào thư mục output `docs/srs/{spec-name}/`.
-2. **HTML:** Chạy `scripts/mark_component_ids.py` tự động trên file đã copy → sinh `{name}_marked.html` trong cùng thư mục.
-3. **Định dạng khác:** Copy file, hiển thị thông báo hướng dẫn đánh dấu thủ công.
-4. **`Reference / Image`** trong mục Wireframe luôn trỏ tới file đã copy, theo đúng cú pháp markdown:
+1. **HTML:** AI inject `data-component-id` → chạy `mark_component_ids.py` → **chỉ copy file `{name}_marked.html`** vào `docs/srs/{spec-name}/`. File HTML gốc không copy.
+2. **Định dạng khác:** Copy file gốc vào `docs/srs/{spec-name}/`, hiển thị thông báo hướng dẫn đánh dấu thủ công.
+3. **`Reference / Image`** trong mục Wireframe luôn trỏ tới file đã copy, theo đúng cú pháp markdown:
    - Ảnh (png, jpg, gif, svg, webp): `![Desc](filename.ext)`
-   - Các định dạng khác (html, pdf…): `[filename.ext](filename.ext)`
+   - HTML: `[{name}_marked.html]({name}_marked.html)`
+   - Định dạng khác (pdf…): `[filename.ext](filename.ext)`
 
 ### HTML wireframe — Quy trình tự động (AI agent thực hiện toàn bộ)
 
