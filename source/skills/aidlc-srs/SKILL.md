@@ -1,6 +1,6 @@
 ---
 name: aidlc-srs
-version: 1.3.0
+version: 1.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -74,9 +74,16 @@ Khi user cung cấp file wireframe, skill **tự động xử lý** — không h
 
 ### HTML wireframe — Quy trình tự động (AI agent thực hiện toàn bộ)
 
-**Bước 1 — Inject `data-component-id` vào HTML:**
+**Bước 1 — Xác định và đánh số UI Component ID trước:**
 
-AI agent đọc file HTML và danh sách UI components đã xác định trong SRS, sau đó tự map và thêm thuộc tính `data-component-id="UI-NN"` vào đúng element tương ứng — dựa trên label, loại control, vị trí, và ngữ cảnh HTML. Không hỏi user, không yêu cầu user chỉnh sửa thủ công.
+Trước khi inject vào HTML, AI phải hoàn tất danh sách UI Components trong SRS với ID đã gán đầy đủ. Quy tắc đánh số:
+- Duyệt wireframe **từ trên xuống dưới, trái sang phải** (document order).
+- Gán `UI-NN` tuần tự liên tục — không bỏ số, không quay lại gán số cũ.
+- Chỉ gán 1 lượt duy nhất; **không bổ sung ID sau khi đã gán xong danh sách**.
+
+**Bước 2 — Inject `data-component-id` vào HTML gốc:**
+
+AI đọc file HTML tại vị trí gốc (`{original-wireframe-path}/{wireframe}.html`), thêm thuộc tính `data-component-id="UI-NN"` vào đúng element tương ứng, rồi **ghi đè lên chính file gốc** — dựa trên label, loại control, vị trí, và ngữ cảnh HTML. **Không copy file gốc vào `docs/srs/{spec-name}/`.**
 
 Ví dụ kết quả sau khi AI inject:
 
@@ -86,15 +93,18 @@ Ví dụ kết quả sau khi AI inject:
 <div    data-component-id="UI-03" class="avatar">...</div>
 ```
 
-**Bước 2 — Chạy marking script:**
+**Bước 3 — Chạy marking script:**
+
+Script nhận file gốc (đã được inject ở bước 2) làm input, output thẳng vào `docs/srs/{spec-name}/`:
 
 ```bash
 python3 <skill-dir>/scripts/mark_component_ids.py \
-  docs/srs/{spec-name}/{wireframe}.html \
+  {original-wireframe-path}/{wireframe}.html \
   docs/srs/{spec-name}/{wireframe}_marked.html
 ```
 
 - Script tìm tất cả element có `data-component-id`, thêm nhãn (chữ đỏ, nền trắng, box-shadow, border-radius tròn, position absolute phía trên element).
+- Kết quả: **chỉ file `{wireframe}_marked.html`** tồn tại trong `docs/srs/{spec-name}/`. File gốc không được copy vào đây.
 - `Reference / Image` trỏ tới `{wireframe}_marked.html`.
 - Yêu cầu: `pip install beautifulsoup4`
 
@@ -171,6 +181,8 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - BR hoặc FR không có Source (không biết requirement từ đâu ra)
 - `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/srs/{spec-name}/` — phải copy trước, reference sau
 - Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
+- Copy file wireframe HTML gốc vào `docs/srs/{spec-name}/` — chỉ `{wireframe}_marked.html` được phép tồn tại ở đó
+- UI Component ID không liên tục (VD: UI-13 → UI-17 → UI-14) — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất, trước khi inject vào HTML
 
 ---
 

@@ -2,6 +2,14 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-srs`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [1.4.0]
+
+### Fixed
+
+- **Wireframe HTML — chỉ copy `_marked.html`:** Sửa quy trình inject để AI ghi đè lên file gốc tại vị trí gốc (`{original-wireframe-path}`), script chạy với file gốc làm input và output thẳng vào `docs/srs/{spec-name}/`. File HTML gốc không được copy vào output dir — chỉ `{wireframe}_marked.html` tồn tại ở đó.
+- **UI Component ID tuần tự:** Thêm rule bắt buộc gán `UI-NN` theo document order (trên → dưới, trái → phải), 1 lượt duy nhất, trước khi inject vào HTML. Không bổ sung hay tái sử dụng số cũ sau khi đã gán xong.
+- Bổ sung 2 Red Flags tương ứng: copy file gốc vào output dir, và ID không liên tục.
+
 ## [1.3.0]
 
 ### Changed
