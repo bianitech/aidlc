@@ -1,6 +1,6 @@
 ---
 name: aidlc-srs
-version: 1.2.0
+version: 1.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -166,6 +166,8 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Ghi đè file SRS cũ mà không thông báo user (khi Mode Edit, phải ghi rõ đang update bản nào)
 - Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
 - UI field có range/limit nhưng không có validation tương ứng trong mục Validations
+- Gộp nhiều sub-element (VD: thumbnail, title, date) vào Value của 1 UI-NN thay vì tạo UI-NN riêng cho từng element có Desc/Format/Behavior riêng
+- Field Format chứa CSS/visual style (màu sắc, padding, border-radius...) — Format chỉ dùng cho data format, style ghi vào Note
 - BR hoặc FR không có Source (không biết requirement từ đâu ra)
 - `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/srs/{spec-name}/` — phải copy trước, reference sau
 - Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
@@ -275,6 +277,8 @@ GATE 0     GATE 1     GATE 2     GATE 3
 #### Mục 3 — UI Specification
 - **Wireframe:** WF-NN, desc, version. Copy file wireframe vào `docs/srs/{spec-name}/` ngay khi viết mục này. HTML → AI tự inject `data-component-id` vào từng element rồi chạy `mark_component_ids.py` (không hỏi). `Reference / Image` phải là markdown link/image trỏ tới file đã copy: ảnh dùng `![Desc](file.ext)`, định dạng khác dùng `[file.ext](file.ext)`.
 - **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
+  - **Granularity:** Mỗi sub-element của một component phức tạp (card, list item, row...) cần có UI-NN riêng nếu element đó có Desc, Format, hoặc Behavior riêng biệt. Không gộp nhiều sub-element vào cùng 1 UI-NN.
+  - **Format:** Chỉ mô tả format **dữ liệu** — cách giá trị hiển thị (VD: `YYYY/MM/DD HH:MM ~`, `#,###.##`, `X days`). Để trống nếu không có format đặc biệt. **Không** ghi CSS, visual style, padding, border, màu sắc vào field này — những thứ đó thuộc về Note.
 - **Validations:** VAL-NN với đủ: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
 - **Error Messages:** ERR-NNN với Message + Note
 
@@ -353,6 +357,8 @@ Nếu PASS → trình output cho user.
 | # | Tiêu chí |
 |---|----------|
 | 5 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) |
+| 5a | **Granularity:** Sub-element của card/list item có Desc/Format/Behavior riêng → phải là UI-NN riêng, không gộp vào Value của component cha |
+| 5b | **Format đúng nghĩa:** Format chỉ chứa format dữ liệu (VD: `YYYY/MM/DD HH:MM ~`), không chứa CSS/visual style — style ghi vào Note |
 | 6 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
 | 7 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
 | 8 | **Business Rule testable** — có điều kiện cụ thể, không dùng từ mơ hồ |
@@ -527,19 +533,58 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 
 ### UI Component
 
-❌ **Bad:**
+❌ **Bad — field Format chứa CSS style, và gộp nhiều sub-element vào 1 UI-NN:**
 ```
-### UI-01
-- **Desc:** Ô nhập email
-- **Label:** Email
-- **Value:** email người dùng
-- **Control type:** input
+### UI-16
+- **Desc:** List item trong Coming Next
+- **Label:** N/A
+- **Value:** album_cover_url (64×64px), date_time (format "YYYY/MM/DD HH:MM ~"), party_title
+- **Control type:** list item (tappable)
+- **Format:** Card nền trắng, bo góc 12px, border gray-200, shadow-sm, padding 8px, thumbnail 64×64px bên trái
+- **Behavior:** FR-05 (tap → xem chi tiết party)
+- **Note:** Date format hiển thị đầy đủ ngày tháng năm theo wireframe.
+```
+
+✅ **Good — container + sub-element tách riêng, Format chỉ là data format:**
+```
+### UI-16
+- **Desc:** Card item trong danh sách Coming Next — container tappable chứa thông tin party
+- **Label:** N/A
+- **Value:** N/A (container)
+- **Control type:** list item (tappable)
 - **Format:**
-- **Behavior:** submit form
+- **Behavior:** FR-05 (tap → xem chi tiết party)
+- **Note:** Nền trắng, bo góc 12px, border gray-200, shadow-sm, padding 8px
+
+### UI-17
+- **Desc:** Ảnh bìa album của party, hiển thị bên trái card
+- **Label:** N/A
+- **Value:** album_cover_url
+- **Control type:** image
+- **Format:**
+- **Behavior:** N/A
+- **Note:** Kích thước hiển thị 64×64px, object-fit cover
+
+### UI-18
+- **Desc:** Tiêu đề party
+- **Label:** N/A
+- **Value:** party_title
+- **Control type:** text
+- **Format:**
+- **Behavior:** N/A
+- **Note:**
+
+### UI-19
+- **Desc:** Ngày và giờ tổ chức party
+- **Label:** N/A
+- **Value:** date_time
+- **Control type:** text
+- **Format:** YYYY/MM/DD HH:MM ~
+- **Behavior:** N/A
 - **Note:**
 ```
 
-✅ **Good:**
+✅ **Good — input đơn:**
 ```
 ### UI-01
 - **Desc:** Ô nhập địa chỉ email đăng ký

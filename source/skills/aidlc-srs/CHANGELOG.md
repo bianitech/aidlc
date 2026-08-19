@@ -2,6 +2,17 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-srs`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [1.3.0]
+
+### Changed
+
+- **UI Component — Granularity rule:** Sub-element của card/list item (thumbnail, title, date...) phải là UI-NN riêng biệt nếu có Desc, Format, hoặc Behavior khác nhau. Không gộp nhiều element vào field Value của 1 UI-NN.
+- **UI Component — Format field:** Làm rõ Format chỉ mô tả format **dữ liệu** (VD: `YYYY/MM/DD HH:MM ~`, `#,###.##`). CSS/visual style (màu sắc, padding, border-radius...) ghi vào Note, không vào Format.
+- Cập nhật Good/Bad example trong SKILL.md: thêm ví dụ card decomposition, làm rõ phân biệt Format vs Note.
+- Bổ sung 2 Red Flags: gộp sub-element vào 1 UI-NN, và Format chứa CSS style.
+- Bổ sung 2 tiêu chí Content Quality Gate (5a, 5b): granularity check và Format correctness.
+- Template `templates/srs.md`: cập nhật comment field Format.
+
 ## [1.2.0]
 
 ### Added

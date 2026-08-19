@@ -80,7 +80,7 @@ reviewed-at:
 - **Label:**
 - **Value:** <!-- Nguồn dữ liệu, giá trị mặc định, danh sách dropdown... -->
 - **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
-- **Format:** <!-- VD: YYYY-MM-DD, #,###.## -->
+- **Format:** <!-- Format hiển thị của dữ liệu. VD: YYYY/MM/DD HH:MM ~, #,###.##, "X days". Để trống nếu không có format đặc biệt. KHÔNG ghi CSS/visual style vào đây — style ghi vào Note -->
 - **Behavior:** <!-- Sự kiện gán với element này. VD: FR-01 (click → submit form) -->
 - **Note:**
 
