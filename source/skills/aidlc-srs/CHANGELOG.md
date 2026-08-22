@@ -2,6 +2,22 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-srs`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [1.6.0]
+
+### Changed
+
+- **Tách examples ra file riêng:** Chuyển toàn bộ phần "Ví dụ — Good vs Bad" (~130 dòng) sang `references/examples.md`. SKILL.md chỉ giữ link tham chiếu ngắn gọn. Kết quả: SKILL.md từ 624 → **500 dòng** (đúng ngưỡng khuyến nghị).
+
+## [1.5.0]
+
+### Changed
+
+- **Description mở rộng:** Bổ sung trigger cases — update SRS đã có, sửa FR/BR/UI, cung cấp wireframe/mockup để đặc tả. Giúp skill trigger đúng trong nhiều tình huống hơn.
+- **Nén STEP 0 và STEP 1:** Loại bỏ phần lặp lại với `elicit-flow.md`; mỗi step giữ lại nguyên tắc, quyết định chính, và GATE condition. Chi tiết thực thi vẫn trong flow file. Giảm ~40 dòng, giảm token per invocation.
+- **Nhóm Red Flags theo category:** Chia 3 nhóm A/B/C (Quy trình / Nội dung / File & ID) thay vì danh sách phẳng 18+ items.
+- **Renumber Quality Gates:** Đánh số liên tục 1–25 thay vì 5/5a/5b/12/12a/12b/12c. STEP 3 cập nhật tham chiếu range 19–25.
+- **Forward reference cho Mode Edit:** Thêm chú thích trong section "Tự động xác định mode" trỏ đến "Mode Edit" ở cuối file.
+
 ## [1.4.0]
 
 ### Fixed

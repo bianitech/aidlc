@@ -1,13 +1,15 @@
 ---
 name: aidlc-srs
-version: 1.4.0
+version: 1.6.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Tạo tài liệu SRS (Software Requirements Specification) cho từng màn hình hoặc
-  chức năng cụ thể. Skill này kích hoạt khi cần viết SRS, đặc tả chức năng,
-  mô tả màn hình, functional requirements, hoặc software specification.
-  SRS được tạo theo template chuẩn hóa, áp dụng cho mọi domain.
+  Tạo mới hoặc cập nhật tài liệu SRS (Software Requirements Specification) cho
+  từng màn hình hoặc chức năng cụ thể. Kích hoạt khi user cần: viết SRS, đặc tả
+  chức năng, document màn hình, viết functional requirements, viết spec kỹ thuật,
+  update/sửa SRS đã có, thêm requirement mới, sửa FR/BR/UI. Cũng kích hoạt khi
+  user cung cấp wireframe, mockup, Figma và muốn đặc tả thành SRS có cấu trúc.
+  Output theo template 7-mục chuẩn hóa, áp dụng cho mọi domain và loại ứng dụng.
 ---
 
 # aidlc-srs (tạo SRS cho từng màn hình / chức năng)
@@ -152,17 +154,22 @@ Khi skill được kích hoạt, **tự động** xác định mode dựa trên 
 
 KHÔNG HỎI user "tạo mới hay sửa". Tự detect. Nếu user yêu cầu rõ ràng mode cụ thể (VD: "tạo lại từ đầu") → ưu tiên theo yêu cầu user.
 
+> **Mode Edit** (khi file đã tồn tại): Xem section **"Mode Edit — Sửa SRS đã có"** ở cuối file để biết quy trình edit, impact analysis, và quy tắc update.
+
 ---
 
 ## Red Flags — DỪNG NGAY nếu vi phạm
 
 Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay lại bước đã bỏ.**
 
+**A — Quy trình:**
 - Hỏi user "tạo mới hay sửa SRS" — phải tự detect bằng cách kiểm tra `docs/srs/{spec-name}/` có tồn tại chưa
 - Viết SRS content mà chưa qua STEP 0 + STEP 1 (chưa xác định tên MH/chức năng, chưa brainstorm)
-- Hỏi user về domain hoặc scope — 2 mục này luôn tự xác định bằng detect/default/assumption, không hỏi
-- Hỏi user từng điểm chưa rõ ở STEP 1 thay vì đưa vào Open Questions — chỉ hỏi khi input thiếu đến mức không thể suy luận bất kỳ business logic nào
+- Hỏi user về domain hoặc scope — tự xác định bằng detect/default/assumption, không hỏi
+- Hỏi user từng điểm chưa rõ ở STEP 1 thay vì đưa vào Open Questions — chỉ hỏi khi không thể suy luận bất kỳ business logic nào
 - Bỏ qua brainstorm vì "input đã đủ rõ"
+
+**B — Nội dung:**
 - Tự điền thông tin user chưa cung cấp mà không đánh dấu `[ASSUMPTION]`
 - Viết FR chỉ có 1 dòng mô tả, không có Main Flow numbered steps
 - Viết BR/NFR mơ hồ không có điều kiện cụ thể hoặc metric
@@ -179,6 +186,8 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Gộp nhiều sub-element (VD: thumbnail, title, date) vào Value của 1 UI-NN thay vì tạo UI-NN riêng cho từng element có Desc/Format/Behavior riêng
 - Field Format chứa CSS/visual style (màu sắc, padding, border-radius...) — Format chỉ dùng cho data format, style ghi vào Note
 - BR hoặc FR không có Source (không biết requirement từ đâu ra)
+
+**C — File & ID:**
 - `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/srs/{spec-name}/` — phải copy trước, reference sau
 - Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
 - Copy file wireframe HTML gốc vào `docs/srs/{spec-name}/` — chỉ `{wireframe}_marked.html` được phép tồn tại ở đó
@@ -200,69 +209,30 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 ### STEP 0: Nhận input & Xác định context
 
-> **BẮT BUỘC.** Không được chuyển sang STEP 1 khi tên màn hình/chức năng chưa xác định.
-> **Nguyên tắc:** Chỉ hỏi user khi thực sự cần (tên MH/chức năng không xác định được). Domain và scope tự xác định bằng detect/default/assumption — không hỏi.
-> **Tham chiếu:** Đọc `./elicit-flow.md` Phase 1 để thực hiện context extraction có cấu trúc.
+> **BẮT BUỘC.** Đọc `./elicit-flow.md` Phase 1 để thực hiện context extraction có cấu trúc.
 
-1. Đọc tài liệu input (URD, mockup, user story, ticket...).
-2. **Phân loại mức độ input** (theo elicit-flow Phase 1.1):
-   - Rich / Medium / Lean / Insufficient → quyết định mức suy luận phù hợp.
-3. **Tên màn hình / chức năng:**
-   - Nếu xác định được rõ từ input → dùng luôn, chỉ cần thông báo cho user, không cần hỏi xác nhận.
-   - Nếu **không** xác định được (input không cho biết tên, hoặc quá mơ hồ để suy luận) → đây là **câu hỏi DUY NHẤT** bắt buộc phải hỏi trước khi tiếp tục.
-4. **Domain:**
-   - Cố gắng detect domain từ input (finance, healthcare, retail, education, logistics, agriculture, automotive, government, productivity).
-   - Nếu detect được → thông báo: "Tôi nhận diện domain là [X], áp dụng NFR defaults tương ứng." (chỉ thông báo, KHÔNG hỏi xác nhận)
-   - Nếu **không** detect được hoặc không khớp domain nào trong danh sách → **tự động dùng domain `general`**. KHÔNG HỎI user về domain trong bất kỳ trường hợp nào.
-5. **Scope — System Boundary (simplified):**
-   - Suy luận ranh giới (bắt đầu/kết thúc chức năng) từ input.
-   - Xác định rõ: **trong scope** (MH này đặc tả) vs **ngoài scope** (chỉ tương tác, ghi `[CROSS-REF]`).
-   - Nếu rõ → dùng luôn. Nếu có điểm mơ hồ → đánh dấu `[ASSUMPTION]`, đưa vào mục Open Questions (STEP 2 mục 7) để user review sau. KHÔNG hỏi user ở bước này.
-6. **Khởi tạo Context Ledger** (theo elicit-flow Phase 1.2):
-   - Tạo bảng trace: Source → Decision → Target IDs → Status → Risk
-   - Mỗi quyết định requirements (BR, FR, UI, VAL) ghi 1 row
-   - Ledger dùng nội bộ, feed thông tin trace vào field `Source` của BR/FR trong SRS output
+- Đọc và phân loại input (Rich / Medium / Lean / Insufficient — xem elicit-flow Phase 1.1).
+- **Tên MH/chức năng:** Suy luận từ input → thông báo cho user. Nếu không xác định được → đây là **câu hỏi DUY NHẤT** được phép hỏi.
+- **Domain:** Detect từ input → chỉ thông báo, không hỏi xác nhận. Không detect được → dùng `general`.
+- **Scope:** Suy luận ranh giới trong/ngoài scope. Điểm mơ hồ → `[ASSUMPTION]` + OQ. Không hỏi user.
+- **Context Ledger:** Khởi tạo bảng trace theo elicit-flow Phase 1.2. Dùng nội bộ, feed vào field `Source` của BR/FR.
 
-**GATE 0:** Tên MH/chức năng đã xác định (rõ từ input, hoặc user đã trả lời câu hỏi duy nhất ở bước 3). Domain dùng kết quả detect hoặc default `general`. Scope dùng suy luận/assumption. Context ledger đã khởi tạo. → Không cần chờ user confirm domain/scope trước khi tiếp tục.
+**GATE 0:** Tên MH xác định. Domain = detect hoặc `general`. Scope = suy luận. Ledger khởi tạo.
 
 ---
 
 ### STEP 1: Brainstorm & Clarify
 
-> **BẮT BUỘC.** Không được skip bước phân tích này dù input "có vẻ đủ rõ". Nhưng KHÔNG hỏi user từng điểm chưa rõ — tự suy luận và đưa vào Open Questions.
-> **Tham chiếu:** Đọc `./elicit-flow.md` Phase 2 để thực hiện structured analysis.
+> **BẮT BUỘC.** Không skip dù input "đủ rõ". Đọc `./elicit-flow.md` Phase 2 để thực hiện structured analysis.
 
-1. **Actor Classification** (theo elicit-flow Phase 2.1):
-   - Liệt kê mọi actor: Primary / Secondary / External system / Timer
-   - Ghi vai trò cụ thể của actor với MH này
-   - Source traceability cho mỗi actor
+- **Actors** (Phase 2.1): Phân loại Primary / Secondary / External system / Timer + source traceability.
+- **Entities & Data** (Phase 2.2): CRUD behavior cho mỗi entity. Nếu ≥ 3 entities có state machine → kích hoạt `./data-model-flow.md`.
+- **Uncertainty** (Phase 2.3): Phân loại `assumption` / `provisional` / `missing`. Đánh dấu `[ASSUMPTION]`/`[PROVISIONAL]` trong SRS. `missing` → placeholder `Missing - OI-###` + OQ bắt buộc.
+- **Glossary** (Phase 2.4): Feed trực tiếp vào mục 1.3 Definitions.
+- **Pre-generation Checklist** (Phase 3): Verify đủ điều kiện → bổ sung bằng suy luận nếu thiếu, không hỏi user.
+- **Ngoại lệ hiếm:** Input không đủ để suy luận bất kỳ business logic nào → được hỏi clarification.
 
-2. **Entity & Data Identification** (theo elicit-flow Phase 2.2):
-   - Xác định entities mà MH xử lý
-   - Ghi thuộc tính chính + CRUD behavior
-   - **Nếu entities phức tạp (≥ 3, có state machine):** kích hoạt `./data-model-flow.md`
-
-3. **Uncertainty Classification** (theo elicit-flow Phase 2.3):
-   - Phân loại mọi điểm chưa rõ: `assumption` / `provisional` / `missing`
-   - `assumption` → AI có cơ sở suy luận → `[ASSUMPTION]` trong SRS + OQ
-   - `provisional` → dùng giá trị default → `[PROVISIONAL]` trong SRS + OQ
-   - `missing` → không đủ data → placeholder `Missing - OI-###` + OQ bắt buộc
-
-4. **Glossary Building** (theo elicit-flow Phase 2.4):
-   - Xây dựng glossary nghiệp vụ (thuật ngữ đặc thù MH/chức năng)
-   - Feed trực tiếp vào mục 1.3 Definitions của SRS
-
-5. **Cập nhật Context Ledger:**
-   - Bổ sung rows mới từ kết quả phân tích
-   - Verify mỗi mục SRS sẽ viết có ≥ 1 row trong ledger
-
-6. **Pre-generation Checklist** (theo elicit-flow Phase 3):
-   - Verify đủ điều kiện để chuyển sang STEP 2
-   - Nếu thiếu → bổ sung bằng suy luận + đánh dấu
-
-7. **Ngoại lệ hiếm:** Nếu input thiếu đến mức không thể suy luận được bất kỳ business logic nào (VD: chỉ có 1 câu mô tả chung, không mockup, không flow) → có thể hỏi user để lấy thêm thông tin. Đây là ngoại lệ, không phải hành vi default.
-
-**GATE 1:** Actors, entities, glossary đã được xác định (qua phân tích trực tiếp hoặc assumption). Context ledger đầy đủ. Uncertainty đã phân loại. Pre-generation checklist passed. Không cần chờ user confirm từng điểm trước khi generate — mọi assumption/provisional sẽ được liệt kê trong Open Questions ở STEP 2.
+**GATE 1:** Actors, entities, glossary xác định. Uncertainty phân loại. Checklist passed. Không cần chờ user confirm — mọi assumption/provisional vào Open Questions ở STEP 2.
 
 ---
 
@@ -335,7 +305,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** Không được trình output cho user khi chưa pass tất cả checks. Nếu có issue → fix trước.
 
-Chạy Output Quality Gate (tiêu chí 13–19):
+Chạy Output Quality Gate (tiêu chí 19–25):
 
 1. **Template match** — output khớp đúng 7 mục?
 2. **Không còn placeholder** — không `[TODO]`, `«...»`, `[TBD]`?
@@ -368,31 +338,31 @@ Nếu PASS → trình output cho user.
 
 | # | Tiêu chí |
 |---|----------|
-| 5 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) |
-| 5a | **Granularity:** Sub-element của card/list item có Desc/Format/Behavior riêng → phải là UI-NN riêng, không gộp vào Value của component cha |
-| 5b | **Format đúng nghĩa:** Format chỉ chứa format dữ liệu (VD: `YYYY/MM/DD HH:MM ~`), không chứa CSS/visual style — style ghi vào Note |
-| 6 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
-| 7 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
-| 8 | **Business Rule testable** — có điều kiện cụ thể, không dùng từ mơ hồ |
-| 9 | **Cross-reference nhất quán** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
-| 10 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
-| 11 | **Error handling đầy đủ** — Mỗi FR có alternative/error path hoặc ghi "Không có ngoại lệ" |
-| 12 | **NFR có metric cụ thể** — Mỗi NFR có con số đo được (ms, %, lần...) |
-| 12a | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
-| 12b | **Source traceability** — Mỗi BR và FR phải có field Source ghi rõ nguồn gốc (URD, ticket, user request, hoặc `[ASSUMPTION]`) |
-| 12c | **WHAT not HOW** — FR/BR mô tả hành vi hệ thống, không chứa implementation detail (tên framework, algorithm, DB engine, library) |
+| 6 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) |
+| 7 | **UI Granularity:** Sub-element của card/list item có Desc/Format/Behavior riêng → phải là UI-NN riêng, không gộp vào Value của component cha |
+| 8 | **UI Format đúng nghĩa:** Format chỉ chứa format dữ liệu (VD: `YYYY/MM/DD HH:MM ~`), không chứa CSS/visual style — style ghi vào Note |
+| 9 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
+| 10 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
+| 11 | **Business Rule testable** — có điều kiện cụ thể, không dùng từ mơ hồ |
+| 12 | **Cross-reference nhất quán** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
+| 13 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
+| 14 | **Error handling đầy đủ** — Mỗi FR có alternative/error path hoặc ghi "Không có ngoại lệ" |
+| 15 | **NFR có metric cụ thể** — Mỗi NFR có con số đo được (ms, %, lần...) |
+| 16 | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
+| 17 | **Source traceability** — Mỗi BR và FR phải có field Source ghi rõ nguồn gốc (URD, ticket, user request, hoặc `[ASSUMPTION]`) |
+| 18 | **WHAT not HOW** — FR/BR mô tả hành vi hệ thống, không chứa implementation detail (tên framework, algorithm, DB engine, library) |
 
 ### Nhóm 3: Output Quality Gate (GATE 3)
 
 | # | Tiêu chí |
 |---|----------|
-| 13 | **Template match** — Output khớp đúng cấu trúc 7 mục (Overview → BR → UI → FR → NFR → Appendix → Open Questions) |
-| 14 | **Không còn placeholder** — Không `[TODO]`, `«...»`, `[TBD]` trong output cuối |
-| 15 | **Cross-ref integrity** — Mọi ID tham chiếu đều tồn tại, không ID "mồ côi" |
-| 16 | **Readability** — Bảng không scroll ngang. Câu không quá 40 từ |
-| 17 | **Domain compliance** — Nếu domain yêu cầu, có đủ NFR bắt buộc |
-| 18 | **Anti-slop** — Không cụm từ generic AI. Mỗi câu mang thông tin cụ thể |
-| 19 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ tương ứng trong mục 7 |
+| 19 | **Template match** — Output khớp đúng cấu trúc 7 mục (Overview → BR → UI → FR → NFR → Appendix → Open Questions) |
+| 20 | **Không còn placeholder** — Không `[TODO]`, `«...»`, `[TBD]` trong output cuối |
+| 21 | **Cross-ref integrity** — Mọi ID tham chiếu đều tồn tại, không ID "mồ côi" |
+| 22 | **Readability** — Bảng không scroll ngang. Câu không quá 40 từ |
+| 23 | **Domain compliance** — Nếu domain yêu cầu, có đủ NFR bắt buộc |
+| 24 | **Anti-slop** — Không cụm từ generic AI. Mỗi câu mang thông tin cụ thể |
+| 25 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ tương ứng trong mục 7 |
 
 ---
 
@@ -498,133 +468,9 @@ Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý
 
 ## Ví dụ — Good vs Bad
 
-### Business Rule
+Xem file `./references/examples.md` để xem ví dụ đầy đủ cho BR, FR, UI Component, và NFR.
 
-❌ **Bad:**
-```
-### BR-001
-- **Rule:** Hệ thống phải xử lý đăng nhập một cách an toàn và hợp lý
-- **Note:**
-```
-
-✅ **Good:**
-```
-### BR-001
-- **Rule:** Nếu user nhập sai mật khẩu 5 lần liên tiếp → khóa tài khoản 30 phút. Đếm reset khi đăng nhập thành công.
-- **Source:** URD mục 3.2 "Security Requirements"
-- **Note:** Áp dụng cho cả login form và API authentication.
-```
-
-### Functional Requirement
-
-❌ **Bad:**
-```
-### FR-01
-- **Trigger:** User submit form
-- **Main Flow:** Hệ thống xử lý dữ liệu và trả kết quả
-- **Alternative / Error:** Không có ngoại lệ
-- **Note:**
-```
-
-✅ **Good:**
-```
-### FR-01
-- **Trigger:** User click nút "Đăng ký" (UI-05)
-- **Main Flow:**
-  1. Validate tất cả field theo VAL-01 → VAL-04
-  2. Gửi request tạo tài khoản với payload: email, password (hashed), full_name
-  3. Nếu tạo thành công → hiển thị màn hình "Đăng ký thành công"
-  4. Gửi email xác nhận đến email đã đăng ký (theo BR-003)
-- **Alternative / Error:**
-  - Email đã tồn tại → hiển thị ERR-002
-  - Server error → hiển thị ERR-003, log error (LOG-01)
-  - Network timeout > 10s → hiển thị ERR-004, cho phép retry
-- **Source:** URD mục 2.1 "User Registration"
-- **Note:** Password hash: bcrypt, cost factor = 12 (tech constraint bắt buộc từ security team)
-```
-
-### UI Component
-
-❌ **Bad — field Format chứa CSS style, và gộp nhiều sub-element vào 1 UI-NN:**
-```
-### UI-16
-- **Desc:** List item trong Coming Next
-- **Label:** N/A
-- **Value:** album_cover_url (64×64px), date_time (format "YYYY/MM/DD HH:MM ~"), party_title
-- **Control type:** list item (tappable)
-- **Format:** Card nền trắng, bo góc 12px, border gray-200, shadow-sm, padding 8px, thumbnail 64×64px bên trái
-- **Behavior:** FR-05 (tap → xem chi tiết party)
-- **Note:** Date format hiển thị đầy đủ ngày tháng năm theo wireframe.
-```
-
-✅ **Good — container + sub-element tách riêng, Format chỉ là data format:**
-```
-### UI-16
-- **Desc:** Card item trong danh sách Coming Next — container tappable chứa thông tin party
-- **Label:** N/A
-- **Value:** N/A (container)
-- **Control type:** list item (tappable)
-- **Format:**
-- **Behavior:** FR-05 (tap → xem chi tiết party)
-- **Note:** Nền trắng, bo góc 12px, border gray-200, shadow-sm, padding 8px
-
-### UI-17
-- **Desc:** Ảnh bìa album của party, hiển thị bên trái card
-- **Label:** N/A
-- **Value:** album_cover_url
-- **Control type:** image
-- **Format:**
-- **Behavior:** N/A
-- **Note:** Kích thước hiển thị 64×64px, object-fit cover
-
-### UI-18
-- **Desc:** Tiêu đề party
-- **Label:** N/A
-- **Value:** party_title
-- **Control type:** text
-- **Format:**
-- **Behavior:** N/A
-- **Note:**
-
-### UI-19
-- **Desc:** Ngày và giờ tổ chức party
-- **Label:** N/A
-- **Value:** date_time
-- **Control type:** text
-- **Format:** YYYY/MM/DD HH:MM ~
-- **Behavior:** N/A
-- **Note:**
-```
-
-✅ **Good — input đơn:**
-```
-### UI-01
-- **Desc:** Ô nhập địa chỉ email đăng ký
-- **Label:** Email
-- **Value:** Trống khi load. Giá trị do user nhập. Nếu từ invite link → pre-fill từ query param `?email=`
-- **Control type:** input (type="email")
-- **Format:** RFC 5322 email format
-- **Behavior:** FR-01 (submit form đăng ký). On blur → VAL-01 (validate format)
-- **Note:** Autofocus khi page load
-```
-
-### NFR
-
-❌ **Bad:**
-```
-### PERF-01
-- **Scenario:** Hệ thống phải nhanh
-- **Requirement:** Phản hồi kịp thời
-- **Note:**
-```
-
-✅ **Good:**
-```
-### PERF-01
-- **Scenario:** User submit form đăng ký (FR-01) trong giờ cao điểm (100 concurrent users)
-- **Requirement:** API response time ≤ 500ms tại P95. UI feedback (loading indicator) hiển thị trong ≤ 100ms sau click.
-- **Note:** Đo trên production environment, không tính network latency client-side.
-```
+Đọc khi: cần kiểm tra format output, hoặc khi không chắc về cách viết đúng cho một loại artifact.
 
 ---
 
