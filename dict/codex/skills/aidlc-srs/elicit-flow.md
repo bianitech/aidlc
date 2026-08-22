@@ -96,7 +96,7 @@ Classify every unclear point by severity level:
 |----|--------------|-----|--------|
 | U-01 | Does the email need verification? | `assumption` | Assume verification is needed → BR-003, note as OQ |
 | U-02 | Specific password policy? | `provisional` | Use default (8 chars, 1 uppercase, 1 number) → note as OQ |
-| U-03 | SSO integration? | `missing` | Not enough data to guess → note as OQ, mark MH-### |
+| U-03 | SSO integration? | `missing` | Not enough data to guess → note as OQ, mark placeholder |
 
 **Uncertainty levels:**
 - `assumption` — AI has a reasonable basis to infer, mark `[ASSUMPTION]` in the SRS

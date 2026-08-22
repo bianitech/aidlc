@@ -59,3 +59,5 @@ The skill activates when the user requests:
 - Describing a screen or feature
 - Functional requirements, software specification
 - UI + processing logic specification
+- Updating/editing an existing SRS, adding new requirements, editing FR/BR/UI
+- Providing a wireframe, mockup, or Figma for structured SRS specification

@@ -68,7 +68,9 @@ reviewed-at:
 
 - **Desc:**
 - **Version:** <!-- e.g., 1.0 -->
-- **Reference / Image:** <!-- URL, file path, or `![Description](image-name.png)` -->
+- **Format:** <!-- HTML / IMAGE / Figma / PDF / ... -->
+- **Reference / Image:** <!-- File copied to the same directory as srs.md. Use markdown image for images: `![Description](file.ext)`; markdown link for other formats: `[file.ext](file.ext)`. HTML: point to the _marked.html version with component IDs annotated. -->
+- **Note:**
 
 ### UI Components
 
@@ -78,7 +80,7 @@ reviewed-at:
 - **Label:**
 - **Value:** <!-- Data source, default value, dropdown list... -->
 - **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
-- **Format:** <!-- e.g., YYYY-MM-DD, #,###.## -->
+- **Format:** <!-- Display format for the data value. e.g., YYYY/MM/DD HH:MM ~, #,###.##, "X days". Leave blank if no special format. Do NOT write CSS/visual style here — style goes in Note -->
 - **Behavior:** <!-- Event bound to this element. E.g., FR-01 (click → submit form) -->
 - **Note:**
 

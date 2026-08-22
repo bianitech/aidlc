@@ -1,14 +1,16 @@
 ---
 name: aidlc-srs
-version: 1.1.0
+version: 1.6.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Generates SRS (Software Requirements Specification) documents for a specific
-  screen or feature. This skill activates when the user needs to write an SRS,
-  a functional spec, a screen description, functional requirements, or a
-  software specification. The SRS is produced from a standardized template
-  that applies to any domain.
+  Creates or updates SRS (Software Requirements Specification) documents for a
+  specific screen or feature. Activates when the user needs to: write an SRS,
+  specify a feature, document a screen, write functional requirements, write a
+  technical spec, update/edit an existing SRS, add new requirements, or edit
+  FR/BR/UI. Also activates when the user provides a wireframe, mockup, or Figma
+  and wants to specify it as a structured SRS. Output follows a standardized
+  7-section template applicable to any domain and application type.
 ---
 
 # aidlc-srs (generate SRS for a single screen / feature)
@@ -62,6 +64,66 @@ python3 <skill-dir>/scripts/generate_doc.py docs/srs/{spec-name}/srs.md [output.
 - If `output.docx` isn't specified, the docx file is created in the same folder as the `.md` file (e.g., `docs/srs/{spec-name}/srs.docx`).
 - The script requires the `python-docx` package. If it's not installed → run `pip install python-docx` first.
 
+## Marking UI Component IDs in Wireframes
+
+When the user provides a wireframe file, the skill **processes it automatically** — no confirmation needed:
+
+1. **HTML:** AI injects `data-component-id` → runs `mark_component_ids.py` → **only copies the `{name}_marked.html` file** into `docs/srs/{spec-name}/`. The original HTML file is not copied.
+2. **Other formats:** Copy the original file into `docs/srs/{spec-name}/`, show a manual marking guide.
+3. **`Reference / Image`** in the Wireframe section always points to the copied file, using the correct markdown syntax:
+   - Images (png, jpg, gif, svg, webp): `![Desc](filename.ext)`
+   - HTML: `[{name}_marked.html]({name}_marked.html)`
+   - Other formats (pdf…): `[filename.ext](filename.ext)`
+
+### HTML wireframe — Automated process (AI agent performs all steps)
+
+**Step 1 — Assign UI Component IDs first:**
+
+Before injecting into HTML, the AI must complete the UI Components list in the SRS with all IDs fully assigned. Numbering rules:
+- Traverse the wireframe **top-to-bottom, left-to-right** (document order).
+- Assign `UI-NN` sequentially — no gaps, no reusing old numbers.
+- Only one pass; **do not add IDs after the list is finalized**.
+
+**Step 2 — Inject `data-component-id` into the original HTML:**
+
+The AI reads the HTML file at its original location (`{original-wireframe-path}/{wireframe}.html`), adds the `data-component-id="UI-NN"` attribute to each matching element, then **overwrites the original file** — based on label, control type, position, and HTML context. **Do not copy the original file to `docs/srs/{spec-name}/`.**
+
+Example result after AI injection:
+
+```html
+<input  data-component-id="UI-01" type="email" placeholder="Email" />
+<button data-component-id="UI-05">Register</button>
+<div    data-component-id="UI-03" class="avatar">...</div>
+```
+
+**Step 3 — Run the marking script:**
+
+The script takes the original file (already injected in Step 2) as input and outputs directly into `docs/srs/{spec-name}/`:
+
+```bash
+python3 <skill-dir>/scripts/mark_component_ids.py \
+  {original-wireframe-path}/{wireframe}.html \
+  docs/srs/{spec-name}/{wireframe}_marked.html
+```
+
+- The script finds all elements with `data-component-id`, adds a label (red text, white background, box-shadow, rounded border, positioned above the element).
+- Result: **only `{wireframe}_marked.html`** exists in `docs/srs/{spec-name}/`. The original file is not copied there.
+- `Reference / Image` points to `{wireframe}_marked.html`.
+- Requires: `pip install beautifulsoup4`
+
+### Other wireframe formats (IMAGE, Figma, PDF…)
+
+Copy the file to the output directory, then show the message:
+
+> ⚠️ **Wireframe is not HTML — manual marking required**
+>
+> Please mark UI Component IDs directly on the wireframe:
+> - **Figma:** Use annotations or sticky notes, label `UI-NN` on each component.
+> - **IMAGE:** Use an image editor (Preview, Canva, Photoshop…) to add a text label `UI-NN`.
+> - **PDF:** Use Adobe Acrobat or a PDF annotation tool to add `UI-NN` annotations.
+
+---
+
 ## Template
 
 Use the template at `./templates/srs.md` (relative path from SKILL.md) in this skill's directory.
@@ -93,17 +155,22 @@ When the skill activates, **automatically** determine the mode based on the file
 
 DO NOT ASK the user "create new or edit". Auto-detect. If the user explicitly requests a specific mode (e.g., "recreate from scratch") → follow the user's request.
 
+> **Edit Mode** (when the file already exists): See the **"Edit Mode — Modifying an existing SRS"** section at the end of this file for the edit process, impact analysis, and update rules.
+
 ---
 
 ## Red Flags — STOP IMMEDIATELY if violated
 
 If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 
+**A — Process:**
 - Asking the user "create new SRS or edit" — must auto-detect by checking whether `docs/srs/{spec-name}/` exists
 - Writing SRS content before completing STEP 0 + STEP 1 (screen/feature name not yet determined, brainstorm not done)
 - Asking the user about domain or scope — these two items are always auto-determined via detect/default/assumption, never asked
 - Asking the user about each unclear point in STEP 1 instead of putting it in Open Questions — only ask when the input is so insufficient that no business logic can be inferred at all
 - Skipping brainstorm because "the input is already clear enough"
+
+**B — Content:**
 - Filling in information the user hasn't provided without marking it `[ASSUMPTION]`
 - Writing an FR with only a 1-line description, no numbered Main Flow steps
 - Writing a vague BR/NFR with no specific condition or metric
@@ -117,7 +184,15 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Overwriting an existing SRS file without notifying the user (in Edit Mode, must clearly state which version is being updated)
 - Writing an FR that contains implementation detail (framework name, "use React", "query MySQL", "call function X")
 - A UI field has a range/limit but no corresponding validation in the Validations section
+- Grouping multiple sub-elements (e.g., thumbnail, title, date) into the Value of a single UI-NN instead of creating separate UI-NNs for each element with its own Desc/Format/Behavior
+- The Format field contains CSS/visual style (colors, padding, border-radius...) — Format is for data format only; style goes in Note
 - A BR or FR has no Source (unknown where the requirement came from)
+
+**C — Files & IDs:**
+- `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/srs/{spec-name}/` — the file must be copied first, then referenced
+- Wireframe HTML was provided but the AI did not inject `data-component-id` and did not run `mark_component_ids.py`
+- Copying the original HTML wireframe file to `docs/srs/{spec-name}/` — only `{wireframe}_marked.html` is allowed there
+- UI Component IDs are not sequential (e.g., UI-13 → UI-17 → UI-14) — must be assigned top-to-bottom, left-to-right, in one pass, before injecting into HTML
 
 ---
 
@@ -222,8 +297,10 @@ Read the template `./templates/srs.md` → generate content following the exact 
 - **Source:** clearly note the rule's origin (URD section X, ticket #Y, user request, or `[ASSUMPTION]`)
 
 #### Section 3 — UI Specification
-- **Wireframe:** WF-NN, desc, version, reference/image
+- **Wireframe:** WF-NN, desc, version. Copy the wireframe file to `docs/srs/{spec-name}/` when writing this section. HTML → AI auto-injects `data-component-id` into each element then runs `mark_component_ids.py` (no confirmation needed). `Reference / Image` must be a markdown link/image pointing to the copied file: images use `![Desc](file.ext)`, other formats use `[file.ext](file.ext)`.
 - **UI Components:** UI-NN with: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
+  - **Granularity:** Each sub-element of a complex component (card, list item, row...) needs its own UI-NN if that element has a distinct Desc, Format, or Behavior. Do not group multiple sub-elements into a single UI-NN.
+  - **Format:** Only describes the **data** format — how the value is displayed (e.g., `YYYY/MM/DD HH:MM ~`, `#,###.##`, `X days`). Leave blank if there's no special format. **Do not** write CSS, visual style, padding, border, or colors in this field — those belong in Note.
 - **Validations:** VAL-NN with: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
 - **Error Messages:** ERR-NNN with Message + Note
 
@@ -268,7 +345,7 @@ Read the template `./templates/srs.md` → generate content following the exact 
 
 > **MANDATORY.** Do not present the output to the user until all checks pass. If there's an issue → fix it first.
 
-Run the Output Quality Gate (criteria 13–19):
+Run the Output Quality Gate (criteria 19–25):
 
 1. **Template match** — does the output match the exact 7 sections?
 2. **No placeholders remain** — no `[TODO]`, `«...»`, `[TBD]`?
@@ -301,29 +378,31 @@ If PASS → present the output to the user.
 
 | # | Criterion |
 |---|----------|
-| 5 | **Each UI Component has:** Label, Control type, Value source, Behavior (→ FR-ID) |
-| 6 | **Each Validation has:** Trigger, Condition, Error Message ID |
-| 7 | **Each FR has:** Trigger + Main Flow (numbered steps), referencing BR when needed |
-| 8 | **Business Rule is testable** — has a specific condition, no vague wording |
-| 9 | **Cross-reference is consistent** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
-| 10 | **Consistent ID format** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
-| 11 | **Complete error handling** — Each FR has an alternative/error path or states "No exception" |
-| 12 | **NFR has a specific metric** — Each NFR has a measurable number (ms, %, count...) |
-| 12a | **Open Questions complete** — Every `[ASSUMPTION]` and unclear point must have a corresponding OQ |
-| 12b | **Source traceability** — Each BR and FR must have a Source field clearly noting its origin (URD, ticket, user request, or `[ASSUMPTION]`) |
-| 12c | **WHAT not HOW** — FR/BR describes system behavior, not implementation detail (framework name, algorithm, DB engine, library) |
+| 6 | **Each UI Component has:** Label, Control type, Value source, Behavior (→ FR-ID) |
+| 7 | **UI Granularity:** Sub-elements of a card/list item with their own Desc/Format/Behavior → must be separate UI-NNs; do not group them into the Value of the parent component |
+| 8 | **UI Format is data-only:** Format contains only data format (e.g., `YYYY/MM/DD HH:MM ~`), not CSS/visual style — style goes in Note |
+| 9 | **Each Validation has:** Trigger, Condition, Error Message ID |
+| 10 | **Each FR has:** Trigger + Main Flow (numbered steps), referencing BR when needed |
+| 11 | **Business Rule is testable** — has a specific condition, no vague wording |
+| 12 | **Cross-reference is consistent** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
+| 13 | **Consistent ID format** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
+| 14 | **Complete error handling** — Each FR has an alternative/error path or states "No exception" |
+| 15 | **NFR has a specific metric** — Each NFR has a measurable number (ms, %, count...) |
+| 16 | **Open Questions complete** — Every `[ASSUMPTION]` and unclear point must have a corresponding OQ |
+| 17 | **Source traceability** — Each BR and FR must have a Source field clearly noting its origin (URD, ticket, user request, or `[ASSUMPTION]`) |
+| 18 | **WHAT not HOW** — FR/BR describes system behavior, not implementation detail (framework name, algorithm, DB engine, library) |
 
 ### Group 3: Output Quality Gate (GATE 3)
 
 | # | Criterion |
 |---|----------|
-| 13 | **Template match** — Output matches the exact 7-section structure (Overview → BR → UI → FR → NFR → Appendix → Open Questions) |
-| 14 | **No placeholders remain** — No `[TODO]`, `«...»`, `[TBD]` in the final output |
-| 15 | **Cross-ref integrity** — Every referenced ID exists, no "orphaned" IDs |
-| 16 | **Readability** — Tables don't scroll horizontally. Sentences aren't over 40 words |
-| 17 | **Domain compliance** — If the domain requires it, all mandatory NFRs are present |
-| 18 | **Anti-slop** — No generic AI phrases. Every sentence carries specific information |
-| 19 | **Open Questions populated** — Every `[ASSUMPTION]` and unclear point has a corresponding OQ in section 7 |
+| 19 | **Template match** — Output matches the exact 7-section structure (Overview → BR → UI → FR → NFR → Appendix → Open Questions) |
+| 20 | **No placeholders remain** — No `[TODO]`, `«...»`, `[TBD]` in the final output |
+| 21 | **Cross-ref integrity** — Every referenced ID exists, no "orphaned" IDs |
+| 22 | **Readability** — Tables don't scroll horizontally. Sentences aren't over 40 words |
+| 23 | **Domain compliance** — If the domain requires it, all mandatory NFRs are present |
+| 24 | **Anti-slop** — No generic AI phrases. Every sentence carries specific information |
+| 25 | **Open Questions populated** — Every `[ASSUMPTION]` and unclear point has a corresponding OQ in section 7 |
 
 ---
 
@@ -429,94 +508,9 @@ Do not use vague words: "fast", "efficient", "friendly", "reasonable", "appropri
 
 ## Examples — Good vs Bad
 
-### Business Rule
+See file `./references/examples.md` for full examples for BR, FR, UI Component, and NFR.
 
-❌ **Bad:**
-```
-### BR-001
-- **Rule:** The system shall handle login in a safe and reasonable way
-- **Note:**
-```
-
-✅ **Good:**
-```
-### BR-001
-- **Rule:** If the user enters the wrong password 5 times in a row → lock the account for 30 minutes. The counter resets on successful login.
-- **Source:** URD section 3.2 "Security Requirements"
-- **Note:** Applies to both the login form and API authentication.
-```
-
-### Functional Requirement
-
-❌ **Bad:**
-```
-### FR-01
-- **Trigger:** User submits form
-- **Main Flow:** The system processes the data and returns a result
-- **Alternative / Error:** No exception
-- **Note:**
-```
-
-✅ **Good:**
-```
-### FR-01
-- **Trigger:** User clicks the "Register" button (UI-05)
-- **Main Flow:**
-  1. Validate all fields per VAL-01 → VAL-04
-  2. Send an account creation request with payload: email, password (hashed), full_name
-  3. If creation succeeds → show the "Registration successful" screen
-  4. Send a confirmation email to the registered email address (per BR-003)
-- **Alternative / Error:**
-  - Email already exists → show ERR-002
-  - Server error → show ERR-003, log the error (LOG-01)
-  - Network timeout > 10s → show ERR-004, allow retry
-- **Source:** URD section 2.1 "User Registration"
-- **Note:** Password hash: bcrypt, cost factor = 12 (mandatory tech constraint from the security team)
-```
-
-### UI Component
-
-❌ **Bad:**
-```
-### UI-01
-- **Desc:** Email input field
-- **Label:** Email
-- **Value:** user's email
-- **Control type:** input
-- **Format:**
-- **Behavior:** submit form
-- **Note:**
-```
-
-✅ **Good:**
-```
-### UI-01
-- **Desc:** Field for entering the registration email address
-- **Label:** Email
-- **Value:** Empty on load. Value entered by the user. If arriving from an invite link → pre-fill from the query param `?email=`
-- **Control type:** input (type="email")
-- **Format:** RFC 5322 email format
-- **Behavior:** FR-01 (submit registration form). On blur → VAL-01 (validate format)
-- **Note:** Autofocus on page load
-```
-
-### NFR
-
-❌ **Bad:**
-```
-### PERF-01
-- **Scenario:** The system shall be fast
-- **Requirement:** Respond promptly
-- **Note:**
-```
-
-✅ **Good:**
-```
-### PERF-01
-- **Scenario:** User submits the registration form (FR-01) during peak hours (100 concurrent users)
-- **Requirement:** API response time ≤ 500ms at P95. UI feedback (loading indicator) shown within ≤ 100ms after click.
-- **Note:** Measured on the production environment, excluding client-side network latency.
-```
+Read when: checking output format, or unsure about the correct format for a type of artifact.
 
 ---
 
