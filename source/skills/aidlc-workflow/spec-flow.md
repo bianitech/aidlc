@@ -116,7 +116,7 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
    - Chạy lại toàn bộ checklist từ đầu (không chỉ mục vừa sửa) để đảm bảo fix không phá mục khác.
    - Lặp lại đến khi **toàn bộ checklist pass**.
 4. Không tự bỏ qua mục nào trong checklist trừ khi mục đó rõ ràng không áp dụng (ví dụ dự án không có dependency mới) — nêu lý do ngắn gọn khi bỏ qua.
-5. Sau khi checklist pass, kích hoạt skill `aidlc-checklist` để sinh `checklists/<feature-slug>/code-{YYMMDD}.md` cho người dùng review.
+5. Sau khi checklist pass, **nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/<feature-slug>/code-{YYMMDD}.md` cho người dùng review. Bỏ qua nếu skill không tồn tại.
 
 ### 5. Kết thúc
 

@@ -18,35 +18,42 @@ Checklist này dùng để developer tự kiểm tra trước khi chấp nhận 
 - [ ] Đã đọc toàn bộ các steering file liên quan đến task hiện tại
 - [ ] Thông tin giữa các steering file không mâu thuẫn với nhau
 
-## 1.1 `product.md` — Project Overview / Context
+## 1.1 `product.md` — Domain & Business Knowledge
 
-> Mục đích: cung cấp context cho AI hiểu dự án đang làm gì, dùng công nghệ gì, phục vụ ai.
+> Mục đích: cung cấp ngôn ngữ thống nhất và context nghiệp vụ cho AI — không chứa thông tin kỹ thuật hay feature-specific.
 
 - [ ] Đã mô tả rõ **mục đích và phạm vi** của dự án (dự án làm gì, cho ai)
-- [ ] Đã liệt kê **tech stack chính** (language, framework, runtime, infra…)
-- [ ] Đã liệt kê **dependency / service bên ngoài** mà dự án phụ thuộc (DB, message queue, third-party API…)
-- [ ] Đã mô tả **cấu trúc thư mục** tổng quan và vai trò của từng thư mục / module chính
-- [ ] Đã ghi rõ **môi trường** (dev / staging / production) và cách phân biệt config giữa các môi trường
-- [ ] Tất cả **open questions** trong file này đã được trả lời (không còn `?`, `TODO`, `TBD`, `open question`)
+- [ ] **Bảng thuật ngữ (Glossary)** là chuẩn duy nhất — không mâu thuẫn nội bộ, không trùng với term đã định nghĩa
+- [ ] **Entity map** chỉ có tên, lifecycle state và relationship — không có attribute chi tiết (schema/DTO thuộc design.md)
+- [ ] **Global Business Rules (GBR-XXX)** áp dụng cho ≥2 feature — không có rule chỉ của một feature
+- [ ] Không có endpoint cụ thể, DTO/schema/table columns, acceptance criteria EARS, hay task plan trong file này
+- [ ] Tất cả **open questions** đã được trả lời (không còn `?`, `TODO`, `TBD`)
 
-## 1.2 `tech.md` — Coding Standards / Conventions
+## 1.2 `tech.md` — Tech Stack & Coding Standards
 
-> Mục đích: đảm bảo AI sinh code nhất quán với style và convention của team.
+> Mục đích: đảm bảo AI sinh code nhất quán với style, convention của team và không dùng pattern bị cấm.
 
 - [ ] Đã định nghĩa **naming convention** (biến, hàm, class, file, thư mục)
-- [ ] Đã định nghĩa **code structure convention** (thứ tự import, thứ tự các thành phần trong file, max line length…)
+- [ ] Đã định nghĩa **code structure convention** (thứ tự import, max line length…)
 - [ ] Đã định nghĩa **comment / docstring style** (khi nào cần comment, format…)
-- [ ] Đã định nghĩa **error handling convention** (throw exception vs return error code, error response format, retry strategy…)
-- [ ] Đã định nghĩa **logging convention** (log level nào dùng khi nào, format, thông tin bắt buộc trong log…)
-- [ ] Đã định nghĩa **testing convention** (test framework, naming test file, coverage yêu cầu…)
-- [ ] Tất cả **open questions** trong file này đã được trả lời (không còn `?`, `TODO`, `TBD`, `open question`)
+- [ ] Đã định nghĩa **error handling convention** (throw exception vs return error code, retry strategy…)
+- [ ] Đã định nghĩa **logging convention** (log level, format, thông tin bắt buộc trong log…)
+- [ ] Đã định nghĩa **testing convention** (test framework, naming, coverage yêu cầu…)
+- [ ] **Forbidden patterns** được ghi cụ thể (không phải nguyên tắc trừu tượng) và không mâu thuẫn với Coding Standards
+- [ ] **Approved Libraries** không có nhiều lựa chọn cho cùng 1 mục đích — chọn một, ghi rõ
+- [ ] Mọi ví dụ code là **pattern tổng quát**, không phải thiết kế của một feature cụ thể
+- [ ] Tất cả **open questions** đã được trả lời (không còn `?`, `TODO`, `TBD`)
 
-## 1.3 `structure.md` — Architecture / Design Principles
+## 1.3 `structure.md` — Architecture & Directory Structure
 
-> Mục đích: giữ cho AI không tự ý phá vỡ kiến trúc khi tạo code mới.
+> Mục đích: giữ cho AI không tự ý phá vỡ kiến trúc và đặt file/module sai vị trí.
 
 - [ ] Đã mô tả **kiến trúc tổng thể** (monolith, microservice, serverless, layered…)
-- [ ] Đã mô tả **design patterns** được sử dụng trong dự án (repository pattern, service layer, DI…)
-- [ ] Đã chỉ rõ **ranh giới giữa các layer / module** — module nào được phép gọi module nào (Chỉ áp dụng với project nhiều module)
-- [ ] Đã chỉ rõ **cách giao tiếp giữa các service** (REST, gRPC, event, message queue…) (Chỉ áp dụng với project nhiều service)
-- [ ] Tất cả **open questions** trong file này đã được trả lời (không còn `?`, `TODO`, `TBD`, `open question`)
+- [ ] Đã mô tả **design patterns** được sử dụng (repository pattern, service layer, DI…)
+- [ ] **Directory structure** và vai trò từng thư mục / module chính đã được liệt kê
+- [ ] Đã chỉ rõ **ranh giới giữa các layer / module** — module nào được phép gọi module nào *(project nhiều module)*
+- [ ] Đã chỉ rõ **cách giao tiếp giữa các service** (REST, gRPC, event…) *(project nhiều service)*
+- [ ] **Feature scaffolding** là placement pattern (đặt file/module ở đâu) — không phải implementation plan
+- [ ] **Dependency direction** không có vòng tròn (circular dependency)
+- [ ] **File Placement Rules** khớp với Directory Structure đã khai báo
+- [ ] Tất cả **open questions** đã được trả lời (không còn `?`, `TODO`, `TBD`)

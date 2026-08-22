@@ -116,7 +116,7 @@ Use this phase when the goal is to **execute** the checklist, not draft a spec.
    - Rerun the entire checklist from the beginning (not just the item just fixed) to ensure the fix doesn't break other items.
    - Repeat until **all checklist items pass**.
 4. Do not skip any item in the checklist unless it clearly does not apply (e.g., the project has no new dependency) — state the reason briefly when skipping.
-5. After the checklist passes, activate skill `aidlc-checklist` to generate `checklists/<feature-slug>/code-{YYMMDD}.md` for user review.
+5. After the checklist passes, **if skill `aidlc-checklist` is available in the project** → activate it to generate `checklists/<feature-slug>/code-{YYMMDD}.md` for user review. Skip if the skill does not exist.
 
 ### 5. Wrap Up
 

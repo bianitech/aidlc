@@ -1,14 +1,18 @@
 ---
 name: aidlc-testcase
-version: 1.3.0
+version: 1.5.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Sinh test case chuyên nghiệp từ requirement/spec. Áp dụng 4 phương pháp thiết kế
-  (EP/BVA/ST/EG), truy xuất ngược 2 chiều requirement ↔ test case, quality gate tự kiểm,
-  deduplication, và đa dạng đầu vào (markdown, spreadsheet, mockup URL, screenshot, wireframe).
-  Dùng khi người dùng muốn tạo test case mới, bổ sung test case cho fix bug, hoặc đề cập
-  đến testing/QA cho một spec/feature.
+  Sinh test case chuyên nghiệp từ requirement/spec: áp dụng 4 phương pháp thiết kế
+  (EP/BVA/ST/EG), truy xuất 2 chiều requirement ↔ test case, quality gate tự kiểm,
+  deduplication, và xuất Excel (có hoặc không có template). Nhận đầu vào đa dạng:
+  spec markdown, spreadsheet, mockup URL, screenshot, wireframe, hoặc yêu cầu
+  viết tay trực tiếp trong prompt. Luôn dùng skill này khi người dùng đề cập đến:
+  viết test case, tạo test, sinh test scenario, kiểm thử tính năng, QA cho
+  spec/feature, bổ sung test cho fix bug, tạo test plan, export test case ra
+  Excel — kể cả khi người dùng chỉ nói ngắn như "tạo test cho X", "gen test
+  case", "viết test", hay "kiểm thử".
 ---
 
 # aidlc test case
@@ -171,27 +175,13 @@ Nếu fail bất kỳ tiêu chí → tự sửa → kiểm lại → chỉ xuấ
 
 ## Deduplication Rules
 
-Áp dụng trước khi output. Chi tiết xem `references/deduplication-rules.md`.
+Áp dụng trước khi output. Chi tiết và ví dụ xem `references/deduplication-rules.md`.
 
-### Phát hiện trùng lặp
+Hai case bị coi là trùng khi **tất cả** giống nhau: module, role/context, preconditions, action under test, input category, expected result.
 
-Hai case được coi là trùng khi **tất cả** các yếu tố sau giống nhau:
-- Module/feature
-- Role/permission context
-- Preconditions
-- Action under test
-- Input category (không phải giá trị cụ thể)
-- Expected result
-
-### Xử lý
-
-- **Merge**: gộp test data vào 1 case khi chỉ khác giá trị cụ thể
-- **Giữ riêng**: khi khác role, workflow stage, validation rule, error message, severity, hoặc UI vs backend behavior
-
-### State variant dedup
-
-- Nếu 1 rule đã được verify bởi 1 case cụ thể, **không** tạo thêm variant chỉ khác data state
-- Bỏ case thêm "khi đồng thời", "khi hỗn hợp", "khi cùng tồn tại" nếu verify cùng mục tiêu
+- **Merge** khi chỉ khác giá trị cụ thể → gộp vào Test Data của 1 case
+- **Giữ riêng** khi khác role, workflow stage, validation rule, error message, severity, UI vs backend
+- **Không** tạo thêm variant "khi đồng thời/hỗn hợp" nếu verify cùng mục tiêu — hỏi: "case mới verify gì khác so với case đã có?"
 
 ## Requirement ↔ Test Case Traceability
 
@@ -422,24 +412,10 @@ Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ng
 
 ## Output Versioning
 
-Mỗi file output có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
+Trường `version` trong frontmatter tuân thủ semver (`MAJOR.MINOR.PATCH`).
 
-```
-version: MAJOR.MINOR.PATCH
-```
-
-**Xử lý `version` theo case:**
-
-- **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi.
-- **Cập nhật (update) file output đã tồn tại:** tăng `version` trong frontmatter theo mức độ thay đổi nội dung:
-
-| Loại thay đổi | Tăng | Ví dụ |
-| --- | --- | --- |
-| Sửa lỗi chính tả, typo, formatting nhỏ | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
-| Thêm/sửa section, thay đổi logic output, thêm coverage area mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
-| Thay đổi cấu trúc lớn, đổi format output, breaking change khiến file test case cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
-
-- Version chỉ tăng, không giảm.
+- **Tạo mới**: kế thừa nguyên từ template — không thay đổi.
+- **Cập nhật**: tăng theo mức độ: Patch (typo/formatting) → Minor (thêm/sửa section, coverage mới) → Major (đổi cấu trúc, breaking change). Version chỉ tăng, không giảm.
 
 ## Output Structure
 
@@ -524,6 +500,7 @@ Không được bỏ bất kỳ section bắt buộc nào. Section không áp d�
    - Hỏi: _"Có {N} requirements chưa rõ. Bạn muốn review/trả lời ngay hay để sau?"_
    - Nếu user trả lời → cập nhật test case tương ứng
    - Nếu user bỏ qua → giữ nguyên section, ghi note "Pending clarification"
+5. **Nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/{spec_name}/test-{YYMMDD}.md` cho developer/tester review. Bỏ qua nếu skill không tồn tại.
 
 ### Phase 7: Excel Export (khi user yêu cầu)
 

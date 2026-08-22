@@ -1,13 +1,19 @@
 ---
 name: aidlc-checklist
-version: 1.2.0
+version: 1.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Creates a review checklist file in the checklists directory whenever the AI
-  agent creates steering files, spec files, implements code, or generates
-  test cases. The checklist helps developers verify output quality before
-  accepting it.
+  Creates a review checklist file in the checklists/ directory to help
+  developers/testers verify AI output quality before accepting it. Generates
+  4 types of checklists: Steering (product/tech/structure), Spec
+  (requirements/design/tasks), Code (after implementation), Test (after test
+  case generation). Use this skill when: (1) aidlc-workflow requests checklist
+  activation after completing code/spec; (2) aidlc-testcase requests checklist
+  activation after completing test case generation; (3) the user says "create
+  checklist", "generate review checklist", "I want to review the output",
+  "export checklist" — even when saying just "checklist for feature X" or
+  "review it".
 ---
 
 # aidlc checklist (review checklist generation)
@@ -44,24 +50,7 @@ checklists/
 
 ## Output Versioning
 
-Each output file has a `version` field in the YAML frontmatter, following Semantic Versioning (semver):
-
-```
-version: MAJOR.MINOR.PATCH
-```
-
-**Handling `version` by case:**
-
-- **Create (new):** inherit the `version` value from the template as-is at generation time (this helps trace which template version was used). Do not change it.
-- **Update an existing output file:** bump `version` in the frontmatter based on the extent of the content change:
-
-| Change type | Bump | Example |
-| --- | --- | --- |
-| Typo fixes, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
-| Adding/editing checklist items, changing check logic, adding new sections | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
-| Major structural change, output format change, breaking change that makes old checklists incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
-
-- Version only increases, never decreases.
+The `version` field in frontmatter follows semver (`MAJOR.MINOR.PATCH`). Create new: inherit from template. Update: Patch (typo) → Minor (add/edit items) → Major (structural change, breaking). Version only increases, never decreases.
 
 ## Execution rules
 
@@ -89,9 +78,7 @@ version: MAJOR.MINOR.PATCH
      1. `git config user.name` (if available in the workspace)
      2. OS username (`whoami` / `$USER`)
      3. User name from the AI assistant's context/prompt (final fallback)
-   - `version:` → handled by case:
-     - **Create (new):** inherit the `version` value from the template as-is at generation time. Do not change it.
-     - **Update:** bump the version following the semver rules in [Output Versioning](#output-versioning). Version only increases, never decreases.
+   - `version:` → create new: inherit from template; update: bump following semver (see [Output Versioning](#output-versioning)).
    - `reviewed-at:` and `reviewer:` → leave blank (the reviewer will fill these in)
 
 4. **Keep all checkboxes unchecked `- [ ]`.** The developer will tick them during review.

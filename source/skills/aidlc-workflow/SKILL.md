@@ -1,15 +1,19 @@
 ---
 name: aidlc-workflow
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Quy trình aidlc hợp nhất: steering cấp dự án (context/steering/) và spec cấp
-  tính năng (context/specs/). Tự động route đến đúng flow dựa trên ý định người
-  dùng. Steering tạo product.md, tech.md, structure.md hướng dẫn AI toàn dự án.
-  Spec tạo requirements.md, design.md, tasks.md cho triển khai tính năng. Dùng
-  khi người dùng muốn tạo/cập nhật steering hoặc spec, khởi tạo dự án, quản lý
-  hướng dẫn AI, hoặc triển khai tính năng.
+  Quy trình AIDLC hợp nhất gồm hai flow: (1) Steering Flow tạo/cập nhật
+  context/steering/ (product.md, tech.md, structure.md — kiến thức toàn dự án
+  định hướng AI); (2) Spec Flow soạn thảo context/specs/<slug>/
+  (requirements.md, design.md, tasks.md) rồi triển khai từ tasks.md. Luôn dùng
+  skill này khi người dùng đề cập bất kỳ bước nào trong AIDLC: viết
+  requirement / spec / design / tasks, tạo steering, cập nhật glossary hoặc
+  coding-standard, khởi tạo dự án mới với AI context, triển khai feature từ
+  spec, cập nhật kiến trúc — kể cả khi người dùng chỉ nói ngắn như "tạo spec
+  cho X", "viết requirement", "update steering", "làm theo tasks.md", hay "bắt
+  đầu feature mới".
 ---
 
 # aidlc workflow (steering + spec)
@@ -39,7 +43,8 @@ context/
 | Ý định người dùng | Flow | Tham chiếu |
 | --- | --- | --- |
 | Tạo/cập nhật `context/steering/`, `product.md`, `tech.md`, `structure.md`, quy tắc toàn dự án, glossary, kiến trúc | **Steering Flow** | `steering-flow.md` |
-| Tạo/cập nhật `context/specs/`, `requirements.md`, `design.md`, `tasks.md`, triển khai feature tasks | **Spec Flow** | `spec-flow.md` |
+| Tạo/cập nhật `requirements.md`, `design.md`, `tasks.md` (soạn spec cho feature) | **Spec Flow — Phase A** | `spec-flow.md` |
+| Triển khai từ `tasks.md` đã có (code feature theo spec, không cần soạn lại) | **Spec Flow — Phase B** | `spec-flow.md` |
 | Cả hai trong cùng một yêu cầu | Steering trước (khi project contract thiếu/không rõ), sau đó Spec | Cả hai file |
 | Thay đổi nhỏ (copy/UI text/config/validation) không yêu cầu spec | Hỏi có cần spec không; nếu không, làm luôn | — |
 
@@ -84,10 +89,10 @@ Các quy tắc gating trong cả hai flow **có ưu tiên cao hơn** mọi chỉ
 
 - Một ngôn ngữ chính cho mỗi folder; theo các file hiện có.
 - Giữ số thứ tự requirement và ID (`GBR-XXX`) ổn định; thêm mới thì nối tiếp, tránh đánh số lại. Truy vết requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần trỏ đúng một acceptance criterion.
-- **Upstream document (SRS/Basic Design):** Xem chi tiết quy tắc dùng `**Rules:**` trong blockquote đầu `templates/requirements.md`.
+- **Upstream document (SRS/Basic Design):** Khi input là tài liệu đã approved với ID cố định, dùng `**Rules:**` để reference thay vì rewrite lại logic. Xem hướng dẫn chi tiết trong blockquote đầu `templates/requirements.md` (trong thư mục skill này).
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
-- Xem chi tiết frontmatter tại `references/output-conventions.md`.
+- Frontmatter và output versioning: xem `references/output-conventions.md`.
 - Trước khi trình review, xóa placeholder chưa điền, comment template, block không dùng, row trống, và section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
 - **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria dạng EARS (`WHEN/WHILE/IF ... SHALL`), task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
 - **Truy vết (spec):** Design ↔ requirements; tasks trích dẫn requirements và chủ đề design.

@@ -1,14 +1,18 @@
 ---
 name: aidlc-testcase
-version: 1.3.0
+version: 1.5.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Generates professional test cases from requirements/specs. Applies 4 design methods
-  (EP/BVA/ST/EG), bidirectional requirement ↔ test case traceability, self-checking quality gate,
-  deduplication, and diverse input support (markdown, spreadsheet, mockup URL, screenshot, wireframe).
-  Use when the user wants to create new test cases, add test cases for a bug fix, or mentions
-  testing/QA for a spec/feature.
+  Generates professional test cases from requirements/specs: applies 4 design
+  methods (EP/BVA/ST/EG), bidirectional requirement ↔ test case traceability,
+  self-checking quality gate, deduplication, and Excel export (with or without
+  a template). Accepts diverse inputs: spec markdown, spreadsheet, mockup URL,
+  screenshot, wireframe, or direct requirements in the prompt. Always use this
+  skill when the user mentions: writing test cases, creating tests, generating
+  test scenarios, feature QA, supplementing tests for a bug fix, creating a
+  test plan, exporting test cases to Excel — even when the user says just
+  "create tests for X", "gen test case", "write tests", or "QA this".
 ---
 
 # aidlc test case
@@ -171,27 +175,13 @@ If any criterion fails → fix it yourself → re-check → only output once eve
 
 ## Deduplication Rules
 
-Apply before output. See `references/deduplication-rules.md` for details.
+Apply before output. Details and examples: see `references/deduplication-rules.md`.
 
-### Detecting duplicates
+Two cases are considered duplicates when **all** of the following match: module, role/context, preconditions, action under test, input category, expected result.
 
-Two cases are considered duplicates when **all** of the following elements are the same:
-- Module/feature
-- Role/permission context
-- Preconditions
-- Action under test
-- Input category (not the specific value)
-- Expected result
-
-### Handling
-
-- **Merge**: combine test data into 1 case when only the specific value differs
-- **Keep separate**: when role, workflow stage, validation rule, error message, severity, or UI vs backend behavior differs
-
-### State variant dedup
-
-- If a rule has already been verified by a specific case, **do not** create an additional variant that only differs in data state
-- Remove additional cases such as "when simultaneous", "when mixed", "when coexisting" if they verify the same objective
+- **Merge** when only differing in specific values → combine into Test Data of one case
+- **Keep separate** when differing in role, workflow stage, validation rule, error message, severity, UI vs backend
+- **Do not** create extra "simultaneous/mixed" variants that verify the same objective — ask: "what does this new case verify that's different from the existing one?"
 
 ## Requirement ↔ Test Case Traceability
 
@@ -422,24 +412,10 @@ For Excel files: the metadata header only appears on the **Overview sheet**, rig
 
 ## Output Versioning
 
-Each output file has a `version` field in the YAML frontmatter, following Semantic Versioning (semver):
+The `version` field in the frontmatter follows semver (`MAJOR.MINOR.PATCH`).
 
-```
-version: MAJOR.MINOR.PATCH
-```
-
-**Handling `version` by case:**
-
-- **Create (new):** inherit the `version` value from the template as-is at the time of generation (helps trace which template version was used). Do not change it automatically.
-- **Update an existing output file:** increment `version` in the frontmatter based on the degree of content change:
-
-| Change type | Increment | Example |
-| --- | --- | --- |
-| Fix typos, minor formatting | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
-| Add/edit sections, change output logic, add a new coverage area | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
-| Major structural change, change output format, breaking change that makes the old test case file incompatible | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
-
-- Version only increases, never decreases.
+- **Create (new):** inherit from template as-is at the time of generation. Do not change it automatically.
+- **Update:** increment based on the degree of change: Patch (typo/formatting) → Minor (add/modify section, new coverage area) → Major (structural change, breaking change). Version only increases, never decreases.
 
 ## Output Structure
 
@@ -524,6 +500,7 @@ Make sure to cover the 7 mandatory areas (Navigation, UI, Response, Data Flow, P
    - Ask: _"There are {N} unclear requirements. Would you like to review/answer now or later?"_
    - If the user answers → update the corresponding test cases
    - If the user skips → keep the section as-is, note "Pending clarification"
+5. **If skill `aidlc-checklist` is available in the project** → activate it to generate `checklists/{spec_name}/test-{YYMMDD}.md` for developer/tester review. Skip if the skill does not exist.
 
 ### Phase 7: Excel Export (when requested by the user)
 

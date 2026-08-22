@@ -1,12 +1,17 @@
 ---
 name: aidlc-checklist
-version: 1.2.0
+version: 1.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Tạo file checklist review vào thư mục checklists khi AI agent tạo steering
-  files, spec files, implement code, hoặc tạo test cases.
-  Checklist giúp developer kiểm tra chất lượng output trước khi chấp nhận.
+  Tạo file checklist review tại checklists/ giúp developer/tester kiểm tra chất
+  lượng output AI trước khi chấp nhận. Sinh 4 loại checklist: Steering
+  (product/tech/structure), Spec (requirements/design/tasks), Code (sau khi
+  implement), Test (sau khi gen test case). Dùng skill này khi: (1) aidlc-workflow
+  yêu cầu kích hoạt checklist sau khi hoàn thành code/spec; (2) aidlc-testcase
+  yêu cầu kích hoạt checklist sau khi hoàn thành test case; (3) người dùng nói
+  "tạo checklist", "sinh checklist review", "tôi muốn review output", "export
+  checklist" — kể cả khi nói ngắn như "checklist cho feature X" hay "review đi".
 ---
 
 # aidlc checklist (tạo checklist review)
@@ -43,24 +48,7 @@ checklists/
 
 ## Output Versioning
 
-Mỗi file output có trường `version` trong YAML frontmatter, tuân thủ Semantic Versioning (semver):
-
-```
-version: MAJOR.MINOR.PATCH
-```
-
-**Xử lý `version` theo case:**
-
-- **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh (giúp truy vết template version nào đã được dùng). Không tự thay đổi.
-- **Cập nhật (update) file output đã tồn tại:** tăng `version` trong frontmatter theo mức độ thay đổi nội dung:
-
-| Loại thay đổi | Tăng | Ví dụ |
-| --- | --- | --- |
-| Sửa lỗi chính tả, typo, formatting nhỏ | **Patch** (`x.y.Z`) | `1.0.0` → `1.0.1` |
-| Thêm/sửa mục checklist, thay đổi logic kiểm tra, thêm section mới | **Minor** (`x.Y.0`) | `1.0.1` → `1.1.0` |
-| Thay đổi cấu trúc lớn, đổi format output, breaking change khiến checklist cũ không tương thích | **Major** (`X.0.0`) | `1.1.0` → `2.0.0` |
-
-- Version chỉ tăng, không giảm.
+Trường `version` trong frontmatter tuân thủ semver (`MAJOR.MINOR.PATCH`). Tạo mới: kế thừa từ template. Cập nhật: Patch (typo) → Minor (thêm/sửa mục) → Major (đổi cấu trúc, breaking change). Version chỉ tăng, không giảm.
 
 ## Quy tắc thực hiện
 
@@ -88,9 +76,7 @@ version: MAJOR.MINOR.PATCH
      1. `git config user.name` (nếu có trong workspace)
      2. OS username (`whoami` / `$USER`)
      3. Tên user từ context/prompt của AI assistant (fallback cuối)
-   - `version:` → xử lý theo case:
-     - **Tạo mới (create):** kế thừa nguyên giá trị `version` từ template tại thời điểm sinh. Không tự thay đổi.
-     - **Cập nhật (update):** tăng version theo quy tắc semver tại mục [Output Versioning](#output-versioning). Version chỉ tăng, không giảm.
+   - `version:` → tạo mới: kế thừa từ template; cập nhật: tăng theo semver (xem [Output Versioning](#output-versioning)).
    - `reviewed-at:` và `reviewer:` → giữ nguyên trống (reviewer sẽ tự điền)
 
 4. **Giữ nguyên tất cả checkbox ở trạng thái unchecked `- [ ]`.** Developer sẽ tự tick khi review.

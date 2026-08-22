@@ -2,6 +2,19 @@
 
 Records notable changes to the `aidlc-workflow` skill, starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [3.1.0]
+
+### Changed
+
+- **Description** — Expanded to cover more trigger keywords (write requirement,
+  create tasks, update steering, follow tasks.md, start a new feature, etc.) and
+  increased pushiness to avoid undertriggering.
+- **Routing table** — Split the "Spec Flow" row into two separate rows: "Spec Flow — Phase A"
+  (drafting spec) and "Spec Flow — Phase B" (implementing from existing tasks.md), helping
+  the agent route more accurately when the user only wants to implement without re-drafting the spec.
+- **Conventions section** — Clarified the "Upstream document" bullet description to reduce
+  ambiguity about the reference document path.
+
 ## [3.0.0]
 
 ### Changed

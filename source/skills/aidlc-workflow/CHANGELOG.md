@@ -2,6 +2,19 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.1.0]
+
+### Changed
+
+- **Description** — Mở rộng để bao phủ nhiều trigger keyword hơn (viết requirement,
+  tạo tasks, update steering, làm theo tasks.md, bắt đầu feature mới, v.v.) và
+  tăng độ "pushy" để tránh undertriggering.
+- **Routing table** — Tách dòng "Spec Flow" thành hai dòng riêng: "Spec Flow — Phase A"
+  (soạn thảo spec) và "Spec Flow — Phase B" (triển khai từ tasks.md đã có), giúp
+  agent route chính xác hơn khi người dùng chỉ muốn implement mà không soạn lại spec.
+- **Conventions section** — Làm rõ mô tả bullet "Upstream document" để giảm mơ hồ
+  về đường dẫn tài liệu tham chiếu.
+
 ## [3.0.0]
 
 ### Changed

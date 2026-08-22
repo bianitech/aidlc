@@ -1,16 +1,18 @@
 ---
 name: aidlc-workflow
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Unified aidlc workflow: project-level steering (context/steering/) and
-  feature-level spec (context/specs/). Automatically routes to the right flow
-  based on user intent. Steering produces product.md, tech.md, structure.md
-  that guide the AI across the whole project. Spec produces requirements.md,
-  design.md, tasks.md for feature implementation. Use when the user wants to
-  create/update steering or spec, bootstrap a project, manage AI guidance, or
-  implement a feature.
+  Unified AIDLC workflow with two flows: (1) Steering Flow creates/updates
+  context/steering/ (product.md, tech.md, structure.md — project-wide AI
+  guidance); (2) Spec Flow drafts context/specs/<slug>/ (requirements.md,
+  design.md, tasks.md) then implements from tasks.md. Always use this skill
+  when the user mentions any AIDLC step: write requirement / spec / design /
+  tasks, create steering, update glossary or coding standards, bootstrap a
+  project with AI context, implement a feature from spec, update architecture
+  — even when the user says just "create spec for X", "write requirements",
+  "update steering", "follow tasks.md", or "start a new feature".
 ---
 
 # aidlc workflow (steering + spec)
@@ -40,7 +42,8 @@ context/
 | User Intent | Flow | Reference |
 | --- | --- | --- |
 | Create/update `context/steering/`, `product.md`, `tech.md`, `structure.md`, project-wide rules, glossary, architecture | **Steering Flow** | `steering-flow.md` |
-| Create/update `context/specs/`, `requirements.md`, `design.md`, `tasks.md`, implement feature tasks | **Spec Flow** | `spec-flow.md` |
+| Create/update `requirements.md`, `design.md`, `tasks.md` (draft spec for a feature) | **Spec Flow — Phase A** | `spec-flow.md` |
+| Implement from existing `tasks.md` (code a feature from spec, without re-drafting) | **Spec Flow — Phase B** | `spec-flow.md` |
 | Both in the same request | Steering first (when project contract is missing/unclear), then Spec | Both files |
 | Minor changes (copy/UI text/config/validation) not requiring a spec | Ask if a spec is needed; if not, proceed directly | — |
 
@@ -85,7 +88,7 @@ The gating rules in both flows **take precedence over** any boilerplate directiv
 
 - One primary language per folder; follow existing files.
 - Keep requirement numbering and IDs (`GBR-XXX`) stable; append new ones, avoid renumbering. Trace requirements with `Requirement N`, or `Requirement N.M` when pointing to a specific acceptance criterion.
-- **Upstream document (SRS/Basic Design):** See the blockquote at the top of `templates/requirements.md` for details on using `**Rules:**`.
+- **Upstream document (SRS/Basic Design):** When input is an approved document with fixed IDs, use `**Rules:**` to reference rather than rewriting logic. See detailed instructions in the blockquote at the top of `templates/requirements.md` (in this skill directory).
 - Each file has an `Open Questions` section; write `None.` when clear.
 - Each file begins with agent instructions in a blockquote.
 - See frontmatter details at `references/output-conventions.md`.
