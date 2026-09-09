@@ -595,17 +595,74 @@ def render_oq_table(doc, items):
 # CONTENT RENDERERS — Render text content (bullets, paragraphs) ngoài table
 # =============================================================================
 
-def render_plain_lines(doc, lines):
-    """Render các dòng text thông thường (bullets, paragraphs, numbered list, images)."""
-    for line in lines:
+def is_md_table_line(stripped):
+    """Trả về True nếu dòng là một hàng của markdown table (bắt đầu bằng |)."""
+    return stripped.startswith("|")
+
+
+def parse_md_table(table_lines):
+    """Parse các dòng markdown table thành (headers, rows).
+    Dòng separator (|---|---| ) bị bỏ qua.
+    Trả về (headers: list[str], rows: list[list[str]])."""
+    headers = []
+    rows = []
+    for line in table_lines:
         stripped = line.strip()
+        cells = [c.strip() for c in stripped.strip("|").split("|")]
+        # Bỏ qua dòng separator: tất cả cells chỉ chứa -, :
+        if all(re.match(r"^:?-+:?$", c) for c in cells if c):
+            continue
+        if not headers:
+            headers = cells
+        else:
+            rows.append(cells)
+    return headers, rows
+
+
+def render_md_table(doc, headers, rows):
+    """Render markdown table đã parse thành Word table."""
+    if not headers:
+        return None
+    ncols = len(headers)
+    table = doc.add_table(rows=1, cols=ncols)
+    table.style = "Table Grid"
+    render_table_header(table, headers)
+    for row_data in rows:
+        row_cells = table.add_row().cells
+        for ci in range(ncols):
+            cell_text = row_data[ci] if ci < len(row_data) else ""
+            add_cell_content(row_cells[ci], cell_text, font_size=Pt(9.5))
+    return table
+
+
+def render_plain_lines(doc, lines):
+    """Render các dòng text thông thường (bullets, paragraphs, numbered list, images, md tables)."""
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        stripped = line.strip()
+
         if not stripped:
+            i += 1
             continue
         if stripped == "---":
+            i += 1
             continue
 
         # Skip sub-headings (### or ####) — already handled by section split
         if stripped.startswith("#"):
+            i += 1
+            continue
+
+        # Detect markdown table: gom tất cả dòng table liên tiếp rồi render
+        if is_md_table_line(stripped):
+            table_lines = []
+            while i < len(lines) and is_md_table_line(lines[i].strip()):
+                table_lines.append(lines[i])
+                i += 1
+            headers, rows = parse_md_table(table_lines)
+            if headers:
+                render_md_table(doc, headers, rows)
             continue
 
         # Standalone image line: ![alt](src)
@@ -623,6 +680,7 @@ def render_plain_lines(doc, lines):
             else:
                 p = doc.add_paragraph()
                 p.add_run(f"[Image: {alt_text}]({img_src})")
+            i += 1
             continue
 
         # Bold-label bullet: - **Key:** value
@@ -635,6 +693,7 @@ def render_plain_lines(doc, lines):
             run.font.size = Pt(10)
             add_formatted_text(p, rest)
             set_paragraph_font(p, Pt(10))
+            i += 1
             continue
 
         # Plain bullet: - text
@@ -643,6 +702,7 @@ def render_plain_lines(doc, lines):
             p = doc.add_paragraph(style="List Bullet")
             add_formatted_text(p, m.group(1))
             set_paragraph_font(p, Pt(10))
+            i += 1
             continue
 
         # Numbered list: 1. text
@@ -651,12 +711,14 @@ def render_plain_lines(doc, lines):
             p = doc.add_paragraph(style="List Number")
             add_formatted_text(p, m.group(2))
             set_paragraph_font(p, Pt(10))
+            i += 1
             continue
 
         # Regular paragraph
         p = doc.add_paragraph()
         add_formatted_text(p, stripped)
         set_paragraph_font(p, Pt(10))
+        i += 1
 
 
 # =============================================================================
