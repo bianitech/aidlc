@@ -2,6 +2,32 @@
 
 Notable changes to the `aidlc-spec` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] — User-facing cleanliness: enforce SRS as product specification
+
+### Added
+
+- **`references/srs-perspectives.md`:** Comprehensive guide (27 rules) on writing SRS from the user/product perspective. Covers: core principles, the "can the user understand this?" check, content partitioning, enum/state conversion, data field naming, config value translation, technical term conversion, code reference partitioning, Technical Appendix usage, ID/error code handling, UI text sourcing, language consistency, platform differences, NFR scope, security/logging/analytics scope, and output quality standards.
+- **Quality Gate 26:** User-facing cleanliness audit — all user-facing fields clean of implementation detail, config values as actual values, states by UI labels, code references only in `Source`.
+- **Quality Gate criteria 18a / 18b / 18c:** Explicit checks for user-facing cleanliness, code reference partitioning, and metric scope in Group 2.
+- **Red Flags (B section):** 13 new anti-patterns related to implementation leakage into SRS (enum names, field names, technical terms, internal metrics, platform implementation details, code references outside Source, resource keys in UI text, etc.).
+- **Red Flag (C section):** Orphan ID deletion — when removing a requirement with an ID, all cross-references pointing to that ID must also be removed.
+- **Template `SRS.md` / `BD.md`:** Uppercase versions of the templates (matching the uppercase output filenames introduced in v2.1.0).
+
+### Changed
+
+- **`srs-flow.md` — Core Principles section:** Added at the top of the file. Includes invariant rule, content partitioning table, reverse-engineering 8-step process, and the "can the user understand this?" check.
+- **`srs-flow.md` — STEP 0:** Added source conflict resolution rule: do not automatically prioritize source code; distinguish "intended design" from "currently implemented behavior".
+- **`srs-flow.md` — STEP 1 Glossary:** Added rule on terminology consistency — write terms in the SRS language, preserve actual UI text, define retained original-language terms in Definitions, use one name per business concept.
+- **`srs-flow.md` — STEP 3:** Updated gate range from "19–25" to "19–26". Added criterion 8 (User-facing cleanliness).
+- **`srs-flow.md` — Quality Gate 11:** Reworded to "Requirement testable from UI" — QA must be able to answer "what do I do and see to verify this requirement?".
+- **`srs-flow.md` — Anti-rationalization:** Added 5 new rows for common justifications that lead to implementation detail leaking into SRS.
+- **`srs-flow.md` — Edit Rules:** Added rule for orphan ID cleanup when deleting items.
+- **`references/srs-examples.md`:** Updated FR-01 example to remove technical detail from Main Flow (no payload field names, no bcrypt detail). Updated UI-17/18/19 Value fields to use business meaning instead of field names. Updated UI-01 Value to describe invite link behavior without query param reference. Added 6 new example sections: State/Enum, Value (field name vs meaning), Technical term → Observable behavior, Platform Difference, NFR metric scope, Source field traceability.
+- **`templates/srs.md`:** Updated `Value` comment to guide business-language descriptions. Updated `Appendix` comment to describe Technical Appendix usage.
+- **`SKILL.md`:** Version bump 2.1.0 → 2.2.0. Routing condition updated: `srs.md` → `SRS.md` (uppercase, matching v2.1.0 output convention).
+
+---
+
 ## [2.1.0] — Uppercase output filenames + split export scripts
 
 ### Changed

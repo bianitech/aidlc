@@ -2,6 +2,66 @@
 
 > File này chứa toàn bộ quy trình SRS. Được đọc bởi `SKILL.md` khi routing vào SRS mode.
 
+---
+
+## Nguyên tắc cốt lõi — SRS là đặc tả sản phẩm
+
+**Invariant xuyên suốt toàn bộ SRS:**
+
+> SRS mô tả WHAT sản phẩm cung cấp cho người dùng và HOW người dùng trải nghiệm nó.  
+> Source / Technical Appendix mới mô tả WHERE/WHY trong code để phục vụ traceability.
+
+### Phân vùng nội dung bắt buộc
+
+**User-facing sections** — Rule / Main Flow / Behavior / Value / Desc / Note / Expected Result / Acceptance Criteria / Definitions  
+→ Chỉ mô tả product behavior, business meaning và thông tin người dùng cần hiểu.
+
+**Traceability sections** — Source / Code Reference / Technical Appendix / Message Catalog / Resource Mapping  
+→ Có thể chứa code reference, resource key, API name, implementation detail phục vụ developer.
+
+**Quy tắc bắt buộc:** Tham chiếu code chỉ được xuất hiện trong field `Source` và phụ lục kỹ thuật. Mọi field user-facing khác phải sạch khỏi implementation detail.
+
+### Quy tắc chuyển đổi khi reverse-engineering
+
+Khi lấy thông tin từ source code, quy trình nội bộ bắt buộc:
+
+```
+implementation → behavior → user-facing requirement
+```
+
+Không được copy trực tiếp:
+
+| Implementation detail | Chuyển thành |
+|----------------------|--------------|
+| Tên class / method / biến / constant | Behavior hoặc kết quả người dùng quan sát |
+| Enum / state nội bộ (`ON_AIR`, `ACTIVE`...) | Nhãn/trạng thái hiển thị thực tế trên UI |
+| Tên field dữ liệu (`userId`, `roomName`...) | Ý nghĩa dữ liệu (Mã người dùng, Tên phòng) |
+| Thuật ngữ kỹ thuật (`debounce`, `FIFO`, `cache`...) | Hành vi quan sát được ("chỉ xử lý sau khi dừng thao tác") |
+| Giá trị cấu hình (`afterglowBuffer`, timeout...) | Giá trị thực tế nếu ảnh hưởng behavior ("10 phút") |
+| Tên analytics event / API endpoint / config key | Mục đích nghiệp vụ, hoặc bỏ qua |
+
+**8 bước khi viết requirement từ source code:**
+
+1. Đọc implementation → xác định behavior thực tế (không giả định)
+2. Xác định điều kiện kích hoạt behavior đó
+3. Xác định kết quả người dùng quan sát được
+4. Loại bỏ toàn bộ implementation detail
+5. Viết requirement bằng ngôn ngữ user-facing
+6. Đưa class/method reference vào field `Source`
+7. Kiểm tra lại: mọi field ngoài `Source` không còn code terminology
+8. Nếu behavior không xác định được từ code → đánh dấu `[PROVISIONAL]` + OQ, không tự bịa
+
+### Kiểm tra "người dùng có hiểu không?"
+
+Trước khi đưa thông tin vào user-facing field, tự hỏi:
+
+> "Một người dùng bình thường có hiểu câu này không?"  
+> "Người dùng có nhìn thấy, biết đến hoặc có thể suy ra khái niệm này từ sản phẩm không?"
+
+Nếu không → chuyển thành behavior/kết quả người dùng quan sát, hoặc loại bỏ nếu không cần thiết.
+
+---
+
 ## Phạm vi
 
 - **Đầu vào:** URD, mockup/wireframe, user story, ticket, hoặc mô tả nghiệp vụ từ user.
@@ -85,12 +145,25 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Gộp nhiều sub-element (VD: thumbnail, title, date) vào Value của 1 UI-NN thay vì tạo UI-NN riêng cho từng element có Desc/Format/Behavior riêng
 - Field Format chứa CSS/visual style (màu sắc, padding, border-radius...) — Format chỉ dùng cho data format
 - BR hoặc FR không có Source
+- User-facing field (Rule, Behavior, Desc, Value, Note, Main Flow) chứa tên class/method/biến/constant/enum/state nội bộ, tên API/service, config key, hoặc implementation mechanism
+- Value mô tả bằng tên field kỹ thuật (`userId`, `roomName`, `artistName`...) thay vì ý nghĩa nghiệp vụ (Mã người dùng, Tên phòng, Tên nghệ sĩ)
+- Enum/state nội bộ được dùng như business term trong requirement (VD: state = `ON_AIR`) thay vì nhãn/trạng thái người dùng thực sự thấy (VD: "đang phát sóng")
+- Giá trị timeout/threshold/limit ảnh hưởng đến behavior người dùng nhưng mô tả bằng tên biến thay vì giá trị thực tế
+- NFR chứa metric nội bộ người dùng không cảm nhận được (VD: "timer chạy mỗi 200ms", "audience count cập nhật mỗi 60 giây")
+- Platform difference mô tả cách implementation khác nhau thay vì trải nghiệm người dùng khác nhau
+- Code reference xuất hiện trong field ngoài Source (trong Main Flow, Rule, Behavior, Desc, Value...)
+- Mô tả kèm theo ID (ERR-NNN, MSG-xxx...) dùng tên internal enum/constant thay vì ngôn ngữ user-facing (VD: `NOT_PREMIUM_USER` thay vì "Tài khoản không đáp ứng yêu cầu Premium")
+- Text hiển thị trên UI bị thay bằng tên resource key (VD: `STATUS_ON_AIR` thay vì "NOW ON AIR")
+- Security/logging/analytics mô tả bằng implementation mechanism thay vì mục đích nghiệp vụ (VD: "gửi header X-Signature SHA-256" → "chỉ ứng dụng hợp lệ mới có thể truy cập"; "gửi event screen_view lên analytics" → bỏ nếu không phải product requirement)
+- Phần tử có trong wireframe nhưng chưa implement được giải thích bằng implementation gap ("code bị comment-out", "method chưa được gọi") thay vì mô tả trạng thái thực tế ("không hiển thị ở phase này")
+- Biến implementation detail thành requirement mà không có bằng chứng behavior thực tế (VD: code có method X → suy ra "hệ thống phải làm X")
 
 **C — File & ID:**
 - `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/specs/{spec-name}/`
 - Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
 - Copy file wireframe HTML gốc vào `docs/specs/{spec-name}/` — chỉ `{wireframe}_marked.html` được phép tồn tại ở đó
 - UI Component ID không liên tục — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất
+- Xóa requirement/item có ID mà không cập nhật cross-reference trỏ tới ID đó — không để lại ID "mồ côi"
 
 ---
 
@@ -167,6 +240,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Tên MH/chức năng:** Suy luận từ input → thông báo cho user. Nếu không xác định được → đây là **câu hỏi DUY NHẤT** được phép hỏi.
 - **Domain:** Detect từ input → chỉ thông báo, không hỏi xác nhận. Không detect được → dùng `general`.
 - **Scope:** Suy luận ranh giới trong/ngoài scope. Điểm mơ hồ → `[ASSUMPTION]` + OQ. Không hỏi user.
+- **Xung đột nguồn:** Khi source code, wireframe, design và tài liệu mâu thuẫn → xác định source of truth theo context project. Chưa xác định được → ưu tiên behavior có bằng chứng từ nhiều nguồn, đánh dấu `[PROVISIONAL]`, đưa vào OQ. Không tự động ưu tiên source code chỉ vì đang reverse-engineering. Phân biệt rõ "thiết kế mong muốn" và "behavior đang được implement".
 - **Context Ledger:** Khởi tạo bảng trace theo elicit-flow Phase 1.2. Feed vào field `Source` của BR/FR.
 
 **GATE 0:** Tên MH xác định. Domain = detect hoặc `general`. Scope = suy luận. Ledger khởi tạo.
@@ -180,7 +254,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Actors** (Phase 2.1): Phân loại Primary / Secondary / External system / Timer + source traceability.
 - **Entities & Data** (Phase 2.2): CRUD behavior cho mỗi entity. Nếu ≥ 3 entities có state machine → kích hoạt `./references/srs-extended-flows/data-model-flow.md`.
 - **Uncertainty** (Phase 2.3): Phân loại `assumption` / `provisional` / `missing`. Đánh dấu `[ASSUMPTION]`/`[PROVISIONAL]`. `missing` → placeholder `Missing - OI-###` + OQ bắt buộc.
-- **Glossary** (Phase 2.4): Feed trực tiếp vào mục 1.3 Definitions.
+- **Glossary** (Phase 2.4): Feed trực tiếp vào mục 1.3 Definitions. Viết thuật ngữ theo ngôn ngữ của SRS đang tạo; giữ nguyên text thực tế hiển thị trên UI dù khác ngôn ngữ SRS. Không dịch máy móc nếu khiến thuật ngữ khó hiểu hơn. Thuật ngữ giữ nguyên ngôn ngữ gốc → phải có định nghĩa trong Definitions. Một khái niệm nghiệp vụ chỉ dùng một tên duy nhất xuyên suốt tài liệu — Definitions là chuẩn tham chiếu.
 - **Pre-generation Checklist** (Phase 3): Verify đủ điều kiện → bổ sung bằng suy luận nếu thiếu.
 - **Ngoại lệ hiếm:** Input không đủ để suy luận bất kỳ business logic nào → được hỏi clarification.
 
@@ -246,7 +320,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** Không được trình output cho user khi chưa pass tất cả checks.
 
-Chạy Output Quality Gate (tiêu chí 19–25):
+Chạy Output Quality Gate (tiêu chí 19–26):
 
 1. **Template match** — output khớp đúng 7 mục?
 2. **Không còn placeholder** — không `[TODO]`, `«...»`, `[TBD]`?
@@ -255,6 +329,7 @@ Chạy Output Quality Gate (tiêu chí 19–25):
 5. **Domain compliance** — nếu domain yêu cầu, có đủ NFR bắt buộc?
 6. **Anti-slop** — không cụm từ generic AI?
 7. **Open Questions populated** — mọi assumption và điểm chưa rõ có OQ-item?
+8. **User-facing cleanliness** — không còn implementation terminology, tên field kỹ thuật, enum nội bộ trong các field ngoài Source?
 
 Nếu có issues → fix → chạy lại check. Nếu PASS → trình output cho user.
 
@@ -283,7 +358,7 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 | 8 | **UI Format đúng nghĩa:** Format chỉ chứa format dữ liệu, không chứa CSS/visual style |
 | 9 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
 | 10 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
-| 11 | **Business Rule testable** — có điều kiện cụ thể, không dùng từ mơ hồ |
+| 11 | **Requirement testable từ UI** — Mọi FR/BR/Behavior có thể kiểm thử bằng hành động và quan sát UI. QA có thể trả lời "tôi làm gì và thấy gì để biết requirement này đúng?" Không dùng từ mơ hồ, không có điều kiện không đo được. |
 | 12 | **Cross-reference nhất quán** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
 | 13 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
 | 14 | **Error handling đầy đủ** — Mỗi FR có alternative/error path hoặc ghi "Không có ngoại lệ" |
@@ -291,6 +366,9 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 | 16 | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
 | 17 | **Source traceability** — Mỗi BR và FR phải có field Source ghi rõ nguồn gốc |
 | 18 | **WHAT not HOW** — FR/BR mô tả hành vi hệ thống, không chứa implementation detail |
+| 18a | **User-facing cleanliness** — Không có tên class/method/biến/enum/state nội bộ trong Rule/Behavior/Value/Desc/Note/Main Flow. Tên field kỹ thuật → ý nghĩa nghiệp vụ. Enum/state nội bộ → nhãn/trạng thái người dùng thực sự thấy. |
+| 18b | **Code reference phân vùng đúng** — Tham chiếu code chỉ xuất hiện trong field `Source`. Mọi field user-facing khác không chứa class name, method name, API path, config key, resource key. |
+| 18c | **Giá trị cấu hình và metric** — Timeout/threshold/limit ảnh hưởng đến behavior được thể hiện bằng giá trị thực tế. NFR chỉ chứa metric người dùng cảm nhận được. Platform difference mô tả theo trải nghiệm người dùng, không phải implementation. |
 
 ### Nhóm 3: Output Quality Gate (GATE 3)
 
@@ -303,6 +381,7 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 | 23 | **Domain compliance** — Nếu domain yêu cầu, có đủ NFR bắt buộc |
 | 24 | **Anti-slop** — Không cụm từ generic AI. Mỗi câu mang thông tin cụ thể |
 | 25 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ tương ứng trong mục 7 |
+| 26 | **User-facing cleanliness audit** — Toàn bộ user-facing field sạch khỏi implementation detail. Giá trị cấu hình ảnh hưởng behavior thể hiện bằng giá trị thực tế. Trạng thái mô tả bằng nhãn UI. Code reference chỉ trong `Source`. |
 
 ---
 
@@ -372,6 +451,11 @@ Domain files có sẵn trong `./references/domains/`:
 | "Domain chung nên không cần NFR" | General domain vẫn có defaults (logging, availability, security). Đọc `general.md`. |
 | "Ghi tên API endpoint cụ thể trong FR cho rõ" | FR mô tả WHAT (hành vi), không HOW (implementation). API path để trong Note hoặc tech spec riêng. |
 | "Requirement này ai cũng biết, không cần ghi source" | Không có source = không audit được. LUÔN ghi nguồn gốc. |
+| "Tôi chỉ copy tên biến từ code vào Value cho tiện" | Value phải mô tả ý nghĩa dữ liệu bằng ngôn ngữ người dùng hiểu. Tên field kỹ thuật thuộc về Source hoặc Technical Appendix. |
+| "Enum này ai cũng hiểu, không cần chuyển" | Enum nội bộ không phải ngôn ngữ business. Chuyển sang nhãn/trạng thái người dùng thực sự thấy trên UI. |
+| "Ghi metric kỹ thuật vào NFR để developer tham khảo" | Developer có source code. NFR là yêu cầu QA kiểm thử từ góc nhìn người dùng — chỉ ghi metric người dùng cảm nhận được. |
+| "Platform difference ghi implementation cho chắc" | Platform difference phải trả lời: người dùng trên platform này thấy gì khác? Không phải: code chạy khác nhau thế nào. |
+| "Tôi đang reverse-engineering nên phải ghi tên hàm cho rõ" | Reverse-engineering không có nghĩa là copy code vào SRS. Quy trình: implementation → behavior → user-facing requirement. Tên hàm vào Source, behavior vào Main Flow. |
 
 ---
 
@@ -407,3 +491,4 @@ Khi skill detect `docs/specs/{spec-name}/SRS.md` đã tồn tại, hoặc user y
 - **PHẢI check impact** — 1 thay đổi có thể cascade sang nhiều mục.
 - **PHẢI update Open Questions** — nếu sửa tạo ra điểm chưa rõ mới → thêm OQ.
 - **PHẢI giữ nguyên ID** — không đổi ID của item existing. Thêm mới → tiếp tục numbering.
+- **Xóa item có ID** → xóa toàn bộ cross-reference trỏ tới ID đó và kiểm tra lại traceability. Không để lại ID "mồ côi".

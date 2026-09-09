@@ -41,15 +41,15 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 - **Trigger:** User click nút "Đăng ký" (UI-05)
 - **Main Flow:**
   1. Validate tất cả field theo VAL-01 → VAL-04
-  2. Gửi request tạo tài khoản với payload: email, password (hashed), full_name
-  3. Nếu tạo thành công → hiển thị màn hình "Đăng ký thành công"
-  4. Gửi email xác nhận đến email đã đăng ký (theo BR-003)
+  2. Gửi thông tin đăng ký lên hệ thống (địa chỉ email, mật khẩu, họ tên đầy đủ)
+  3. Nếu đăng ký thành công → hiển thị màn hình "Đăng ký thành công"
+  4. Gửi email xác nhận đến địa chỉ email đã đăng ký (theo BR-003)
 - **Alternative / Error:**
   - Email đã tồn tại → hiển thị ERR-002
-  - Server error → hiển thị ERR-003, log error (LOG-01)
-  - Network timeout > 10s → hiển thị ERR-004, cho phép retry
+  - Lỗi hệ thống → hiển thị ERR-003, ghi nhận sự kiện lỗi (LOG-01)
+  - Không nhận được phản hồi sau 10 giây → hiển thị ERR-004, cho phép thử lại
 - **Source:** URD mục 2.1 "User Registration"
-- **Note:** Password hash: bcrypt, cost factor = 12 (tech constraint bắt buộc từ security team)
+- **Note:** Mật khẩu phải được mã hóa trước khi lưu (tech constraint bắt buộc từ security team)
 ```
 
 ---
@@ -82,7 +82,7 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 ### UI-17
 - **Desc:** Ảnh bìa album của party, hiển thị bên trái card
 - **Label:** N/A
-- **Value:** album_cover_url
+- **Value:** Ảnh bìa album của party
 - **Control type:** image
 - **Format:**
 - **Behavior:** N/A
@@ -91,7 +91,7 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 ### UI-18
 - **Desc:** Tiêu đề party
 - **Label:** N/A
-- **Value:** party_title
+- **Value:** Tên party
 - **Control type:** text
 - **Format:**
 - **Behavior:** N/A
@@ -100,7 +100,7 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 ### UI-19
 - **Desc:** Ngày và giờ tổ chức party
 - **Label:** N/A
-- **Value:** date_time
+- **Value:** Ngày và giờ tổ chức party
 - **Control type:** text
 - **Format:** YYYY/MM/DD HH:MM ~
 - **Behavior:** N/A
@@ -112,7 +112,7 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 ### UI-01
 - **Desc:** Ô nhập địa chỉ email đăng ký
 - **Label:** Email
-- **Value:** Trống khi load. Giá trị do user nhập. Nếu từ invite link → pre-fill từ query param `?email=`
+- **Value:** Trống khi load. Giá trị do user nhập. Nếu từ link mời → tự động điền địa chỉ email được mời.
 - **Control type:** input (type="email")
 - **Format:** RFC 5322 email format
 - **Behavior:** FR-01 (submit form đăng ký). On blur → VAL-01 (validate format)
@@ -137,4 +137,120 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 - **Scenario:** User submit form đăng ký (FR-01) trong giờ cao điểm (100 concurrent users)
 - **Requirement:** API response time ≤ 500ms tại P95. UI feedback (loading indicator) hiển thị trong ≤ 100ms sau click.
 - **Note:** Đo trên production environment, không tính network latency client-side.
+```
+
+---
+
+## State / Enum — Chuyển từ implementation sang UI label
+
+❌ **Bad:**
+```
+### BR-005
+- **Rule:** Khi state là `ON_AIR`, hiển thị badge trạng thái.
+```
+
+✅ **Good:**
+```
+### BR-005
+- **Rule:** Khi chương trình đang phát sóng, hiển thị badge "NOW ON AIR".
+```
+
+---
+
+## Value — Ý nghĩa dữ liệu, không phải tên field
+
+❌ **Bad:**
+```
+### UI-05
+- **Value:** artistName
+```
+
+✅ **Good:**
+```
+### UI-05
+- **Value:** Tên nghệ sĩ
+```
+
+---
+
+## Thuật ngữ kỹ thuật → Hành vi quan sát được
+
+❌ **Bad:**
+```
+### BR-010
+- **Rule:** Dùng debounce 500ms khi user nhập để tránh query quá nhiều lần.
+```
+
+✅ **Good:**
+```
+### BR-010
+- **Rule:** Khi người dùng dừng nhập ít nhất 500ms, hệ thống mới thực hiện tìm kiếm.
+```
+
+---
+
+❌ **Bad:**
+```
+### BR-011
+- **Rule:** Áp dụng FIFO khi queue vượt 1.000 items — removeAt(0) để loại bỏ item cũ nhất.
+```
+
+✅ **Good:**
+```
+### BR-011
+- **Rule:** Khi danh sách vượt 1.000 mục, mục cũ nhất tự động bị loại bỏ.
+```
+
+---
+
+## Platform Difference — Trải nghiệm người dùng, không phải implementation
+
+❌ **Bad:**
+```
+Android dùng removeAt(0), iOS append vào array và truncate.
+```
+
+✅ **Good:**
+```
+Android hiển thị tối đa 1.000 bình luận; khi vượt giới hạn, bình luận cũ nhất biến mất tự động.
+iOS hiển thị tối đa 1.000 bình luận; bình luận mới nhất luôn xuất hiện ở đầu danh sách.
+```
+
+---
+
+## NFR — Metric người dùng cảm nhận, không phải metric nội bộ
+
+❌ **Bad:**
+```
+### PERF-02
+- **Scenario:** Timer interval
+- **Requirement:** Timer cập nhật mỗi 200ms.
+```
+
+✅ **Good:**
+```
+### PERF-02
+- **Scenario:** Thanh tiến trình phát nhạc cập nhật trong khi đang phát
+- **Requirement:** Thanh tiến trình cập nhật mượt (cập nhật mỗi 200ms), không tạo cảm giác giật hoặc trễ.
+```
+
+---
+
+## Source field — Traceability mà không làm bẩn requirement
+
+❌ **Bad (tên hàm trong Main Flow):**
+```
+### FR-03
+- **Main Flow:**
+  1. Gọi `refreshData()` để tải lại dữ liệu.
+  2. ViewModel cập nhật state và notify observer.
+```
+
+✅ **Good:**
+```
+### FR-03
+- **Main Flow:**
+  1. Hệ thống tải lại dữ liệu mới nhất.
+  2. Giao diện cập nhật theo dữ liệu vừa tải.
+- **Source:** `OnAirViewModel.refreshData()`
 ```

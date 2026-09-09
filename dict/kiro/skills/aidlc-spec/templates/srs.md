@@ -78,7 +78,7 @@ reviewed-at:
 
 - **Desc:**
 - **Label:**
-- **Value:** <!-- Data source, default value, dropdown list... -->
+- **Value:** <!-- Describe the data meaning/source in business language. E.g., "Song name", "Order date", "Account status". Do NOT use technical field names (userId, roomName...) -->
 - **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
 - **Format:** <!-- Display format for the data value. e.g., YYYY/MM/DD HH:MM ~, #,###.##, "X days". Leave blank if no special format. Do NOT write CSS/visual style here — style goes in Note -->
 - **Behavior:** <!-- Event bound to this element. E.g., FR-01 (click → submit form) -->
@@ -179,7 +179,10 @@ reviewed-at:
 
 ## 6. Appendix
 
-<!-- Additional information, notes, attached documents. Always include this section. -->
+<!-- Additional information, notes, attached documents. Always include this section.
+     May include a Technical Appendix: Message Catalog, Resource Key Mapping,
+     Code Reference, Traceability Matrix... This is the place where implementation detail for developers is permitted.
+     Example: ERR-001 → resource key `MSG_LOGIN_001`; Screen → ViewModel class reference. -->
 
 ---
 

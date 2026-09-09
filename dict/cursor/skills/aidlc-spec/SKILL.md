@@ -1,6 +1,6 @@
 ---
 name: aidlc-spec
-version: 2.1.0
+version: 2.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -29,7 +29,7 @@ This skill handles **two types of specification documents** in the AIDLC pipelin
 When the skill activates, **automatically** determine the document type:
 
 1. User explicitly requests "write BD" / "basic design" / "design" → **BD mode** → read `./bd-flow.md`
-2. `docs/specs/{spec-name}/srs.md` already exists and user requests "write BD for {spec-name}" → **BD mode**
+2. `docs/specs/{spec-name}/SRS.md` already exists and user requests "write BD for {spec-name}" → **BD mode**
 3. All other cases (SRS, spec, requirements, wireframe...) → **SRS mode** → read `./srs-flow.md`
 
 **DO NOT ASK** the user "do you want SRS or BD". Auto-detect. If the user specifies → follow their request.

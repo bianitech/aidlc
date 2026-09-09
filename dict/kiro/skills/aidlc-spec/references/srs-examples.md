@@ -41,15 +41,15 @@ Read this file when checking output quality or unsure about the correct format.
 - **Trigger:** User clicks the "Register" button (UI-05)
 - **Main Flow:**
   1. Validate all fields per VAL-01 → VAL-04
-  2. Send an account creation request with payload: email, password (hashed), full_name
-  3. If creation succeeds → show the "Registration successful" screen
+  2. Submit registration information to the system (email address, password, full name)
+  3. If registration succeeds → show the "Registration successful" screen
   4. Send a confirmation email to the registered email address (per BR-003)
 - **Alternative / Error:**
   - Email already exists → show ERR-002
-  - Server error → show ERR-003, log the error (LOG-01)
-  - Network timeout > 10s → show ERR-004, allow retry
+  - System error → show ERR-003, record the error event (LOG-01)
+  - No response received after 10 seconds → show ERR-004, allow retry
 - **Source:** URD section 2.1 "User Registration"
-- **Note:** Password hash: bcrypt, cost factor = 12 (mandatory tech constraint from the security team)
+- **Note:** Password must be encrypted before storage (mandatory tech constraint from the security team)
 ```
 
 ---
@@ -82,7 +82,7 @@ Read this file when checking output quality or unsure about the correct format.
 ### UI-17
 - **Desc:** Party album cover image, displayed on the left of the card
 - **Label:** N/A
-- **Value:** album_cover_url
+- **Value:** Party album cover image
 - **Control type:** image
 - **Format:**
 - **Behavior:** N/A
@@ -91,7 +91,7 @@ Read this file when checking output quality or unsure about the correct format.
 ### UI-18
 - **Desc:** Party title
 - **Label:** N/A
-- **Value:** party_title
+- **Value:** Party name
 - **Control type:** text
 - **Format:**
 - **Behavior:** N/A
@@ -100,7 +100,7 @@ Read this file when checking output quality or unsure about the correct format.
 ### UI-19
 - **Desc:** Date and time of the party
 - **Label:** N/A
-- **Value:** date_time
+- **Value:** Date and time of the party
 - **Control type:** text
 - **Format:** YYYY/MM/DD HH:MM ~
 - **Behavior:** N/A
@@ -112,7 +112,7 @@ Read this file when checking output quality or unsure about the correct format.
 ### UI-01
 - **Desc:** Email input field for registration
 - **Label:** Email
-- **Value:** Empty on load. Value entered by the user. If arriving from an invite link → pre-fill from the query param `?email=`
+- **Value:** Empty on load. Value entered by the user. If arriving from an invite link → automatically pre-filled with the invited email address.
 - **Control type:** input (type="email")
 - **Format:** RFC 5322 email format
 - **Behavior:** FR-01 (submit registration form). On blur → VAL-01 (validate format)
@@ -137,4 +137,120 @@ Read this file when checking output quality or unsure about the correct format.
 - **Scenario:** User submits the registration form (FR-01) during peak hours (100 concurrent users)
 - **Requirement:** API response time ≤ 500ms at P95. UI feedback (loading indicator) shown within ≤ 100ms after click.
 - **Note:** Measured on the production environment, excluding client-side network latency.
+```
+
+---
+
+## State / Enum — Converting from implementation to UI label
+
+❌ **Bad:**
+```
+### BR-005
+- **Rule:** When state is `ON_AIR`, display a status badge.
+```
+
+✅ **Good:**
+```
+### BR-005
+- **Rule:** When the program is broadcasting, display the "NOW ON AIR" badge.
+```
+
+---
+
+## Value — Data meaning, not field name
+
+❌ **Bad:**
+```
+### UI-05
+- **Value:** artistName
+```
+
+✅ **Good:**
+```
+### UI-05
+- **Value:** Artist name
+```
+
+---
+
+## Technical term → Observable behavior
+
+❌ **Bad:**
+```
+### BR-010
+- **Rule:** Use debounce 500ms on user input to avoid querying too frequently.
+```
+
+✅ **Good:**
+```
+### BR-010
+- **Rule:** When the user stops typing for at least 500ms, the system performs the search.
+```
+
+---
+
+❌ **Bad:**
+```
+### BR-011
+- **Rule:** Apply FIFO when queue exceeds 1,000 items — removeAt(0) to remove the oldest item.
+```
+
+✅ **Good:**
+```
+### BR-011
+- **Rule:** When the list exceeds 1,000 items, the oldest item is automatically removed.
+```
+
+---
+
+## Platform Difference — User experience, not implementation
+
+❌ **Bad:**
+```
+Android uses removeAt(0), iOS appends to array and truncates.
+```
+
+✅ **Good:**
+```
+Android displays up to 1,000 comments; when the limit is exceeded, the oldest comment disappears automatically.
+iOS displays up to 1,000 comments; the newest comment always appears at the top of the list.
+```
+
+---
+
+## NFR — User-perceivable metric, not internal metric
+
+❌ **Bad:**
+```
+### PERF-02
+- **Scenario:** Timer interval
+- **Requirement:** Timer updates every 200ms.
+```
+
+✅ **Good:**
+```
+### PERF-02
+- **Scenario:** Music playback progress bar updates while playing
+- **Requirement:** The progress bar updates smoothly (refreshing every 200ms), with no perceived jitter or lag.
+```
+
+---
+
+## Source field — Traceability without polluting the requirement
+
+❌ **Bad (function name in Main Flow):**
+```
+### FR-03
+- **Main Flow:**
+  1. Call `refreshData()` to reload data.
+  2. ViewModel updates state and notifies observer.
+```
+
+✅ **Good:**
+```
+### FR-03
+- **Main Flow:**
+  1. The system reloads the latest data.
+  2. The UI updates to reflect the newly loaded data.
+- **Source:** `OnAirViewModel.refreshData()`
 ```

@@ -78,7 +78,7 @@ reviewed-at:
 
 - **Desc:**
 - **Label:**
-- **Value:** <!-- Nguồn dữ liệu, giá trị mặc định, danh sách dropdown... -->
+- **Value:** <!-- Mô tả ý nghĩa/nguồn dữ liệu bằng ngôn ngữ nghiệp vụ. VD: "Tên bài hát", "Ngày đặt hàng", "Trạng thái tài khoản". KHÔNG dùng tên field kỹ thuật (userId, roomName...) -->
 - **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
 - **Format:** <!-- Format hiển thị của dữ liệu. VD: YYYY/MM/DD HH:MM ~, #,###.##, "X days". Để trống nếu không có format đặc biệt. KHÔNG ghi CSS/visual style vào đây — style ghi vào Note -->
 - **Behavior:** <!-- Sự kiện gán với element này. VD: FR-01 (click → submit form) -->
@@ -179,7 +179,10 @@ reviewed-at:
 
 ## 6. Appendix
 
-<!-- Thông tin bổ sung, ghi chú, tài liệu đính kèm. Luôn có mục này. -->
+<!-- Thông tin bổ sung, ghi chú, tài liệu đính kèm. Luôn có mục này.
+     Có thể bổ sung phụ lục kỹ thuật (Technical Appendix): Message Catalog, Resource Key Mapping,
+     Code Reference, Traceability Matrix... Đây là nơi được phép chứa implementation detail phục vụ developer.
+     Ví dụ: ERR-001 → resource key `MSG_LOGIN_001`; Screen → ViewModel class reference. -->
 
 ---
 

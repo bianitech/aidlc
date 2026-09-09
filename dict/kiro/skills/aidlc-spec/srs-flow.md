@@ -2,6 +2,66 @@
 
 > This file contains the complete SRS process. Read by `SKILL.md` when routing into SRS mode.
 
+---
+
+## Core Principles — SRS is a product specification
+
+**Invariant throughout the entire SRS:**
+
+> SRS describes WHAT the product provides for users and HOW users experience it.
+> Source / Technical Appendix describes WHERE/WHY in the code for traceability.
+
+### Required content partitioning
+
+**User-facing sections** — Rule / Main Flow / Behavior / Value / Desc / Note / Expected Result / Acceptance Criteria / Definitions
+→ Describes only product behavior, business meaning, and information users need to understand.
+
+**Traceability sections** — Source / Code Reference / Technical Appendix / Message Catalog / Resource Mapping
+→ May contain code references, resource keys, API names, implementation details for developers.
+
+**Mandatory rule:** Code references may only appear in the `Source` field and technical appendices. All other user-facing fields must be clean of implementation detail.
+
+### Rules when reverse-engineering
+
+When extracting information from source code, the mandatory internal process is:
+
+```
+implementation → behavior → user-facing requirement
+```
+
+Do not copy directly:
+
+| Implementation detail | Convert to |
+|----------------------|------------|
+| Class / method / variable / constant name | Observable behavior or user-visible result |
+| Internal enum / state (`ON_AIR`, `ACTIVE`...) | Actual label/state displayed in the UI |
+| Data field name (`userId`, `roomName`...) | Data meaning (User ID, Room Name) |
+| Technical term (`debounce`, `FIFO`, `cache`...) | Observable behavior ("only processes after the user stops interacting") |
+| Config value (`afterglowBuffer`, timeout...) | Actual value if it affects behavior ("10 minutes") |
+| Analytics event / API endpoint / config key name | Business purpose, or omit |
+
+**8 steps when writing a requirement from source code:**
+
+1. Read implementation → identify actual behavior (do not assume)
+2. Identify the trigger condition for that behavior
+3. Identify the user-observable result
+4. Remove all implementation detail
+5. Write the requirement in user-facing language
+6. Place class/method references in the `Source` field
+7. Verify: all fields except `Source` are free of code terminology
+8. If behavior cannot be determined from code → mark `[PROVISIONAL]` + OQ, do not fabricate
+
+### "Can the user understand this?" check
+
+Before inserting information into a user-facing field, ask:
+
+> "Can an ordinary user understand this sentence?"
+> "Can the user see, know about, or infer this concept from the product?"
+
+If no → translate it into observable behavior or user-visible result, or remove if unnecessary.
+
+---
+
 ## Scope
 
 - **Input:** URD, mockup/wireframe, user story, ticket, or a business description from the user.
@@ -85,12 +145,25 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Grouping multiple sub-elements (e.g., thumbnail, title, date) into the Value of a single UI-NN instead of creating separate UI-NNs for each element with its own Desc/Format/Behavior
 - The Format field contains CSS/visual style (colors, padding, border-radius...) — Format is for data format only; style goes in Note
 - A BR or FR has no Source
+- A user-facing field (Rule, Behavior, Desc, Value, Note, Main Flow) contains class/method/variable/constant/enum/internal state names, API/service names, config keys, or implementation mechanisms
+- Value describes data using a technical field name (`userId`, `roomName`, `artistName`...) instead of business meaning (User ID, Room Name, Artist Name)
+- Internal enum/state used as a business term in a requirement (e.g., state = `ON_AIR`) instead of the actual label/state users see (e.g., "on air")
+- A timeout/threshold/limit value that affects user behavior is described by variable name instead of the actual value
+- An NFR contains internal metrics users don't perceive (e.g., "timer runs every 200ms", "audience count updates every 60 seconds")
+- Platform difference describes how implementation differs instead of how user experience differs
+- Code reference appears in fields other than Source (in Main Flow, Rule, Behavior, Desc, Value...)
+- An error/message ID (ERR-NNN, MSG-xxx...) uses an internal enum/constant name instead of user-facing language (e.g., `NOT_PREMIUM_USER` instead of "Account does not meet Premium requirements")
+- UI text replaced by a resource key name (e.g., `STATUS_ON_AIR` instead of "NOW ON AIR")
+- Security/logging/analytics described by implementation mechanism instead of business purpose
+- An element visible in the wireframe but not yet implemented is explained by an implementation gap ("code is commented out", "method not called yet") instead of describing the actual state ("not shown in this phase")
+- Converting implementation detail into a requirement without evidence of actual behavior (e.g., code has method X → assuming "the system must do X")
 
 **C — Files & IDs:**
 - `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/specs/{spec-name}/`
 - Wireframe HTML was provided but the AI did not inject `data-component-id` and did not run `mark_component_ids.py`
 - Copying the original HTML wireframe file to `docs/specs/{spec-name}/` — only `{wireframe}_marked.html` is allowed there
 - UI Component IDs are not sequential — must be assigned top-to-bottom, left-to-right, in one pass, before injecting into HTML
+- Deleting a requirement/item with an ID without updating cross-references that point to that ID — do not leave "orphan" IDs
 
 ---
 
@@ -168,6 +241,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Screen/feature name:** Infer from input → inform the user. If it cannot be determined → this is the **ONLY question** permitted.
 - **Domain:** Detect from input → inform only, do not ask for confirmation. If not detected → use `general`.
 - **Scope:** Infer the in/out-of-scope boundary. Ambiguous points → `[ASSUMPTION]` + OQ. Do not ask the user.
+- **Source conflict:** When source code, wireframe, design, and documentation conflict → determine the source of truth based on project context. If not determinable → prioritize behavior evidenced by multiple sources, mark `[PROVISIONAL]`, add to OQ. Do not automatically prioritize source code just because you're reverse-engineering. Clearly distinguish "intended design" from "behavior currently being implemented".
 - **Context Ledger:** Initialize the trace table per elicit-flow Phase 1.2. Feed into the `Source` field of BR/FR.
 
 **GATE 0:** Screen/feature name determined. Domain = detected or `general`. Scope = inferred. Ledger initialized.
@@ -181,7 +255,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Actors** (Phase 2.1): Classify Primary / Secondary / External system / Timer + source traceability.
 - **Entities & Data** (Phase 2.2): CRUD behavior per entity. If ≥ 3 entities with a state machine → activate `./references/srs-extended-flows/data-model-flow.md`.
 - **Uncertainty** (Phase 2.3): Classify `assumption` / `provisional` / `missing`. Tag `[ASSUMPTION]`/`[PROVISIONAL]`. `missing` → placeholder `Missing - OI-###` + mandatory OQ.
-- **Glossary** (Phase 2.4): Feed directly into SRS section 1.3 Definitions.
+- **Glossary** (Phase 2.4): Feed directly into SRS section 1.3 Definitions. Write terms in the language of the SRS being created; preserve actual UI text even if in a different language than the SRS. Do not mechanically translate if it makes terms harder to understand. Terms kept in their original language → must have a definition in Definitions. A business concept uses only one name throughout the document — Definitions is the reference standard.
 - **Pre-generation Checklist** (Phase 3): Verify conditions met → fill gaps via inference if needed.
 - **Rare exception:** If the input is so insufficient that no business logic can be inferred at all → ask for clarification.
 
@@ -247,7 +321,7 @@ Read template `./templates/SRS.md` → generate content following the exact 7-se
 
 > **MANDATORY.** Do not present the output to the user until all checks pass.
 
-Run the Output Quality Gate (criteria 19–25):
+Run the Output Quality Gate (criteria 19–26):
 
 1. **Template match** — does the output match the exact 7 sections?
 2. **No placeholders remain** — no `[TODO]`, `«...»`, `[TBD]`?
@@ -256,6 +330,7 @@ Run the Output Quality Gate (criteria 19–25):
 5. **Domain compliance** — if the domain requires it, are all mandatory NFRs present?
 6. **Anti-slop** — no generic AI phrases?
 7. **Open Questions populated** — does every assumption and unclear point have an OQ item?
+8. **User-facing cleanliness** — no implementation terminology, technical field names, or internal enums remain in any fields outside Source?
 
 If there are issues → fix → re-run the check. If PASS → present the output to the user.
 
@@ -284,7 +359,7 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 8 | **UI Format is data-only:** Format contains only data format, not CSS/visual style — style goes in Note |
 | 9 | **Each Validation has:** Trigger, Condition, Error Message ID |
 | 10 | **Each FR has:** Trigger + Main Flow (numbered steps), referencing BR when needed |
-| 11 | **Business Rule is testable** — has a specific condition, no vague wording |
+| 11 | **Requirement testable from UI** — Every FR/BR/Behavior can be tested by a UI action and observation. QA can answer "what do I do and what do I see to know this requirement is correct?" No vague wording, no unmeasurable conditions. |
 | 12 | **Cross-reference is consistent** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
 | 13 | **Consistent ID format** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
 | 14 | **Complete error handling** — Each FR has an alternative/error path or states "No exception" |
@@ -292,6 +367,9 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 16 | **Open Questions complete** — Every `[ASSUMPTION]` and unclear point must have a corresponding OQ |
 | 17 | **Source traceability** — Each BR and FR must have a Source field clearly noting its origin |
 | 18 | **WHAT not HOW** — FR/BR describes system behavior, not implementation detail |
+| 18a | **User-facing cleanliness** — No class/method/variable/enum/internal state names in Rule/Behavior/Value/Desc/Note/Main Flow. Technical field names → business meaning. Internal enum/state → actual label/state users see. |
+| 18b | **Code reference partitioning** — Code references only appear in the `Source` field. All user-facing fields do not contain class names, method names, API paths, config keys, or resource keys. |
+| 18c | **Config values and metrics** — Timeout/threshold/limit values affecting behavior expressed as actual values. NFR contains only user-perceivable metrics. Platform difference described in terms of user experience, not implementation. |
 
 ### Group 3: Output Quality Gate (GATE 3)
 
@@ -304,6 +382,7 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 23 | **Domain compliance** — If the domain requires it, all mandatory NFRs are present |
 | 24 | **Anti-slop** — No generic AI phrases. Every sentence carries specific information |
 | 25 | **Open Questions populated** — Every `[ASSUMPTION]` and unclear point has a corresponding OQ in section 7 |
+| 26 | **User-facing cleanliness audit** — All user-facing fields are clean of implementation detail. Config values affecting behavior expressed as actual values. States described by UI labels. Code references only in `Source`. |
 
 ---
 
@@ -373,6 +452,11 @@ Available domain files in `./references/domains/`:
 | "It's the general domain so no NFR is needed" | The general domain still has defaults (logging, availability, security). Read `general.md`. |
 | "Write the specific API endpoint name in the FR for clarity" | FR describes WHAT (behavior), not HOW (implementation). API path belongs in the Note or a separate tech spec. |
 | "Everyone knows this requirement, no need to note the source" | No source = not auditable. ALWAYS note the origin. |
+| "I'm just copying the variable name from code into Value for convenience" | Value must describe the data meaning in language users understand. Technical field names belong in Source or Technical Appendix. |
+| "This enum is universally understood, no need to convert" | Internal enums are not business language. Convert to the actual label/state users see in the UI. |
+| "Writing technical metrics in NFR for developer reference" | Developers have source code. NFR is for QA to test from the user's perspective — only write metrics users can perceive. |
+| "Writing platform differences as implementation for clarity" | Platform differences must answer: what do users on this platform see differently? Not: how does the code run differently. |
+| "I'm reverse-engineering so I must write function names for clarity" | Reverse-engineering doesn't mean copying code into SRS. Process: implementation → behavior → user-facing requirement. Function names go in Source, behavior goes in Main Flow. |
 
 ---
 
@@ -408,3 +492,4 @@ When the skill detects that `docs/specs/{spec-name}/SRS.md` already exists, or t
 - **MUST check impact** — 1 change can cascade to multiple sections.
 - **MUST update Open Questions** — if an edit creates a new unclear point → add an OQ.
 - **MUST preserve IDs** — do not change the ID of an existing item. New items → continue the numbering.
+- **Deleting an item with an ID** → delete all cross-references pointing to that ID and re-check traceability. Do not leave "orphaned" IDs.
