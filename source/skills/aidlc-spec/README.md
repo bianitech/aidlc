@@ -1,0 +1,74 @@
+# aidlc-spec
+
+Skill tạo tài liệu đặc tả kỹ thuật (SRS và BD) cho từng màn hình hoặc chức năng cụ thể.
+
+## Đặc điểm
+
+- **Dual-document:** Tạo cả SRS (requirements) và BD (basic design) cho cùng một feature.
+- **Single-feature focus:** Mỗi lần chạy tạo SRS hoặc BD cho 1 màn hình/chức năng, không phải toàn bộ hệ thống.
+- **Domain-agnostic:** Áp dụng cho mọi lĩnh vực (finance, healthcare, retail, education, logistics...).
+- **Gate-driven workflow:** Các bước với quality gate ở mỗi bước.
+- **Template-based:** Output tuân theo template chuẩn hóa.
+
+## Cấu trúc
+
+```
+aidlc-spec/
+├── SKILL.md                          # Orchestrator: routing SRS vs BD, shared conventions
+├── srs-flow.md                       # SRS workflow (STEP 0–3), quality gates, rules
+├── bd-flow.md                        # BD workflow (STEP 0–3), quality gates, rules
+├── README.md                         # Mô tả skill (file này)
+├── templates/
+│   ├── srs.md                        # Template SRS output
+│   └── bd.md                         # Template BD output
+└── references/
+    ├── srs-examples.md               # Ví dụ Good/Bad cho BR, FR, UI, NFR
+    ├── domains/                      # Domain knowledge files
+    │   ├── INDEX.md
+    │   ├── general.md
+    │   ├── finance.md
+    │   ├── healthcare.md
+    │   ├── retail.md
+    │   ├── education.md
+    │   ├── logistics.md
+    │   ├── agriculture.md
+    │   ├── automotive.md
+    │   ├── government.md
+    │   └── productivity.md
+    └── srs-extended-flows/           # Flow files chi tiết cho SRS
+        ├── elicit-flow.md            # Kỹ thuật elicitation + context ledger
+        ├── data-model-flow.md        # Mô hình hóa dữ liệu chi tiết
+        └── nfr-flow.md               # Viết NFR chi tiết với metric
+```
+
+## Output
+
+```
+docs/specs/{spec-name}/
+├── srs.md        ← SRS
+├── srs.docx      ← DOCX export
+├── bd.md         ← BD (cùng thư mục với SRS)
+└── bd.docx       ← DOCX export
+```
+
+## Workflow tóm tắt
+
+### SRS mode
+
+1. **STEP 0:** Nhận input, xác định context (tên MH, domain, scope, context ledger) — theo `srs-extended-flows/elicit-flow.md` Phase 1
+2. **STEP 1:** Structured analysis (actors, entities, uncertainty, glossary) — theo `srs-extended-flows/elicit-flow.md` Phase 2-3
+3. **STEP 2:** Generate SRS theo template (7 mục: Overview → BR → UI → FR → NFR → Appendix → Open Questions)
+4. **STEP 3:** Verify quality gates & trình user review
+
+### BD mode
+
+1. **STEP 0:** Đọc SRS, xác định trigger cho từng section có điều kiện
+2. **STEP 1:** Brainstorm & lập kế hoạch BD (kiến trúc, flow mapping, entity model)
+3. **STEP 2:** Generate BD theo template (10 sections)
+4. **STEP 3:** Verify quality gates & trình user review
+
+## Kích hoạt
+
+**SRS mode:** Khi user yêu cầu viết SRS, đặc tả chức năng, spec, mô tả màn hình, functional requirements, hoặc cung cấp wireframe/mockup.
+
+**BD mode:** Khi user yêu cầu viết BD, basic design, thiết kế kỹ thuật tổng quan cho một feature đã có SRS.

@@ -1,0 +1,111 @@
+---
+name: aidlc-spec
+version: 2.0.0
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
+description: >-
+  Tạo mới hoặc cập nhật tài liệu đặc tả kỹ thuật (SRS và BD) cho từng màn hình
+  hoặc chức năng cụ thể. Kích hoạt khi user cần: viết SRS, viết BD, đặc tả chức năng,
+  document màn hình, viết functional requirements, viết basic design, viết spec kỹ thuật,
+  update/sửa SRS hoặc BD đã có. Cũng kích hoạt khi user cung cấp wireframe, mockup,
+  Figma và muốn đặc tả thành SRS có cấu trúc. Output theo template chuẩn hóa, áp dụng
+  cho mọi domain và loại ứng dụng.
+---
+
+# aidlc-spec (SRS + BD cho từng màn hình / chức năng)
+
+## Mục đích
+
+Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipeline:
+
+| Tài liệu | Trả lời câu hỏi | Flow file |
+|----------|----------------|-----------|
+| **SRS** — Software Requirements Specification | Khách hàng muốn gì? | `./srs-flow.md` |
+| **BD** — Basic Design | Dev đề xuất giải pháp tổng quan gì? | `./bd-flow.md` |
+
+## Routing — Tự động xác định loại tài liệu
+
+Khi skill được kích hoạt, **tự động** xác định loại tài liệu:
+
+1. User yêu cầu rõ ràng "viết BD" / "basic design" / "thiết kế" → **BD mode** → đọc `./bd-flow.md`
+2. Có sẵn `docs/specs/{spec-name}/srs.md` và user yêu cầu "viết BD cho {spec-name}" → **BD mode**
+3. Tất cả trường hợp còn lại (SRS, spec, đặc tả, wireframe...) → **SRS mode** → đọc `./srs-flow.md`
+
+**KHÔNG HỎI user** "bạn muốn SRS hay BD". Tự detect. Nếu user chỉ rõ → ưu tiên theo yêu cầu.
+
+---
+
+## Vị trí lưu output
+
+```
+docs/specs/{spec-name}/
+├── srs.md        ← SRS
+├── srs.docx      ← DOCX export (khi yêu cầu)
+├── bd.md         ← BD (cùng thư mục với SRS)
+└── bd.docx       ← DOCX export (khi yêu cầu)
+```
+
+- Thư mục `docs/specs/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
+- `{spec-name}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`).
+
+---
+
+## Xuất DOCX
+
+Khi user yêu cầu output định dạng `.doc` hoặc `.docx`:
+
+1. Hoàn thành workflow SRS/BD bình thường (tạo file `.md` trước).
+2. Chạy script export:
+
+```bash
+python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/srs.md [output.docx]
+python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/bd.md  [output.docx]
+```
+
+- `<skill-dir>` = đường dẫn đến thư mục skill `aidlc-spec` (chứa file SKILL.md này).
+- Nếu không chỉ định `output.docx`, file docx sẽ được tạo cùng thư mục với file `.md`.
+- Script yêu cầu package `python-docx`. Nếu chưa có → chạy `pip install python-docx` trước.
+
+---
+
+## ID Convention — Dùng chung cho SRS và BD
+
+### SRS IDs
+
+| Loại | Format | Ví dụ |
+|------|--------|-------|
+| Business Rule | `BR-NNN` | BR-001, BR-002 |
+| Wireframe | `WF-NN` | WF-01, WF-02 |
+| UI Component | `UI-NN` | UI-01, UI-02 |
+| Validation | `VAL-NN` | VAL-01, VAL-02 |
+| Error Message | `ERR-NNN` | ERR-001, ERR-002 |
+| Functional Requirement | `FR-NN` | FR-01, FR-02 |
+| Performance | `PERF-NN` | PERF-01 |
+| Security | `SEC-NN` | SEC-01 |
+| Logging | `LOG-NN` | LOG-01 |
+| Monitoring | `MON-NN` | MON-01 |
+| Availability | `AVL-NN` | AVL-01 |
+| Compatibility | `CMP-NN` | CMP-01 |
+
+### BD IDs (prefix `BD-`)
+
+| Loại | Format | Ví dụ |
+|------|--------|-------|
+| Interface | `BD-IF-NN` | BD-IF-01, BD-IF-02 |
+| Risk | `BD-RISK-NN` | BD-RISK-01, BD-RISK-02 |
+| Open Issue | `BD-OI-NN` | BD-OI-01, BD-OI-02 |
+
+- BD **tham chiếu đến SRS** → dùng nguyên ID SRS (FR-NN, BR-NNN, SEC-NN...).
+- BD **tham chiếu đến BD khác** → ghi `[CROSS-REF: {spec-name}/bd.md]`.
+
+---
+
+## Requirement Language — Dùng chung
+
+| Từ | Ý nghĩa | Ví dụ |
+|----|----------|-------|
+| **phải** / **shall** | Bắt buộc | "Hệ thống phải hiển thị thông báo lỗi ERR-001" |
+| **nên** / **should** | Khuyến nghị | "Hệ thống nên cache kết quả trong 5 phút" |
+| **có thể** / **may** | Tùy chọn | "Hệ thống có thể hỗ trợ dark mode" |
+
+Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý", "phù hợp".
