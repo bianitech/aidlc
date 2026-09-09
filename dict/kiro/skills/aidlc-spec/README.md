@@ -19,8 +19,8 @@ aidlc-spec/
 ├── bd-flow.md                        # BD workflow (STEP 0–3), quality gates, rules
 ├── README.md                         # Skill description (this file)
 ├── templates/
-│   ├── srs.md                        # SRS output template
-│   └── bd.md                         # BD output template
+│   ├── SRS.md                        # SRS output template
+│   └── BD.md                         # BD output template
 └── references/
     ├── srs-examples.md               # Good/Bad examples for BR, FR, UI, NFR
     ├── domains/                      # Domain knowledge files
@@ -45,10 +45,10 @@ aidlc-spec/
 
 ```
 docs/specs/{spec-name}/
-├── srs.md        ← SRS
-├── srs.docx      ← DOCX export
-├── bd.md         ← BD (same directory as SRS)
-└── bd.docx       ← DOCX export
+├── SRS.md        ← SRS
+├── SRS.docx      ← DOCX export
+├── BD.md         ← BD (same directory as SRS)
+└── BD.docx       ← DOCX export
 ```
 
 ## Workflow summary

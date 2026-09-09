@@ -2,7 +2,7 @@
 name: bd-{screen / feature name, kebab-case}
 version: 1.0.0
 description: "{One-sentence summary of the scope and purpose of this BD}"
-srs-ref: docs/specs/{spec-name}/srs.md
+srs-ref: docs/specs/{spec-name}/SRS.md
 author: "{username}"
 created-at: "{YYYY-MM-DD}"
 updated-at: "{YYYY-MM-DD}"

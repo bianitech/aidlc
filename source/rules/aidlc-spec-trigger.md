@@ -34,7 +34,8 @@ Khi user yêu cầu chỉnh sửa tài liệu đã có (nhận diện qua keywor
 Khi user yêu cầu tạo file Word/DOCX (nhận diện qua keyword: `docx`, `doc`, `export doc`, `xuất doc`, `xuất word`, `tạo word`, `tạo docx`, `export docx`, `word format`):
 
 - Xác định file nguồn trong `docs/specs/<spec-name>/` (srs.md hoặc bd.md)
-- Nếu file `.md` tồn tại → chạy `scripts/generate_doc.py` của skill `aidlc-spec` để convert
+- Nếu file `.md` là SRS → chạy `scripts/export_SRS_doc.py` của skill `aidlc-spec` để convert
+- Nếu file `.md` là BD → chạy `scripts/export_BD_doc.py` của skill `aidlc-spec` để convert
 - Nếu file `.md` chưa có → tạo SRS/BD trước (theo workflow skill), sau đó export
 
 ## Quy tắc thực hiện

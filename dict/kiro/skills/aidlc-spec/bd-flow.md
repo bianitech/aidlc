@@ -19,8 +19,8 @@ BD answers: **What technical solution does the dev/technical team propose?** —
 
 ## Scope
 
-- **Input:** An existing SRS at `docs/specs/{spec-name}/srs.md` + BD request from the user.
-- **Output:** File `docs/specs/{spec-name}/bd.md`, in the same directory as the SRS.
+- **Input:** An existing SRS at `docs/specs/{spec-name}/SRS.md` + BD request from the user.
+- **Output:** File `docs/specs/{spec-name}/BD.md`, in the same directory as the SRS.
 - **Unit:** 1 BD maps 1:1 with 1 SRS. Each BD file corresponds to exactly 1 SRS file.
 
 ---
@@ -30,8 +30,8 @@ BD answers: **What technical solution does the dev/technical team propose?** —
 When BD mode activates:
 
 1. Determine `{spec-name}` from the user's request.
-2. Check `docs/specs/{spec-name}/srs.md` — must exist. If it doesn't → notify the user and stop.
-3. Check `docs/specs/{spec-name}/bd.md`:
+2. Check `docs/specs/{spec-name}/SRS.md` — must exist. If it doesn't → notify the user and stop.
+3. Check `docs/specs/{spec-name}/BD.md`:
    - If it **doesn't exist** → **Create** mode → start the 3-step workflow
    - If it **already exists** → **Edit** mode → switch to Edit Mode (see end of file)
 
@@ -80,7 +80,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **MANDATORY.** BD cannot be created without an SRS.
 
-1. **Read the SRS** at `docs/specs/{spec-name}/srs.md`. Load the full content.
+1. **Read the SRS** at `docs/specs/{spec-name}/SRS.md`. Load the full content.
 2. **Extract from SRS:**
    - FR list → identify the process flows that need to be designed
    - BR list → identify business constraints that affect the design
@@ -129,10 +129,10 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **MANDATORY.** Output MUST match the template structure. Template = CONTRACT.
 
-Read template `./templates/bd.md` → generate content.
+Read template `./templates/BD.md` → generate content.
 
 Frontmatter:
-- `srs-ref`: path to the corresponding SRS file (e.g., `docs/specs/{spec-name}/srs.md`)
+- `srs-ref`: path to the corresponding SRS file (e.g., `docs/specs/{spec-name}/SRS.md`)
 - `name`: `bd-{spec-name}` (kebab-case)
 - `version`: inherit from template when creating new
 
@@ -291,7 +291,7 @@ If issues → fix → re-run. If PASS → present the output to the user.
 
 ## Edit Mode — Modifying an existing BD
 
-When the skill detects that `docs/specs/{spec-name}/bd.md` already exists, or the user requests editing/updating the BD:
+When the skill detects that `docs/specs/{spec-name}/BD.md` already exists, or the user requests editing/updating the BD:
 
 ### Edit Process
 

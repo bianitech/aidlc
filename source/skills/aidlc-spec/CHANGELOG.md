@@ -2,6 +2,23 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-spec`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] — Uppercase output filenames + fix generate_doc unknown tables
+
+### Changed
+
+- **Output filenames đổi sang uppercase:** `srs.md` → `SRS.md`, `bd.md` → `BD.md`, `srs.docx` → `SRS.docx`, `bd.docx` → `BD.docx`. Cập nhật xuyên suốt SKILL.md, srs-flow.md, bd-flow.md, templates và README.
+
+### Fixed
+
+- **`generate_doc.py` — convert markdown table không xác định trước:**
+  - Tách `ITEM_ID_PATTERN` thành hằng số module-level để dùng chung.
+  - Thêm hàm `extract_non_item_lines()` — lọc ra nội dung ngoài item có cấu trúc (markdown table tự do, đoạn văn...).
+  - Strategy 1 (`render_section_with_items`): sau khi render item table, cũng render nội dung sau items (post_text) qua `render_plain_lines`.
+  - Strategy 2: sau khi render item table cho subsection, cũng render non-item lines trong cùng subsection.
+  - `render_plain_lines`: thêm xử lý code block (` ``` `), bỏ qua mermaid diagram, render code block khác dạng Consolas.
+
+---
+
 ## [2.0.0] — Rename aidlc-srs → aidlc-spec, thêm BD workflow
 
 ### Added

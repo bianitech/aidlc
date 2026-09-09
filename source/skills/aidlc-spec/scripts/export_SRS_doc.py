@@ -4,7 +4,7 @@
 export_doc.py — Chuyển đổi file SRS markdown sang DOCX.
 
 Sử dụng:
-    python3 docs/scripts/export_doc.py <path/to/srs.md> [output.docx]
+    python3 docs/scripts/export_doc.py <path/to/SRS.md> [output.docx]
 
 Nếu không chỉ định output, file docx sẽ được tạo cùng thư mục với file .md.
 
@@ -40,6 +40,12 @@ HEADER_FONT_COLOR = RGBColor(0xFF, 0xFF, 0xFF)
 HEADING1_COLOR = RGBColor(0x1F, 0x4E, 0x79)
 HEADING2_COLOR = RGBColor(0x2E, 0x74, 0xB5)
 HEADING3_COLOR = RGBColor(0x1F, 0x4E, 0x79)
+CODE_BG_COLOR = "F2F2F2"
+CODE_LANG_BG_COLOR = "D9D9D9"
+
+ITEM_ID_PATTERN = re.compile(
+    r"^(BR|UI|VAL|ERR|FR|WF|OQ|PERF|SEC|LOG|MON|AVL|CMP)-\d+"
+)
 
 
 def set_cell_shading(cell, color_hex):
@@ -281,10 +287,6 @@ def parse_items_from_section(section_lines):
     Trả về list of (item_id, fields_dict).
     Chỉ nhận diện heading là item nếu text sau # khớp pattern ID
     (VD: BR-001, UI-01, FR-01, WF-01, VAL-01, ERR-001, OQ-01, PERF-01...)."""
-    ITEM_ID_PATTERN = re.compile(
-        r"^(BR|UI|VAL|ERR|FR|WF|OQ|PERF|SEC|LOG|MON|AVL|CMP)-\d+"
-    )
-
     items = []
     current_id = None
     current_lines = []
@@ -317,6 +319,45 @@ def parse_items_from_section(section_lines):
         items.append((current_id, fields))
 
     return items
+
+
+def _collect_post_item_lines(section_lines):
+    """Trả về các dòng xuất hiện SAU toàn bộ item bodies trong section.
+    Phát hiện kết thúc item body khi gặp md table (|), heading mới (#), hoặc
+    dòng non-bullet sau blank line kể từ khi đã thấy ít nhất một bullet field."""
+    last_item_pos = -1
+    for idx, line in enumerate(section_lines):
+        m = re.match(r"^#{2,5}\s+(.+)$", line)
+        if m and ITEM_ID_PATTERN.match(m.group(1).strip()):
+            last_item_pos = idx
+
+    if last_item_pos < 0:
+        return []
+
+    post_lines = []
+    body_ended = False
+    last_was_blank = False
+    has_field = False
+
+    for line in section_lines[last_item_pos + 1:]:
+        stripped = line.strip()
+        if body_ended:
+            post_lines.append(line)
+        elif not stripped:
+            last_was_blank = True
+        elif re.match(r"^\s*-\s+\*\*(.+?):\*\*", line):
+            has_field = True
+            last_was_blank = False
+        elif stripped.startswith("|") or stripped.startswith("#"):
+            body_ended = True
+            post_lines.append(line)
+        elif has_field and last_was_blank and not stripped.startswith(("-", "*")):
+            body_ended = True
+            post_lines.append(line)
+        else:
+            last_was_blank = False
+
+    return post_lines
 
 
 def split_into_sections(body):
@@ -635,12 +676,68 @@ def render_md_table(doc, headers, rows):
     return table
 
 
+def render_code_block(doc, code_lines, lang=""):
+    """Render fenced code block as shaded Consolas paragraph(s).
+    If lang is given, prepend a darker header line showing the language name."""
+    if lang:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        run = p.add_run(lang)
+        run.font.name = "Consolas"
+        run.font.size = Pt(8)
+        run.font.color.rgb = RGBColor(0x44, 0x44, 0x44)
+        pPr = p._p.get_or_add_pPr()
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), CODE_LANG_BG_COLOR)
+        pPr.append(shd)
+
+    for line in code_lines:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        run = p.add_run(line)
+        run.font.name = "Consolas"
+        run.font.size = Pt(9)
+        pPr = p._p.get_or_add_pPr()
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), CODE_BG_COLOR)
+        pPr.append(shd)
+
+
 def render_plain_lines(doc, lines):
-    """Render các dòng text thông thường (bullets, paragraphs, numbered list, images, md tables)."""
+    """Render các dòng text thông thường (bullets, paragraphs, numbered list, images, md tables, code blocks)."""
     i = 0
+    in_code_block = False
+    code_lang = ""
+    code_lines = []
+
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
+
+        # ── Code fence ──────────────────────────────────────────────────────
+        if stripped.startswith("```"):
+            if not in_code_block:
+                in_code_block = True
+                code_lang = stripped[3:].strip()
+                code_lines = []
+                i += 1
+                continue
+            elif stripped == "```":
+                in_code_block = False
+                render_code_block(doc, code_lines, code_lang)
+                i += 1
+                continue
+
+        if in_code_block:
+            code_lines.append(line)
+            i += 1
+            continue
 
         if not stripped:
             i += 1
@@ -794,12 +891,9 @@ def render_section_with_items(doc, section_lines, section_heading):
         # Check if all items are same type → single table
         first_type = detect_item_type(section_heading, all_items)
 
-        # Verify all items are same type
+        # Verify all items are same type by ID prefix
         all_same_type = True
         if first_type:
-            for _, fields in all_items:
-                pass  # detect_item_type uses first item only
-            # Actually check by ID prefix
             first_prefix = re.match(r"^([A-Z]+)-", all_items[0][0])
             if first_prefix:
                 prefix = first_prefix.group(1)
@@ -808,11 +902,11 @@ def render_section_with_items(doc, section_lines, section_heading):
                 )
 
         if first_type and first_type != "NFR" and all_same_type:
-            # Render any plain text before the first item
+            # Render pre-item plain text
             pre_text = []
             for line in section_lines:
                 m = re.match(r"^#{2,5}\s+(.+)$", line)
-                if m and re.match(r"^(BR|UI|VAL|ERR|FR|WF|OQ|PERF|SEC|LOG|MON|AVL|CMP)-\d+", m.group(1).strip()):
+                if m and ITEM_ID_PATTERN.match(m.group(1).strip()):
                     break
                 pre_text.append(line)
             if pre_text:
@@ -832,6 +926,12 @@ def render_section_with_items(doc, section_lines, section_heading):
                 render_wf_table(doc, all_items)
             elif first_type == "OQ":
                 render_oq_table(doc, all_items)
+
+            # Render any content after all items (e.g., md tables in Appendix or mixed sections)
+            post_lines = _collect_post_item_lines(section_lines)
+            if post_lines:
+                render_plain_lines(doc, post_lines)
+
             doc.add_paragraph()
             return
 
@@ -841,7 +941,7 @@ def render_section_with_items(doc, section_lines, section_heading):
     for heading, lines in subsections:
         if heading:
             # Skip heading if it's an item ID (already handled)
-            if re.match(r"^(BR|UI|VAL|ERR|FR|WF|OQ|PERF|SEC|LOG|MON|AVL|CMP)-\d+", heading):
+            if ITEM_ID_PATTERN.match(heading):
                 continue
             h = doc.add_heading(level=3)
             run = h.add_run(heading)
@@ -998,7 +1098,7 @@ def convert_srs_to_docx(md_path, docx_path):
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
-        print("Usage: python3 export_doc.py <path/to/srs.md> [output.docx]")
+        print("Usage: python3 export_doc.py <path/to/SRS.md> [output.docx]")
         sys.exit(1)
 
     md_path = sys.argv[1]

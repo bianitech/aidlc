@@ -5,7 +5,7 @@
 ## Scope
 
 - **Input:** URD, mockup/wireframe, user story, ticket, or a business description from the user.
-- **Output:** File `docs/specs/{spec-name}/srs.md` for 1 screen/feature.
+- **Output:** File `docs/specs/{spec-name}/SRS.md` for 1 screen/feature.
 - **Unit:** Each skill run = 1 SRS file for 1 screen/feature.
 
 ## Supporting Flow Files
@@ -26,7 +26,7 @@ This skill has 3 supporting flow files for deeper analysis, **read when needed**
 
 ## Template
 
-Use the template at `./templates/srs.md` (relative path from SKILL.md) in this skill's directory.
+Use the template at `./templates/SRS.md` (relative path from SKILL.md) in this skill's directory.
 
 ### Frontmatter
 
@@ -49,7 +49,7 @@ When creating the output file, replace the placeholders in the frontmatter:
 When SRS mode activates, **automatically** determine create vs edit:
 
 1. Determine `{spec-name}` (kebab-case slug) from the screen/feature name.
-2. Check whether `docs/specs/{spec-name}/srs.md` exists.
+2. Check whether `docs/specs/{spec-name}/SRS.md` exists.
    - If it **doesn't exist** → **Create** mode → start the 4-step workflow (STEP 0 → STEP 3)
    - If it **already exists** → **Edit** mode → switch to Edit Mode (see end of file)
 
@@ -193,7 +193,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **MANDATORY.** Output MUST match the template structure. Template = CONTRACT.
 
-Read template `./templates/srs.md` → generate content following the exact 7-section structure:
+Read template `./templates/SRS.md` → generate content following the exact 7-section structure:
 
 #### Section 1 — Overview
 - Product Perspective: where does this screen sit within the system?
@@ -354,7 +354,7 @@ Available domain files in `./references/domains/`:
 1. **Do not generate an SRS from a single vague sentence.** If the input is too sparse → ask for clarification at STEP 1 (rare exception). If sufficient → infer + mark `[ASSUMPTION]` + put it in Open Questions.
 2. **Assumptions must be transparent.** Every `[ASSUMPTION]` must explain the reasoning behind it.
 3. **Each run = 1 screen/feature.** Do not combine multiple screens into 1 SRS file.
-4. **Output file versioning:** If `docs/specs/{spec-name}/srs.md` already exists → automatically switch to Edit Mode. If the user requests "recreate from scratch" → overwrite.
+4. **Output file versioning:** If `docs/specs/{spec-name}/SRS.md` already exists → automatically switch to Edit Mode. If the user requests "recreate from scratch" → overwrite.
 5. **Cross-reference between SRS files:** When referencing another screen/feature → note `[CROSS-REF: {screen name}]`.
 
 ---
@@ -386,11 +386,11 @@ Read when: checking output format, or unsure about the correct format for a type
 
 ## Edit Mode — Modifying an existing SRS
 
-When the skill detects that `docs/specs/{spec-name}/srs.md` already exists, or the user requests editing/updating the SRS:
+When the skill detects that `docs/specs/{spec-name}/SRS.md` already exists, or the user requests editing/updating the SRS:
 
 ### Edit Process
 
-1. **Read the current SRS** — load the file `docs/specs/{spec-name}/srs.md`
+1. **Read the current SRS** — load the file `docs/specs/{spec-name}/SRS.md`
 2. **Determine the edit scope** — from the user's request or new input. Compare new input against the current SRS to find the diff.
 3. **Analyze impact:**
    - Editing a BR → check which FRs reference that BR → does the FR need updating?

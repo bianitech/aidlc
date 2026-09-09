@@ -2,6 +2,22 @@
 
 Notable changes to the `aidlc-spec` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] — Uppercase output filenames + split export scripts
+
+### Changed
+
+- **Output filenames changed to uppercase:** `srs.md` → `SRS.md`, `bd.md` → `BD.md`, `srs.docx` → `SRS.docx`, `bd.docx` → `BD.docx`. Updated throughout SKILL.md, srs-flow.md, bd-flow.md, templates, and README.
+
+### Fixed
+
+- **Split `generate_doc.py` into two dedicated scripts:**
+  - `export_SRS_doc.py` — converts SRS markdown to DOCX with structured item tables (BR, FR, UI, NFR, OQ).
+  - `export_BD_doc.py` — converts BD markdown to DOCX with heading-based layout (tables, code blocks, blockquotes, Mermaid placeholders).
+  - Added `extract_non_item_lines()` and post-item plain-text rendering in SRS export.
+  - Both scripts handle code blocks (render as shaded Consolas), skip mermaid diagrams, and render free markdown tables.
+
+---
+
 ## [2.0.0] — Rename aidlc-srs → aidlc-spec, add BD workflow
 
 ### Added

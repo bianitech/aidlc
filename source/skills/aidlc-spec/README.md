@@ -15,8 +15,8 @@ Skill tạo tài liệu đặc tả kỹ thuật (SRS và BD) cho từng màn h�
 ```
 aidlc-spec/
 ├── SKILL.md                          # Orchestrator: routing SRS vs BD, shared conventions
-├── srs-flow.md                       # SRS workflow (STEP 0–3), quality gates, rules
-├── bd-flow.md                        # BD workflow (STEP 0–3), quality gates, rules
+├── srs-flow.md                        # SRS workflow (STEP 0–3), quality gates, rules
+├── bd-flow.md                         # BD workflow (STEP 0–3), quality gates, rules
 ├── README.md                         # Mô tả skill (file này)
 ├── templates/
 │   ├── srs.md                        # Template SRS output
@@ -45,10 +45,10 @@ aidlc-spec/
 
 ```
 docs/specs/{spec-name}/
-├── srs.md        ← SRS
-├── srs.docx      ← DOCX export
-├── bd.md         ← BD (cùng thư mục với SRS)
-└── bd.docx       ← DOCX export
+├── SRS.md        ← SRS
+├── SRS.docx      ← DOCX export
+├── BD.md         ← BD (cùng thư mục với SRS)
+└── BD.docx       ← DOCX export
 ```
 
 ## Workflow tóm tắt

@@ -69,7 +69,7 @@ reviewed-at:
 - **Desc:**
 - **Version:** <!-- VD: 1.0 -->
 - **Format:** <!-- HTML / IMAGE / Figma / PDF / ... -->
-- **Reference / Image:** <!-- File được copy vào cùng thư mục với srs.md. Dùng markdown image cho ảnh: `![Mô tả](file.ext)`; markdown link cho định dạng khác: `[file.ext](file.ext)`. HTML: trỏ tới bản _marked.html đã được đánh dấu component ID. -->
+- **Reference / Image:** <!-- File được copy vào cùng thư mục với SRS.md. Dùng markdown image cho ảnh: `![Mô tả](file.ext)`; markdown link cho định dạng khác: `[file.ext](file.ext)`. HTML: trỏ tới bản _marked.html đã được đánh dấu component ID. -->
 - **Note:**
 
 ### UI Components

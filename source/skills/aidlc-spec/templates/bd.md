@@ -2,7 +2,7 @@
 name: bd-{tên màn hình / chức năng, kebab-case}
 version: 1.0.0
 description: "{Tóm tắt 1 câu về phạm vi và mục đích BD này}"
-srs-ref: docs/specs/{spec-name}/srs.md
+srs-ref: docs/specs/{spec-name}/SRS.md
 author: "{username}"
 created-at: "{YYYY-MM-DD}"
 updated-at: "{YYYY-MM-DD}"
@@ -26,7 +26,7 @@ graph TD
     C --> E[(Database)]
 ```
 
-> _(Thay thế diagram này bằng kiến trúc thực tế của feature. Nếu feature không thêm component mới, ghi cross-reference: "Xem [spec-name]/bd.md — Section 1" thay vì lặp lại diagram.)_
+> _(Thay thế diagram này bằng kiến trúc thực tế của feature. Nếu feature không thêm component mới, ghi cross-reference: "Xem [spec-name]/BD.md — Section 1" thay vì lặp lại diagram.)_
 
 ### 1.2 Component / Service List
 

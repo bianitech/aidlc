@@ -1,6 +1,6 @@
 ---
 name: aidlc-spec
-version: 2.0.0
+version: 2.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -40,10 +40,10 @@ When the skill activates, **automatically** determine the document type:
 
 ```
 docs/specs/{spec-name}/
-├── srs.md        ← SRS
-├── srs.docx      ← DOCX export (when requested)
-├── bd.md         ← BD (same directory as SRS)
-└── bd.docx       ← DOCX export (when requested)
+├── SRS.md        ← SRS
+├── SRS.docx      ← DOCX export (when requested)
+├── BD.md         ← BD (same directory as SRS)
+└── BD.docx       ← DOCX export (when requested)
 ```
 
 - The `docs/specs/{spec-name}/` folder sits at the **workspace root**. Create it if it doesn't exist.
@@ -59,8 +59,8 @@ When the user requests `.doc` or `.docx` output:
 2. Run the export script:
 
 ```bash
-python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/srs.md [output.docx]
-python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/bd.md  [output.docx]
+python3 <skill-dir>/scripts/export_SRS_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_BD_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = path to the `aidlc-spec` skill directory (containing this SKILL.md file).
@@ -97,7 +97,7 @@ python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/bd.md  [outpu
 | Open Issue | `BD-OI-NN` | BD-OI-01, BD-OI-02 |
 
 - BD **references SRS** → use the SRS ID as-is (FR-NN, BR-NNN, SEC-NN...).
-- BD **references another BD** → note `[CROSS-REF: {spec-name}/bd.md]`.
+- BD **references another BD** → note `[CROSS-REF: {spec-name}/BD.md]`.
 
 ---
 

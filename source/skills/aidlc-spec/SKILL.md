@@ -1,6 +1,6 @@
 ---
 name: aidlc-spec
-version: 2.0.0
+version: 2.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -28,7 +28,7 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 Khi skill được kích hoạt, **tự động** xác định loại tài liệu:
 
 1. User yêu cầu rõ ràng "viết BD" / "basic design" / "thiết kế" → **BD mode** → đọc `./bd-flow.md`
-2. Có sẵn `docs/specs/{spec-name}/srs.md` và user yêu cầu "viết BD cho {spec-name}" → **BD mode**
+2. Có sẵn `docs/specs/{spec-name}/SRS.md` và user yêu cầu "viết BD cho {spec-name}" → **BD mode**
 3. Tất cả trường hợp còn lại (SRS, spec, đặc tả, wireframe...) → **SRS mode** → đọc `./srs-flow.md`
 
 **KHÔNG HỎI user** "bạn muốn SRS hay BD". Tự detect. Nếu user chỉ rõ → ưu tiên theo yêu cầu.
@@ -39,10 +39,10 @@ Khi skill được kích hoạt, **tự động** xác định loại tài liệ
 
 ```
 docs/specs/{spec-name}/
-├── srs.md        ← SRS
-├── srs.docx      ← DOCX export (khi yêu cầu)
-├── bd.md         ← BD (cùng thư mục với SRS)
-└── bd.docx       ← DOCX export (khi yêu cầu)
+├── SRS.md        ← SRS
+├── SRS.docx      ← DOCX export (khi yêu cầu)
+├── BD.md         ← BD (cùng thư mục với SRS)
+└── BD.docx       ← DOCX export (khi yêu cầu)
 ```
 
 - Thư mục `docs/specs/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
@@ -58,8 +58,8 @@ Khi user yêu cầu output định dạng `.doc` hoặc `.docx`:
 2. Chạy script export:
 
 ```bash
-python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/srs.md [output.docx]
-python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/bd.md  [output.docx]
+python3 <skill-dir>/scripts/export_SRS_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_BD_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = đường dẫn đến thư mục skill `aidlc-spec` (chứa file SKILL.md này).
@@ -96,7 +96,7 @@ python3 <skill-dir>/scripts/generate_doc.py docs/specs/{spec-name}/bd.md  [outpu
 | Open Issue | `BD-OI-NN` | BD-OI-01, BD-OI-02 |
 
 - BD **tham chiếu đến SRS** → dùng nguyên ID SRS (FR-NN, BR-NNN, SEC-NN...).
-- BD **tham chiếu đến BD khác** → ghi `[CROSS-REF: {spec-name}/bd.md]`.
+- BD **tham chiếu đến BD khác** → ghi `[CROSS-REF: {spec-name}/BD.md]`.
 
 ---
 

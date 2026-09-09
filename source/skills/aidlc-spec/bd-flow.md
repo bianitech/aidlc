@@ -19,8 +19,8 @@ BD trả lời: **Dev/technical đề xuất giải pháp như thế nào?** —
 
 ## Phạm vi
 
-- **Đầu vào:** File SRS đã có tại `docs/specs/{spec-name}/srs.md` + yêu cầu BD từ user.
-- **Đầu ra:** File `docs/specs/{spec-name}/bd.md`, cùng thư mục với SRS.
+- **Đầu vào:** File SRS đã có tại `docs/specs/{spec-name}/SRS.md` + yêu cầu BD từ user.
+- **Đầu ra:** File `docs/specs/{spec-name}/BD.md`, cùng thư mục với SRS.
 - **Đơn vị:** 1 BD map 1:1 với 1 SRS. Mỗi file BD đối ứng 1 file SRS cụ thể.
 
 ---
@@ -30,8 +30,8 @@ BD trả lời: **Dev/technical đề xuất giải pháp như thế nào?** —
 Khi BD mode được kích hoạt:
 
 1. Xác định `{spec-name}` từ yêu cầu user.
-2. Kiểm tra `docs/specs/{spec-name}/srs.md` — phải tồn tại. Nếu không → thông báo và dừng.
-3. Kiểm tra `docs/specs/{spec-name}/bd.md`:
+2. Kiểm tra `docs/specs/{spec-name}/SRS.md` — phải tồn tại. Nếu không → thông báo và dừng.
+3. Kiểm tra `docs/specs/{spec-name}/BD.md`:
    - Nếu **chưa có** → Mode **Tạo mới** → bắt đầu workflow 3 bước
    - Nếu **đã có** → Mode **Edit** → chuyển sang Mode Edit BD (xem cuối file)
 
@@ -80,7 +80,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** BD không thể tạo mà không có SRS.
 
-1. **Đọc SRS** tại `docs/specs/{spec-name}/srs.md`. Load toàn bộ nội dung.
+1. **Đọc SRS** tại `docs/specs/{spec-name}/SRS.md`. Load toàn bộ nội dung.
 2. **Trích xuất từ SRS:**
    - FR list → xác định process flow cần thiết kế
    - BR list → xác định business constraint ảnh hưởng thiết kế
@@ -132,7 +132,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 Đọc template `./templates/bd.md` → generate nội dung.
 
 Frontmatter:
-- `srs-ref`: đường dẫn file SRS tương ứng (VD: `docs/specs/{spec-name}/srs.md`)
+- `srs-ref`: đường dẫn file SRS tương ứng (VD: `docs/specs/{spec-name}/SRS.md`)
 - `name`: `bd-{spec-name}` (kebab-case)
 - `version`: kế thừa từ template khi tạo mới
 
@@ -291,7 +291,7 @@ Nếu có issues → fix → chạy lại. Nếu PASS → trình output cho user
 
 ## Mode Edit — Sửa BD đã có
 
-Khi skill detect `docs/specs/{spec-name}/bd.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật BD:
+Khi skill detect `docs/specs/{spec-name}/BD.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật BD:
 
 ### Quy trình Edit
 

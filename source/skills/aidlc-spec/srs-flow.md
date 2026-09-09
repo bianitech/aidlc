@@ -5,7 +5,7 @@
 ## Phạm vi
 
 - **Đầu vào:** URD, mockup/wireframe, user story, ticket, hoặc mô tả nghiệp vụ từ user.
-- **Đầu ra:** File `docs/specs/{spec-name}/srs.md` cho 1 màn hình/chức năng.
+- **Đầu ra:** File `docs/specs/{spec-name}/SRS.md` cho 1 màn hình/chức năng.
 - **Đơn vị:** Mỗi lần chạy = 1 file SRS cho 1 màn hình/chức năng.
 
 ## Flow Files bổ trợ
@@ -49,7 +49,7 @@ Khi tạo file output, thay thế các placeholder trong frontmatter:
 Khi SRS mode được kích hoạt, **tự động** xác định create vs edit:
 
 1. Xác định `{spec-name}` (slug kebab-case) từ tên màn hình/chức năng.
-2. Kiểm tra thư mục `docs/specs/{spec-name}/` có file `srs.md` không.
+2. Kiểm tra thư mục `docs/specs/{spec-name}/` có file `SRS.md` không.
    - Nếu **chưa có** → Mode **Tạo mới** → bắt đầu workflow 4 bước (STEP 0 → STEP 3)
    - Nếu **đã có** → Mode **Edit** → chuyển sang Mode Edit SRS (xem cuối file)
 
@@ -192,7 +192,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** Output PHẢI khớp cấu trúc template. Template = CONTRACT.
 
-Đọc template `./templates/srs.md` → generate nội dung theo đúng cấu trúc 7 mục:
+Đọc template `./templates/BD.md` → generate nội dung theo đúng cấu trúc 7 mục:
 
 #### Mục 1 — Overview
 - Product Perspective: MH này nằm ở đâu trong hệ thống?
@@ -385,11 +385,11 @@ Xem file `./references/srs-examples.md` để xem ví dụ đầy đủ cho BR, 
 
 ## Mode Edit — Sửa SRS đã có
 
-Khi skill detect `docs/specs/{spec-name}/srs.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS:
+Khi skill detect `docs/specs/{spec-name}/SRS.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS:
 
 ### Quy trình Edit
 
-1. **Đọc SRS hiện tại** — load file `docs/specs/{spec-name}/srs.md`
+1. **Đọc SRS hiện tại** — load file `docs/specs/{spec-name}/SRS.md`
 2. **Xác định scope sửa** — từ yêu cầu user hoặc từ input mới. So sánh input mới với SRS hiện tại để tìm diff.
 3. **Phân tích impact:**
    - Sửa BR → check FR nào tham chiếu BR đó
