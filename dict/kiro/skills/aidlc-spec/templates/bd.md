@@ -1,7 +1,7 @@
 ---
-name: bd-{screen / feature name, kebab-case}
+name: bd-{screen-name / feature-name, kebab-case}
 version: 1.0.0
-description: "{One-sentence summary of the scope and purpose of this BD}"
+description: "{One-sentence summary of this BD's scope and purpose}"
 srs-ref: docs/specs/{spec-name}/SRS.md
 author: "{username}"
 created-at: "{YYYY-MM-DD}"
@@ -10,349 +10,336 @@ reviewer: ""
 reviewed-at: ""
 ---
 
-# BD: {Screen / feature name}
+# BD: {Screen / Feature Name}
 
 ---
 
-## 1. System Architecture
+# I. Overview
 
-### 1.1 System Configuration Diagram
+## 1. Tasks to Perform
+
+1. {Business task 1}
+2. {Business task 2}
+3. {Business task 3}
+
+> _List by business function — not implementation. Do not write API calls, DB inserts, or service calls._
+
+## 2. Challenges / Problems
+
+> **[CONDITIONAL]** Only create this section when the feature has technical/business challenges requiring a technical solution.
+> Skip entirely for simple CRUD features.
+> Describe PROBLEMS only — do not include solutions here.
+
+- {Problem 1: what is difficult or risky, why a technical solution is needed}
+- {Problem 2}
+
+---
+
+# II. Solution
+
+## 1. High-Level Solution
+
+### 1.1 Solution Overview
 
 ```mermaid
-graph TD
-    A[Client] --> B[API Gateway]
-    B --> C[Service A]
-    B --> D[Service B]
-    C --> E[(Database)]
+flowchart LR
+    User[User]
+    App[Web / Mobile]
+    API[Application API]
+    Service[Main Service]
+    DB[(Database)]
+
+    User --> App
+    App --> API
+    API --> Service
+    Service --> DB
 ```
 
-> _(Replace this diagram with the actual architecture for the feature. If the feature adds no new components, write a cross-reference: "See [spec-name]/bd.md — Section 1" instead of repeating the diagram.)_
+> _Diagram must show: who initiates processing, key components involved, where data flows, which external systems are called. No class/method/variable names in diagrams._
 
-### 1.2 Component / Service List
+### 1.2 Solution Description
 
-| Component / Service | Purpose | Notes |
-|--------------------|---------|-------|
-| | | |
+{Brief description of how the system operates. Preferred order: user performs → system checks → if valid system processes → system responds. Focus on how it solves the problem, not repeating requirements from SRS.}
 
-### 1.3 Tech Stack
+### 1.3 Flow Overview
 
-| Layer | Technology | Notes |
-|-------|-----------|-------|
-| | | |
+| Flow | Description | SRS Ref |
+|------|-------------|---------|
+| {Flow 1 name} | {Brief description of business flow} | FR-01 |
+| {Flow 2 name} | {Brief description of business flow} | FR-02 |
 
-### 1.4 Deployment Environment
+---
+
+## 2. Deployment Platform
+
+### Application
+
+- {Service/application to deploy}
+
+### Database
+
+- {DB to use, additional entities to create if any}
+
+### External Service
+
+> _Remove this section if no external services._
+
+- {External service, communication protocol, authentication}
+
+### Environment
 
 | Environment | Description |
-|------------|-------------|
-| Development | |
-| Staging | |
-| Production | |
+|-------------|-------------|
+| Development | {Dev environment} |
+| Staging | {Staging config} |
+| Production | {Production config} |
+
+> _Use real values. If value not yet decided → add to Open Issues instead of using `${CONFIG}`._
 
 ---
 
-## 2. Module Decomposition
+## 3. Data Object List
 
-> **[CONDITIONAL]** Write when the module has multiple internal components or implements complex multi-layer architecture. Hide this section if there is no trigger.
-
-### 2.1 Layer Architecture
-
-```mermaid
-graph TD
-    A[Presentation Layer] --> B[Application Layer]
-    B --> C[Domain Layer]
-    C --> D[Infrastructure Layer]
-```
-
-### 2.2 Component Responsibilities
-
-| Component | Layer | Primary Responsibility |
-|-----------|-------|----------------------|
-| | | |
+| Object | Role | Relationship / Changes | Reference |
+|--------|------|----------------------|-----------|
+| {Entity 1} | {Role in feature} | {Create / Update / Read} | DB Design |
+| {Entity 2} | {Role in feature} | {Create / Update / Read} | DB Design |
 
 ---
 
-## 3. Process Flow Design
+## 4. Processing Flow Details
 
-### 3.1 Business Flow (Happy Path)
+### 4.1 Flow: {Business Name}
 
-> _Each main FR → 1 flow. Add subsections for multiple flows._
+#### 4.1.1 Purpose
 
-#### Flow: {Use case name / FR-NN}
+{Brief description of what business problem this flow solves.}
+
+SRS: FR-01
+
+#### 4.1.2 Happy Case
 
 ```mermaid
 sequenceDiagram
-    actor User
-    participant Frontend
-    participant API
-    participant Service
-    participant DB
+    actor User as User
+    participant App as Application
+    participant Service as Service
+    participant DB as Database
 
-    User->>Frontend: Action
-    Frontend->>API: Request
-    API->>Service: Process
-    Service->>DB: Query
-    DB-->>Service: Result
-    Service-->>API: Response
-    API-->>Frontend: Response
-    Frontend-->>User: Display
+    User->>App: {Action}
+    App->>Service: {Send request}
+    Service->>DB: {Data operation}
+    DB-->>Service: {Result}
+    Service-->>App: {Response}
+    App-->>User: {Display result}
 ```
 
-### 3.2 Exception Flow
+{Briefly explain key steps. Do not narrate every line from the diagram.}
 
-> _List the important failure scenarios and how they are handled._
+#### 4.1.3 Related Data
 
-| Scenario | Trigger | Handling | Fallback |
-|----------|---------|---------|---------|
-| | | | |
+| Object | Before processing | After processing |
+|--------|-----------------|-----------------|
+| {Entity} | {State before} | {State after — use real values, e.g., `CONFIRMED`} |
+
+> _Only describe data that changes in this flow. Use real business values._
+
+#### 4.1.4 Related APIs
+
+> **[CONDITIONAL]** Only present when this flow has API calls.
+
+| API | Method | Purpose |
+|----|--------|---------|
+| `/resource` | POST | {Purpose} |
+
+#### 4.1.5 Related Batch / Job
+
+> **[CONDITIONAL]** Only present when this flow has a batch/job.
+
+**{Job Name}**
+
+- Purpose: {What the job does}
+- Schedule: {Schedule}
+- Input: {Input}
+- Processing: {Key processing description and retry logic if any}
+
+#### 4.1.6 Transaction Design
+
+> **[CONDITIONAL]** Only write when flow has transactions or potential partial failure.
+
+##### Transaction Boundary
+
+{Describe transaction scope in plain language. E.g., "Creating Order and Order Items are performed within the same transaction. If either step fails, all newly created data is rolled back."}
+
+##### Exception Flow
+
+{Describe: which steps can fail, what state data is in on failure, how the system handles it.}
+
+##### Retry / Fallback
+
+> _Remove this section if flow has no retry/fallback._
+
+{Describe retry/fallback with specific values. E.g., "Retry up to 3 times. Increasing intervals between retries. If still failing, keep status as PENDING."}
+
+##### Concurrency Strategy
+
+> _Remove this section if flow has no concurrent processing risk._
+
+{Describe the specific problem first, then the solution. E.g., "Two requests may simultaneously update inventory for the same product. The system uses optimistic locking to ensure only one request succeeds. The other receives a conflict result and re-checks inventory."}
+
+#### 4.1.7 Error Cases
+
+| Scenario | Cause | Handling |
+|----------|-------|---------|
+| {Error 1} | {Cause} | {How the system handles it} |
+| {Error 2} | {Cause} | {How the system handles it} |
 
 ---
 
-## 4. Data Design
+### 4.2 Flow: {Business Name 2}
 
-### 4.1 Entity Relationship Diagram (Logical)
+> _Add flows following the same structure. Each flow is an independent unit._
+
+---
+
+# III. Design
+
+> This section is primarily for developers. Only create subsections when there is content. Do not create empty headings.
+
+## 1. Layer Architecture
+
+> **[CONDITIONAL]** Write when module has multiple internal components or complex layers.
+
+```mermaid
+flowchart TD
+    Controller[Controller]
+    Application[Application Service]
+    Domain[Domain Logic]
+    Repository[Repository]
+    External[External Service]
+
+    Controller --> Application
+    Application --> Domain
+    Application --> Repository
+    Application --> External
+```
+
+| Layer / Component | Key Responsibilities |
+|------------------|---------------------|
+| Controller | {Responsibilities} |
+| Application Service | {Responsibilities} |
+| Domain | {Responsibilities} |
+| Repository | {Responsibilities} |
+
+---
+
+## 2. DB Design
+
+> **[CONDITIONAL]** Write when feature has significant DB changes or usage.
+> Logical level only — no physical schema, indexes, or partitions. Those belong in Detailed Design.
 
 ```mermaid
 erDiagram
+    ENTITY_A ||--|{ ENTITY_B : contains
     ENTITY_A {
-        id int
-        name string
-        status string
+        EntityAId id
+        string name
+        EntityAStatus status
     }
     ENTITY_B {
-        id int
-        entity_a_id int
+        EntityBId id
+        EntityAId entityAId
+        string data
     }
-    ENTITY_A ||--o{ ENTITY_B : "has"
 ```
 
-> _Logical level only — no physical column names, indexes, or partitions. That's Detailed Design._
+### Migration Strategy
 
-### 4.2 Table List (overview)
+> **[CONDITIONAL]** Write when there is a legacy system requiring data migration.
 
-| Entity / Table | Description | Key Columns | Notes |
-|---------------|-------------|------------|-------|
-| | | | |
-
-### 4.3 State Machine
-
-> **[CONDITIONAL]** Write when there is an entity with complex states. Hide this section if there is no trigger.
-
-```mermaid
-stateDiagram-v2
-    [*] --> DRAFT
-    DRAFT --> PENDING: Submit
-    PENDING --> APPROVED: Approve
-    PENDING --> REJECTED: Reject
-    APPROVED --> [*]
-    REJECTED --> [*]
-```
-
-### 4.4 Migration Strategy
-
-> **[CONDITIONAL]** Write when the project replaces a legacy system or has data migration. Hide this section if there is no trigger.
-
-| Item | Content |
-|------|---------|
-| Strategy | big bang / phased / parallel run |
-| Old → new entity mapping | |
-| Key risks | |
-| Post-migration validation points | |
+| Item | Description |
+|------|-------------|
+| Strategy | {Big bang / Phased / Parallel run} |
+| Legacy data | {How it is handled} |
+| Downtime required? | {Yes / No} |
+| Post-migration validation | {What to verify} |
 
 ---
 
-## 5. Interface Design
+## 3. API Design
 
-> **[CONDITIONAL]** Write when the feature integrates with an external system or exposes an API. Hide this section if there is no trigger.
+> **[CONDITIONAL]** Write when there are new or changed APIs.
+> BD level: endpoint list + key fields. Full JSON schema / OpenAPI spec → Detailed Design.
 
-### 5.1 External Interface List
-
-| ID | System | Protocol | Auth | Direction | Description |
-|----|--------|---------|------|-----------|-------------|
-| BD-IF-01 | | REST / SOAP / MQ / Batch | OAuth2 / API Key / mTLS | In / Out | |
-
-### 5.2 API Design
-
-> **[CONDITIONAL]** Write when 5.1 has at least 1 REST/SOAP interface.
-> BD level: endpoint list + field list. Full JSON schema / OpenAPI spec → Detailed Design.
-
-#### Endpoint List
-
-| Method | Path | Purpose | Auth |
-|--------|------|---------|------|
-| GET | /api/v1/... | | |
-| POST | /api/v1/... | | |
-
-#### Request / Response Shape
-
-**`POST /api/v1/{resource}`**
-
-Request:
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| | | | |
-
-Response (200):
-
-| Field | Type | Description |
-|-------|------|-------------|
-| | | |
-
-#### Error Code List
-
-| Code | HTTP Status | Category | Description |
-|------|------------|---------|-------------|
-| | | user_error / system_error / external_error | |
-
-### 5.3 Batch/Job Design
-
-> **[CONDITIONAL]** Write when the feature has a background job or scheduled processing.
-
-| Job Name | Purpose | Schedule | Input | Output | Retry Policy |
-|----------|---------|---------|-------|--------|-------------|
-| | | `0 2 * * *` | | | max 3, exponential backoff |
+| Method | Endpoint | Purpose |
+|--------|---------|---------|
+| POST | `/resource` | {Purpose} |
+| GET | `/resource/{id}` | {Purpose} |
 
 ---
 
-## 6. Transaction Design
+## 4. Batch / Job Design
 
-### 6.1 Transaction Boundary
+> **[CONDITIONAL]** Write when there are batch/jobs to summarize at design level.
 
-| Use Case | Write Operations | Transaction Scope | Commit / Rollback Policy |
-|----------|-----------------|------------------|------------------------|
-| | | Single DB / Distributed | |
-
-### 6.2 Partial Failure Handling
-
-| Scenario | Successful Steps | Failed Step | Handling |
-|----------|-----------------|------------|---------|
-| | | | compensating transaction / retry / manual intervention |
-
-### 6.3 Concurrency Strategy
-
-> **[CONDITIONAL]** Write when there is a clear race condition (booking, inventory, balance update) or a shared resource with concurrent access.
-
-| Resource | Risk | Strategy |
-|----------|------|---------|
-| | | optimistic lock / pessimistic lock / queue / idempotency key |
-
-> _Specific lock implementation (SELECT FOR UPDATE vs optimistic locking), isolation level config → Detailed Design._
+| Job | Purpose | Schedule | Input | Output |
+|----|---------|---------|-------|-------|
+| {Job Name} | {Purpose} | {Schedule} | {Input} | {Output} |
 
 ---
 
-## 7. Error Handling
+## 5. Other Services
 
-### 7.1 Error Classification
+> **[CONDITIONAL]** Write when the solution depends significantly on other services/systems.
+> If a service was fully described in Part II, only reference it here — do not repeat.
 
-| Category | Description | Example |
-|----------|-------------|---------|
-| User Error | Invalid input from the user side | Validation fail, required field missing |
-| System Error | Internal system error | Database connection fail, OOM |
-| External Error | Error from an external system | Third-party API timeout, payment gateway error |
-| Data Error | Data inconsistency | Duplicate key, foreign key violation |
-
-### 7.2 Error Response Format
-
-```json
-{
-  "code": "ERR_CODE",
-  "category": "user_error | system_error | external_error | data_error",
-  "message": "Human-readable message",
-  "detail": {}
-}
-```
-
-### 7.3 Retry & Fallback Strategy
-
-| Error Category | Retry? | Max Retry | Backoff | Fallback |
-|---------------|--------|---------|---------|---------|
-| User Error | No | — | — | Return error immediately |
-| System Error | Yes | 3 | Exponential | Circuit breaker / queue |
-| External Error | Yes | 3 | Exponential + jitter | Fallback response / queue |
-| Data Error | No | — | — | Alert + manual intervention |
+| Service | Role | Communication |
+|---------|------|--------------|
+| {Service Name} | {Role in solution} | {REST / Message Queue / ...} |
 
 ---
 
-## 8. Security Solution
+# V. Risks
 
-> **[CONDITIONAL]** Write when the SRS has at least 1 SEC-NN in NFR. Hide this section if there is no trigger.
+> Only create sections if there is content. Do not create empty headings.
 
-_BD security is a technical solution — not a requirement list. SEC-NNs are requirements; this section answers "what is the solution"._
+## 1. Technical Risks
 
-### 8.1 Authentication / Authorization Flow
-
-| SRS Ref | Solution |
-|---------|---------|
-| SEC-NN | Token type, flow, scope, expiry policy |
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant Client
-    participant AuthServer
-    participant API
-
-    User->>Client: Login
-    Client->>AuthServer: Authenticate
-    AuthServer-->>Client: JWT Token
-    Client->>API: Request + Bearer Token
-    API->>API: Validate Token
-    API-->>Client: Response
-```
-
-### 8.2 Data Protection
-
-| Item | Solution |
-|------|---------|
-| Encryption at rest | Algorithm family (e.g., AES-256) |
-| Encryption in transit | TLS version |
-| PII fields | Masking approach |
-| Data retention | Retention policy |
-
-### 8.3 Input Validation Strategy
-
-| Layer | Validation | Description |
-|-------|-----------|-------------|
-| Client | Frontend validation | Format, required check |
-| API | Request validation | Schema validation, sanitization |
-| Service | Business validation | Business rule check |
+| ID | Risk | Impact | Solution / Mitigation |
+|----|-----|--------|----------------------|
+| BD-RISK-01 | {Specific risk} | {Actual impact} | {Solution / Mitigation} |
 
 ---
 
-## 9. Non-functional Solution
+## 2. Security Notes / Solutions
 
-> **[CONDITIONAL]** Write when the SRS has at least 1 NFR with a measurable metric. Hide this section if there is no trigger.
+> **[CONDITIONAL]** Only write when security affects the solution. Focus on solutions, not repeating requirements from SRS.
 
-### 9.1 Performance Solution
-
-| SRS Ref | Requirement | Solution |
-|---------|------------|---------|
-| PERF-NN | Response time ≤ Xs | Cache layer (Redis, TTL X min); read replica; query optimization |
-
-### 9.2 Scalability & Availability Solution
-
-| SRS Ref | Requirement | Solution |
-|---------|------------|---------|
-| AVL-NN | Uptime ≥ X% | Multi-AZ; health check + auto-restart; failover strategy |
+- {Specific security solution}
 
 ---
 
-## 10. Risk & Open Issues
+## 3. Performance Notes / Solutions
 
-### 10.1 Technical Risks
+> **[CONDITIONAL]** Only write when performance is an issue or SRS has performance requirements. Use real values.
 
-| ID | Risk | Severity | Mitigation |
-|----|------|---------|-----------|
-| BD-RISK-01 | | High / Medium / Low | |
+- {Specific performance solution with real values}
 
-### 10.2 Open Issues
+---
 
-| ID | Issue | Needed from | Deadline |
-|----|-------|------------|---------|
-| BD-OI-01 | | Dev / Customer / Other team | |
+## 4. Scalability & Availability Solutions
 
-### 10.3 External Dependencies
+> **[CONDITIONAL]** Only write when there are related requirements or risks.
 
-| Dependency | Team / System | Impact | Status |
-|-----------|--------------|--------|--------|
-| | | | Pending / Confirmed / Blocked |
+- {Specific scalability/availability solution}
+
+---
+
+## 5. Open Issues
+
+> Only list issues that cannot be decided at the time of BD creation and affect the solution.
+> Do not use `TBD` or `${CONFIG}` to hide undecided choices.
+
+| ID | Open Issue | Needs confirmation from |
+|----|-----------|------------------------|
+| BD-OI-01 | {Specific undecided issue} | {Customer / Dev Team / ...} |

@@ -1,6 +1,6 @@
 ---
 name: aidlc-spec
-version: 2.2.0
+version: 3.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-

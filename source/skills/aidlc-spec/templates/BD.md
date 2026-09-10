@@ -14,345 +14,332 @@ reviewed-at: ""
 
 ---
 
-## 1. Kiến trúc hệ thống (System Architecture)
+# I. Tổng quan
 
-### 1.1 System Configuration Diagram
+## 1. Các công việc cần làm
+
+1. {Công việc nghiệp vụ 1}
+2. {Công việc nghiệp vụ 2}
+3. {Công việc nghiệp vụ 3}
+
+> _Liệt kê theo nghiệp vụ — không phải implementation. Không viết API call, DB insert, service call._
+
+## 2. Các khó khăn / vấn đề
+
+> **[CÓ ĐIỀU KIỆN]** Chỉ tạo section này khi chức năng có technical/business challenge cần giải pháp kỹ thuật.
+> Bỏ qua hoàn toàn nếu chức năng chỉ là CRUD đơn giản.
+> Chỉ mô tả VẤN ĐỀ — không đưa giải pháp vào đây.
+
+- {Vấn đề 1: điều gì khó hoặc có rủi ro, tại sao cần giải pháp kỹ thuật}
+- {Vấn đề 2}
+
+---
+
+# II. Giải pháp
+
+## 1. Giải pháp tổng quan
+
+### 1.1 Solution Overview
 
 ```mermaid
-graph TD
-    A[Client] --> B[API Gateway]
-    B --> C[Service A]
-    B --> D[Service B]
-    C --> E[(Database)]
+flowchart LR
+    User[Người dùng]
+    App[Web / Mobile]
+    API[Application API]
+    Service[Service chính]
+    DB[(Database)]
+
+    User --> App
+    App --> API
+    API --> Service
+    Service --> DB
 ```
 
-> _(Thay thế diagram này bằng kiến trúc thực tế của feature. Nếu feature không thêm component mới, ghi cross-reference: "Xem [spec-name]/BD.md — Section 1" thay vì lặp lại diagram.)_
+> _Diagram phải thể hiện: ai khởi tạo xử lý, component chính tham gia, data đi qua đâu, hệ thống bên ngoài nào được gọi. Không đưa class/method/variable vào diagram._
 
-### 1.2 Component / Service List
+### 1.2 Mô tả giải pháp
 
-| Component / Service | Mục đích | Ghi chú |
-|--------------------|----------|---------|
-| | | |
+{Mô tả ngắn gọn cách hệ thống vận hành. Ưu tiên viết theo thứ tự: người dùng thực hiện → hệ thống kiểm tra → nếu hợp lệ hệ thống xử lý → hệ thống phản hồi. Tập trung vào cách giải quyết, không lặp lại requirement từ SRS.}
 
-### 1.3 Tech Stack
+### 1.3 Tổng quan các luồng xử lý
 
-| Layer | Technology | Ghi chú |
-|-------|-----------|---------|
-| | | |
+| Flow | Nội dung | SRS Ref |
+|------|---------|---------|
+| {Tên flow 1} | {Mô tả ngắn nghiệp vụ flow} | FR-01 |
+| {Tên flow 2} | {Mô tả ngắn nghiệp vụ flow} | FR-02 |
 
-### 1.4 Deployment Environment
+---
+
+## 2. Nền tảng triển khai
+
+### Application
+
+- {Tên service/application chạy ở đây}
+
+### Database
+
+- {DB cần sử dụng, entity cần tạo thêm nếu có}
+
+### External Service
+
+> _Bỏ section này nếu không có external service._
+
+- {External service, giao tiếp qua gì, authentication}
+
+### Environment
 
 | Môi trường | Mô tả |
 |-----------|-------|
-| Development | |
-| Staging | |
-| Production | |
+| Development | {Môi trường dev} |
+| Staging | {Staging config} |
+| Production | {Production config} |
+
+> _Ghi giá trị thực tế. Nếu giá trị chưa quyết định → đưa vào Open Issues thay vì dùng `${CONFIG}`._
 
 ---
 
-## 2. Phân rã module (Module Decomposition)
+## 3. Danh sách đối tượng dữ liệu
 
-> **[CÓ ĐIỀU KIỆN]** Viết khi module có nhiều component nội tại hoặc implement nhiều layer phức tạp. Ẩn section này nếu không có trigger.
-
-### 2.1 Layer Architecture
-
-```mermaid
-graph TD
-    A[Presentation Layer] --> B[Application Layer]
-    B --> C[Domain Layer]
-    C --> D[Infrastructure Layer]
-```
-
-### 2.2 Component Responsibilities
-
-| Component | Layer | Trách nhiệm chính |
-|-----------|-------|------------------|
-| | | |
+| Đối tượng | Vai trò | Quan hệ / biến động | Tham chiếu |
+|-----------|---------|---------------------|------------|
+| {Entity 1} | {Vai trò trong chức năng} | {Tạo mới / cập nhật / đọc} | DB Design |
+| {Entity 2} | {Vai trò trong chức năng} | {Tạo mới / cập nhật / đọc} | DB Design |
 
 ---
 
-## 3. Thiết kế luồng xử lý (Process Flow)
+## 4. Chi tiết các luồng xử lý
 
-### 3.1 Business Flow (Happy Path)
+### 4.1 Flow: {Tên nghiệp vụ}
 
-> _Mỗi FR chính → 1 flow. Thêm subsection nếu có nhiều flow._
+#### 4.1.1 Mục đích
 
-#### Flow: {Tên use case / FR-NN}
+{Mô tả ngắn gọn flow này giải quyết nghiệp vụ gì.}
+
+SRS: FR-01
+
+#### 4.1.2 Happy Case
 
 ```mermaid
 sequenceDiagram
-    actor User
-    participant Frontend
-    participant API
-    participant Service
-    participant DB
+    actor User as Người dùng
+    participant App as Application
+    participant Service as Service
+    participant DB as Database
 
-    User->>Frontend: Action
-    Frontend->>API: Request
-    API->>Service: Process
-    Service->>DB: Query
-    DB-->>Service: Result
-    Service-->>API: Response
-    API-->>Frontend: Response
-    Frontend-->>User: Display
+    User->>App: {Hành động}
+    App->>Service: {Gửi request}
+    Service->>DB: {Thao tác dữ liệu}
+    DB-->>Service: {Kết quả}
+    Service-->>App: {Phản hồi}
+    App-->>User: {Hiển thị kết quả}
 ```
 
-### 3.2 Exception Flow
+{Giải thích ngắn gọn các bước quan trọng. Không mô tả lại từng câu trong diagram.}
 
-> _Liệt kê các failure scenario quan trọng và cách xử lý._
+#### 4.1.3 Dữ liệu liên quan
 
-| Scenario | Trigger | Xử lý | Fallback |
-|----------|---------|-------|---------|
-| | | | |
+| Đối tượng | Trước xử lý | Sau xử lý |
+|-----------|------------|-----------|
+| {Entity} | {Trạng thái trước} | {Trạng thái sau — dùng giá trị thực tế, VD: `CONFIRMED`} |
+
+> _Chỉ mô tả dữ liệu có biến động trong flow. Dùng giá trị nghiệp vụ thực tế._
+
+#### 4.1.4 API liên quan
+
+> **[CÓ ĐIỀU KIỆN]** Chỉ xuất hiện khi flow này có API call.
+
+| API | Method | Mục đích |
+|----|--------|---------|
+| `/resource` | POST | {Mục đích} |
+
+#### 4.1.5 Batch / Job liên quan
+
+> **[CÓ ĐIỀU KIỆN]** Chỉ xuất hiện khi flow này có batch/job.
+
+**{Tên Job}**
+
+- Mục đích: {Job làm gì}
+- Thời gian chạy: {Schedule}
+- Input: {Input}
+- Xử lý: {Mô tả xử lý chính và retry nếu có}
+
+#### 4.1.6 Transaction Design
+
+> **[CÓ ĐIỀU KIỆN]** Chỉ viết khi flow có transaction hoặc có khả năng xảy ra partial failure.
+
+##### Transaction Boundary
+
+{Mô tả phạm vi transaction bằng ngôn ngữ dễ hiểu. VD: "Việc tạo Order và Order Item được thực hiện trong cùng một transaction. Nếu một trong hai bước thất bại, toàn bộ dữ liệu tạo mới được rollback."}
+
+##### Exception Flow
+
+{Mô tả: bước nào có thể thất bại, khi thất bại dữ liệu đang ở trạng thái nào, hệ thống xử lý thế nào.}
+
+##### Retry / Fallback
+
+> _Bỏ mục này nếu flow không có retry/fallback._
+
+{Mô tả retry/fallback với giá trị cụ thể. VD: "Retry tối đa 3 lần. Khoảng cách retry tăng dần. Nếu vẫn thất bại, giữ trạng thái PENDING."}
+
+##### Concurrency Strategy
+
+> _Bỏ mục này nếu flow không có nguy cơ xử lý đồng thời._
+
+{Mô tả vấn đề cụ thể trước, sau đó mô tả cách giải quyết. VD: "Hai request có thể cùng cập nhật tồn kho của một sản phẩm. Hệ thống sử dụng optimistic locking để đảm bảo chỉ một request cập nhật thành công. Request còn lại nhận kết quả conflict và thực hiện kiểm tra lại."}
+
+#### 4.1.7 Error Case
+
+| Trường hợp | Nguyên nhân | Xử lý |
+|-----------|------------|-------|
+| {Lỗi 1} | {Nguyên nhân} | {Cách hệ thống xử lý} |
+| {Lỗi 2} | {Nguyên nhân} | {Cách hệ thống xử lý} |
 
 ---
 
-## 4. Thiết kế dữ liệu (Data Design)
+### 4.2 Flow: {Tên nghiệp vụ 2}
 
-### 4.1 Entity Relationship Diagram (Logical)
+> _Thêm các flow tương tự. Mỗi flow là một đơn vị độc lập._
+
+---
+
+# III. Design
+
+> Phần này dành cho Dev. Chỉ tạo subsection khi có nội dung. Không tạo heading trống.
+
+## 1. Layer Architecture
+
+> **[CÓ ĐIỀU KIỆN]** Viết khi module có nhiều component nội tại hoặc nhiều layer phức tạp.
+
+```mermaid
+flowchart TD
+    Controller[Controller]
+    Application[Application Service]
+    Domain[Domain Logic]
+    Repository[Repository]
+    External[External Service]
+
+    Controller --> Application
+    Application --> Domain
+    Application --> Repository
+    Application --> External
+```
+
+| Layer / Component | Trách nhiệm chính |
+|------------------|------------------|
+| Controller | {Trách nhiệm} |
+| Application Service | {Trách nhiệm} |
+| Domain | {Trách nhiệm} |
+| Repository | {Trách nhiệm} |
+
+---
+
+## 2. DB Design
+
+> **[CÓ ĐIỀU KIỆN]** Viết khi chức năng có thay đổi hoặc sử dụng DB đáng kể.
+> Chỉ ở mức logical — không cần schema vật lý, index, partition. Đó là Detailed Design.
 
 ```mermaid
 erDiagram
+    ENTITY_A ||--|{ ENTITY_B : contains
     ENTITY_A {
-        id int
-        name string
-        status string
+        EntityAId id
+        string name
+        EntityAStatus status
     }
     ENTITY_B {
-        id int
-        entity_a_id int
+        EntityBId id
+        EntityAId entityAId
+        string data
     }
-    ENTITY_A ||--o{ ENTITY_B : "has"
 ```
 
-> _Chỉ ở mức logical — không cần tên cột vật lý, index, partition. Đó là Detailed Design._
+### Migration Strategy
 
-### 4.2 Table List (tổng quan)
-
-| Entity / Table | Mô tả | Columns chính | Ghi chú |
-|---------------|-------|--------------|---------|
-| | | | |
-
-### 4.3 State Machine
-
-> **[CÓ ĐIỀU KIỆN]** Viết khi có entity có trạng thái phức tạp. Ẩn section này nếu không có trigger.
-
-```mermaid
-stateDiagram-v2
-    [*] --> DRAFT
-    DRAFT --> PENDING: Submit
-    PENDING --> APPROVED: Approve
-    PENDING --> REJECTED: Reject
-    APPROVED --> [*]
-    REJECTED --> [*]
-```
-
-### 4.4 Migration Strategy
-
-> **[CÓ ĐIỀU KIỆN]** Viết khi dự án thay thế hệ thống cũ hoặc có data migration. Ẩn section này nếu không có trigger.
+> **[CÓ ĐIỀU KIỆN]** Viết khi có hệ thống cũ cần migrate dữ liệu.
 
 | Hạng mục | Nội dung |
 |----------|---------|
-| Chiến lược | big bang / phased / parallel run |
-| Mapping entity cũ → mới | |
-| Rủi ro chính | |
-| Điểm validate sau migrate | |
+| Chiến lược | {Big bang / Phased / Parallel run} |
+| Dữ liệu cũ | {Cách xử lý} |
+| Cần downtime? | {Có / Không} |
+| Điểm validate sau migrate | {Cần kiểm tra gì} |
 
 ---
 
-## 5. Thiết kế giao diện kết nối (Interface Design)
+## 3. API Design
 
-> **[CÓ ĐIỀU KIỆN]** Viết khi feature có tích hợp external system hoặc expose API. Ẩn section này nếu không có trigger.
+> **[CÓ ĐIỀU KIỆN]** Viết khi có API mới hoặc API thay đổi.
+> BD level: endpoint list + field chính. Full JSON schema / OpenAPI spec → Detailed Design.
 
-### 5.1 External Interface List
-
-| ID | System | Giao thức | Auth | Hướng | Mô tả |
-|----|--------|----------|------|-------|-------|
-| BD-IF-01 | | REST / SOAP / MQ / Batch | OAuth2 / API Key / mTLS | In / Out | |
-
-### 5.2 API Design
-
-> **[CÓ ĐIỀU KIỆN]** Viết khi 5.1 có ít nhất 1 REST/SOAP interface.
-> BD level: endpoint list + field list. Full JSON schema / OpenAPI spec → Detailed Design.
-
-#### Endpoint List
-
-| Method | Path | Mục đích | Auth |
-|--------|------|----------|------|
-| GET | /api/v1/... | | |
-| POST | /api/v1/... | | |
-
-#### Request / Response Shape
-
-**`POST /api/v1/{resource}`**
-
-Request:
-
-| Field | Type | Required | Mô tả |
-|-------|------|----------|-------|
-| | | | |
-
-Response (200):
-
-| Field | Type | Mô tả |
-|-------|------|-------|
-| | | |
-
-#### Error Code List
-
-| Code | HTTP Status | Category | Mô tả |
-|------|------------|---------|-------|
-| | | user_error / system_error / external_error | |
-
-### 5.3 Batch/Job Design
-
-> **[CÓ ĐIỀU KIỆN]** Viết khi feature có background job hoặc scheduled processing.
-
-| Job Name | Mục đích | Schedule | Input | Output | Retry Policy |
-|----------|---------|---------|-------|--------|-------------|
-| | | `0 2 * * *` | | | max 3, exponential backoff |
+| Method | Endpoint | Mục đích |
+|--------|---------|---------|
+| POST | `/resource` | {Mục đích} |
+| GET | `/resource/{id}` | {Mục đích} |
 
 ---
 
-## 6. Transaction Design
+## 4. Batch / Job Design
 
-### 6.1 Transaction Boundary
+> **[CÓ ĐIỀU KIỆN]** Viết khi có batch/job cần tổng hợp ở mức design.
 
-| Use Case | Write Operations | Transaction Scope | Commit / Rollback Policy |
-|----------|-----------------|------------------|------------------------|
-| | | Single DB / Distributed | |
-
-### 6.2 Partial Failure Handling
-
-| Scenario | Bước thành công | Bước thất bại | Xử lý |
-|----------|----------------|--------------|-------|
-| | | | compensating transaction / retry / manual intervention |
-
-### 6.3 Concurrency Strategy
-
-> **[CÓ ĐIỀU KIỆN]** Viết khi có race condition rõ ràng (booking, inventory, balance update) hoặc shared resource với concurrent access.
-
-| Resource | Risk | Chiến lược xử lý |
-|----------|------|-----------------|
-| | | optimistic lock / pessimistic lock / queue / idempotency key |
-
-> _Lock implementation cụ thể (SELECT FOR UPDATE vs optimistic locking), isolation level config → Detailed Design._
+| Job | Mục đích | Schedule | Input | Output |
+|----|---------|---------|-------|-------|
+| {Job Name} | {Mục đích} | {Schedule} | {Input} | {Output} |
 
 ---
 
-## 7. Error Handling
+## 5. Other Services
 
-### 7.1 Error Classification
+> **[CÓ ĐIỀU KIỆN]** Viết khi solution phụ thuộc vào service/hệ thống khác đáng kể.
+> Nếu service đã được mô tả đầy đủ ở phần II thì chỉ cần reference, không lặp lại.
 
-| Category | Mô tả | Ví dụ |
-|----------|-------|-------|
-| User Error | Lỗi do input không hợp lệ từ phía user | Validation fail, required field missing |
-| System Error | Lỗi nội tại của hệ thống | Database connection fail, OOM |
-| External Error | Lỗi từ hệ thống bên ngoài | Third-party API timeout, payment gateway error |
-| Data Error | Lỗi dữ liệu không nhất quán | Duplicate key, foreign key violation |
-
-### 7.2 Error Response Format
-
-```json
-{
-  "code": "ERR_CODE",
-  "category": "user_error | system_error | external_error | data_error",
-  "message": "Human-readable message",
-  "detail": {}
-}
-```
-
-### 7.3 Retry & Fallback Strategy
-
-| Error Category | Có retry? | Max Retry | Backoff | Fallback |
-|---------------|----------|---------|---------|---------|
-| User Error | Không | — | — | Trả về lỗi ngay |
-| System Error | Có | 3 | Exponential | Circuit breaker / queue |
-| External Error | Có | 3 | Exponential + jitter | Fallback response / queue |
-| Data Error | Không | — | — | Alert + manual intervention |
+| Service | Vai trò | Giao tiếp |
+|--------|---------|---------|
+| {Service Name} | {Vai trò trong solution} | {REST / Message Queue / ...} |
 
 ---
 
-## 8. Security Solution
+# V. Rủi ro
 
-> **[CÓ ĐIỀU KIỆN]** Viết khi SRS có ít nhất 1 SEC-NN trong NFR. Ẩn section này nếu không có trigger.
+> Chỉ tạo section nếu có nội dung. Không tạo heading trống.
 
-_BD security là giải pháp kỹ thuật — không phải requirement list. Các SEC-NN là requirement; section này trả lời "giải pháp là gì"._
+## 1. Technical Risks
 
-### 8.1 Authentication / Authorization Flow
-
-| SRS Ref | Giải pháp |
-|---------|----------|
-| SEC-NN | Token type, flow, scope, expiry policy |
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant Client
-    participant AuthServer
-    participant API
-
-    User->>Client: Login
-    Client->>AuthServer: Authenticate
-    AuthServer-->>Client: JWT Token
-    Client->>API: Request + Bearer Token
-    API->>API: Validate Token
-    API-->>Client: Response
-```
-
-### 8.2 Data Protection
-
-| Hạng mục | Giải pháp |
-|----------|----------|
-| Encryption at rest | Algorithm family (VD: AES-256) |
-| Encryption in transit | TLS version |
-| PII fields | Masking approach |
-| Data retention | Retention policy |
-
-### 8.3 Input Validation Strategy
-
-| Layer | Validation | Mô tả |
-|-------|-----------|-------|
-| Client | Frontend validation | Format, required check |
-| API | Request validation | Schema validation, sanitization |
-| Service | Business validation | Business rule check |
+| ID | Risk | Impact | Solution / Mitigation |
+|----|-----|--------|----------------------|
+| BD-RISK-01 | {Rủi ro cụ thể} | {Ảnh hưởng thực tế} | {Giải pháp / Mitigation} |
 
 ---
 
-## 9. Non-functional Solution
+## 2. Security Notes / Solutions
 
-> **[CÓ ĐIỀU KIỆN]** Viết khi SRS có ít nhất 1 NFR với metric đo được. Ẩn section này nếu không có trigger.
+> **[CÓ ĐIỀU KIỆN]** Chỉ ghi khi security có ảnh hưởng đến solution. Tập trung vào giải pháp, không lặp lại requirement từ SRS.
 
-### 9.1 Performance Solution
-
-| SRS Ref | Requirement | Giải pháp |
-|---------|------------|----------|
-| PERF-NN | Response time ≤ Xs | Cache layer (Redis, TTL X phút); read replica; query optimization |
-
-### 9.2 Scalability & Availability Solution
-
-| SRS Ref | Requirement | Giải pháp |
-|---------|------------|----------|
-| AVL-NN | Uptime ≥ X% | Multi-AZ; health check + auto-restart; failover strategy |
+- {Giải pháp security cụ thể}
 
 ---
 
-## 10. Risk & Open Issues
+## 3. Performance Notes / Solutions
 
-### 10.1 Technical Risks
+> **[CÓ ĐIỀU KIỆN]** Chỉ ghi khi performance là vấn đề hoặc SRS có performance requirement. Ghi giá trị thực tế.
 
-| ID | Rủi ro | Mức độ | Mitigation |
-|----|--------|--------|-----------|
-| BD-RISK-01 | | High / Medium / Low | |
+- {Giải pháp performance cụ thể với giá trị thực tế}
 
-### 10.2 Open Issues
+---
 
-| ID | Vấn đề | Cần từ | Deadline |
-|----|--------|--------|---------|
-| BD-OI-01 | | Dev / Khách hàng / Team khác | |
+## 4. Scalability & Availability Solutions
 
-### 10.3 External Dependencies
+> **[CÓ ĐIỀU KIỆN]** Chỉ ghi khi có yêu cầu hoặc rủi ro liên quan.
 
-| Dependency | Team / System | Ảnh hưởng | Status |
-|-----------|--------------|----------|--------|
-| | | | Pending / Confirmed / Blocked |
+- {Giải pháp scalability/availability cụ thể}
+
+---
+
+## 5. Open Issues
+
+> Chỉ ghi những vấn đề chưa thể quyết định ở thời điểm tạo BD và có ảnh hưởng đến solution.
+> Không dùng `TBD` hoặc `${CONFIG}` để che giấu quyết định chưa có.
+
+| ID | Open Issue | Cần xác nhận từ |
+|----|-----------|----------------|
+| BD-OI-01 | {Vấn đề cụ thể chưa quyết định} | {Khách hàng / Dev Team / ...} |

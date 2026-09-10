@@ -2,6 +2,24 @@
 
 Notable changes to the `aidlc-spec` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] — Complete rewrite of BD flow as solution narrative
+
+### Changed
+
+- **BD mindset:** From "10 independent technical blocks" → "solution narrative": requirements → problems → high-level solution → processing flows → technical design → risks.
+- **BD.md structure:** From 10 technical sections (Architecture, Process Flow, Data Design, Transaction, Error Handling...) → 4 narrative-driven parts: I. Overview / II. Solution / III. Design / V. Risks.
+- **Transaction, Error Handling, Concurrency:** Moved from standalone chapters (Sections 6, 7) → embedded within each flow (4.x.6 Transaction Design, 4.x.7 Error Cases). Information related to a flow is now placed close to the flow it serves.
+- **Each processing flow (4.x):** Unified structure: Purpose → Happy Case → Data → APIs → Batch → Transaction Design → Error Cases.
+- **Part I — Overview:** New. Separates "tasks to perform" (by business function) and "challenges/problems" (no solutions). Problems section is conditional — skip for simple CRUD.
+- **Part II.1 — High-level solution:** Elevated to most important section for customers and BrSE. Includes Solution Overview diagram, solution description, and flow summary table.
+- **Part II.2 — Deployment platform:** Replaces old Section 1 (System Architecture). Answers "what does this solution need to operate?" instead of just listing technology.
+- **Part III — Design:** All subsections are conditional — only create when content exists. No empty headings.
+- **Red Flags:** Updated — added structural violations (presenting III before II, splitting transactions into separate chapters) and content violations (mixing solutions into the problems section).
+- **Quality Gates:** Restructured into 7 groups: Structure, Understandability, Solution, Data, Error/Transaction, Clarity, Diagram. Total 30 criteria.
+- **templates/BD.md:** Completely rewritten following I/II/III/V structure with clear placeholders and conditional guidance per section.
+
+---
+
 ## [2.2.0] — User-facing cleanliness: enforce SRS as product specification
 
 ### Added

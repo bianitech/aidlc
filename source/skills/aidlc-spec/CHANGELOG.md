@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.0.0] — Viết lại hoàn toàn BD flow theo hướng câu chuyện giải pháp
+
+### Changed
+
+- **Tư duy tạo BD:** Từ "10 technical block độc lập" → "câu chuyện giải pháp": yêu cầu → vấn đề → giải pháp tổng quan → luồng xử lý → thiết kế kỹ thuật → rủi ro.
+- **Cấu trúc BD.md:** Từ 10 section kỹ thuật (Architecture, Process Flow, Data Design, Transaction, Error Handling...) → 4 phần theo narrative: I. Tổng quan / II. Giải pháp / III. Design / V. Rủi ro.
+- **Transaction, Error Handling, Concurrency:** Chuyển từ chapter độc lập (Section 6, 7) → nằm trong từng flow (4.x.6 Transaction Design, 4.x.7 Error Case). Thông tin liên quan đến flow giờ được đặt gần flow phục vụ nó.
+- **Mỗi luồng xử lý (4.x):** Cấu trúc thống nhất: Mục đích → Happy Case → Dữ liệu → API → Batch → Transaction Design → Error Case.
+- **Phần I — Tổng quan:** Mới. Tách biệt "công việc cần làm" (theo nghiệp vụ) và "vấn đề/khó khăn" (không có giải pháp). Phần vấn đề là điều kiện — bỏ qua nếu CRUD đơn giản.
+- **Phần II.1 — Giải pháp tổng quan:** Nâng tầm thành phần quan trọng nhất đối với khách hàng và BrSE. Gồm Solution Overview diagram, mô tả giải pháp và bảng tổng quan các luồng.
+- **Phần II.2 — Nền tảng triển khai:** Thay thế Section 1 (System Architecture) cũ. Trả lời "để giải pháp này chạy được, cần gì?" thay vì chỉ liệt kê technology.
+- **Phần III — Design:** Tất cả subsection đều có điều kiện — chỉ tạo khi có nội dung. Không có heading trống.
+- **Red Flags:** Cập nhật — thêm vi phạm cấu trúc (trình bày III trước II, tách transaction thành chapter riêng) và vi phạm nội dung (giải pháp lẫn vào phần vấn đề).
+- **Quality Gates:** Tái cấu trúc theo 5 nhóm: Structure, Understandability, Solution, Data, Error/Transaction, Clarity, Diagram. Tổng 30 tiêu chí.
+- **template/BD.md:** Viết lại hoàn toàn theo cấu trúc I/II/III/V với placeholder rõ ràng và hướng dẫn điều kiện từng section.
+
+---
+
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-spec`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
 ## [2.1.0] — Uppercase output filenames + fix generate_doc unknown tables
