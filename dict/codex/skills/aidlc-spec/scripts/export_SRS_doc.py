@@ -46,22 +46,28 @@ ITEM_ID_PATTERN = re.compile(
     r"^(BR|UI|VAL|ERR|FR|WF|OQ|PERF|SEC|LOG|MON|AVL|CMP)-\d+"
 )
 
-# Column widths (cm) keyed by ID prefix of the first data row.
-_WIDTHS_BY_PREFIX = {
-    "BR":   [2, 7, 5, 4.5],
-    "UI":   [1.5, 3, 2, 4, 2.5, 2.5, 4, 3],
-    "VAL":  [1.8, 2.5, 2.5, 4, 3, 4],
-    "ERR":  [2.5, 8, 7],
-    "FR":   [1.5, 3.5, 5.5, 4, 3, 3],
-    "WF":   [1.5, 4.5, 1.5, 2, 8, 3],
-    "OQ":   [2, 9, 3, 5],
-    "PERF": [2, 6, 8, 4.5],
-    "SEC":  [2, 4, 8, 4.5],
-    "LOG":  [2, 5, 5, 3, 4.5],
-    "MON":  [2, 4, 4, 3, 3, 4.5],
-    "AVL":  [2, 12, 6.5],
-    "CMP":  [2, 5, 3, 3, 7.5],
-}
+_PAGE_USABLE_CM = 26.7
+
+_DIM_COL_RE = re.compile(r"^(source|ref(erence)?s?)$", re.IGNORECASE)
+
+DIM_FONT_SIZE  = Pt(8)
+DIM_FONT_COLOR = RGBColor(0xAA, 0xAA, 0xAA)
+
+# Priority-ordered list of (pattern, width_cm). First match wins.
+# Columns not matching any pattern → None (auto width, not set explicitly).
+COL_WIDTH_RULES = [
+    (re.compile(r"^(id|#|no\.?|stt)$", re.IGNORECASE), 2.0),
+    (re.compile(r"^(rule|business\s+rule)$", re.IGNORECASE), 16.0),
+    (re.compile(r"^(desc|description|content|text)$", re.IGNORECASE, ), 8.0),
+]
+
+
+def _col_width_cm(header: str):
+    h = header.strip()
+    for pattern, width in COL_WIDTH_RULES:
+        if pattern.match(h):
+            return width
+    return None
 
 
 def set_cell_shading(cell, color_hex):
@@ -175,8 +181,10 @@ def set_paragraph_font(paragraph, size=Pt(10)):
             run.font.size = size
 
 
-def add_cell_content(cell, text, font_size=Pt(9.5)):
+def add_cell_content(cell, text, font_size=Pt(9.5), dim=False):
     """Thêm nội dung vào cell. Newline trong text → nhiều paragraphs."""
+    if dim:
+        font_size = DIM_FONT_SIZE
     cell.text = ""
     for idx, line in enumerate(text.split("\n") if text else [""]):
         p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
@@ -184,8 +192,10 @@ def add_cell_content(cell, text, font_size=Pt(9.5)):
         p.paragraph_format.space_after = Pt(1)
         add_formatted_text(p, line)
         for run in p.runs:
-            if run.font.name != "Consolas":
+            if run.font.name != "Consolas" or dim:
                 run.font.size = font_size
+            if dim:
+                run.font.color.rgb = DIM_FONT_COLOR
     set_cell_vertical_alignment(cell, "top")
 
 
@@ -268,9 +278,12 @@ def render_table_header(table, headers):
 
 
 def render_md_table(doc, headers, rows, widths=None):
-    """Render parsed markdown table thành Word table. widths: list[float] cm."""
+    """Render parsed markdown table thành Word table."""
     if not headers:
         return None
+
+    dim_flags = [bool(_DIM_COL_RE.match(h.strip())) for h in headers]
+
     table = doc.add_table(rows=1, cols=len(headers))
     table.style = "Table Grid"
     render_table_header(table, headers)
@@ -278,10 +291,26 @@ def render_md_table(doc, headers, rows, widths=None):
         row_cells = table.add_row().cells
         for ci in range(len(headers)):
             cell_text = row_data[ci] if ci < len(row_data) else ""
-            add_cell_content(row_cells[ci], cell_text)
+            add_cell_content(row_cells[ci], cell_text, dim=dim_flags[ci])
+
     if widths:
         for i, w in enumerate(widths):
             table.columns[i].width = Cm(w)
+    else:
+        raw = [_col_width_cm(h) for h in headers]
+        auto_count = sum(1 for w in raw if w is None)
+        declared_total = sum(w for w in raw if w is not None)
+        if auto_count > 0:
+            remaining = max(_PAGE_USABLE_CM - declared_total, auto_count * 2.0)
+            auto_w = remaining / auto_count
+            raw = [w if w is not None else auto_w for w in raw]
+        total = sum(raw)
+        if total > _PAGE_USABLE_CM:
+            scale = _PAGE_USABLE_CM / total
+            raw = [w * scale for w in raw]
+        for i, w in enumerate(raw):
+            table.columns[i].width = Cm(w)
+
     return table
 
 
@@ -453,8 +482,7 @@ def _render_subsection(doc, heading, lines):
 
     headers, rows = parse_md_table(table_lines)
     if headers:
-        widths = _WIDTHS_BY_PREFIX.get(rows[0][0].split("-")[0], []) if rows else []
-        render_md_table(doc, headers, rows, widths)
+        render_md_table(doc, headers, rows)
 
     if i < len(lines):
         render_plain_lines(doc, lines[i:])

@@ -50,6 +50,32 @@ HEADING_SIZES = {
 # md level → Word heading level
 HEADING_WORD_LEVEL = {2: 1, 3: 2, 4: 3, 5: 4}
 
+_PAGE_USABLE_CM = 26.7
+
+_DIM_COL_RE = re.compile(r"^(source|ref(erence)?s?)$", re.IGNORECASE)
+
+DIM_FONT_SIZE  = Pt(8)
+DIM_FONT_COLOR = RGBColor(0xAA, 0xAA, 0xAA)
+
+# Priority-ordered list of (pattern, width_cm). First match wins.
+# Columns not matching any pattern → None (auto width, not set explicitly).
+COL_WIDTH_RULES = [
+    (re.compile(r"^(id|#|no\.?|stt)$", re.IGNORECASE), 2.0),
+    (re.compile(r"^(rule|business\s+rule)$", re.IGNORECASE), 16.0),
+    (re.compile(
+        r"^(desc|description|content|text)$",
+        re.IGNORECASE,
+    ), 8.0),
+]
+
+
+def _col_width_cm(header: str):
+    h = header.strip()
+    for pattern, width in COL_WIDTH_RULES:
+        if pattern.match(h):
+            return width
+    return None
+
 
 # =============================================================================
 # CELL / PARAGRAPH HELPERS
@@ -177,7 +203,9 @@ def render_table_header(table, headers):
         set_cell_vertical_alignment(hdr_cells[i], "center")
 
 
-def add_cell_content(cell, text, font_size=Pt(9.5)):
+def add_cell_content(cell, text, font_size=Pt(9.5), dim=False):
+    if dim:
+        font_size = DIM_FONT_SIZE
     cell.text = ""
     lines = text.split("\n") if text else [""]
     for idx, line in enumerate(lines):
@@ -186,7 +214,10 @@ def add_cell_content(cell, text, font_size=Pt(9.5)):
         p.paragraph_format.space_after = Pt(1)
         add_formatted_text(p, line)
         for run in p.runs:
-            run.font.size = font_size
+            if run.font.name != "Consolas" or dim:
+                run.font.size = font_size
+            if dim:
+                run.font.color.rgb = DIM_FONT_COLOR
     set_cell_vertical_alignment(cell, "top")
 
 
@@ -205,13 +236,30 @@ def parse_md_table(table_lines):
 
 def render_md_table(doc, headers, rows):
     ncols = len(headers)
+    dim_flags = [bool(_DIM_COL_RE.match(h.strip())) for h in headers]
+
     table = doc.add_table(rows=1, cols=ncols)
     table.style = "Table Grid"
     render_table_header(table, headers)
     for row_data in rows:
         row_cells = table.add_row().cells
         for ci in range(ncols):
-            add_cell_content(row_cells[ci], row_data[ci] if ci < len(row_data) else "")
+            add_cell_content(row_cells[ci], row_data[ci] if ci < len(row_data) else "", dim=dim_flags[ci])
+
+    raw = [_col_width_cm(h) for h in headers]
+    auto_count = sum(1 for w in raw if w is None)
+    declared_total = sum(w for w in raw if w is not None)
+    if auto_count > 0:
+        remaining = max(_PAGE_USABLE_CM - declared_total, auto_count * 2.0)
+        auto_w = remaining / auto_count
+        raw = [w if w is not None else auto_w for w in raw]
+    total = sum(raw)
+    if total > _PAGE_USABLE_CM:
+        scale = _PAGE_USABLE_CM / total
+        raw = [w * scale for w in raw]
+    for i, w in enumerate(raw):
+        table.columns[i].width = Cm(w)
+
     return table
 
 
