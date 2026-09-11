@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-09-11T00:00:00Z",
+  "last_sync": "2026-09-11T10:00:00Z",
   "skill_version": "1.0.0",
   "entries": {
     "rules/aidlc-checklist-trigger.md": {
@@ -34,7 +34,7 @@
     },
     "skills/aidlc-spec": {
       "version": "3.1.0",
-      "synced_at": "2026-09-11T00:00:00Z",
+      "synced_at": "2026-09-11T10:00:00Z",
       "platforms": ["claude", "cursor", "codex", "kiro"]
     },
     "skills/aidlc-testcase": {

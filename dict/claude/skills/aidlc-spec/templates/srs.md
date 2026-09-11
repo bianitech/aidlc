@@ -50,13 +50,11 @@ reviewed-at:
 
 ## 2. Business Rules
 
-<!-- Describe business rules — key requirements from the customer. Each rule must be testable. -->
+<!-- Describe business rules — key requirements from the customer. Each rule must be testable with specific, measurable conditions. -->
 
-### BR-001
-
-- **Rule:** <!-- Specific, measurable condition. E.g., If login fails 5 times → lock the account for 30 minutes -->
-- **Source:** <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] -->
-- **Note:**
+| ID | Rule | Source | Note |
+|----|------|--------|------|
+| BR-001 | <!-- Specific, measurable condition. E.g., If login fails 5 times → lock the account for 30 minutes --> | <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] --> | |
 
 ---
 
@@ -64,116 +62,83 @@ reviewed-at:
 
 ### Wireframe
 
-#### WF-01
+<!-- Reference / Image: use markdown image for images `![Desc](wireframes/file.ext)`, markdown link for other formats `[file.ext](wireframes/file.ext)`. HTML: always point to `{name}_marked.html`. -->
 
-- **Desc:**
-- **Version:** <!-- e.g., 1.0 -->
-- **Format:** <!-- HTML / IMAGE / Figma / PDF / ... -->
-- **Reference / Image:** <!-- File copied to the same directory as srs.md. Use markdown image for images: `![Description](file.ext)`; markdown link for other formats: `[file.ext](file.ext)`. HTML: point to the _marked.html version with component IDs annotated. -->
-- **Note:**
+| ID | Desc | Version | Format | Reference / Image | Note |
+|----|------|---------|--------|-------------------|------|
+| WF-01 | | | <!-- HTML / IMAGE / Figma / PDF / ... --> | | |
 
 ### UI Components
 
-#### UI-01
+<!-- Each sub-element with its own Desc/Format/Behavior → create a separate UI-NN row. Format describes data format only, not CSS/visual style. -->
 
-- **Desc:**
-- **Label:**
-- **Value:** <!-- Describe the data meaning/source in business language. E.g., "Song name", "Order date", "Account status". Do NOT use technical field names (userId, roomName...) -->
-- **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
-- **Format:** <!-- Display format for the data value. e.g., YYYY/MM/DD HH:MM ~, #,###.##, "X days". Leave blank if no special format. Do NOT write CSS/visual style here — style goes in Note -->
-- **Behavior:** <!-- Event bound to this element. E.g., FR-01 (click → submit form) -->
-- **Note:**
+| ID | Desc | Label | Value | Control type | Format | Behavior | Note |
+|----|------|-------|-------|--------------|--------|----------|------|
+| UI-01 | | | <!-- Data meaning in business language. E.g., "Song name", "Order date". Do NOT use technical field names (userId, roomName...) --> | <!-- text, input, checkbox, dropdown, button, date-picker... --> | <!-- Data display format. E.g., YYYY/MM/DD HH:MM, #,###.##. Leave blank if none. Do NOT write CSS --> | <!-- Event bound to this element. E.g., FR-01 (click → submit form) --> | |
 
 ### Validations
 
-#### VAL-01
-
-- **UI Components:** <!-- Which control this applies to. E.g., UI-01 -->
-- **Trigger:** <!-- When to validate. E.g., On blur, On submit -->
-- **Condition:** <!-- Validation condition. E.g., Must not be empty -->
-- **Error Message:** <!-- e.g., ERR-001 -->
-- **Note:**
+| ID | UI Components | Trigger | Condition | Error Message | Note |
+|----|---------------|---------|-----------|---------------|------|
+| VAL-01 | <!-- Which control this applies to. E.g., UI-01 --> | <!-- When to validate. E.g., On blur, On submit --> | <!-- Validation condition. E.g., Must not be empty --> | <!-- e.g., ERR-001 --> | |
 
 ### Error Messages
 
-#### ERR-001
-
-- **Message:**
-- **Note:**
+| ID | Message | Note |
+|----|---------|------|
+| ERR-001 | | |
 
 ---
 
 ## 4. Functional Requirements
 
-<!-- Detail for each function. Describe the processing flow. Reference BR when needed. -->
+<!-- Detail for each function. Describe the processing flow. Reference BR when needed. Describe WHAT, not HOW. -->
 
-### FR-01
-
-- **Trigger:** <!-- Triggering event/condition. E.g., User clicks the "Save" button -->
-- **Main Flow:**
-  1. 
-  2. 
-  3. 
-- **Alternative / Error:** <!-- Alternative flow or error handling. State "No exception" if none -->
-- **Source:** <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] -->
-- **Note:** <!-- Note tech constraints here if mandatory. Main Flow describes WHAT only, not HOW -->
+| ID | Trigger | Main Flow | Alternative / Error | Source | Note |
+|----|---------|-----------|---------------------|--------|------|
+| FR-01 | <!-- Triggering event/condition. E.g., User clicks the "Save" button --> | 1. <br>2. <br>3. | <!-- Alternative flow or error handling. State "No exception" if none --> | <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] --> | <!-- Tech constraints if mandatory. Main Flow describes WHAT only, not HOW --> |
 
 ---
 
 ## 5. Non-functional Requirements
 
-<!-- Only write when there is a specific requirement. Hide categories with no content. -->
+<!-- Only write when there is a specific requirement. Hide categories with no content. Every NFR must have a specific metric (ms, %, count...). -->
 
 ### Performance
 
-#### PERF-01
-
-- **Scenario:** <!-- e.g., Load a list of 1000 records -->
-- **Requirement:** <!-- Specific metric. E.g., Response time ≤ 2s -->
-- **Note:**
+| ID | Scenario | Requirement | Note |
+|----|----------|-------------|------|
+| PERF-01 | <!-- e.g., Load a list of 1000 records --> | <!-- Specific metric. E.g., Response time ≤ 2s --> | |
 
 ### Security
 
-#### SEC-01
-
-- **Category:** <!-- e.g., Data encryption, Input sanitization -->
-- **Requirement:**
-- **Note:**
+| ID | Category | Requirement | Note |
+|----|----------|-------------|------|
+| SEC-01 | <!-- e.g., Data encryption, Input sanitization --> | | |
 
 ### Logging & Auditing
 
-#### LOG-01
-
-- **Event:** <!-- e.g., User login, Record updated -->
-- **Data:** <!-- Data to log -->
-- **Retention:** <!-- Retention period. E.g., 90 days -->
-- **Note:**
+| ID | Event | Data | Retention | Note |
+|----|-------|------|-----------|------|
+| LOG-01 | <!-- e.g., User login, Record updated --> | <!-- Data to log --> | <!-- Retention period. E.g., 90 days --> | |
 
 ### Monitoring & Alerting
 
-#### MON-01
-
-- **Metric:** <!-- e.g., Login failure rate -->
-- **Condition:** <!-- e.g., fail ≥ 5 times within 10 minutes -->
-- **Alert Level:** <!-- e.g., Warning, Critical -->
-- **Alert Channel:** <!-- e.g., Email, Slack -->
-- **Scope:**
+| ID | Metric | Condition | Alert Level | Alert Channel | Scope |
+|----|--------|-----------|-------------|---------------|-------|
+| MON-01 | <!-- e.g., Login failure rate --> | <!-- e.g., fail ≥ 5 times within 10 minutes --> | <!-- Warning / Critical --> | <!-- e.g., Email, Slack --> | |
 
 ### Availability
 
-#### AVL-01
-
-- **Requirement:** <!-- e.g., Uptime ≥ 99.9% -->
-- **Note:**
+| ID | Requirement | Note |
+|----|-------------|------|
+| AVL-01 | <!-- e.g., Uptime ≥ 99.9% --> | |
 
 ### Compatibility
 
-#### CMP-01
-
-- **Name:** <!-- Device, Browser name -->
-- **Version:**
-- **Support:** <!-- Fully / Partially -->
-- **Note:**
+| ID | Name | Version | Support | Note |
+|----|------|---------|---------|------|
+| CMP-01 | <!-- Device, Browser name --> | | <!-- Fully / Partially --> | |
 
 ---
 
@@ -191,8 +156,6 @@ reviewed-at:
 <!-- List of unresolved questions and proposals requiring user confirmation.
      Each item requires a user answer/decision before the SRS is considered complete. -->
 
-### OQ-01
-
-- **Question / Proposal:**
-- **Related to:** <!-- BR-xx, FR-xx, UI-xx... -->
-- **Answer:** <!-- Leave empty until resolved -->
+| ID | Question / Proposal | Related to | Answer |
+|----|---------------------|------------|--------|
+| OQ-01 | | <!-- BR-xx, FR-xx, UI-xx... --> | <!-- Leave empty until resolved --> |

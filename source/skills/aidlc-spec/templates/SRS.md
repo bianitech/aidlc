@@ -50,13 +50,11 @@ reviewed-at:
 
 ## 2. Business Rules
 
-<!-- Mô tả quy tắc nghiệp vụ — yêu cầu quan trọng từ khách hàng. Mỗi rule phải testable. -->
+<!-- Mô tả quy tắc nghiệp vụ — yêu cầu quan trọng từ khách hàng. Mỗi rule phải testable với điều kiện cụ thể, đo được. -->
 
-### BR-001
-
-- **Rule:** <!-- Điều kiện cụ thể, đo được. VD: Nếu đăng nhập sai 5 lần → Khóa tài khoản 30 phút -->
-- **Source:** <!-- Nguồn gốc: URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] -->
-- **Note:**
+| ID | Rule | Source | Note |
+|----|------|--------|------|
+| BR-001 | <!-- Điều kiện cụ thể, đo được. VD: Nếu đăng nhập sai 5 lần → Khóa tài khoản 30 phút --> | <!-- Nguồn gốc: URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | |
 
 ---
 
@@ -64,116 +62,83 @@ reviewed-at:
 
 ### Wireframe
 
-#### WF-01
+<!-- Reference / Image: dùng markdown image cho ảnh `![Mô tả](wireframes/file.ext)`, markdown link cho định dạng khác `[file.ext](wireframes/file.ext)`. HTML: luôn trỏ tới `{name}_marked.html`. -->
 
-- **Desc:**
-- **Version:** <!-- VD: 1.0 -->
-- **Format:** <!-- HTML / IMAGE / Figma / PDF / ... -->
-- **Reference / Image:** <!-- File được copy vào cùng thư mục với SRS.md. Dùng markdown image cho ảnh: `![Mô tả](file.ext)`; markdown link cho định dạng khác: `[file.ext](file.ext)`. HTML: trỏ tới bản _marked.html đã được đánh dấu component ID. -->
-- **Note:**
+| ID | Desc | Version | Format | Reference / Image | Note |
+|----|------|---------|--------|-------------------|------|
+| WF-01 | | | <!-- HTML / IMAGE / Figma / PDF / ... --> | | |
 
 ### UI Components
 
-#### UI-01
+<!-- Mỗi sub-element có Desc/Format/Behavior riêng → tạo hàng UI-NN riêng. Format chỉ mô tả format dữ liệu, không ghi CSS/visual style. -->
 
-- **Desc:**
-- **Label:**
-- **Value:** <!-- Mô tả ý nghĩa/nguồn dữ liệu bằng ngôn ngữ nghiệp vụ. VD: "Tên bài hát", "Ngày đặt hàng", "Trạng thái tài khoản". KHÔNG dùng tên field kỹ thuật (userId, roomName...) -->
-- **Control type:** <!-- text, input, checkbox, dropdown, button, date-picker... -->
-- **Format:** <!-- Format hiển thị của dữ liệu. VD: YYYY/MM/DD HH:MM ~, #,###.##, "X days". Để trống nếu không có format đặc biệt. KHÔNG ghi CSS/visual style vào đây — style ghi vào Note -->
-- **Behavior:** <!-- Sự kiện gán với element này. VD: FR-01 (click → submit form) -->
-- **Note:**
+| ID | Desc | Label | Value | Control type | Format | Behavior | Note |
+|----|------|-------|-------|--------------|--------|----------|------|
+| UI-01 | | | <!-- Ý nghĩa dữ liệu bằng ngôn ngữ nghiệp vụ. VD: "Tên bài hát", "Ngày đặt hàng". KHÔNG dùng tên field kỹ thuật (userId, roomName...) --> | <!-- text, input, checkbox, dropdown, button, date-picker... --> | <!-- Format dữ liệu. VD: YYYY/MM/DD HH:MM, #,###.##. Để trống nếu không có. KHÔNG ghi CSS --> | <!-- Sự kiện gán với element. VD: FR-01 (click → submit form) --> | |
 
 ### Validations
 
-#### VAL-01
-
-- **UI Components:** <!-- Áp dụng cho control nào. VD: UI-01 -->
-- **Trigger:** <!-- Validate khi nào. VD: On blur, On submit -->
-- **Condition:** <!-- Điều kiện validate. VD: Không được để trống -->
-- **Error Message:** <!-- VD: ERR-001 -->
-- **Note:**
+| ID | UI Components | Trigger | Condition | Error Message | Note |
+|----|---------------|---------|-----------|---------------|------|
+| VAL-01 | <!-- Áp dụng cho control nào. VD: UI-01 --> | <!-- Validate khi nào. VD: On blur, On submit --> | <!-- Điều kiện validate. VD: Không được để trống --> | <!-- VD: ERR-001 --> | |
 
 ### Error Messages
 
-#### ERR-001
-
-- **Message:**
-- **Note:**
+| ID | Message | Note |
+|----|---------|------|
+| ERR-001 | | |
 
 ---
 
 ## 4. Functional Requirements
 
-<!-- Chi tiết từng chức năng. Mô tả luồng xử lý. Tham chiếu BR khi cần. -->
+<!-- Chi tiết từng chức năng. Mô tả luồng xử lý. Tham chiếu BR khi cần. Mô tả WHAT, không HOW. -->
 
-### FR-01
-
-- **Trigger:** <!-- Sự kiện/điều kiện kích hoạt. VD: User click nút "Lưu" -->
-- **Main Flow:**
-  1. 
-  2. 
-  3. 
-- **Alternative / Error:** <!-- Luồng thay thế hoặc xử lý lỗi. Ghi "Không có ngoại lệ" nếu không có -->
-- **Source:** <!-- Nguồn gốc: URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] -->
-- **Note:** <!-- Ghi tech constraint ở đây nếu bắt buộc. Main Flow chỉ mô tả WHAT, không HOW -->
+| ID | Trigger | Main Flow | Alternative / Error | Source | Note |
+|----|---------|-----------|---------------------|--------|------|
+| FR-01 | <!-- Sự kiện/điều kiện kích hoạt. VD: User click nút "Lưu" --> | 1. <br>2. <br>3. | <!-- Luồng thay thế hoặc xử lý lỗi. Ghi "Không có ngoại lệ" nếu không có --> | <!-- Nguồn gốc: URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | <!-- Tech constraint nếu bắt buộc. Main Flow chỉ mô tả WHAT, không HOW --> |
 
 ---
 
 ## 5. Non-functional Requirements
 
-<!-- Chỉ viết khi có yêu cầu cụ thể. Ẩn category không có nội dung. -->
+<!-- Chỉ viết khi có yêu cầu cụ thể. Ẩn category không có nội dung. Mỗi NFR phải có metric cụ thể (ms, %, lần...). -->
 
 ### Performance
 
-#### PERF-01
-
-- **Scenario:** <!-- VD: Load danh sách 1000 records -->
-- **Requirement:** <!-- Metric cụ thể. VD: Response time ≤ 2s -->
-- **Note:**
+| ID | Scenario | Requirement | Note |
+|----|----------|-------------|------|
+| PERF-01 | <!-- VD: Load danh sách 1000 records --> | <!-- Metric cụ thể. VD: Response time ≤ 2s --> | |
 
 ### Security
 
-#### SEC-01
-
-- **Category:** <!-- VD: Data encryption, Input sanitization -->
-- **Requirement:**
-- **Note:**
+| ID | Category | Requirement | Note |
+|----|----------|-------------|------|
+| SEC-01 | <!-- VD: Data encryption, Input sanitization --> | | |
 
 ### Logging & Auditing
 
-#### LOG-01
-
-- **Event:** <!-- VD: User login, Record updated -->
-- **Data:** <!-- Dữ liệu cần log -->
-- **Retention:** <!-- Thời gian lưu. VD: 90 ngày -->
-- **Note:**
+| ID | Event | Data | Retention | Note |
+|----|-------|------|-----------|------|
+| LOG-01 | <!-- VD: User login, Record updated --> | <!-- Dữ liệu cần log --> | <!-- Thời gian lưu. VD: 90 ngày --> | |
 
 ### Monitoring & Alerting
 
-#### MON-01
-
-- **Metric:** <!-- VD: Login failure rate -->
-- **Condition:** <!-- VD: fail ≥ 5 lần trong 10 phút -->
-- **Alert Level:** <!-- VD: Warning, Critical -->
-- **Alert Channel:** <!-- VD: Email, Slack -->
-- **Scope:**
+| ID | Metric | Condition | Alert Level | Alert Channel | Scope |
+|----|--------|-----------|-------------|---------------|-------|
+| MON-01 | <!-- VD: Login failure rate --> | <!-- VD: fail ≥ 5 lần trong 10 phút --> | <!-- Warning / Critical --> | <!-- VD: Email, Slack --> | |
 
 ### Availability
 
-#### AVL-01
-
-- **Requirement:** <!-- VD: Uptime ≥ 99.9% -->
-- **Note:**
+| ID | Requirement | Note |
+|----|-------------|------|
+| AVL-01 | <!-- VD: Uptime ≥ 99.9% --> | |
 
 ### Compatibility
 
-#### CMP-01
-
-- **Name:** <!-- Device, Browser name -->
-- **Version:**
-- **Support:** <!-- Fully / Partially -->
-- **Note:**
+| ID | Name | Version | Support | Note |
+|----|------|---------|---------|------|
+| CMP-01 | <!-- Device, Browser name --> | | <!-- Fully / Partially --> | |
 
 ---
 
@@ -191,8 +156,6 @@ reviewed-at:
 <!-- Danh sách các câu hỏi chưa được giải đáp và đề xuất cần user xác nhận.
      Mỗi item cần user trả lời/quyết định trước khi SRS được coi là hoàn chỉnh. -->
 
-### OQ-01
-
-- **Question / Proposal:**
-- **Related to:** <!-- BR-xx, FR-xx, UI-xx... -->
-- **Answer:** <!-- Leave empty until resolved -->
+| ID | Question / Proposal | Related to | Answer |
+|----|---------------------|------------|--------|
+| OQ-01 | | <!-- BR-xx, FR-xx, UI-xx... --> | <!-- Để trống cho đến khi được giải quyết --> |

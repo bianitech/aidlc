@@ -277,20 +277,22 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - References: link đến tài liệu liên quan
 
 #### Mục 2 — Business Rules
-- Mỗi rule có ID (`BR-NNN`), Rule description, Note
+- Render dưới dạng **markdown table** với các cột: `ID | Rule | Source | Note`
+- Mỗi rule có ID (`BR-NNN`), Rule description, Source, Note
 - Rule phải **testable** — có điều kiện cụ thể, đo được
 - **Source:** ghi rõ nguồn gốc rule (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`)
 
 #### Mục 3 — UI Specification
-- **Wireframe:** WF-NN, desc, version. Copy file wireframe vào `docs/specs/{spec-name}/wireframes/` ngay khi viết mục này.
-- **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
-  - **Granularity:** Mỗi sub-element của một component phức tạp có Desc/Format/Behavior riêng → phải là UI-NN riêng.
+- **Wireframe:** Render dưới dạng **markdown table** với các cột: `ID | Desc | Version | Format | Reference / Image | Note`. Copy file wireframe vào `docs/specs/{spec-name}/wireframes/` ngay khi viết mục này. HTML → AI auto-inject `data-component-id` rồi chạy `mark_component_ids.py`. `Reference / Image` dùng cú pháp markdown: ảnh → `![Mô tả](wireframes/file.ext)`, link → `[file.ext](wireframes/file.ext)`.
+- **UI Components:** Render dưới dạng **markdown table** với các cột: `ID | Desc | Label | Value | Control type | Format | Behavior | Note`
+  - **Granularity:** Mỗi sub-element của một component phức tạp có Desc/Format/Behavior riêng → phải là hàng UI-NN riêng trong bảng.
   - **Format:** Chỉ mô tả format **dữ liệu** (VD: `YYYY/MM/DD HH:MM ~`, `#,###.##`). Không ghi CSS/visual style.
-- **Validations:** VAL-NN với đủ: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
-- **Error Messages:** ERR-NNN với Message + Note
+- **Validations:** Render dưới dạng **markdown table** với các cột: `ID | UI Components | Trigger | Condition | Error Message | Note`
+- **Error Messages:** Render dưới dạng **markdown table** với các cột: `ID | Message | Note`
 
 #### Mục 4 — Functional Requirements
-- FR-NN với: Trigger, Main Flow (numbered steps), Note
+- Render dưới dạng **markdown table** với các cột: `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
+- Cột **Main Flow** dùng `<br>` để xuống dòng giữa các bước numbered (VD: `1. Bước 1<br>2. Bước 2<br>3. Bước 3`)
 - Main Flow tham chiếu BR-ID khi liên quan
 - Mỗi FR phải có ít nhất 1 alternative/error path HOẶC ghi rõ "Không có ngoại lệ"
 - **Source:** ghi rõ nguồn gốc requirement
@@ -302,6 +304,13 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Critical path hoặc domain compliance:** kích hoạt `./references/srs-extended-flows/nfr-flow.md`
 - Mỗi NFR phải có metric cụ thể (ms, %, lần...)
 - NFR không có metric → **không viết vào mục 5**, chuyển thành OQ
+- Mỗi sub-section NFR render dưới dạng **markdown table** với cột tương ứng:
+  - **Performance:** `ID | Scenario | Requirement | Note`
+  - **Security:** `ID | Category | Requirement | Note`
+  - **Logging & Auditing:** `ID | Event | Data | Retention | Note`
+  - **Monitoring & Alerting:** `ID | Metric | Condition | Alert Level | Alert Channel | Scope`
+  - **Availability:** `ID | Requirement | Note`
+  - **Compatibility:** `ID | Name | Version | Support | Note`
 
 #### Mục 6 — Appendix
 - Luôn có mục này. Không có nội dung thì để trống.
@@ -353,8 +362,8 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 
 | # | Tiêu chí |
 |---|----------|
-| 6 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) |
-| 7 | **UI Granularity:** Sub-element có Desc/Format/Behavior riêng → phải là UI-NN riêng |
+| 6 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) — render dưới dạng hàng trong markdown table |
+| 7 | **UI Granularity:** Sub-element có Desc/Format/Behavior riêng → phải là hàng UI-NN riêng trong bảng |
 | 8 | **UI Format đúng nghĩa:** Format chỉ chứa format dữ liệu, không chứa CSS/visual style |
 | 9 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
 | 10 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
@@ -377,7 +386,7 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 | 19 | **Template match** — Output khớp đúng cấu trúc 7 mục |
 | 20 | **Không còn placeholder** — Không `[TODO]`, `«...»`, `[TBD]` trong output cuối |
 | 21 | **Cross-ref integrity** — Mọi ID tham chiếu đều tồn tại, không ID "mồ côi" |
-| 22 | **Readability** — Bảng không scroll ngang. Câu không quá 40 từ |
+| 22 | **Readability** — Bảng không scroll ngang; nội dung ô ngắn gọn. Cột Main Flow dùng `<br>` giữa các bước. Câu không quá 40 từ |
 | 23 | **Domain compliance** — Nếu domain yêu cầu, có đủ NFR bắt buộc |
 | 24 | **Anti-slop** — Không cụm từ generic AI. Mỗi câu mang thông tin cụ thể |
 | 25 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ tương ứng trong mục 7 |

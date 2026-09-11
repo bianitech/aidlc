@@ -278,20 +278,22 @@ Read template `./templates/SRS.md` → generate content following the exact 7-se
 - References: links to related documents
 
 #### Section 2 — Business Rules
-- Each rule has an ID (`BR-NNN`), Rule description, Note
+- Render as a **markdown table** with columns: `ID | Rule | Source | Note`
+- Each rule has an ID (`BR-NNN`), Rule description, Source, Note
 - Rules must be **testable** — specific, measurable conditions
 - **Source:** clearly note the rule's origin (URD section X, ticket #Y, user request, or `[ASSUMPTION]`)
 
 #### Section 3 — UI Specification
-- **Wireframe:** WF-NN, desc, version. Copy the wireframe file to `docs/specs/{spec-name}/wireframes/` when writing this section. HTML → AI auto-injects `data-component-id` then runs `mark_component_ids.py`. `Reference / Image` must be a markdown link/image pointing to the copied file.
-- **UI Components:** UI-NN with: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
-  - **Granularity:** Each sub-element with its own Desc/Format/Behavior → must be a separate UI-NN.
+- **Wireframe:** Render as a **markdown table** with columns: `ID | Desc | Version | Format | Reference / Image | Note`. Copy the wireframe file to `docs/specs/{spec-name}/wireframes/` when writing this section. HTML → AI auto-injects `data-component-id` then runs `mark_component_ids.py`. `Reference / Image` uses markdown syntax: images → `![Desc](wireframes/file.ext)`, other formats → `[file.ext](wireframes/file.ext)`.
+- **UI Components:** Render as a **markdown table** with columns: `ID | Desc | Label | Value | Control type | Format | Behavior | Note`
+  - **Granularity:** Each sub-element with its own Desc/Format/Behavior → must be a separate UI-NN row in the table.
   - **Format:** Only describes **data** format. Do not write CSS/visual style — style goes in Note.
-- **Validations:** VAL-NN with: UI Components, Trigger, Condition, Error Message (→ ERR-ID), Note
-- **Error Messages:** ERR-NNN with Message + Note
+- **Validations:** Render as a **markdown table** with columns: `ID | UI Components | Trigger | Condition | Error Message | Note`
+- **Error Messages:** Render as a **markdown table** with columns: `ID | Message | Note`
 
 #### Section 4 — Functional Requirements
-- FR-NN with: Trigger, Main Flow (numbered steps), Note
+- Render as a **markdown table** with columns: `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
+- **Main Flow** column uses `<br>` between numbered steps (e.g., `1. Step 1<br>2. Step 2<br>3. Step 3`)
 - Main Flow references BR-ID when relevant
 - Each FR must have at least 1 alternative/error path OR clearly state "No exception"
 - **Source:** clearly note the requirement's origin
@@ -303,6 +305,13 @@ Read template `./templates/SRS.md` → generate content following the exact 7-se
 - **Critical path or domain compliance:** activate `./references/srs-extended-flows/nfr-flow.md`
 - Every NFR must have a specific metric (ms, %, count...)
 - An NFR with no metric → **do not write it in section 5** — turn it into an OQ instead
+- Each NFR sub-section renders as a **markdown table** with its corresponding columns:
+  - **Performance:** `ID | Scenario | Requirement | Note`
+  - **Security:** `ID | Category | Requirement | Note`
+  - **Logging & Auditing:** `ID | Event | Data | Retention | Note`
+  - **Monitoring & Alerting:** `ID | Metric | Condition | Alert Level | Alert Channel | Scope`
+  - **Availability:** `ID | Requirement | Note`
+  - **Compatibility:** `ID | Name | Version | Support | Note`
 
 #### Section 6 — Appendix
 - Always include this section. Leave empty if there's no content.
@@ -354,8 +363,8 @@ If there are issues → fix → re-run the check. If PASS → present the output
 
 | # | Criterion |
 |---|-----------|
-| 6 | **Each UI Component has:** Label, Control type, Value source, Behavior (→ FR-ID) |
-| 7 | **UI Granularity:** Sub-elements with their own Desc/Format/Behavior → must be separate UI-NNs |
+| 6 | **Each UI Component has:** Label, Control type, Value source, Behavior (→ FR-ID) — rendered as a row in the markdown table |
+| 7 | **UI Granularity:** Sub-elements with their own Desc/Format/Behavior → must be separate UI-NN rows in the table |
 | 8 | **UI Format is data-only:** Format contains only data format, not CSS/visual style — style goes in Note |
 | 9 | **Each Validation has:** Trigger, Condition, Error Message ID |
 | 10 | **Each FR has:** Trigger + Main Flow (numbered steps), referencing BR when needed |
@@ -378,7 +387,7 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 19 | **Template match** — Output matches the exact 7-section structure |
 | 20 | **No placeholders remain** — No `[TODO]`, `«...»`, `[TBD]` in the final output |
 | 21 | **Cross-ref integrity** — Every referenced ID exists, no "orphaned" IDs |
-| 22 | **Readability** — Tables don't scroll horizontally. Sentences aren't over 40 words |
+| 22 | **Readability** — Tables don't scroll horizontally; cell content is concise. Main Flow column uses `<br>` between steps. Sentences aren't over 40 words |
 | 23 | **Domain compliance** — If the domain requires it, all mandatory NFRs are present |
 | 24 | **Anti-slop** — No generic AI phrases. Every sentence carries specific information |
 | 25 | **Open Questions populated** — Every `[ASSUMPTION]` and unclear point has a corresponding OQ in section 7 |
