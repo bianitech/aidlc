@@ -159,9 +159,9 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Converting implementation detail into a requirement without evidence of actual behavior (e.g., code has method X → assuming "the system must do X")
 
 **C — Files & IDs:**
-- `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/specs/{spec-name}/`
+- `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/specs/{spec-name}/wireframes/`
 - Wireframe HTML was provided but the AI did not inject `data-component-id` and did not run `mark_component_ids.py`
-- Copying the original HTML wireframe file to `docs/specs/{spec-name}/` — only `{wireframe}_marked.html` is allowed there
+- Copying the original HTML wireframe file to `docs/specs/{spec-name}/wireframes/` — only `{wireframe}_marked.html` is allowed there
 - UI Component IDs are not sequential — must be assigned top-to-bottom, left-to-right, in one pass, before injecting into HTML
 - Deleting a requirement/item with an ID without updating cross-references that point to that ID — do not leave "orphan" IDs
 
@@ -171,12 +171,12 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 
 When the user provides a wireframe file, the skill **processes it automatically** — no confirmation needed:
 
-1. **HTML:** AI injects `data-component-id` → runs `mark_component_ids.py` → **only copies the `{name}_marked.html` file** into `docs/specs/{spec-name}/`. The original HTML file is not copied.
-2. **Other formats:** Copy the original file into `docs/specs/{spec-name}/`, show a manual marking guide.
+1. **HTML:** AI injects `data-component-id` → runs `mark_component_ids.py` → **only copies the `{name}_marked.html` file** into `docs/specs/{spec-name}/wireframes/`. The original HTML file is not copied.
+2. **Other formats:** Copy the original file into `docs/specs/{spec-name}/wireframes/`, show a manual marking guide.
 3. **`Reference / Image`** in the Wireframe section always points to the copied file, using the correct markdown syntax:
-   - Images (png, jpg, gif, svg, webp): `![Desc](filename.ext)`
-   - HTML: `[{name}_marked.html]({name}_marked.html)`
-   - Other formats (pdf…): `[filename.ext](filename.ext)`
+   - Images (png, jpg, gif, svg, webp): `![Desc](wireframes/filename.ext)`
+   - HTML: `[{name}_marked.html](wireframes/{name}_marked.html)`
+   - Other formats (pdf…): `[filename.ext](wireframes/filename.ext)`
 
 ### HTML wireframe — Automated process
 
@@ -189,7 +189,7 @@ Before injecting into HTML, the AI must complete the UI Components list in the S
 
 **Step 2 — Inject `data-component-id` into the original HTML:**
 
-The AI reads the HTML file at its original location, adds the `data-component-id="UI-NN"` attribute to each matching element, then **overwrites the original file**. **Do not copy the original file to `docs/specs/{spec-name}/`.**
+The AI reads the HTML file at its original location, adds the `data-component-id="UI-NN"` attribute to each matching element, then **overwrites the original file**. **Do not copy the original file to `docs/specs/{spec-name}/wireframes/`.**
 
 ```html
 <input  data-component-id="UI-01" type="email" placeholder="Email" />
@@ -202,11 +202,11 @@ The AI reads the HTML file at its original location, adds the `data-component-id
 ```bash
 python3 <skill-dir>/scripts/mark_component_ids.py \
   {original-wireframe-path}/{wireframe}.html \
-  docs/specs/{spec-name}/{wireframe}_marked.html
+  docs/specs/{spec-name}/wireframes/{wireframe}_marked.html
 ```
 
 - Requires: `pip install beautifulsoup4`
-- Result: **only `{wireframe}_marked.html`** exists in `docs/specs/{spec-name}/`.
+- Result: **only `{wireframe}_marked.html`** exists in `docs/specs/{spec-name}/wireframes/`.
 
 ### Other wireframe formats (IMAGE, Figma, PDF…)
 
@@ -283,7 +283,7 @@ Read template `./templates/SRS.md` → generate content following the exact 7-se
 - **Source:** clearly note the rule's origin (URD section X, ticket #Y, user request, or `[ASSUMPTION]`)
 
 #### Section 3 — UI Specification
-- **Wireframe:** WF-NN, desc, version. Copy the wireframe file to `docs/specs/{spec-name}/` when writing this section. HTML → AI auto-injects `data-component-id` then runs `mark_component_ids.py`. `Reference / Image` must be a markdown link/image pointing to the copied file.
+- **Wireframe:** WF-NN, desc, version. Copy the wireframe file to `docs/specs/{spec-name}/wireframes/` when writing this section. HTML → AI auto-injects `data-component-id` then runs `mark_component_ids.py`. `Reference / Image` must be a markdown link/image pointing to the copied file.
 - **UI Components:** UI-NN with: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
   - **Granularity:** Each sub-element with its own Desc/Format/Behavior → must be a separate UI-NN.
   - **Format:** Only describes **data** format. Do not write CSS/visual style — style goes in Note.

@@ -1,6 +1,6 @@
 ---
 name: aidlc-spec
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -39,10 +39,12 @@ Khi skill được kích hoạt, **tự động** xác định loại tài liệ
 
 ```
 docs/specs/{spec-name}/
-├── SRS.md        ← SRS
-├── SRS.docx      ← DOCX export (khi yêu cầu)
-├── BD.md         ← BD (cùng thư mục với SRS)
-└── BD.docx       ← DOCX export (khi yêu cầu)
+├── SRS.md           ← SRS
+├── SRS.docx         ← DOCX export (khi yêu cầu)
+├── BD.md            ← BD (cùng thư mục với SRS)
+├── BD.docx          ← DOCX export (khi yêu cầu)
+└── wireframes/      ← Toàn bộ wireframe (marked HTML, ảnh, PDF...)
+    └── {name}_marked.html
 ```
 
 - Thư mục `docs/specs/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.

@@ -159,9 +159,9 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Biến implementation detail thành requirement mà không có bằng chứng behavior thực tế (VD: code có method X → suy ra "hệ thống phải làm X")
 
 **C — File & ID:**
-- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/specs/{spec-name}/`
+- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/specs/{spec-name}/wireframes/`
 - Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
-- Copy file wireframe HTML gốc vào `docs/specs/{spec-name}/` — chỉ `{wireframe}_marked.html` được phép tồn tại ở đó
+- Copy file wireframe HTML gốc vào `docs/specs/{spec-name}/wireframes/` — chỉ `{wireframe}_marked.html` được phép tồn tại ở đó
 - UI Component ID không liên tục — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất
 - Xóa requirement/item có ID mà không cập nhật cross-reference trỏ tới ID đó — không để lại ID "mồ côi"
 
@@ -171,12 +171,12 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 
 Khi user cung cấp file wireframe, skill **tự động xử lý** — không hỏi xác nhận:
 
-1. **HTML:** AI inject `data-component-id` → chạy `mark_component_ids.py` → **chỉ copy file `{name}_marked.html`** vào `docs/specs/{spec-name}/`. File HTML gốc không copy.
-2. **Định dạng khác:** Copy file gốc vào `docs/specs/{spec-name}/`, hiển thị thông báo hướng dẫn đánh dấu thủ công.
+1. **HTML:** AI inject `data-component-id` → chạy `mark_component_ids.py` → **chỉ copy file `{name}_marked.html`** vào `docs/specs/{spec-name}/wireframes/`. File HTML gốc không copy.
+2. **Định dạng khác:** Copy file gốc vào `docs/specs/{spec-name}/wireframes/`, hiển thị thông báo hướng dẫn đánh dấu thủ công.
 3. **`Reference / Image`** trong mục Wireframe luôn trỏ tới file đã copy, theo đúng cú pháp markdown:
-   - Ảnh (png, jpg, gif, svg, webp): `![Desc](filename.ext)`
-   - HTML: `[{name}_marked.html]({name}_marked.html)`
-   - Định dạng khác (pdf…): `[filename.ext](filename.ext)`
+   - Ảnh (png, jpg, gif, svg, webp): `![Desc](wireframes/filename.ext)`
+   - HTML: `[{name}_marked.html](wireframes/{name}_marked.html)`
+   - Định dạng khác (pdf…): `[filename.ext](wireframes/filename.ext)`
 
 ### HTML wireframe — Quy trình tự động
 
@@ -189,7 +189,7 @@ Trước khi inject vào HTML, AI phải hoàn tất danh sách UI Components tr
 
 **Bước 2 — Inject `data-component-id` vào HTML gốc:**
 
-AI đọc file HTML tại vị trí gốc, thêm thuộc tính `data-component-id="UI-NN"` vào đúng element tương ứng, rồi **ghi đè lên chính file gốc**. **Không copy file gốc vào `docs/specs/{spec-name}/`.**
+AI đọc file HTML tại vị trí gốc, thêm thuộc tính `data-component-id="UI-NN"` vào đúng element tương ứng, rồi **ghi đè lên chính file gốc**. **Không copy file gốc vào `docs/specs/{spec-name}/wireframes/`.**
 
 ```html
 <input  data-component-id="UI-01" type="email" placeholder="Email" />
@@ -202,7 +202,7 @@ AI đọc file HTML tại vị trí gốc, thêm thuộc tính `data-component-i
 ```bash
 python3 <skill-dir>/scripts/mark_component_ids.py \
   {original-wireframe-path}/{wireframe}.html \
-  docs/specs/{spec-name}/{wireframe}_marked.html
+  docs/specs/{spec-name}/wireframes/{wireframe}_marked.html
 ```
 
 - Yêu cầu: `pip install beautifulsoup4`
@@ -282,7 +282,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Source:** ghi rõ nguồn gốc rule (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`)
 
 #### Mục 3 — UI Specification
-- **Wireframe:** WF-NN, desc, version. Copy file wireframe vào `docs/specs/{spec-name}/` ngay khi viết mục này.
+- **Wireframe:** WF-NN, desc, version. Copy file wireframe vào `docs/specs/{spec-name}/wireframes/` ngay khi viết mục này.
 - **UI Components:** UI-NN với đủ: Label, Value, Control type, Format, Behavior (→ FR-ID), Note
   - **Granularity:** Mỗi sub-element của một component phức tạp có Desc/Format/Behavior riêng → phải là UI-NN riêng.
   - **Format:** Chỉ mô tả format **dữ liệu** (VD: `YYYY/MM/DD HH:MM ~`, `#,###.##`). Không ghi CSS/visual style.

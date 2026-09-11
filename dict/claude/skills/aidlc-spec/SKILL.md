@@ -1,6 +1,6 @@
 ---
 name: aidlc-spec
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -40,10 +40,12 @@ When the skill activates, **automatically** determine the document type:
 
 ```
 docs/specs/{spec-name}/
-├── SRS.md        ← SRS
-├── SRS.docx      ← DOCX export (when requested)
-├── BD.md         ← BD (same directory as SRS)
-└── BD.docx       ← DOCX export (when requested)
+├── SRS.md           ← SRS
+├── SRS.docx         ← DOCX export (when requested)
+├── BD.md            ← BD (same directory as SRS)
+├── BD.docx          ← DOCX export (when requested)
+└── wireframes/      ← All wireframes (marked HTML, images, PDFs…)
+    └── {name}_marked.html
 ```
 
 - The `docs/specs/{spec-name}/` folder sits at the **workspace root**. Create it if it doesn't exist.
