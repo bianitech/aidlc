@@ -50,11 +50,11 @@ reviewed-at:
 
 ## 2. Business Rules
 
-<!-- Describe business rules — key requirements from the customer. Each rule must be testable with specific, measurable conditions. -->
+<!-- General business principles — applicable to multiple FRs/flows. BR must be clear enough for FRs to reference. -->
 
 | ID | Rule | Source | Note |
 |----|------|--------|------|
-| BR-001 | <!-- Specific, measurable condition. E.g., If login fails 5 times → lock the account for 30 minutes --> | <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] --> | |
+| BR-001 | <!-- General business principle, policy, or constraint. E.g., "Account is temporarily locked for 30 minutes after 5 consecutive failed login attempts" — applies to all login flows --> | <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] --> | |
 
 ---
 

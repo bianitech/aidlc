@@ -8,15 +8,15 @@
 
 **Invariant xuyên suốt toàn bộ SRS:**
 
-> SRS mô tả WHAT sản phẩm cung cấp cho người dùng và HOW người dùng trải nghiệm nó.  
+> SRS mô tả WHAT sản phẩm cung cấp cho người dùng và HOW người dùng trải nghiệm nó.
 > Source / Technical Appendix mới mô tả WHERE/WHY trong code để phục vụ traceability.
 
 ### Phân vùng nội dung bắt buộc
 
-**User-facing sections** — Rule / Main Flow / Behavior / Value / Desc / Note / Expected Result / Acceptance Criteria / Definitions  
+**User-facing sections** — Rule / Main Flow / Behavior / Value / Desc / Note / Expected Result / Acceptance Criteria / Definitions
 → Chỉ mô tả product behavior, business meaning và thông tin người dùng cần hiểu.
 
-**Traceability sections** — Source / Code Reference / Technical Appendix / Message Catalog / Resource Mapping  
+**Traceability sections** — Source / Code Reference / Technical Appendix / Message Catalog / Resource Mapping
 → Có thể chứa code reference, resource key, API name, implementation detail phục vụ developer.
 
 **Quy tắc bắt buộc:** Tham chiếu code chỉ được xuất hiện trong field `Source` và phụ lục kỹ thuật. Mọi field user-facing khác phải sạch khỏi implementation detail.
@@ -55,7 +55,7 @@ Không được copy trực tiếp:
 
 Trước khi đưa thông tin vào user-facing field, tự hỏi:
 
-> "Một người dùng bình thường có hiểu câu này không?"  
+> "Một người dùng bình thường có hiểu câu này không?"
 > "Người dùng có nhìn thấy, biết đến hoặc có thể suy ra khái niệm này từ sản phẩm không?"
 
 Nếu không → chuyển thành behavior/kết quả người dùng quan sát, hoặc loại bỏ nếu không cần thiết.
@@ -157,6 +157,13 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Security/logging/analytics mô tả bằng implementation mechanism thay vì mục đích nghiệp vụ (VD: "gửi header X-Signature SHA-256" → "chỉ ứng dụng hợp lệ mới có thể truy cập"; "gửi event screen_view lên analytics" → bỏ nếu không phải product requirement)
 - Phần tử có trong wireframe nhưng chưa implement được giải thích bằng implementation gap ("code bị comment-out", "method chưa được gọi") thay vì mô tả trạng thái thực tế ("không hiển thị ở phase này")
 - Biến implementation detail thành requirement mà không có bằng chứng behavior thực tế (VD: code có method X → suy ra "hệ thống phải làm X")
+- BR gắn chặt với một event/UI/FR/flow đơn lẻ, hoặc tạo ra chỉ để có mã reference, thay vì mô tả nguyên tắc nghiệp vụ tổng quát
+- BR liệt kê toàn bộ case chi tiết hoặc chứa trigger/event cụ thể của FR
+- FR chỉ ghi "xử lý theo BR-xxx" mà không mô tả case và hành vi cụ thể
+- Definitions chứa business logic, FR, điều kiện xử lý hoặc validation rule thay vì định nghĩa thuật ngữ
+- Definitions tự ý thay thế, dịch hoặc đổi tên keyword từ input không có cơ sở rõ ràng
+- Screen Flow mô tả UI interaction bên trong màn hình (click button, chọn dropdown, nhập dữ liệu) thay vì navigation giữa screens/pages
+- Screen Flow duplicate nội dung thuộc UI > Behavior
 
 **C — File & ID:**
 - `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/specs/{spec-name}/wireframes/`
@@ -269,18 +276,19 @@ GATE 0     GATE 1     GATE 2     GATE 3
 Đọc template `./templates/BD.md` → generate nội dung theo đúng cấu trúc 7 mục:
 
 #### Mục 1 — Overview
-- Product Perspective: MH này nằm ở đâu trong hệ thống?
-- Product Functions: liệt kê tên chức năng (không chi tiết)
-- Definitions: glossary từ Step 1
-- Navigation: URL, menu path, screen flow
-- Access Control: authentication + authorization
-- References: link đến tài liệu liên quan
+- **Product Perspective:** MH này nằm ở đâu trong hệ thống? Liên kết với module/hệ thống nào?
+- **Product Functions:** Liệt kê các **chức năng lớn, chính** của màn hình/chức năng. Không liệt kê từng case, sub-step hay thao tác riêng lẻ thuộc cùng một flow — những chi tiết đó thuộc FR, BR, hoặc UI > Behavior. Nếu chức năng duy nhất đã được mô tả đầy đủ trong Product Perspective → có thể bỏ mục 1.2 để tránh lặp lại, miễn là không làm mất thông tin hay phá vỡ cấu trúc SRS bắt buộc.
+- **Definitions:** Chỉ định nghĩa thuật ngữ, keyword, abbreviation hoặc khái niệm được dùng trong tài liệu và cần giải thích để người đọc hiểu. Không đưa business logic, FR, điều kiện xử lý hay validation rule vào Definitions — những nội dung đó phải ở FR/BR. Giữ nguyên keyword từ input (VD: `DSP`, `endtime`) — không tự ý thay thế, dịch hoặc đổi tên nếu chưa có cơ sở rõ ràng. Chỉ tạo Definition khi thực sự cần; không tạo cho từ thông dụng.
+- **Navigation:** URL (nếu web), menu path. **Screen Flow:** chỉ mô tả navigation giữa các màn hình/page — người dùng đến màn hình này từ đâu, có thể điều hướng đến đâu. Không mô tả UI interaction bên trong màn hình (click button, chọn dropdown, nhập dữ liệu...) — những thao tác đó thuộc UI > Behavior.
+- **Access Control:** authentication + authorization
+- **References:** link đến tài liệu liên quan
 
 #### Mục 2 — Business Rules
 - Render dưới dạng **markdown table** với các cột: `ID | Rule | Source | Note`
 - Mỗi rule có ID (`BR-NNN`), Rule description, Source, Note
-- Rule phải **testable** — có điều kiện cụ thể, đo được
 - **Source:** ghi rõ nguồn gốc rule (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`)
+- **BR mô tả nguyên tắc tổng quát** — có khả năng áp dụng cho nhiều event, flow hoặc FR. Nếu logic chỉ áp dụng cho một event/flow/FR duy nhất → mô tả trực tiếp trong FR, không tạo BR riêng.
+- **Case chi tiết, trigger và flow xử lý thuộc FR, không thuộc BR** — FR refer đến BR để thể hiện tuân thủ nguyên tắc chung, nhưng FR phải đủ rõ để đọc độc lập.
 
 #### Mục 3 — UI Specification
 - **Wireframe:** Render dưới dạng **markdown table** với các cột: `ID | Desc | Version | Format | Reference / Image | Note`. Copy file wireframe vào `docs/specs/{spec-name}/wireframes/` ngay khi viết mục này. HTML → AI auto-inject `data-component-id` rồi chạy `mark_component_ids.py`. `Reference / Image` dùng cú pháp markdown: ảnh → `![Mô tả](wireframes/file.ext)`, link → `[file.ext](wireframes/file.ext)`.
@@ -313,7 +321,9 @@ GATE 0     GATE 1     GATE 2     GATE 3
   - **Compatibility:** `ID | Name | Version | Support | Note`
 
 #### Mục 6 — Appendix
-- Luôn có mục này. Không có nội dung thì để trống.
+- Chỉ chứa thông tin bổ sung thực sự cần thiết: supplementary reference, mapping, supporting note, hoặc Technical Appendix (Message Catalog, Resource Key Mapping, Code Reference, Traceability Matrix).
+- Không lặp lại, diễn giải lại hay copy business logic/FR/BR đã được mô tả đầy đủ trong section chính — nếu đã đủ ở FR/BR thì không đưa vào Appendix.
+- Nếu không có nội dung bổ sung phù hợp → có thể bỏ hoặc để trống. Không bắt buộc phải có nội dung.
 
 #### Mục 7 — Open Questions
 - Danh sách câu hỏi chưa được giải đáp + đề xuất cần user xác nhận.
@@ -378,7 +388,11 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 | 18a | **User-facing cleanliness** — Không có tên class/method/biến/enum/state nội bộ trong Rule/Behavior/Value/Desc/Note/Main Flow. Tên field kỹ thuật → ý nghĩa nghiệp vụ. Enum/state nội bộ → nhãn/trạng thái người dùng thực sự thấy. |
 | 18b | **Code reference phân vùng đúng** — Tham chiếu code chỉ xuất hiện trong field `Source`. Mọi field user-facing khác không chứa class name, method name, API path, config key, resource key. |
 | 18c | **Giá trị cấu hình và metric** — Timeout/threshold/limit ảnh hưởng đến behavior được thể hiện bằng giá trị thực tế. NFR chỉ chứa metric người dùng cảm nhận được. Platform difference mô tả theo trải nghiệm người dùng, không phải implementation. |
-
+| 18d | **Product Functions scope** — Chỉ liệt kê chức năng lớn, không liệt kê sub-step hay operation riêng lẻ trong cùng một flow. Nếu chỉ có 1 chức năng đã đủ trong Product Perspective → mục 1.2 không lặp lại nội dung đó. |
+| 18e | **Definitions purity** — Chỉ chứa định nghĩa thuật ngữ/keyword/abbreviation. Không chứa business logic, FR hay validation rule. Keyword từ input được giữ nguyên, không tự ý đổi tên hay dịch khi không có cơ sở. |
+| 18f | **Screen Flow scope** — Chỉ mô tả navigation giữa screens/pages. Không chứa UI interaction bên trong màn hình. Không duplicate nội dung UI > Behavior. |
+| 18g | **BR generality** — Mỗi BR có thể áp dụng cho nhiều FR/flow, không gắn chặt với một event/UI/FR cụ thể. Logic chỉ dùng trong 1 FR → nằm trong FR đó. BR không chứa trigger hay case chi tiết của FR. FR đủ rõ để đọc độc lập mà không cần tra cứu BR. |
+| 18h | **Appendix non-redundancy** — Appendix không lặp lại hay diễn giải lại FR/BR từ section chính. Chỉ chứa thông tin có giá trị bổ sung thực sự. |
 ### Nhóm 3: Output Quality Gate (GATE 3)
 
 | # | Tiêu chí |

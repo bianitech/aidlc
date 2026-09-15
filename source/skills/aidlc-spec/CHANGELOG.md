@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.3.0] — Làm rõ tiêu chí Business Rules: BR tổng quát, không gắn chặt với FR/event cụ thể
+
+### Changed
+
+- **`srs-flow.md` — STEP 2 Mục 2 Business Rules:** Thêm 3 nguyên tắc viết BR: (1) BR phải tổng quát — áp dụng cho nhiều FR/flow; logic chỉ dùng trong 1 FR thì đưa vào FR đó. (2) BR không chứa trigger, event, case chi tiết của FR — những nội dung đó thuộc FR; FR chỉ refer BR để thể hiện tuân thủ nguyên tắc. (3) FR phải đủ rõ để đọc độc lập, không chỉ ghi "xử lý theo BR-xxx".
+- **`srs-flow.md` — Red Flags B:** Thêm 4 vi phạm mới: BR gắn chặt với event/UI/FR đơn lẻ; BR liệt kê toàn bộ case FR hoặc chứa trigger cụ thể; tạo BR chỉ để có mã reference; FR chỉ ghi "xử lý theo BR-xxx" mà không mô tả case.
+- **`srs-flow.md` — Quality Gates Nhóm 2:** Thêm tiêu chí `18h` — BR generality: mỗi BR áp dụng được cho nhiều FR/flow, không chứa trigger/case FR, FR đủ rõ để đọc độc lập.
+- **`srs-flow.md` — Anti-rationalization:** Thêm 3 entry mới về BR scope và FR self-sufficiency.
+
+---
+
+## [3.2.0] — Làm rõ quy tắc Product Functions, Definitions, Screen Flow, Appendix trong SRS flow
+
+### Changed
+
+- **`srs-flow.md` — STEP 2 Mục 1 Overview:**
+  - **Product Functions:** Mô tả chi tiết: chỉ liệt kê chức năng lớn, không liệt kê sub-step/case riêng lẻ; cho phép bỏ mục nếu Product Perspective đã đủ và không có nội dung mới.
+  - **Definitions:** Mô tả chi tiết: chỉ định nghĩa thuật ngữ/keyword cần giải thích; không đưa business logic/FR/validation vào; giữ nguyên keyword từ input; chỉ tạo khi thực sự cần.
+  - **Navigation / Screen Flow:** Làm rõ Screen Flow chỉ mô tả navigation giữa screens/pages, không mô tả UI interaction bên trong màn hình.
+- **`srs-flow.md` — STEP 2 Mục 6 Appendix:** Thay thế quy tắc "luôn có mục này" bằng nguyên tắc non-redundancy: chỉ chứa thông tin bổ sung thực sự cần thiết, không lặp lại FR/BR đã đủ trong section chính; không bắt buộc có nội dung.
+- **`srs-flow.md` — Red Flags B:** Thêm 4 vi phạm mới: Definitions chứa business logic/FR/validation; Definitions tự ý đổi tên keyword; Screen Flow mô tả UI interaction thay vì navigation; Screen Flow duplicate nội dung UI > Behavior.
+- **`srs-flow.md` — Quality Gates Nhóm 2:** Thêm 4 tiêu chí mới (18d–18g): Product Functions scope, Definitions purity, Screen Flow scope, Appendix non-redundancy.
+
+---
+
 ## [3.0.0] — Viết lại hoàn toàn BD flow theo hướng câu chuyện giải pháp
 
 ### Changed

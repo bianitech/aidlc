@@ -157,6 +157,13 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Security/logging/analytics described by implementation mechanism instead of business purpose
 - An element visible in the wireframe but not yet implemented is explained by an implementation gap ("code is commented out", "method not called yet") instead of describing the actual state ("not shown in this phase")
 - Converting implementation detail into a requirement without evidence of actual behavior (e.g., code has method X → assuming "the system must do X")
+- BR is tightly coupled to a single event/UI/FR/flow, or created solely to have a reference ID, instead of describing a general business principle
+- BR lists all detailed cases or contains specific triggers/events from an FR
+- An FR only states "process according to BR-xxx" without describing the case and specific behavior
+- Definitions contains business logic, FR, processing conditions, or validation rules instead of term definitions
+- Definitions substitutes, translates, or renames a keyword from the input without clear justification
+- Screen Flow describes UI interactions within a screen (clicking buttons, selecting dropdowns, entering data) instead of navigation between screens/pages
+- Screen Flow duplicates content that belongs in UI > Behavior
 
 **C — Files & IDs:**
 - `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/specs/{spec-name}/wireframes/`
@@ -270,18 +277,19 @@ GATE 0     GATE 1     GATE 2     GATE 3
 Read template `./templates/SRS.md` → generate content following the exact 7-section structure:
 
 #### Section 1 — Overview
-- Product Perspective: where does this screen sit within the system?
-- Product Functions: list feature names (no detail)
-- Definitions: glossary from Step 1
-- Navigation: URL, menu path, screen flow
-- Access Control: authentication + authorization
-- References: links to related documents
+- **Product Perspective:** Where does this screen sit within the system? What modules/systems does it interact with?
+- **Product Functions:** List the **main, high-level functions** of the screen/feature. Do not list individual cases, sub-steps, or discrete operations within the same flow — those belong in FR, BR, or UI > Behavior. If the single function is already fully described in Product Perspective → section 1.2 may be omitted to avoid duplication, as long as no information is lost.
+- **Definitions:** Define only terms, keywords, abbreviations, or concepts used in the document that need explanation. Do not include business logic, FR, processing conditions, or validation rules in Definitions — those belong in FR/BR. Preserve keywords from input (e.g., `DSP`, `endtime`) — do not substitute, translate, or rename unless clearly justified. Only create a Definition when truly needed; do not define common words.
+- **Navigation:** URL (for web), menu path. **Screen Flow:** describe only navigation between screens/pages — where users come from and where they can navigate to. Do not describe UI interactions within the screen (clicking buttons, selecting dropdowns, entering data...) — those belong in UI > Behavior.
+- **Access Control:** authentication + authorization
+- **References:** links to related documents
 
 #### Section 2 — Business Rules
 - Render as a **markdown table** with columns: `ID | Rule | Source | Note`
 - Each rule has an ID (`BR-NNN`), Rule description, Source, Note
-- Rules must be **testable** — specific, measurable conditions
 - **Source:** clearly note the rule's origin (URD section X, ticket #Y, user request, or `[ASSUMPTION]`)
+- **BR describes a general principle** — applicable to multiple events, flows, or FRs. If logic only applies to a single event/flow/FR → describe it directly in the FR, do not create a separate BR.
+- **Detailed cases, triggers, and processing flows belong in FR, not BR** — FR references BR to indicate compliance with a general principle, but FR must be clear enough to read independently.
 
 #### Section 3 — UI Specification
 - **Wireframe:** Render as a **markdown table** with columns: `ID | Desc | Version | Format | Reference / Image | Note`. Copy the wireframe file to `docs/specs/{spec-name}/wireframes/` when writing this section. HTML → AI auto-injects `data-component-id` then runs `mark_component_ids.py`. `Reference / Image` uses markdown syntax: images → `![Desc](wireframes/file.ext)`, other formats → `[file.ext](wireframes/file.ext)`.
@@ -314,7 +322,9 @@ Read template `./templates/SRS.md` → generate content following the exact 7-se
   - **Compatibility:** `ID | Name | Version | Support | Note`
 
 #### Section 6 — Appendix
-- Always include this section. Leave empty if there's no content.
+- Only include information that is genuinely supplementary: references, mappings, supporting notes, or Technical Appendix content (Message Catalog, Resource Key Mapping, Code Reference, Traceability Matrix).
+- Do not repeat, re-interpret, or copy business logic/FR/BR already fully described in the main sections — if it is covered in FR/BR, do not put it in the Appendix.
+- If there is no genuinely supplementary content → may be omitted or left empty. Not required to have content.
 
 #### Section 7 — Open Questions
 - List of unresolved questions + proposals requiring user confirmation.
@@ -379,6 +389,11 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 18a | **User-facing cleanliness** — No class/method/variable/enum/internal state names in Rule/Behavior/Value/Desc/Note/Main Flow. Technical field names → business meaning. Internal enum/state → actual label/state users see. |
 | 18b | **Code reference partitioning** — Code references only appear in the `Source` field. All user-facing fields do not contain class names, method names, API paths, config keys, or resource keys. |
 | 18c | **Config values and metrics** — Timeout/threshold/limit values affecting behavior expressed as actual values. NFR contains only user-perceivable metrics. Platform difference described in terms of user experience, not implementation. |
+| 18d | **Product Functions scope** — Lists only high-level functions, not sub-steps or individual operations within the same flow. If there is only 1 function already covered in Product Perspective → section 1.2 does not repeat that content. |
+| 18e | **Definitions purity** — Contains only term/keyword/abbreviation definitions. Does not contain business logic, FR, or validation rules. Keywords from input preserved as-is, not renamed or translated without justification. |
+| 18f | **Screen Flow scope** — Describes only navigation between screens/pages. Does not contain UI interactions within a screen. Does not duplicate content from UI > Behavior. |
+| 18g | **Appendix non-redundancy** — Appendix does not repeat or re-interpret FR/BR from the main sections. Contains only information with genuine supplementary value. |
+| 18h | **BR generality** — Each BR is applicable to multiple FRs/flows, not tightly coupled to a single event/UI/FR. Logic that only applies to 1 FR → belongs in that FR. BR does not contain FR triggers or case details. FR is clear enough to read independently without consulting BR. |
 
 ### Group 3: Output Quality Gate (GATE 3)
 

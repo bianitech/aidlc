@@ -2,6 +2,29 @@
 
 Notable changes to the `aidlc-spec` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [3.3.0] — Clarify Business Rules criteria: general principles, not coupled to specific FR/event
+
+### Changed
+
+- **`srs-flow.md` — STEP 2 Section 2 Business Rules:** Removed "testable" requirement; added 2 principles: (1) BR must be general — applicable to multiple FRs/flows; logic only for 1 FR belongs in that FR. (2) Detailed cases, triggers, processing flows belong in FR; FR must be self-sufficient and not just reference BR.
+- **`srs-flow.md` — Red Flags B:** Added 3 violations: BR tightly coupled to a single event/UI/FR or created only for a reference ID; BR lists all FR case details or contains specific triggers; FR only writes "process according to BR-xxx" without describing case behavior.
+- **`srs-flow.md` — Quality Gates Group 2:** Added criterion `18h` — BR generality: each BR applicable to multiple FRs/flows, does not contain FR triggers/cases, FR self-sufficient without consulting BR.
+- **`srs-flow.md` — Anti-rationalization:** Merged 2 overlapping entries into 1; added entry about FR self-sufficiency.
+- **`templates/srs.md` — Section 2 BR:** Updated section comment and example to reflect general principle style.
+
+---
+
+## [3.2.0] — Clarify rules for Product Functions, Definitions, Screen Flow, Appendix in SRS flow
+
+### Changed
+
+- **`srs-flow.md` — STEP 2 Section 1 Overview:** Expanded 3 sections with detailed rules: Product Functions (high-level only, may omit if covered in Perspective); Definitions (terms only, no FR/logic, preserve keywords from input); Navigation/Screen Flow (navigation between screens only, no UI interactions inside screen).
+- **`srs-flow.md` — STEP 2 Section 6 Appendix:** Replaced "always include" rule with non-redundancy principle — not required to have content, no repeating FR/BR already covered.
+- **`srs-flow.md` — Red Flags B:** Added 4 violations: Definitions contains business logic/FR/validation; Definitions renames keywords; Screen Flow describes UI interactions instead of navigation; Screen Flow duplicates UI > Behavior.
+- **`srs-flow.md` — Quality Gates Group 2:** Added 4 criteria (18d–18g): Product Functions scope, Definitions purity, Screen Flow scope, Appendix non-redundancy.
+
+---
+
 ## [3.0.0] — Complete rewrite of BD flow as solution narrative
 
 ### Changed

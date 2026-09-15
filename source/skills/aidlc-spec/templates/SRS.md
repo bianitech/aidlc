@@ -19,13 +19,13 @@ reviewed-at:
 
 ### 1.2 Product Functions
 
-<!-- Danh sách tên chức năng trong màn hình này. Không đặc tả chi tiết. -->
+<!-- Tên các chức năng lớn của màn hình/chức năng. -->
 
 - 
 
 ### 1.3 Definitions
 
-<!-- Thuật ngữ, khái niệm nghiệp vụ và từ chuyên môn sử dụng trong tài liệu -->
+<!-- Thuật ngữ, keyword, abbreviation cần giải thích trong tài liệu. -->
 
 - **{Thuật ngữ}:** {Định nghĩa}
 
@@ -33,7 +33,7 @@ reviewed-at:
 
 - **URL:** <!-- Chỉ dành cho web. Bỏ trống nếu không áp dụng -->
 - **Menu:** <!-- VD: Left menu > List product. Bỏ trống nếu không có -->
-- **Screen Flow:** <!-- Có thể vào được MH này từ đâu? -->
+- **Screen Flow:** <!-- Navigation giữa các màn hình/page. -->
 
 ### 1.5 Access Control
 
@@ -50,11 +50,11 @@ reviewed-at:
 
 ## 2. Business Rules
 
-<!-- Mô tả quy tắc nghiệp vụ — yêu cầu quan trọng từ khách hàng. Mỗi rule phải testable với điều kiện cụ thể, đo được. -->
+<!-- Quy tắc nghiệp vụ có tính tổng quát — áp dụng được cho nhiều FR/flow. BR phải đủ rõ để FR có thể tham chiếu. -->
 
 | ID | Rule | Source | Note |
 |----|------|--------|------|
-| BR-001 | <!-- Điều kiện cụ thể, đo được. VD: Nếu đăng nhập sai 5 lần → Khóa tài khoản 30 phút --> | <!-- Nguồn gốc: URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | |
+| BR-001 | <!-- Nguyên tắc/chính sách/giới hạn nghiệp vụ có tính tổng quát. VD: "Tài khoản bị tạm khóa 30 phút sau 5 lần đăng nhập sai liên tiếp" — áp dụng cho mọi flow đăng nhập --> | <!-- Nguồn gốc: URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | |
 
 ---
 
@@ -144,10 +144,7 @@ reviewed-at:
 
 ## 6. Appendix
 
-<!-- Thông tin bổ sung, ghi chú, tài liệu đính kèm. Luôn có mục này.
-     Có thể bổ sung phụ lục kỹ thuật (Technical Appendix): Message Catalog, Resource Key Mapping,
-     Code Reference, Traceability Matrix... Đây là nơi được phép chứa implementation detail phục vụ developer.
-     Ví dụ: ERR-001 → resource key `MSG_LOGIN_001`; Screen → ViewModel class reference. -->
+<!-- Thông tin bổ sung, Technical Appendix. Để trống nếu không có. -->
 
 ---
 
