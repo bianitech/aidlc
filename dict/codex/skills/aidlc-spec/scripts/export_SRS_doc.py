@@ -50,6 +50,13 @@ _PAGE_USABLE_CM = 26.7
 
 _DIM_COL_RE = re.compile(r"^(source|ref(erence)?s?)$", re.IGNORECASE)
 
+_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+
+
+def _normalize_html(text: str) -> str:
+    return _BR_RE.sub("\n", text).replace("&nbsp;", " ")
+
+
 DIM_FONT_SIZE  = Pt(8)
 DIM_FONT_COLOR = RGBColor(0xAA, 0xAA, 0xAA)
 
@@ -144,34 +151,38 @@ def insert_image(paragraph, img_path, alt_text="", max_width=Cm(24)):
 
 def add_formatted_text(paragraph, text):
     """Parse inline markdown (**bold**, `code`, [text](url), ![alt](src))."""
+    text = _normalize_html(text)
     pattern = r"(!\[.*?\]\(.+?\)|\[.+?\]\(.+?\)|\*\*.+?\*\*|`.+?`)"
-    for tok in re.split(pattern, text):
-        if not tok:
-            continue
-        img_match = re.match(r"^!\[(.*?)\]\((.+?)\)$", tok)
-        if img_match:
-            alt_text, img_src = img_match.group(1), img_match.group(2)
-            resolved = resolve_image_path(img_src)
-            if resolved:
-                insert_image(paragraph, resolved, alt_text)
-            elif img_src.startswith("http"):
-                add_hyperlink(paragraph, img_src, f"[Image: {alt_text or img_src}]")
-            else:
-                paragraph.add_run(f"[Image: {alt_text}]({img_src})")
-            continue
-        link_match = re.match(r"^\[(.+?)\]\((.+?)\)$", tok)
-        if link_match:
-            add_hyperlink(paragraph, link_match.group(2), link_match.group(1))
-            continue
-        if tok.startswith("**") and tok.endswith("**"):
-            paragraph.add_run(tok[2:-2]).bold = True
-            continue
-        if tok.startswith("`") and tok.endswith("`"):
-            run = paragraph.add_run(tok[1:-1])
-            run.font.name = "Consolas"
-            run.font.size = Pt(9.5)
-            continue
-        paragraph.add_run(tok)
+    for s_idx, seg in enumerate(text.split("\n")):
+        if s_idx > 0:
+            paragraph.add_run().add_break()
+        for tok in re.split(pattern, seg):
+            if not tok:
+                continue
+            img_match = re.match(r"^!\[(.*?)\]\((.+?)\)$", tok)
+            if img_match:
+                alt_text, img_src = img_match.group(1), img_match.group(2)
+                resolved = resolve_image_path(img_src)
+                if resolved:
+                    insert_image(paragraph, resolved, alt_text)
+                elif img_src.startswith("http"):
+                    add_hyperlink(paragraph, img_src, f"[Image: {alt_text or img_src}]")
+                else:
+                    paragraph.add_run(f"[Image: {alt_text}]({img_src})")
+                continue
+            link_match = re.match(r"^\[(.+?)\]\((.+?)\)$", tok)
+            if link_match:
+                add_hyperlink(paragraph, link_match.group(2), link_match.group(1))
+                continue
+            if tok.startswith("**") and tok.endswith("**"):
+                paragraph.add_run(tok[2:-2]).bold = True
+                continue
+            if tok.startswith("`") and tok.endswith("`"):
+                run = paragraph.add_run(tok[1:-1])
+                run.font.name = "Consolas"
+                run.font.size = Pt(9.5)
+                continue
+            paragraph.add_run(tok)
 
 
 def set_paragraph_font(paragraph, size=Pt(10)):
@@ -186,6 +197,7 @@ def add_cell_content(cell, text, font_size=Pt(9.5), dim=False):
     if dim:
         font_size = DIM_FONT_SIZE
     cell.text = ""
+    text = _normalize_html(text) if text else ""
     for idx, line in enumerate(text.split("\n") if text else [""]):
         p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
         p.paragraph_format.space_before = Pt(1)
