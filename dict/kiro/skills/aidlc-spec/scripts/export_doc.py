@@ -314,6 +314,7 @@ def render_md_table(doc, headers, rows):
     if total > _PAGE_USABLE_CM:
         scale = _PAGE_USABLE_CM / total
         raw = [w * scale for w in raw]
+
     for i, w in enumerate(raw):
         table.columns[i].width = Cm(w)
 
