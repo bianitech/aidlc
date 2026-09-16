@@ -34,8 +34,8 @@ When user requests editing an existing document (detected via keywords: `edit SR
 When user requests a Word/DOCX file (detected via keywords: `docx`, `doc`, `export doc`, `export word`, `create word`, `create docx`, `export docx`, `word format`):
 
 - Identify source file in `docs/specs/<spec-name>/` (SRS.md or BD.md)
-- If source is SRS → run `scripts/export_SRS_doc.py` from skill `aidlc-spec` to convert
-- If source is BD → run `scripts/export_BD_doc.py` from skill `aidlc-spec` to convert
+- If source is SRS → run `scripts/export_doc.py` from skill `aidlc-spec` to convert
+- If source is BD → run `scripts/export_doc.py` from skill `aidlc-spec` to convert
 - If `.md` file does not exist → create SRS/BD first (following skill workflow), then export
 
 ## Execution rules

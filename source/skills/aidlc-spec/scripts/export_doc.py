@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-export_BD_doc.py — Chuyển đổi file BD markdown sang DOCX.
+export_doc.py — Chuyển đổi file markdown (SRS, BD, ...) sang DOCX.
 
 Sử dụng:
-    python3 scripts/export_BD_doc.py <path/to/BD.md> [output.docx]
+    python3 export_doc.py <path/to/any.md> [output.docx]
 
-Logic: heading → word heading, md table → word table, code block → shaded text,
-mermaid → placeholder, blockquote → indented italic. Không có item parsing đặc biệt.
+Nếu không chỉ định output, file docx được tạo cùng thư mục với file .md.
 """
 
 import re
 import sys
 import os
+from dataclasses import dataclass
+from typing import Optional
 
 try:
     from docx import Document
@@ -31,29 +32,28 @@ except ImportError:
 # CONSTANTS
 # =============================================================================
 
-HEADER_COLOR = "4472C4"
+HEADER_COLOR      = "4472C4"
 HEADER_FONT_COLOR = RGBColor(0xFF, 0xFF, 0xFF)
-CODE_BG_COLOR = "F2F2F2"
+CODE_BG_COLOR     = "F2F2F2"
+CODE_LANG_BG_COLOR = "D9D9D9"
 
 HEADING_COLORS = {
-    2: RGBColor(0x1F, 0x4E, 0x79),  # ##
-    3: RGBColor(0x2E, 0x74, 0xB5),  # ###
-    4: RGBColor(0x1F, 0x4E, 0x79),  # ####
-    5: RGBColor(0x5B, 0x9B, 0xD5),  # #####
+    2: RGBColor(0x1F, 0x4E, 0x79),
+    3: RGBColor(0x2E, 0x74, 0xB5),
+    4: RGBColor(0x1F, 0x4E, 0x79),
+    5: RGBColor(0x5B, 0x9B, 0xD5),
+    6: RGBColor(0x5B, 0x9B, 0xD5),
 }
 HEADING_SIZES = {
     2: Pt(16),
     3: Pt(13),
     4: Pt(11),
     5: Pt(10),
+    6: Pt(10),
 }
-# md level → Word heading level
-HEADING_WORD_LEVEL = {2: 1, 3: 2, 4: 3, 5: 4}
+HEADING_WORD_LEVEL = {2: 1, 3: 2, 4: 3, 5: 4, 6: 4}
 
 _PAGE_USABLE_CM = 26.7
-
-_DIM_COL_RE = re.compile(r"^(source|ref(erence)?s?)$", re.IGNORECASE)
-
 _BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
 
@@ -61,27 +61,38 @@ def _normalize_html(text: str) -> str:
     return _BR_RE.sub("\n", text).replace("&nbsp;", " ")
 
 
-DIM_FONT_SIZE  = Pt(8)
-DIM_FONT_COLOR = RGBColor(0xAA, 0xAA, 0xAA)
+# =============================================================================
+# COLUMN RULES  (criterion 4)
+# Each ColRule defines width and/or text style for data cells (not header).
+# =============================================================================
 
-# Priority-ordered list of (pattern, width_cm). First match wins.
-# Columns not matching any pattern → None (auto width, not set explicitly).
-COL_WIDTH_RULES = [
-    (re.compile(r"^(id|#|no\.?|stt)$", re.IGNORECASE), 2.0),
-    (re.compile(r"^(rule|business\s+rule)$", re.IGNORECASE), 16.0),
-    (re.compile(
-        r"^(desc|description|content|text)$",
-        re.IGNORECASE,
-    ), 8.0),
+@dataclass
+class ColRule:
+    pattern: object
+    width: Optional[float] = None       # cm; None = auto
+    font_size: Optional[object] = None  # Pt(...); None = inherit default
+    font_color: Optional[object] = None # RGBColor(...); None = inherit
+
+
+COL_RULES = [
+    ColRule(re.compile(r"^(id|#|no\.?|stt)$",               re.IGNORECASE), width=2.0),
+    ColRule(re.compile(r"^(rule|business\s+rule)$",          re.IGNORECASE), width=16.0),
+    ColRule(re.compile(r"^(desc|description|content|text)$", re.IGNORECASE), width=8.0),
+    ColRule(
+        re.compile(r"^(source|ref(erence)?s?)$", re.IGNORECASE),
+        font_size=Pt(8), font_color=RGBColor(0xAA, 0xAA, 0xAA),
+    ),
 ]
 
+_NO_RULE = ColRule(pattern=None)
 
-def _col_width_cm(header: str):
+
+def _get_col_rule(header: str) -> ColRule:
     h = header.strip()
-    for pattern, width in COL_WIDTH_RULES:
-        if pattern.match(h):
-            return width
-    return None
+    for rule in COL_RULES:
+        if rule.pattern.match(h):
+            return rule
+    return _NO_RULE
 
 
 # =============================================================================
@@ -184,6 +195,7 @@ def add_formatted_text(paragraph, text):
                 paragraph.add_run(tok[2:-2]).bold = True
                 continue
             if tok.startswith("`") and tok.endswith("`"):
+                # Consolas default style (criterion 5)
                 run = paragraph.add_run(tok[1:-1])
                 run.font.name = "Consolas"
                 run.font.size = Pt(9.5)
@@ -192,8 +204,69 @@ def add_formatted_text(paragraph, text):
 
 
 def set_paragraph_font(paragraph, size=Pt(10)):
+    """Set font size for all runs; Consolas keeps its own default size (criterion 5)."""
     for run in paragraph.runs:
-        run.font.size = size
+        if run.font.name != "Consolas":
+            run.font.size = size
+
+
+def add_cell_content(cell, text, col_rule: ColRule = None, default_font_size=Pt(9.5)):
+    """
+    Write text into a table cell, applying col_rule styles to data runs.
+    col_rule overrides even Consolas defaults when font_size/font_color is set (criterion 5).
+    """
+    cell.text = ""
+    text = _normalize_html(text) if text else ""
+    lines = text.split("\n") if text else [""]
+
+    col_size  = col_rule.font_size  if col_rule else None
+    col_color = col_rule.font_color if col_rule else None
+    base_size = col_size or default_font_size
+
+    for idx, line in enumerate(lines):
+        p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
+        p.paragraph_format.space_before = Pt(1)
+        p.paragraph_format.space_after  = Pt(1)
+        add_formatted_text(p, line)
+        for run in p.runs:
+            if col_size:
+                # col_rule overrides Consolas too
+                run.font.size = col_size
+            elif run.font.name != "Consolas":
+                run.font.size = base_size
+            # Consolas without a col_size override keeps Pt(9.5) set above
+            if col_color:
+                run.font.color.rgb = col_color
+    set_cell_vertical_alignment(cell, "top")
+
+
+# =============================================================================
+# MARKDOWN PARSER
+# =============================================================================
+
+def parse_frontmatter(content):
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", content, re.DOTALL)
+    if not m:
+        return {}, content
+    fm = {}
+    for line in m.group(1).split("\n"):
+        if ":" in line:
+            k, v = line.split(":", 1)
+            fm[k.strip()] = v.strip().strip('"')
+    return fm, m.group(2)
+
+
+def parse_md_table(table_lines):
+    headers, rows = [], []
+    for line in table_lines:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if all(re.match(r"^:?-+:?$", c) for c in cells if c):
+            continue
+        if not headers:
+            headers = cells
+        else:
+            rows.append(cells)
+    return headers, rows
 
 
 # =============================================================================
@@ -214,51 +287,23 @@ def render_table_header(table, headers):
         set_cell_vertical_alignment(hdr_cells[i], "center")
 
 
-def add_cell_content(cell, text, font_size=Pt(9.5), dim=False):
-    if dim:
-        font_size = DIM_FONT_SIZE
-    cell.text = ""
-    text = _normalize_html(text) if text else ""
-    lines = text.split("\n") if text else [""]
-    for idx, line in enumerate(lines):
-        p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
-        p.paragraph_format.space_before = Pt(1)
-        p.paragraph_format.space_after = Pt(1)
-        add_formatted_text(p, line)
-        for run in p.runs:
-            if run.font.name != "Consolas" or dim:
-                run.font.size = font_size
-            if dim:
-                run.font.color.rgb = DIM_FONT_COLOR
-    set_cell_vertical_alignment(cell, "top")
-
-
-def parse_md_table(table_lines):
-    headers, rows = [], []
-    for line in table_lines:
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if all(re.match(r"^:?-+:?$", c) for c in cells if c):
-            continue
-        if not headers:
-            headers = cells
-        else:
-            rows.append(cells)
-    return headers, rows
-
-
 def render_md_table(doc, headers, rows):
-    ncols = len(headers)
-    dim_flags = [bool(_DIM_COL_RE.match(h.strip())) for h in headers]
+    if not headers:
+        return None
 
-    table = doc.add_table(rows=1, cols=ncols)
+    col_rules = [_get_col_rule(h) for h in headers]
+
+    table = doc.add_table(rows=1, cols=len(headers))
     table.style = "Table Grid"
     render_table_header(table, headers)
+
     for row_data in rows:
         row_cells = table.add_row().cells
-        for ci in range(ncols):
-            add_cell_content(row_cells[ci], row_data[ci] if ci < len(row_data) else "", dim=dim_flags[ci])
+        for ci, rule in enumerate(col_rules):
+            add_cell_content(row_cells[ci], row_data[ci] if ci < len(row_data) else "", col_rule=rule)
 
-    raw = [_col_width_cm(h) for h in headers]
+    # Auto-calculate widths; explicit col_rule.width takes priority
+    raw = [rule.width for rule in col_rules]
     auto_count = sum(1 for w in raw if w is None)
     declared_total = sum(w for w in raw if w is not None)
     if auto_count > 0:
@@ -276,30 +321,25 @@ def render_md_table(doc, headers, rows):
 
 
 # =============================================================================
-# SPECIAL BLOCK RENDERERS
+# BLOCK RENDERERS
 # =============================================================================
 
 def render_heading(doc, text, md_level):
     word_level = HEADING_WORD_LEVEL.get(md_level, 4)
     h = doc.add_heading(level=word_level)
     run = h.add_run(text)
-    run.font.size = HEADING_SIZES.get(md_level, Pt(10))
-    run.font.color.rgb = HEADING_COLORS.get(md_level, HEADING_COLORS[5])
-
-
-CODE_LANG_BG_COLOR = "D9D9D9"
+    run.font.size  = HEADING_SIZES.get(md_level, Pt(10))
+    run.font.color.rgb = HEADING_COLORS.get(md_level, HEADING_COLORS[6])
 
 
 def render_code_block(doc, code_lines, lang=""):
-    """Render fenced code block as shaded Consolas paragraph(s).
-    If lang is given, prepend a darker header line showing the language name."""
     if lang:
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.space_after  = Pt(0)
         run = p.add_run(lang)
-        run.font.name = "Consolas"
-        run.font.size = Pt(8)
+        run.font.name  = "Consolas"
+        run.font.size  = Pt(8)
         run.font.color.rgb = RGBColor(0x44, 0x44, 0x44)
         pPr = p._p.get_or_add_pPr()
         shd = OxmlElement("w:shd")
@@ -307,11 +347,10 @@ def render_code_block(doc, code_lines, lang=""):
         shd.set(qn("w:color"), "auto")
         shd.set(qn("w:fill"), CODE_LANG_BG_COLOR)
         pPr.append(shd)
-
     for line in code_lines:
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.space_after  = Pt(0)
         run = p.add_run(line)
         run.font.name = "Consolas"
         run.font.size = Pt(9)
@@ -336,32 +375,29 @@ def render_blockquote(doc, texts):
 
 
 # =============================================================================
-# BODY RENDERER
+# BODY RENDERER  (line-by-line, ## to ######)
 # =============================================================================
 
 def render_body(doc, body):
-    """Process body line by line. Converts md tables to Word tables."""
     lines = body.split("\n")
     i = 0
     in_code_block = False
-    code_lang = ""
+    code_lang  = ""
     code_lines = []
 
     while i < len(lines):
-        line = lines[i]
+        line    = lines[i]
         stripped = line.strip()
 
         # ── Code fence ──────────────────────────────────────────────────────
         if stripped.startswith("```"):
             if not in_code_block:
                 in_code_block = True
-                code_lang = stripped[3:].strip()
+                code_lang  = stripped[3:].strip()
                 code_lines = []
                 i += 1
                 continue
             elif stripped == "```":
-                # Only an exact closing fence (no language tag) ends the block;
-                # lines like ```yaml inside a block are treated as content below.
                 in_code_block = False
                 render_code_block(doc, code_lines, code_lang)
                 i += 1
@@ -372,7 +408,7 @@ def render_body(doc, body):
             i += 1
             continue
 
-        # ── Headings (## and deeper; # is the doc title, skipped) ──────────
+        # ── Headings ## to ###### (# is the doc title, skip) ───────────────
         m = re.match(r"^(#{2,6})\s+(.+)$", line)
         if m:
             render_heading(doc, m.group(2).strip(), len(m.group(1)))
@@ -380,11 +416,11 @@ def render_body(doc, body):
             continue
 
         # ── Horizontal rule ──────────────────────────────────────────────────
-        if re.match(r"^-{3,}$", stripped) or re.match(r"^\*{3,}$", stripped):
+        if re.match(r"^(-{3,}|\*{3,})$", stripped):
             i += 1
             continue
 
-        # ── Blockquote: collect consecutive > lines ──────────────────────────
+        # ── Blockquote ───────────────────────────────────────────────────────
         if stripped.startswith(">"):
             bq = []
             while i < len(lines) and lines[i].strip().startswith(">"):
@@ -462,26 +498,10 @@ def render_body(doc, body):
 
 
 # =============================================================================
-# FRONTMATTER PARSER
-# =============================================================================
-
-def parse_frontmatter(content):
-    m = re.match(r"^---\n(.*?)\n---\n(.*)$", content, re.DOTALL)
-    if not m:
-        return {}, content
-    fm = {}
-    for line in m.group(1).split("\n"):
-        if ":" in line:
-            k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip().strip('"')
-    return fm, m.group(2)
-
-
-# =============================================================================
 # MAIN CONVERSION
 # =============================================================================
 
-def convert_bd_to_docx(md_path, docx_path):
+def convert_md_to_docx(md_path, docx_path):
     with open(md_path, "r", encoding="utf-8") as f:
         content = f.read()
 
@@ -489,59 +509,63 @@ def convert_bd_to_docx(md_path, docx_path):
     fm, body = parse_frontmatter(content)
 
     title_match = re.search(r"^#\s+(.+)$", body, re.MULTILINE)
-    title = title_match.group(1).strip() if title_match else "BD Document"
+    title = title_match.group(1).strip() if title_match else os.path.splitext(os.path.basename(md_path))[0]
 
     doc = Document()
 
     # Page setup — landscape A4
     sec = doc.sections[0]
-    sec.orientation = WD_ORIENT.LANDSCAPE
-    sec.page_width = Mm(297)
-    sec.page_height = Mm(210)
-    sec.left_margin = Cm(1.5)
-    sec.right_margin = Cm(1.5)
-    sec.top_margin = Cm(1.5)
+    sec.orientation   = WD_ORIENT.LANDSCAPE
+    sec.page_width    = Mm(297)
+    sec.page_height   = Mm(210)
+    sec.left_margin   = Cm(1.5)
+    sec.right_margin  = Cm(1.5)
+    sec.top_margin    = Cm(1.5)
     sec.bottom_margin = Cm(1.5)
 
     doc.styles["Normal"].font.name = "Calibri"
     doc.styles["Normal"].font.size = Pt(10)
 
-    # ── Title ────────────────────────────────────────────────────────────────
+    # Title
     title_p = doc.add_heading("", level=0)
     run = title_p.add_run(title)
-    run.font.size = Pt(20)
+    run.font.size      = Pt(20)
     run.font.color.rgb = HEADING_COLORS[2]
-    title_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    title_p.alignment  = WD_ALIGN_PARAGRAPH.CENTER
 
     doc.add_paragraph()
 
-    # ── Metadata table ───────────────────────────────────────────────────────
-    meta = doc.add_table(rows=0, cols=2)
-    meta.style = "Table Grid"
-    meta_rows = [
-        ("Version",     fm.get("version", "")),
-        ("SRS Ref",     fm.get("srs-ref", "")),
-        ("Author",      fm.get("author", "")),
-        ("Created-at",  fm.get("created-at", "")),
-        ("Reviewer",    fm.get("reviewer", "") or "-"),
+    # Metadata table — show both SRS and BD fields, skip empty optional ones
+    _required = {"Version", "Author", "Created-at", "Reviewer", "Reviewed-at"}
+    meta_fields = [
+        ("Version",     fm.get("version",     "")),
+        ("Based-on",    fm.get("based-on",    "")),   # SRS
+        ("SRS Ref",     fm.get("srs-ref",     "")),   # BD
+        ("Author",      fm.get("author",      "")),
+        ("Created-at",  fm.get("created-at",  "")),
+        ("Reviewer",    fm.get("reviewer",    "") or "-"),
         ("Reviewed-at", fm.get("reviewed-at", "") or "-"),
     ]
-    for key, val in meta_rows:
-        cells = meta.add_row().cells
-        cells[0].text = ""
-        run = cells[0].paragraphs[0].add_run(key)
-        run.bold = True
-        run.font.size = Pt(10)
-        set_cell_shading(cells[0], "D6E4F0")
-        cells[1].text = val
-        for run in cells[1].paragraphs[0].runs:
+    meta_rows = [(k, v) for k, v in meta_fields if k in _required or v]
+
+    if meta_rows:
+        meta = doc.add_table(rows=0, cols=2)
+        meta.style = "Table Grid"
+        for key, val in meta_rows:
+            cells = meta.add_row().cells
+            cells[0].text = ""
+            run = cells[0].paragraphs[0].add_run(key)
+            run.bold = True
             run.font.size = Pt(10)
-    meta.columns[0].width = Cm(4)
-    meta.columns[1].width = Cm(14)
+            set_cell_shading(cells[0], "D6E4F0")
+            cells[1].text = val
+            for run in cells[1].paragraphs[0].runs:
+                run.font.size = Pt(10)
+        meta.columns[0].width = Cm(4)
+        meta.columns[1].width = Cm(14)
 
     doc.add_page_break()
 
-    # ── Body ─────────────────────────────────────────────────────────────────
     render_body(doc, body)
 
     doc.save(docx_path)
@@ -555,7 +579,7 @@ def convert_bd_to_docx(md_path, docx_path):
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
-        print("Usage: python3 export_BD_doc.py <path/to/BD.md> [output.docx]")
+        print("Usage: python3 export_doc.py <path/to/any.md> [output.docx]")
         sys.exit(1)
 
     md_path = sys.argv[1]
@@ -569,8 +593,7 @@ def main():
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
 
-    result = convert_bd_to_docx(md_path, docx_path)
-    print(f"✓ Exported: {result}")
+    print(f"✓ Exported: {convert_md_to_docx(md_path, docx_path)}")
 
 
 if __name__ == "__main__":

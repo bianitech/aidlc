@@ -60,8 +60,8 @@ Khi user yêu cầu output định dạng `.doc` hoặc `.docx`:
 2. Chạy script export:
 
 ```bash
-python3 <skill-dir>/scripts/export_SRS_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
-python3 <skill-dir>/scripts/export_BD_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
+python3 <skill-dir>/scripts/export_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = đường dẫn đến thư mục skill `aidlc-spec` (chứa file SKILL.md này).

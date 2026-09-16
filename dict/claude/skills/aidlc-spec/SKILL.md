@@ -61,8 +61,8 @@ When the user requests `.doc` or `.docx` output:
 2. Run the export script:
 
 ```bash
-python3 <skill-dir>/scripts/export_SRS_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
-python3 <skill-dir>/scripts/export_BD_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
+python3 <skill-dir>/scripts/export_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = path to the `aidlc-spec` skill directory (containing this SKILL.md file).
