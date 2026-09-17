@@ -1,5 +1,26 @@
 # Changelog
 
+## [4.0.0] — SRS flow Requirement-Centric: Customer Request, Scope/Impact, BR Grouping, Single Source of Truth
+
+### Changed
+
+- **`srs-flow.md` — Nguyên tắc cốt lõi:** Thêm nguyên tắc "SRS có luồng đọc" — SRS không phải tập hợp bảng độc lập mà là đặc tả có mạch từ Customer Request → Scope → Functions → BR → UI → FR. Thêm sơ đồ luồng đọc chuẩn.
+- **`srs-flow.md` — Workflow 4 bước → 5 bước (STEP 0–4):**
+  - STEP 0: Bổ sung xác định Customer Request và tạo Requirement Candidates list.
+  - STEP 1: Mở rộng thành "Brainstorm, Clarify & Requirement Consolidation". Thêm STEP 1B — Requirement Consolidation bắt buộc trước khi viết BR (gom nhóm requirement candidates thành groups, output nội bộ là bảng Requirement Group).
+  - STEP 2 (mới): SRS Flow Design — xây dựng outline SRS và traceability map sơ bộ trước khi viết.
+  - STEP 3 (cũ là STEP 2): Generate SRS — cập nhật theo cấu trúc 8 mục mới.
+  - STEP 4 (cũ là STEP 3): Verify & Review — thêm checks 9-11 (Requirement Grouping, Content Ownership, Flow Coherence).
+- **`srs-flow.md` — Mục STEP 3 Generate SRS:** Cập nhật từ 7 mục → 8 mục. Thêm mô tả chi tiết cho 1.1 Customer Request và 1.2 Scope/Impact; đánh số lại 1.1 Product Perspective → 1.3, 1.2 Product Functions → 1.4, 1.3 Definitions → 1.5, 1.4 Navigation → 1.6, 1.5 Access Control → 1.7, 1.6 References → 1.8.
+- **`srs-flow.md` — Section mới "Quy tắc Business Rules — Grouping":** Thêm toàn bộ bộ quy tắc BR Grouping: đơn vị của 1 BR, điều kiện tạo BR riêng, bảng phân biệt BR vs FR, ví dụ Good/Bad với setting Public On/Off.
+- **`srs-flow.md` — Section mới "Phân vùng nội dung — Single Source of Truth":** Thêm nguyên tắc mỗi thông tin có một vị trí chính trong SRS, ma trận phân vùng 13 loại nội dung, quy tắc tham chiếu ID.
+- **`srs-flow.md` — Quality Gates:** Thêm tiêu chí 5a, 5b vào Nhóm 1 (Customer Request xác định, Requirement Consolidation hoàn tất). Thêm RG-01 đến RG-10 vào Nhóm 2 (requirement grouping, BR không bị tách, section ownership, flow coherence, low-tech readable). Thêm tiêu chí 27, 28 vào Nhóm 3.
+- **`srs-flow.md` — Red Flags B:** Thêm 5 vi phạm mới liên quan đến BR tách không cần thiết, bỏ qua Requirement Grouping, lặp nội dung giữa section, thông tin hỗ trợ đặt sai section, FR chi tiết đặt vào Product Functions.
+- **`srs-flow.md` — Anti-rationalization:** Thêm 5 entry mới: "Có 3 option nên phải có 3 BR", "Mỗi case quan trọng phải có BR riêng", "Không cần Customer Request", "Có thể lặp lại BR ở FR", "Outline STEP 2 mất thời gian".
+- **`templates/SRS.md`:** Cập nhật cấu trúc template từ 7 mục → 8 mục. Thêm section 1.1 Customer Request (với hướng dẫn viết) và 1.2 Scope/Impact; đánh số lại các subsection 1.3–1.8; cập nhật comment mô tả trong mục Business Rules.
+
+---
+
 ## [3.3.0] — Làm rõ tiêu chí Business Rules: BR tổng quát, không gắn chặt với FR/event cụ thể
 
 ### Changed

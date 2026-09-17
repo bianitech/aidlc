@@ -4,12 +4,37 @@
 
 ---
 
-## Core Principles — SRS is a product specification
+## Core Principles — SRS is a product specification with a reading flow
 
 **Invariant throughout the entire SRS:**
 
 > SRS describes WHAT the product provides for users and HOW users experience it.
 > Source / Technical Appendix describes WHERE/WHY in the code for traceability.
+
+**SRS is not a collection of independent tables.** SRS is a product specification with a reading flow that explains from business need to user experience and system behavior. The reader must be able to follow a requirement from Customer Request → Scope → Product Function → BR → UI → FR without needing to jump back to multiple sections.
+
+### Standard reading flow
+
+SRS is organized from overview to detail, allowing readers to answer questions in natural order:
+
+```
+Customer Request        ← What does the customer want?
+      ↓
+Scope / Impact          ← What is affected?
+      ↓
+Main Product Functions  ← What are the main functions?
+      ↓
+Supporting Information  ← How to access and background conditions?
+(Navigation, Auth, Definitions...)
+      ↓
+Business Rules          ← What business rules govern?
+      ↓
+UI Specification        ← How is the UI presented?
+      ↓
+Functional Requirements ← How does the system process it?
+      ↓
+Additional Notes / NFR / Open Questions
+```
 
 ### Required content partitioning
 
@@ -110,8 +135,8 @@ When SRS mode activates, **automatically** determine create vs edit:
 
 1. Determine `{spec-name}` (kebab-case slug) from the screen/feature name.
 2. Check whether `docs/specs/{spec-name}/SRS.md` exists.
-   - If it **doesn't exist** → **Create** mode → start the 4-step workflow (STEP 0 → STEP 3)
-   - If it **already exists** → **Edit** mode → switch to Edit Mode (see end of file)
+   - If it **doesn't exist** → **Create** mode → start the 5-step workflow (STEP 0 → STEP 4)
+   - If it **already exists** → **⚠️ EDIT MODE — STOP. Read the "Edit Mode" section at the end of this file immediately. Do not continue with the 5-step workflow.**
 
 DO NOT ASK the user "create new or edit". Auto-detect. If the user explicitly requests (e.g., "recreate from scratch") → follow their request.
 
@@ -127,6 +152,8 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Asking the user about domain or scope — auto-determine via detect/default/assumption
 - Asking the user about each unclear point in STEP 1 instead of putting it in Open Questions
 - Skipping brainstorm because "the input is already clear enough"
+- Creating a BR before performing Requirement Consolidation (STEP 1B)
+- Skipping STEP 2 — SRS Flow Design — and writing SRS directly from STEP 1
 
 **B — Content:**
 - Filling in information the user hasn't provided without marking it `[ASSUMPTION]`
@@ -135,7 +162,7 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Skipping the error/alternative path for an FR
 - A UI Component whose Behavior doesn't point back to an FR-ID
 - A Validation without an Error Message ID
-- Output that doesn't match the template's 7-section structure
+- Output that doesn't match the template's 8-section structure
 - Using banned phrases (anti-slop) instead of replacing them with concrete descriptions
 - Combining multiple screens/features into 1 SRS file
 - Skipping section 7 (Open Questions) when unclear points remain
@@ -143,7 +170,7 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - Writing an FR that contains implementation detail (framework name, "use React", "query MySQL", "call function X")
 - A UI field has a range/limit but no corresponding validation in the Validations section
 - Grouping multiple sub-elements (e.g., thumbnail, title, date) into the Value of a single UI-NN instead of creating separate UI-NNs for each element with its own Desc/Format/Behavior
-- The Format field contains CSS/visual style (colors, padding, border-radius...) — Format is for data format only; style goes in Note
+- The Format field contains CSS/visual style (colors, padding, border-radius...) — Format is for data format only
 - A BR or FR has no Source
 - A user-facing field (Rule, Behavior, Desc, Value, Note, Main Flow) contains class/method/variable/constant/enum/internal state names, API/service names, config keys, or implementation mechanisms
 - Value describes data using a technical field name (`userId`, `roomName`, `artistName`...) instead of business meaning (User ID, Room Name, Artist Name)
@@ -155,11 +182,16 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - An error/message ID (ERR-NNN, MSG-xxx...) uses an internal enum/constant name instead of user-facing language (e.g., `NOT_PREMIUM_USER` instead of "Account does not meet Premium requirements")
 - UI text replaced by a resource key name (e.g., `STATUS_ON_AIR` instead of "NOW ON AIR")
 - Security/logging/analytics described by implementation mechanism instead of business purpose
-- An element visible in the wireframe but not yet implemented is explained by an implementation gap ("code is commented out", "method not called yet") instead of describing the actual state ("not shown in this phase")
-- Converting implementation detail into a requirement without evidence of actual behavior (e.g., code has method X → assuming "the system must do X")
-- BR is tightly coupled to a single event/UI/FR/flow, or created solely to have a reference ID, instead of describing a general business principle
+- An element visible in the wireframe but not yet implemented is explained by an implementation gap ("code is commented out") instead of describing the actual state ("not shown in this phase")
+- Converting implementation detail into a requirement without evidence of actual behavior
+- BR is tightly coupled to a single event/UI/FR/flow, or created solely to have a reference ID
 - BR lists all detailed cases or contains specific triggers/events from an FR
-- An FR only states "process according to BR-xxx" without describing the case and specific behavior
+- **BR split into multiple BRs solely because of multiple options, states, or cases of the same business requirement**
+- **Not performing Requirement Grouping (STEP 1B) before creating BRs**
+- **Repeating a requirement in multiple sections instead of placing it in the correct section and referencing it**
+- **Placing supporting information (navigation, auth, definitions) into BR or FR**
+- **Placing detailed FRs into the Product Functions section instead of listing only high-level functions**
+- FR only states "process according to BR-xxx" without describing the case and specific behavior
 - Definitions contains business logic, FR, processing conditions, or validation rules instead of term definitions
 - Definitions substitutes, translates, or renames a keyword from the input without clear justification
 - Screen Flow describes UI interactions within a screen (clicking buttons, selecting dropdowns, entering data) instead of navigation between screens/pages
@@ -169,7 +201,7 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 - `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/specs/{spec-name}/wireframes/`
 - Wireframe HTML was provided but the AI did not inject `data-component-id` and did not run `mark_component_ids.py`
 - Copying the original HTML wireframe file to `docs/specs/{spec-name}/wireframes/` — only `{wireframe}_marked.html` is allowed there
-- UI Component IDs are not sequential — must be assigned top-to-bottom, left-to-right, in one pass, before injecting into HTML
+- UI Component IDs are not sequential — must be assigned top-to-bottom, left-to-right, in one pass
 - Deleting a requirement/item with an ID without updating cross-references that point to that ID — do not leave "orphan" IDs
 
 ---
@@ -213,7 +245,6 @@ python3 <skill-dir>/scripts/mark_component_ids.py \
 ```
 
 - Requires: `pip install beautifulsoup4`
-- Result: **only `{wireframe}_marked.html`** exists in `docs/specs/{spec-name}/wireframes/`.
 
 ### Other wireframe formats (IMAGE, Figma, PDF…)
 
@@ -228,14 +259,15 @@ Copy the file to the output directory, then show the message:
 
 ---
 
-## Workflow — 4 steps
+## Workflow — 5 steps
 
 ```
-STEP 0 ──→ STEP 1 ──→ STEP 2 ──→ STEP 3
-  │           │           │           │
-GATE 0     GATE 1     GATE 2     GATE 3
-(context)  (under-    (content   (output
-            standing)  quality)   quality)
+STEP 0 ──→ STEP 1 ──────────────→ STEP 2 ──→ STEP 3 ──→ STEP 4
+  │           │                      │           │           │
+GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
+(context + (brainstorm +          (outline   (content   (output
+ customer    req.consol.)          ready)     quality)   quality)
+ req.)
 ```
 
 ---
@@ -248,112 +280,316 @@ GATE 0     GATE 1     GATE 2     GATE 3
 - **Screen/feature name:** Infer from input → inform the user. If it cannot be determined → this is the **ONLY question** permitted.
 - **Domain:** Detect from input → inform only, do not ask for confirmation. If not detected → use `general`.
 - **Scope:** Infer the in/out-of-scope boundary. Ambiguous points → `[ASSUMPTION]` + OQ. Do not ask the user.
-- **Source conflict:** When source code, wireframe, design, and documentation conflict → determine the source of truth based on project context. If not determinable → prioritize behavior evidenced by multiple sources, mark `[PROVISIONAL]`, add to OQ. Do not automatically prioritize source code just because you're reverse-engineering. Clearly distinguish "intended design" from "behavior currently being implemented".
+- **Customer Request:** Identify the core need or change the customer is requesting. Use business language — not implementation detail.
+- **Requirement Candidates:** Create a preliminary list of main requirements from the input. **Do not classify BR/FR at this step** — only list what is requested.
+- **Source conflict:** When source code, wireframe, design, and documentation conflict → determine the source of truth based on project context. If not determinable → prioritize behavior evidenced by multiple sources, mark `[PROVISIONAL]`, add to OQ. Do not automatically prioritize source code just because you're reverse-engineering.
 - **Context Ledger:** Initialize the trace table per elicit-flow Phase 1.2. Feed into the `Source` field of BR/FR.
 
-**GATE 0:** Screen/feature name determined. Domain = detected or `general`. Scope = inferred. Ledger initialized.
+**GATE 0:** Screen/feature name determined. Domain = detected or `general`. Customer Request clear. Requirement Candidates present. Scope = inferred. Ledger initialized.
 
 ---
 
-### STEP 1: Brainstorm & Clarify
+### STEP 1: Brainstorm, Clarify & Requirement Consolidation
 
-> **MANDATORY.** Do not skip even if the input "seems clear enough". Read `./references/srs-extended-flows/elicit-flow.md` Phase 2 to perform structured analysis.
+> **MANDATORY.** Do not skip even if the input "seems clear enough". Read `./references/srs-extended-flows/elicit-flow.md` Phase 2.
+
+#### 1A — Structured analysis
 
 - **Actors** (Phase 2.1): Classify Primary / Secondary / External system / Timer + source traceability.
 - **Entities & Data** (Phase 2.2): CRUD behavior per entity. If ≥ 3 entities with a state machine → activate `./references/srs-extended-flows/data-model-flow.md`.
 - **Uncertainty** (Phase 2.3): Classify `assumption` / `provisional` / `missing`. Tag `[ASSUMPTION]`/`[PROVISIONAL]`. `missing` → placeholder `Missing - OI-###` + mandatory OQ.
-- **Glossary** (Phase 2.4): Feed directly into SRS section 1.3 Definitions. Write terms in the language of the SRS being created; preserve actual UI text even if in a different language than the SRS. Do not mechanically translate if it makes terms harder to understand. Terms kept in their original language → must have a definition in Definitions. A business concept uses only one name throughout the document — Definitions is the reference standard.
+- **Glossary** (Phase 2.4): Feed directly into SRS section 1.5 Definitions. Write terms in the language of the SRS being created; preserve actual UI text even if in a different language than the SRS. Do not mechanically translate if it makes terms harder to understand. A business concept uses only one name throughout the document.
 - **Pre-generation Checklist** (Phase 3): Verify conditions met → fill gaps via inference if needed.
 - **Rare exception:** If the input is so insufficient that no business logic can be inferred at all → ask for clarification.
 
-**GATE 1:** Actors, entities, glossary determined. Uncertainty classified. Checklist passed.
+#### 1B — Requirement Consolidation
+
+**Mandatory before writing any BR.** Collect and group all requirement candidates from STEP 0:
+
+1. Collect all requirements from user request, URD, ticket, mockup, and related sources.
+2. Identify the main business goal or change each requirement represents.
+3. Group details that serve the same goal into the same requirement group.
+4. Identify options, states, cases, and conditions belonging to each requirement group.
+5. Identify which details need to be specified in FR, UI, or Validation.
+6. Only create a separate requirement group when it is truly an independent business requirement.
+
+**Internal output (do not write into SRS):**
+
+| Requirement Group | Main Goal | Included Details | Will go to |
+|-------------------|-----------|------------------|------------|
+| RG-001 | | (options, cases, states) | FR/UI/Val |
+
+**Principles:**
+- Multiple requirements serving the same goal → 1 group → 1 BR.
+- Multiple options/states of the same setting → 1 group, details go to FR.
+- Only split when there is a genuinely distinct business goal.
+
+> Perform internally — do not present the Requirement Group table to the user. Proceed to STEP 2 once groups are determined.
+
+**GATE 1:** Actors, entities, glossary determined. Uncertainty classified. Requirement Groups defined. No main requirement has been split into multiple groups without justification. Checklist passed.
 
 ---
 
-### STEP 2: Generate SRS
+### STEP 2: SRS Flow Design
+
+**Mandatory.** Build an SRS outline before writing content. Purpose: ensure a coherent reading flow and no content duplication between sections.
+
+Create an outline following the standard flow:
+
+1. **Customer Request** — Core need or change (1-3 sentences).
+2. **Scope / Impact** — Affected screens/modules/data.
+3. **Main Product Functions** — High-level functions (not detailed cases).
+4. **Supporting Information** — Necessary navigation, auth, definitions.
+5. **Business Rules (preliminary)** — Each Requirement Group → 1 anticipated BR.
+6. **UI Specification (scope)** — What needs to be specified in the UI.
+7. **Functional Requirements (preliminary)** — Main cases and flows for each BR.
+8. **Notes / NFR / OQ** — Unclear points and constraints.
+
+Check the outline before moving to STEP 3:
+- Each Requirement Group has exactly 1 anticipated BR.
+- No information is anticipated to appear in multiple sections.
+- The Customer Request → BR → FR flow has no gaps.
+
+> Perform internally — do not present the outline to the user. Proceed directly to STEP 3 once the outline is complete.
+
+**GATE 2:** Outline complete. Preliminary traceability map Customer Request → BR → FR built.
+
+---
+
+## Business Rules — Grouping
+
+> Read this section before writing any BR in STEP 3.
+
+### Unit of a BR
+
+**One BR corresponds to one main business requirement, one change goal, or one business capability with independent meaning.**
+
+Do not create a new BR solely because:
+- There are multiple options of the same setting.
+- There are multiple ON/OFF, Yes/No values of the same attribute.
+- There are multiple processing cases belonging to the same requirement.
+- There are multiple states of the same function.
+- There are multiple UI steps to complete one goal.
+- There are multiple FRs implementing the same requirement.
+- There are multiple conditions or branches of a single business rule.
+
+### Only create a separate BR when
+
+At least one of the following conditions is met:
+- Has a distinct business goal.
+- Has an independent policy or business principle.
+- Has an independent scope of application.
+- Can be changed or approved independently.
+- Merging into another BR loses meaning or makes traceability difficult.
+
+### Distinguishing BR from FR
+
+| Criterion | BR | FR |
+|-----------|----|----|
+| Purpose | Main business requirement or business principle | Detailed specification of how the system meets the requirement |
+| Unit | One independent business requirement | One flow, case, or specific behavior |
+| Level | General, meaningful, and testable | Detailed, with trigger and processing steps |
+| ON/OFF options | Belong in the same BR if part of one setting | Can be split into cases in FR |
+| UI trigger | Not the focus | Clearly described |
+| Error/Alternative | Does not list all cases | Describes corresponding cases |
+| Count | Does not increase just because there are more cases | Can have multiple FRs for one BR |
+
+### Example — BR Grouping
+
+**Input:** "Add Public setting with 2 options: On and Off."
+
+**Wrong:**
+
+| ID | Rule | Source | Note |
+|----|------|--------|------|
+| BR-001 | Add Public setting | ... | |
+| BR-002 | Public On allows... | ... | |
+| BR-003 | Public Off does not allow... | ... | |
+
+**Correct:**
+
+| ID | Rule | Source | Note |
+|----|------|--------|------|
+| BR-001 | Users can configure Public mode with two options: On and Off. The system applies behavior corresponding to the configured selection. | User request | On/Off cases are specified in the related FRs. |
+
+**FRs refining BR-001 (example):**
+- FR-001: Display and change the Public setting.
+- FR-002: Handle when the user selects On.
+- FR-003: Handle when the user selects Off.
+- FR-004: Save or apply the Public configuration.
+
+Multiple FRs does not mean multiple BRs.
+
+---
+
+### STEP 3: Generate SRS
 
 > **MANDATORY.** Output MUST match the template structure. Template = CONTRACT.
 
-Read template `./templates/SRS.md` → generate content following the exact 7-section structure:
+Read template `./templates/SRS.md` → generate content following the exact 8-section structure:
 
 #### Section 1 — Overview
-- **Product Perspective:** Where does this screen sit within the system? What modules/systems does it interact with?
-- **Product Functions:** List the **main, high-level functions** of the screen/feature. Do not list individual cases, sub-steps, or discrete operations within the same flow — those belong in FR, BR, or UI > Behavior. If the single function is already fully described in Product Perspective → section 1.2 may be omitted to avoid duplication, as long as no information is lost.
-- **Definitions:** Define only terms, keywords, abbreviations, or concepts used in the document that need explanation. Do not include business logic, FR, processing conditions, or validation rules in Definitions — those belong in FR/BR. Preserve keywords from input (e.g., `DSP`, `endtime`) — do not substitute, translate, or rename unless clearly justified. Only create a Definition when truly needed; do not define common words.
-- **Navigation:** URL (for web), menu path. **Screen Flow:** describe only navigation between screens/pages — where users come from and where they can navigate to. Do not describe UI interactions within the screen (clicking buttons, selecting dropdowns, entering data...) — those belong in UI > Behavior.
-- **Access Control:** authentication + authorization
-- **References:** links to related documents
+
+**1.1 Customer Request:**
+- The core desire or change that the customer is requesting.
+- The business problem or goal to be solved.
+- The audience or function affected.
+- Use business language, understandable to non-technical readers.
+- Do not turn individual UI details or processing cases into separate customer requests.
+- **Do not repeat this content in every subsequent section** — only reference when truly needed.
+
+**1.2 Scope / Impact:**
+- Screens, functions, or modules affected.
+- Related data objects or user groups.
+- Existing functions to adjust; new functions to add.
+- Content outside scope, if needed for clarity.
+- Describe scope and impact only — do not write processing details here.
+
+**1.3 Product Perspective:**
+- Where does this screen sit within the system? Which modules/systems does it interact with?
+
+**1.4 Product Functions:**
+- List the **main, high-level functions** of the screen/feature.
+- Do not list individual cases, sub-steps, or discrete operations — those belong in FR, BR, or UI > Behavior.
+- If there is only 1 function already fully described in Product Perspective → may omit this section.
+
+**1.5 Definitions:**
+- Define only terms, keywords, abbreviations that need explanation.
+- Do not include business logic, FR, processing conditions, or validation rules in Definitions.
+- Preserve keywords from input — do not substitute, translate, or rename without clear justification.
+- Only create a Definition when truly needed; do not define common words.
+
+**1.6 Navigation:**
+- URL (for web), menu path.
+- **Screen Flow:** describe only navigation between screens/pages — not UI interactions within the screen.
+
+**1.7 Access Control:**
+- Authentication + authorization. Describe access conditions only — do not repeat detailed business logic.
+
+**1.8 References:**
+- Links to related documents.
 
 #### Section 2 — Business Rules
-- Render as a **markdown table** with columns: `ID | Rule | Source | Note`
-- Each rule has an ID (`BR-NNN`), Rule description, Source, Note
-- **Source:** clearly note the rule's origin (URD section X, ticket #Y, user request, or `[ASSUMPTION]`)
-- **BR describes a general principle** — applicable to multiple events, flows, or FRs. If logic only applies to a single event/flow/FR → describe it directly in the FR, do not create a separate BR.
-- **Detailed cases, triggers, and processing flows belong in FR, not BR** — FR references BR to indicate compliance with a general principle, but FR must be clear enough to read independently.
+
+Render as a **markdown table**: `ID | Rule | Source | Note`
+
+Writing rules (see **Business Rules — Grouping** section above):
+- Each BR corresponds to one Requirement Group identified in STEP 1B.
+- BR describes a **general business principle** — applicable to multiple FRs/flows.
+- BR does not contain detailed cases, specific triggers, or UI events.
+- One BR can cover multiple options, states, and cases — details belong in FR.
+- Source: clearly note the rule's origin (URD section X, ticket #Y, user request, or `[ASSUMPTION]`).
+- If logic only applies to 1 FR → describe it in the FR, do not create a separate BR.
 
 #### Section 3 — UI Specification
-- **Wireframe:** Render as a **markdown table** with columns: `ID | Desc | Version | Format | Reference / Image | Note`. Copy the wireframe file to `docs/specs/{spec-name}/wireframes/` when writing this section. HTML → AI auto-injects `data-component-id` then runs `mark_component_ids.py`. `Reference / Image` uses markdown syntax: images → `![Desc](wireframes/file.ext)`, other formats → `[file.ext](wireframes/file.ext)`.
-- **UI Components:** Render as a **markdown table** with columns: `ID | Desc | Label | Value | Control type | Format | Behavior | Note`
-  - **Granularity:** Each sub-element with its own Desc/Format/Behavior → must be a separate UI-NN row in the table.
-  - **Format:** Only describes **data** format. Do not write CSS/visual style — style goes in Note.
-- **Validations:** Render as a **markdown table** with columns: `ID | UI Components | Trigger | Condition | Error Message | Note`
-- **Error Messages:** Render as a **markdown table** with columns: `ID | Message | Note`
+
+- **Wireframe:** `ID | Desc | Version | Format | Reference / Image | Note`
+- **UI Components:** `ID | Desc | Label | Value | Control type | Format | Behavior | Note`
+  - Granularity: Sub-elements with their own Desc/Format/Behavior → must be separate UI-NN rows.
+  - Format: Describes **data** format only. Do not write CSS/visual style.
+- **Validations:** `ID | UI Components | Trigger | Condition | Error Message | Note`
+- **Error Messages:** `ID | Message | Note`
 
 #### Section 4 — Functional Requirements
-- Render as a **markdown table** with columns: `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
-- **Main Flow** column uses `<br>` between numbered steps (e.g., `1. Step 1<br>2. Step 2<br>3. Step 3`)
-- Main Flow references BR-ID when relevant
-- Each FR must have at least 1 alternative/error path OR clearly state "No exception"
-- **Source:** clearly note the requirement's origin
-- **WHAT not HOW:** FR describes system behavior, must NOT contain implementation detail
+
+Render as a **markdown table**: `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
+
+- Main Flow column uses `<br>` between numbered steps.
+- Main Flow references BR-ID when relevant.
+- Each FR must have at least 1 alternative/error path OR clearly state "No exception".
+- FR refines BR but **does not create a copy of BR**.
+- WHAT not HOW — must NOT contain implementation detail.
 
 #### Section 5 — Non-functional Requirements (optional)
-- Only write when there's a specific requirement or the domain requires it
-- If a domain was detected → read `./references/domains/{domain}.md` → inject relevant items with tag `[DOMAIN-DEFAULT]`
-- **Critical path or domain compliance:** activate `./references/srs-extended-flows/nfr-flow.md`
-- Every NFR must have a specific metric (ms, %, count...)
-- An NFR with no metric → **do not write it in section 5** — turn it into an OQ instead
-- Each NFR sub-section renders as a **markdown table** with its corresponding columns:
-  - **Performance:** `ID | Scenario | Requirement | Note`
-  - **Security:** `ID | Category | Requirement | Note`
-  - **Logging & Auditing:** `ID | Event | Data | Retention | Note`
-  - **Monitoring & Alerting:** `ID | Metric | Condition | Alert Level | Alert Channel | Scope`
-  - **Availability:** `ID | Requirement | Note`
-  - **Compatibility:** `ID | Name | Version | Support | Note`
+
+- Only write when there is a specific requirement or the domain requires it.
+- If a domain was detected → read `./references/domains/{domain}.md` → inject with tag `[DOMAIN-DEFAULT]`.
+- Critical path or domain compliance → activate `./references/srs-extended-flows/nfr-flow.md`.
+- Every NFR must have a specific metric (ms, %, count...). NFR with no metric → put in OQ.
+- Render: Performance, Security, Logging & Auditing, Monitoring & Alerting, Availability, Compatibility.
 
 #### Section 6 — Appendix
-- Only include information that is genuinely supplementary: references, mappings, supporting notes, or Technical Appendix content (Message Catalog, Resource Key Mapping, Code Reference, Traceability Matrix).
-- Do not repeat, re-interpret, or copy business logic/FR/BR already fully described in the main sections — if it is covered in FR/BR, do not put it in the Appendix.
-- If there is no genuinely supplementary content → may be omitted or left empty. Not required to have content.
+
+- Only include genuinely supplementary information: supplementary reference, mapping, Technical Appendix.
+- **Do not repeat, re-interpret, or copy BR/FR already fully described in the main sections.**
+- May be omitted if there is no genuinely supplementary content.
 
 #### Section 7 — Open Questions
+
 - List of unresolved questions + proposals requiring user confirmation.
-- Each item has: ID (`OQ-NN`), the question/proposal content, a reference to the related section.
-- **Field names are always in English:** `Question / Proposal`, `Related to`, `Answer`.
+- Each item: `ID | Question / Proposal | Related to | Answer`
 - The SRS is **not considered complete** while Open Questions remain unanswered.
 
-**GATE 2:** Content quality checklist passed (see Quality Gates section below).
+**GATE 3:** Content quality checklist passed (see Quality Gates section below).
 
 ---
 
-### STEP 3: Verify & Review
+### STEP 4: Verify & Review
 
 > **MANDATORY.** Do not present the output to the user until all checks pass.
 
-Run the Output Quality Gate (criteria 19–26):
+Run the Output Quality Gate:
 
-1. **Template match** — does the output match the exact 7 sections?
+1. **Template match** — does the output match the exact 8 sections?
 2. **No placeholders remain** — no `[TODO]`, `«...»`, `[TBD]`?
 3. **Cross-ref integrity** — do all referenced IDs exist?
 4. **Readability** — tables aren't too wide, sentences aren't over 40 words?
 5. **Domain compliance** — if the domain requires it, are all mandatory NFRs present?
 6. **Anti-slop** — no generic AI phrases?
 7. **Open Questions populated** — does every assumption and unclear point have an OQ item?
-8. **User-facing cleanliness** — no implementation terminology, technical field names, or internal enums remain in any fields outside Source?
+8. **User-facing cleanliness** — no implementation terminology in any fields outside Source?
+9. **Requirement Grouping** — no BR has been unnecessarily split from the same business requirement?
+10. **Content Ownership** — each piece of content is in its correct section, not repeated elsewhere?
+11. **Flow Coherence** — can a non-technical reader follow from Customer Request to FR without jumping back?
+
+**Flow Coherence Audit — ask yourself:**
+- Can the reader understand what the customer wants?
+- Can they see the scope of impact before reading the details?
+- Can they understand the main functions before going into BRs?
+- Do they know how to access the feature?
+- Can they follow from BR to UI and FR?
+- Do they need to jump back to multiple sections to understand a simple requirement?
 
 If there are issues → fix → re-run the check. If PASS → present the output to the user.
 
-**GATE 3:** User approved.
+**GATE 4:** User approved.
+
+---
+
+## Content Partitioning — Single Source of Truth
+
+Each piece of information must have one primary location in the SRS. Other sections may only reference or use that information when truly necessary.
+
+**Before writing content, determine:** "Is this about purpose, scope, business rules, UI, processing, or supplementary info?" → Place it in the correct section.
+
+### Partitioning matrix
+
+| Content | Primary location | Do NOT repeat in |
+|---------|-----------------|------------------|
+| Customer's desire | 1.1 Customer Request | Every BR, UI, FR |
+| Scope of impact | 1.2 Scope / Impact | Details in each FR |
+| High-level functions | 1.4 Product Functions | Listing all cases again |
+| Navigation between screens | 1.6 Navigation / Screen Flow | UI Behavior |
+| Login conditions, access rights | 1.7 Access Control | Repeating in every FR if not needed |
+| Terms | 1.5 Definitions | Repeating definitions in each section |
+| Main business requirement | 2. Business Rules | Creating a copy in UI and FR |
+| How it appears in the UI | 3. UI Specification | Repeating all UI in BR |
+| Detailed processing flow | 4. Functional Requirements | Copying verbatim into BR |
+| Validation of a control | Validations | Repeating in Main Flow if not needed |
+| Error message | Error Messages | Copying it multiple times instead of referencing the ID |
+| Technical mapping | Source / Technical Appendix | User-facing fields |
+| Unclear points | 7. Open Questions | Scattering assumptions without a system |
+
+### Reference rules
+
+When connecting between sections, use explicit IDs:
+- BR → FR (BR-ID referenced in FR Main Flow)
+- UI Behavior → FR (FR-ID)
+- Validation → UI Component (UI-ID) and Error Message (ERR-ID)
+- FR → BR when applying a general business principle
+- OQ → related BR, FR, or UI
+
+A reference does not replace the mandatory content of an FR. FR must still describe the case and behavior clearly enough to read independently.
 
 ---
 
@@ -368,17 +604,30 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 3 | **Input carefully read** — URD/mockup/wireframe analyzed, ambiguous points listed |
 | 4 | **Assumptions clearly marked** — every unconfirmed assumption tagged `[ASSUMPTION]` and present in Open Questions |
 | 5 | **Business glossary available** — domain terms defined before writing |
+| 5a | **Customer Request determined** — core need/change is written clearly in business language |
+| 5b | **Requirement Consolidation complete** — all requirement candidates grouped; no BR draft has bypassed STEP 1B |
 
-### Group 2: Content Quality Gate (GATE 2)
+### Group 2: Outline Quality Gate (GATE 2)
 
 | # | Criterion |
 |---|-----------|
-| 6 | **Each UI Component has:** Label, Control type, Value source, Behavior (→ FR-ID) — rendered as a row in the markdown table |
-| 7 | **UI Granularity:** Sub-elements with their own Desc/Format/Behavior → must be separate UI-NN rows in the table |
-| 8 | **UI Format is data-only:** Format contains only data format, not CSS/visual style — style goes in Note |
+| G2-01 | **Outline complete** — all 8 parts of the outline have preliminary content |
+| G2-02 | **1 group → 1 BR** — each Requirement Group from STEP 1B has exactly 1 anticipated BR |
+| G2-03 | **No duplicate content** — no information is anticipated to appear in multiple sections |
+| G2-04 | **Traceability map** — Customer Request → BR → FR preliminary map has no gaps |
+
+### Group 3: Content Quality Gate (GATE 3)
+
+**3A — Artifact Quality**
+
+| # | Criterion |
+|---|-----------|
+| 6 | **Each UI Component has:** Label, Control type, Value source, Behavior (→ FR-ID) |
+| 7 | **UI Granularity:** Sub-elements with their own Desc/Format/Behavior → separate UI-NN rows |
+| 8 | **UI Format is data-only:** Format contains only data format, not CSS/visual style |
 | 9 | **Each Validation has:** Trigger, Condition, Error Message ID |
 | 10 | **Each FR has:** Trigger + Main Flow (numbered steps), referencing BR when needed |
-| 11 | **Requirement testable from UI** — Every FR/BR/Behavior can be tested by a UI action and observation. QA can answer "what do I do and what do I see to know this requirement is correct?" No vague wording, no unmeasurable conditions. |
+| 11 | **Requirement testable from UI** — Every FR/BR/Behavior can be tested by a UI action and observation. QA can answer "what do I do and what do I see to know this requirement is correct?" |
 | 12 | **Cross-reference is consistent** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
 | 13 | **Consistent ID format** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
 | 14 | **Complete error handling** — Each FR has an alternative/error path or states "No exception" |
@@ -386,27 +635,44 @@ If there are issues → fix → re-run the check. If PASS → present the output
 | 16 | **Open Questions complete** — Every `[ASSUMPTION]` and unclear point must have a corresponding OQ |
 | 17 | **Source traceability** — Each BR and FR must have a Source field clearly noting its origin |
 | 18 | **WHAT not HOW** — FR/BR describes system behavior, not implementation detail |
-| 18a | **User-facing cleanliness** — No class/method/variable/enum/internal state names in Rule/Behavior/Value/Desc/Note/Main Flow. Technical field names → business meaning. Internal enum/state → actual label/state users see. |
-| 18b | **Code reference partitioning** — Code references only appear in the `Source` field. All user-facing fields do not contain class names, method names, API paths, config keys, or resource keys. |
-| 18c | **Config values and metrics** — Timeout/threshold/limit values affecting behavior expressed as actual values. NFR contains only user-perceivable metrics. Platform difference described in terms of user experience, not implementation. |
-| 18d | **Product Functions scope** — Lists only high-level functions, not sub-steps or individual operations within the same flow. If there is only 1 function already covered in Product Perspective → section 1.2 does not repeat that content. |
-| 18e | **Definitions purity** — Contains only term/keyword/abbreviation definitions. Does not contain business logic, FR, or validation rules. Keywords from input preserved as-is, not renamed or translated without justification. |
-| 18f | **Screen Flow scope** — Describes only navigation between screens/pages. Does not contain UI interactions within a screen. Does not duplicate content from UI > Behavior. |
-| 18g | **Appendix non-redundancy** — Appendix does not repeat or re-interpret FR/BR from the main sections. Contains only information with genuine supplementary value. |
-| 18h | **BR generality** — Each BR is applicable to multiple FRs/flows, not tightly coupled to a single event/UI/FR. Logic that only applies to 1 FR → belongs in that FR. BR does not contain FR triggers or case details. FR is clear enough to read independently without consulting BR. |
+| 18a | **User-facing cleanliness** — No class/method/variable/enum/internal state names in Rule/Behavior/Value/Desc/Note/Main Flow. Technical field names → business meaning. |
+| 18b | **Code reference partitioning** — Code references only appear in the `Source` field. |
+| 18c | **Config values and metrics** — Timeout/threshold/limit values affecting behavior expressed as actual values. NFR contains only user-perceivable metrics. |
+| 18d | **Product Functions scope** — Lists only high-level functions, not sub-steps or individual operations. |
+| 18e | **Definitions purity** — Contains only term/keyword/abbreviation definitions. No business logic or validation rules. |
+| 18f | **Screen Flow scope** — Describes only navigation between screens/pages. No UI interactions within a screen. |
+| 18g | **Appendix non-redundancy** — Appendix does not repeat or re-interpret FR/BR from the main sections. |
+| 18h | **BR generality** — Each BR is applicable to multiple FRs/flows. Logic that only applies to 1 FR → belongs in that FR. FR is clear enough to read independently. |
 
-### Group 3: Output Quality Gate (GATE 3)
+**3B — Requirement Grouping Quality**
 
 | # | Criterion |
 |---|-----------|
-| 19 | **Template match** — Output matches the exact 7-section structure |
+| RG-01 | **Requirement grouping** — Each main requirement is consolidated into a requirement group before creating a BR. |
+| RG-02 | **BR not split** — A BR is not split into multiple BRs solely because of multiple options, states, or cases. |
+| RG-03 | **BR has independent goal** — Each BR has an independent business goal, not representing only a UI event or FR. |
+| RG-04 | **Detailed cases in correct location** — Detailed cases of a BR are in FR, UI, or Validation as appropriate. |
+| RG-05 | **SRS has a reading flow** — SRS flows from Customer Request → Scope → Functions → Supporting Info → BR → UI → FR. |
+| RG-06 | **Clear section ownership** — Each section has clear ownership; no requirement fully specified elsewhere is repeated. |
+| RG-07 | **Meaningful cross-references** — Sections are linked through meaningful IDs and references. |
+| RG-08 | **Low-tech readable** — A non-technical reader can understand the goal, scope, functions, and product behavior. |
+| RG-09 | **FR refines BR** — FR refines BR but does not create a copy of BR. |
+| RG-10 | **No duplicate-meaning BRs** — No BR has the same meaning as another, or was created solely to fill an ID count. |
+
+### Group 4: Output Quality Gate (GATE 4)
+
+| # | Criterion |
+|---|-----------|
+| 19 | **Template match** — Output matches the exact 8-section structure |
 | 20 | **No placeholders remain** — No `[TODO]`, `«...»`, `[TBD]` in the final output |
 | 21 | **Cross-ref integrity** — Every referenced ID exists, no "orphaned" IDs |
-| 22 | **Readability** — Tables don't scroll horizontally; cell content is concise. Main Flow column uses `<br>` between steps. Sentences aren't over 40 words |
+| 22 | **Readability** — Tables don't scroll horizontally; Main Flow column uses `<br>`. Sentences aren't over 40 words |
 | 23 | **Domain compliance** — If the domain requires it, all mandatory NFRs are present |
 | 24 | **Anti-slop** — No generic AI phrases. Every sentence carries specific information |
 | 25 | **Open Questions populated** — Every `[ASSUMPTION]` and unclear point has a corresponding OQ in section 7 |
-| 26 | **User-facing cleanliness audit** — All user-facing fields are clean of implementation detail. Config values affecting behavior expressed as actual values. States described by UI labels. Code references only in `Source`. |
+| 26 | **User-facing cleanliness audit** — All user-facing fields are clean of implementation detail. Code references only in `Source`. |
+| 27 | **Flow coherence** — A non-technical reader can follow from Customer Request to FR without jumping back to multiple sections |
+| 28 | **Requirement grouping audit** — No BR has been unnecessarily split from the same business requirement |
 
 ---
 
@@ -434,8 +700,6 @@ When the domain is detected at STEP 0:
 1. Read the file `./references/domains/{domain}.md`
 2. Inject the default NFRs/BRs into the output with tag `[DOMAIN-DEFAULT]`
 3. User reviews → keep / remove / edit the `[DOMAIN-DEFAULT]` items
-
-Available domain files in `./references/domains/`:
 
 | Domain | File | Content |
 |--------|------|---------|
@@ -468,19 +732,24 @@ Available domain files in `./references/domains/`:
 |---------------|---------|
 | "The input is clear, no need to brainstorm" | Brainstorming catches gaps that a quick read misses. ALWAYS perform STEP 1. |
 | "The feature is simple so it doesn't need an error path" | Every FR can fail. Explicitly state "No exception" if there truly is none. |
-| "The user wants speed, skip the verify step" | Skipping verify = late-discovered bugs = double the fix cost. DO NOT skip STEP 3. |
+| "The user wants speed, skip the verify step" | Skipping verify = late-discovered bugs = double the fix cost. DO NOT skip STEP 4. |
 | "NFR doesn't need a metric because there's no benchmark yet" | Write an estimated number + put it in Open Questions for user confirmation. |
 | "Only 1 field changed, no need to check cross-ref" | A 1-field change can affect VAL, FR, ERR. ALWAYS check cross-ref. |
 | "The template is too detailed for this feature" | Template = CONTRACT. Output MUST match the structure. Mark non-applicable sections as N/A. |
 | "I can infer this myself, no need to ask the user" | Inference = assumption. MUST mark `[ASSUMPTION]` + put it in Open Questions. |
 | "It's the general domain so no NFR is needed" | The general domain still has defaults (logging, availability, security). Read `general.md`. |
-| "Write the specific API endpoint name in the FR for clarity" | FR describes WHAT (behavior), not HOW (implementation). API path belongs in the Note or a separate tech spec. |
+| "Write the specific API endpoint name in the FR for clarity" | FR describes WHAT (behavior), not HOW (implementation). API path belongs in Note or a separate tech spec. |
 | "Everyone knows this requirement, no need to note the source" | No source = not auditable. ALWAYS note the origin. |
 | "I'm just copying the variable name from code into Value for convenience" | Value must describe the data meaning in language users understand. Technical field names belong in Source or Technical Appendix. |
 | "This enum is universally understood, no need to convert" | Internal enums are not business language. Convert to the actual label/state users see in the UI. |
-| "Writing technical metrics in NFR for developer reference" | Developers have source code. NFR is for QA to test from the user's perspective — only write metrics users can perceive. |
+| "Writing technical metrics in NFR for developer reference" | NFR is for QA to test from the user's perspective — only write metrics users can perceive. |
 | "Writing platform differences as implementation for clarity" | Platform differences must answer: what do users on this platform see differently? Not: how does the code run differently. |
-| "I'm reverse-engineering so I must write function names for clarity" | Reverse-engineering doesn't mean copying code into SRS. Process: implementation → behavior → user-facing requirement. Function names go in Source, behavior goes in Main Flow. |
+| "I'm reverse-engineering so I must write function names for clarity" | Reverse-engineering doesn't mean copying code into SRS. Process: implementation → behavior → user-facing. Function names go in Source. |
+| "There are 3 options so there must be 3 BRs" | BR count does not increase with option count. 3 options of the same setting = 1 BR + 3 FR cases. |
+| "Each important processing case must have its own BR" | Processing cases belong in FR. BR is a business principle, not a case. |
+| "No need for Customer Request since everyone knows the context" | Customer Request is a mandatory section — clarifies purpose for new readers and non-technical stakeholders. |
+| "I can repeat BR in FR for convenience" | Single Source of Truth. Repetition creates divergence when BR is edited. Reference BR-ID instead of copying. |
+| "STEP 2 outline takes too long for a small feature" | A 5-minute outline saves 30 minutes fixing duplicate BRs. ALWAYS perform STEP 2 — even if short. |
 
 ---
 
@@ -501,7 +770,7 @@ When the skill detects that `docs/specs/{spec-name}/SRS.md` already exists, or t
 1. **Read the current SRS** — load the file `docs/specs/{spec-name}/SRS.md`
 2. **Determine the edit scope** — from the user's request or new input. Compare new input against the current SRS to find the diff.
 3. **Analyze impact:**
-   - Editing a BR → check which FRs reference that BR → does the FR need updating?
+   - Editing a BR → check which FRs reference that BR
    - Editing UI → check related VAL and FR
    - Editing FR → check which UI Behavior points to that FR
    - Adding/removing a field → update the corresponding UI + VAL + ERR

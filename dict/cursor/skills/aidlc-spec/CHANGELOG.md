@@ -2,6 +2,28 @@
 
 Notable changes to the `aidlc-spec` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [4.0.0] — SRS flow Requirement-Centric: Customer Request, Scope/Impact, BR Grouping, Single Source of Truth
+
+### Changed
+
+- **`srs-flow.md` — Core Principles:** Added "SRS as a reading flow" concept — SRS is not a collection of independent tables but a specification with a flow from Customer Request → Scope → Functions → BR → UI → FR. Added standard reading flow diagram.
+- **`srs-flow.md` — Workflow 4 steps → 5 steps (STEP 0–4):**
+  - STEP 0: Added Customer Request identification and Requirement Candidates list creation.
+  - STEP 1: Expanded to "Brainstorm, Clarify & Requirement Consolidation". Added STEP 1B — Requirement Consolidation mandatory before writing BR (group requirement candidates into groups; internal output is Requirement Group table).
+  - STEP 2 (new): SRS Flow Design — build SRS outline and preliminary traceability map before writing.
+  - STEP 3 (was STEP 2): Generate SRS — updated to 8-section structure.
+  - STEP 4 (was STEP 3): Verify & Review — added checks 9-11 (Requirement Grouping, Content Ownership, Flow Coherence).
+- **`srs-flow.md` — STEP 3 Generate SRS:** Updated from 7 to 8 sections. Added 1.1 Customer Request (with writing guidance) and 1.2 Scope/Impact; renumbered subsections 1.3–1.8.
+- **`srs-flow.md` — New section "Business Rules — Grouping":** Added full BR Grouping ruleset: unit of 1 BR, conditions for separate BR, BR vs FR distinction table, Good/Bad example with Public On/Off setting.
+- **`srs-flow.md` — New section "Content Partitioning — Single Source of Truth":** Added principle that each piece of information has one primary location in the SRS, 13-item partitioning matrix, reference rules.
+- **`srs-flow.md` — Quality Gates:** Added criteria 5a, 5b to Group 1 (Customer Request determined, Requirement Consolidation complete). Added new Group 2 (Outline Quality Gate). Added RG-01 to RG-10 to Group 3 (requirement grouping, BR not split, section ownership, flow coherence, low-tech readable). Added criteria 27, 28 to Group 4.
+- **`srs-flow.md` — Red Flags A:** Added 2 violations: Creating BR before Requirement Consolidation (STEP 1B); Skipping STEP 2 and writing SRS directly from STEP 1.
+- **`srs-flow.md` — Red Flags B:** Added 5 violations: BR split unnecessarily; not performing Requirement Grouping; repeating requirements across sections; placing supporting info in BR/FR; placing detailed FRs in Product Functions.
+- **`srs-flow.md` — Anti-rationalization:** Added 5 new entries: "3 options = 3 BRs", "each important case needs its own BR", "no need for Customer Request", "can repeat BR in FR", "STEP 2 outline takes too long".
+- **`templates/srs.md`:** Updated structure from 7 to 8 sections. Added 1.1 Customer Request (with writing guidance) and 1.2 Scope/Impact; renumbered subsections 1.3–1.8; updated Business Rules section comment.
+
+---
+
 ## [3.3.0] — Clarify Business Rules criteria: general principles, not coupled to specific FR/event
 
 ### Changed

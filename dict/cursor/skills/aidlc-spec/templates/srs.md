@@ -1,7 +1,7 @@
 ---
 name: srs-{screen / feature name, kebab-case}
 version: 1.0.0
-description: {One-sentence summary of which screen/feature is being specified — do not repeat Section 1.2 Product Functions content}
+description: {One-sentence summary of which screen/feature is being specified — do not repeat Section 1.4 Product Functions content}
 based-on: {Document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -13,34 +13,50 @@ reviewed-at:
 
 ## 1. Overview
 
-### 1.1 Product Perspective
+### 1.1 Customer Request
+
+<!-- Core desire or change the customer is requesting. Use business language, understandable to non-technical readers.
+     - The business problem or goal to be solved.
+     - The audience or function affected.
+     Do not repeat this content in subsequent sections. -->
+
+### 1.2 Scope / Impact
+
+<!-- Scope of change:
+     - Screens, functions, or modules affected.
+     - Existing functions to adjust / new functions to add.
+     - Related data objects or user groups.
+     - Content outside scope (if needed for clarity).
+     Describe scope and impact only — do not write processing details here. -->
+
+### 1.3 Product Perspective
 
 <!-- What is this system? Where does this screen/feature sit within the overall system? Which modules/systems does it interact with? -->
 
-### 1.2 Product Functions
+### 1.4 Product Functions
 
-<!-- List of feature names within this screen. No detailed specification. -->
+<!-- List of high-level function names for this screen/feature. Do not list individual cases or sub-steps. -->
 
 - 
 
-### 1.3 Definitions
+### 1.5 Definitions
 
-<!-- Terms, business concepts, and specialized vocabulary used in the document -->
+<!-- Terms, keywords, abbreviations that need explanation in this document. Do not include business logic, FR, or validation rules here. -->
 
 - **{Term}:** {Definition}
 
-### 1.4 Navigation
+### 1.6 Navigation
 
 - **URL:** <!-- Web only. Leave blank if not applicable -->
 - **Menu:** <!-- e.g., Left menu > List product. Leave blank if none -->
-- **Screen Flow:** <!-- Where can this screen be accessed from? -->
+- **Screen Flow:** <!-- Navigation between screens/pages. Do not describe UI interactions within the screen. -->
 
-### 1.5 Access Control
+### 1.7 Access Control
 
 - **Authentication:** <!-- Whether login is required -->
 - **Authorization:** <!-- Required permissions / role -->
 
-### 1.6 References
+### 1.8 References
 
 <!-- Links to related documents: URD, mockup, other SRS... -->
 
@@ -50,11 +66,12 @@ reviewed-at:
 
 ## 2. Business Rules
 
-<!-- General business principles — applicable to multiple FRs/flows. BR must be clear enough for FRs to reference. -->
+<!-- General business principles — each BR represents one main business requirement (Requirement Group).
+     One BR can apply to multiple FRs/flows. Do not split BRs solely because of multiple options, states, or cases. -->
 
 | ID | Rule | Source | Note |
 |----|------|--------|------|
-| BR-001 | <!-- General business principle, policy, or constraint. E.g., "Account is temporarily locked for 30 minutes after 5 consecutive failed login attempts" — applies to all login flows --> | <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] --> | |
+| BR-001 | <!-- General business principle, policy, or constraint. E.g., "Users can configure Public mode with On and Off options. The system applies behavior corresponding to the configured selection." — On/Off cases go to FR. --> | <!-- Origin: URD section X, ticket #Y, user request, or [ASSUMPTION] --> | |
 
 ---
 
@@ -92,7 +109,8 @@ reviewed-at:
 
 ## 4. Functional Requirements
 
-<!-- Detail for each function. Describe the processing flow. Reference BR when needed. Describe WHAT, not HOW. -->
+<!-- Detail for each function. Describe the processing flow and specific cases. Reference BR when needed. Describe WHAT, not HOW.
+     FR refines BR but does not create a copy of BR. -->
 
 | ID | Trigger | Main Flow | Alternative / Error | Source | Note |
 |----|---------|-----------|---------------------|--------|------|
@@ -144,10 +162,8 @@ reviewed-at:
 
 ## 6. Appendix
 
-<!-- Additional information, notes, attached documents. Always include this section.
-     May include a Technical Appendix: Message Catalog, Resource Key Mapping,
-     Code Reference, Traceability Matrix... This is the place where implementation detail for developers is permitted.
-     Example: ERR-001 → resource key `MSG_LOGIN_001`; Screen → ViewModel class reference. -->
+<!-- Genuinely supplementary information only: supplementary reference, Technical Appendix (Message Catalog, Resource Key Mapping, Code Reference, Traceability Matrix).
+     Do not repeat or re-interpret BR/FR already fully described in the main sections. Leave empty if there is no supplementary content. -->
 
 ---
 
