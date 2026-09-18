@@ -1,0 +1,78 @@
+{
+  "skill_name": "aidlc-testcase",
+  "evals": [
+    {
+      "id": 0,
+      "name": "checkout-payment-basic",
+      "prompt": "Tạo test case cho tính năng payment-checkout. Requirements như sau:\n\n1. Khách hàng chọn 1 trong 3 phương thức thanh toán: Thẻ tín dụng/ghi nợ, Chuyển khoản ngân hàng, Thanh toán khi nhận hàng (COD)\n2. COD chỉ áp dụng cho đơn hàng dưới 500,000 VNĐ và trong phạm vi nội thành (có flag is_inner_city trên địa chỉ giao hàng)\n3. Thanh toán thẻ yêu cầu nhập: số thẻ (16 chữ số), ngày hết hạn (MM/YY), CVV (3-4 chữ số), tên chủ thẻ\n4. Chuyển khoản: hiển thị tài khoản ngân hàng, user upload ảnh xác nhận (PNG/JPG, max 5MB)\n5. Phí vận chuyển = 30,000 VNĐ; miễn phí cho đơn từ 300,000 VNĐ trở lên\n6. Tổng tiền = Tổng sản phẩm + Phí vận chuyển\n7. User phải tích checkbox đồng ý điều khoản trước khi được nhấn nút 'Đặt hàng'\n8. Sau khi đặt hàng thành công: hiển thị màn hình xác nhận, gửi email confirmation\n9. Thanh toán thẻ thất bại: có thể thử lại tối đa 3 lần; lần thứ 4 khóa tạm thời 30 phút\n10. Trạng thái đơn hàng sau khi đặt: Pending → Processing → Confirmed/Cancelled\n\nScope: mobile app (Android/iOS). Không cần test API thô hay backend logic.",
+      "expected_output": "File docs/test/cases/payment-checkout.md với đầy đủ test case, không có case test API backend thuần, không dùng timestamp tuyệt đối, các case UI liên quan được nhóm gọn, có Traceability Matrix và Quality Gate Results.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "A1",
+          "text": "File output tồn tại và có ít nhất 15 test case",
+          "method": "script"
+        },
+        {
+          "id": "A2",
+          "text": "Không có test case test API thô (không có từ khoá: 'HTTP status', 'curl', 'response body', 'status code 4', 'status code 5') khi scope là mobile app",
+          "method": "script"
+        },
+        {
+          "id": "A3",
+          "text": "Không dùng timestamp tuyệt đối dạng 'YYYY-MM-DD HH:MM' trong test data",
+          "method": "script"
+        },
+        {
+          "id": "A4",
+          "text": "Có section 'Traceability Matrix'",
+          "method": "script"
+        },
+        {
+          "id": "A5",
+          "text": "Tất cả test data dùng giá trị cụ thể — không có placeholder dạng {email}, {username}, {card_number}",
+          "method": "script"
+        },
+        {
+          "id": "A6",
+          "text": "Số lượng P0 test cases chiếm 10-20% tổng số",
+          "method": "script"
+        },
+        {
+          "id": "A7",
+          "text": "Có section 'Quality Gate Results'",
+          "method": "script"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "checkout-payment-bugfix",
+      "prompt": "Fix bug: nút 'Đặt hàng' vẫn click được khi checkbox điều khoản chưa được tích (nút nên bị disable). Bug thuộc feature payment-checkout. Thêm test case cho bug này.\n\nContext về feature payment-checkout:\n- User phải tích checkbox đồng ý điều khoản trước khi được nhấn nút 'Đặt hàng'\n- Nút 'Đặt hàng' nên bị disabled (grey out) khi checkbox chưa tick\n- Hiện tại: nút vẫn enabled và click được, nhưng khi click thì không có gì xảy ra",
+      "expected_output": "Các test case mới được thêm vào với comment <!-- Added for bug fix: ... -->, tập trung vào disabled/enabled state của nút, file gốc vẫn còn nguyên vẹn.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "B1",
+          "text": "Có comment '<!-- Added for bug fix:' trên các test case mới",
+          "method": "script"
+        },
+        {
+          "id": "B2",
+          "text": "File gốc vẫn còn nguyên TC-PAY-001 và TC-PAY-002 (không xoá case cũ)",
+          "method": "script"
+        },
+        {
+          "id": "B3",
+          "text": "Có ít nhất 1 case kiểm tra nút 'Đặt hàng' bị disabled khi checkbox chưa tích",
+          "method": "llm_judge"
+        },
+        {
+          "id": "B4",
+          "text": "Test data không dùng placeholder — có giá trị cụ thể",
+          "method": "script"
+        }
+      ]
+    }
+  ]
+}

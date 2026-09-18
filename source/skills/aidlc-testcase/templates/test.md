@@ -14,17 +14,9 @@ reviewed-at:
 ## Requirement Summary
 {Tóm tắt requirement 3-6 bullets}
 
-## Live Mockup Observation Summary
-{Chỉ khi có URL — pages observed, elements, states, limitations}
-
-## Requirement vs Mockup Gap Analysis
-{Chỉ khi có mockup — 5 loại gap}
-
-## Assumptions
-{Giả định khi requirement không rõ}
-
-## Clarifications Needed
-{Câu hỏi cần user trả lời — hoặc "None"}
+<!-- ## Open Questions — chỉ thêm section này khi có gap chưa được user xác nhận -->
+<!-- Mỗi item ghi: câu hỏi + requirement liên quan + lý do không thể viết test case -->
+<!-- Không viết test case cho requirement còn trong Open Questions -->
 
 ## Test Coverage Strategy
 {Coverage areas, methods used, priority distribution plan}
@@ -40,7 +32,20 @@ reviewed-at:
 
 - **Category:** {Category Level 1} > {Category Level 2}
 - **Test Type:** ...
-- ...
+- **Design Method:** {EP|BVA|ST|EG}
+- **Requirement:** {Tham chiếu requirement nguồn}
+- **Precondition:** {Điều kiện tiên quyết, hoặc "None"}
+- **Test Steps:**
+  1. {Bước 1}
+  2. {Bước 2}
+- **Test Data:** {Dữ liệu cụ thể — không dùng placeholder}
+- **Expected Results:**
+  1. {Kết quả tương ứng bước 1}
+  2. {Kết quả tương ứng bước 2}
+- **Notes:**
+- **Status:** Not Run
+- **Actual Result:**
+- **Tester:**
 
 ##### [P1] TC-XXX-002: {Title}
 
@@ -72,29 +77,7 @@ reviewed-at:
 ### Impact
 {Cases impact — nhóm theo Category}
 
-## Traceability Matrix
-
-| Requirement ID | Test Case IDs | Coverage |
-|---|---|---|
-| FR-001 | TC-XXX-001, TC-XXX-002 | ✅ |
-| "Payment Spec" > "Checkout Rules" | TC-XXX-003 | ✅ |
-| [Prompt] > "Login must support 2FA" | TC-XXX-004, TC-XXX-005 | ✅ |
-| [High-level] > "Checkout" > "Validate payment method" | TC-XXX-006 | ✅ |
-| "BRD v2" > "Security" > Line 45 | — | ⚠️ Not covered |
-
-## Quality Gate Results
-
-| Criteria | Status |
-|----------|--------|
-| Coverage ≥ 95% | ✅ 98% |
-| P0: 10-15% | ✅ 12% |
-| P1: 30-40% | ✅ 35% |
-| No placeholders | ✅ |
-| Steps = Expected count | ✅ |
-| No duplicates | ✅ |
-| Category valid & grouped | ✅ |
-
-
+<!-- STATIC SECTION — giữ nguyên cấu trúc và nội dung; dịch toàn bộ sang ngôn ngữ của test case -->
 ## Conventions & Terminology
 
 ### Design Method
@@ -127,10 +110,3 @@ Kết hợp nhiều phương pháp ghi bằng dấu `+`, ví dụ: `EP+BVA`, `ST
 | **Blocked** | Bị chặn | Không thể execute do dependency/environment chưa sẵn sàng |
 | **Skipped** | Bỏ qua | Không cần test lần này (out of scope hoặc deprioritized) |
 | **In Progress** | Đang thực hiện | Tester đang test, chưa có kết luận |
-
-## Missing/Unclear Requirements
-{Requirements không rõ hoặc thiếu}
-
-## Suggested Improvements
-{Đề xuất cải thiện cho requirement/feature}
-

@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 1.5.0
+version: 1.6.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -52,25 +52,30 @@ Khi user yêu cầu gen test case cho fix bug:
 3. Bổ sung case mới vào cuối file, không xoá/sửa case cũ
 4. Đánh dấu case mới bằng comment `<!-- Added for bug fix: {mô tả ngắn} -->`
 
+**Khi append bug fix, KHÔNG tạo lại** các section đã có: Requirement Summary, Test Coverage Strategy, Conventions & Terminology. Chỉ append test case mới. Nếu có Open Questions mới → thêm vào section Open Questions (hoặc tạo mới nếu chưa có).
+
 ## Nguyên tắc cốt lõi
 
 ### Độc lập với code
 
 Quan điểm test **phải độc lập với implementation**. Test case dựa trên requirement và expected behavior, không dựa trên cách code được viết. Code có thể sai — test case là thước đo đúng/sai dựa trên spec.
 
-### Conflict resolution
+### Gap Policy — áp dụng cho mọi loại input
 
-Khi requirement, mockup/prototype, và các nguồn khác conflict với nhau:
-- **Hỏi user để làm rõ** — ghi vào section `Clarifications Needed`
-- Chỉ hỏi khi conflict ảnh hưởng đến test case P0/P1
-- Conflict nhỏ (P2/P3): tự đưa ra assumption, ghi rõ trong `Assumptions`
-- Không hỏi khi không cần — tự động tiếp tục khi OK
+Khi phát hiện gap ở **bất kỳ nguồn input nào** (requirement, spec, user story, mockup, screenshot, prompt):
+
+- **Dừng lại ngay** — không tiếp tục sinh test case
+- **Báo user** toàn bộ danh sách gap (gộp thành một lần, không hỏi lẻ)
+- **Không ghi file** cho đến khi user xác nhận / làm rõ
+- Sau khi user trả lời → tiếp tục, ghi các item còn mở vào `## Open Questions` trong file output
+
+**Gap bao gồm:** requirement chưa rõ, conflict giữa các nguồn, thiếu thông tin để viết test case, sub-requirement chưa được confirm.
 
 ### Kiểm soát tương tác
 
-- Chỉ hỏi khi: thiếu thông tin bắt buộc, conflict nghiêm trọng, hoặc ambiguity ảnh hưởng P0/P1
-- Không hỏi khi: đủ thông tin để tự quyết, chỉ là P2/P3 edge case
-- Mỗi lần hỏi gộp nhiều câu hỏi, tránh hỏi từng cái một
+- Gộp tất cả câu hỏi trong một lần hỏi, tránh hỏi lẻ từng cái
+- Viết test case chỉ khi requirement đã rõ ràng
+- Những gap user không trả lời được → ghi vào `## Open Questions`, không viết test case cho phần đó
 
 ## 4 phương pháp thiết kế test (áp dụng có hệ thống)
 
@@ -86,7 +91,7 @@ ST (Scenario Testing) → Phương pháp kịch bản
 EG (Error Guessing) → Suy đoán lỗi
 ```
 
-Chi tiết từng phương pháp xem `references/test-design-methods.md`.
+*(Xem `references/test-design-methods.md` nếu cần ví dụ chi tiết — đọc khi gặp case phức tạp, không đọc theo mặc định)*
 
 ## Mandatory Test Coverage Areas
 
@@ -113,7 +118,7 @@ Với mỗi input field/parameter, test các trường hợp:
 | **Biên** | Giá trị tại boundary (min, max, min-1, max+1) |
 | **Đặc biệt** | Null, empty, special chars, unicode, emoji, SQL injection, XSS, extremely long, concurrent |
 
-Chi tiết boundary/edge case xem `references/boundary-edge-case-checklist.md`.
+*(Xem `references/boundary-edge-case-checklist.md` nếu cần checklist đầy đủ — đọc khi gặp case phức tạp, không đọc theo mặc định)*
 
 ## Test Type
 
@@ -150,11 +155,11 @@ Mỗi test case phải được gán 1 trong 12 loại:
 3. Điều kiện giảm (-1): ít dùng, có fallback, chỉ UX
 4. Clamp trong [P0, P3]
 
-Chi tiết xem `references/test-priority.md`.
+*(Xem `references/test-priority.md` nếu gặp case khó quyết định — không đọc theo mặc định)*
 
-## Quality Gate (tự kiểm trước khi output)
+## Quality Gate (kiểm nhanh nội bộ — không xuất vào file output)
 
-Trước khi xuất kết quả, **bắt buộc** pass tất cả tiêu chí:
+Sau khi sinh xong test case, kiểm nhanh:
 
 ```
 □ Coverage ≥ 95% — mỗi requirement có ≥1 test case
@@ -171,11 +176,11 @@ Trước khi xuất kết quả, **bắt buộc** pass tất cả tiêu chí:
 □ Test case cùng Category được đặt liền kề nhau trong output
 ```
 
-Nếu fail bất kỳ tiêu chí → tự sửa → kiểm lại → chỉ xuất khi pass hết.
+Kiểm tra nội bộ. Nếu có vấn đề nghiêm trọng (coverage thiếu hẳn, placeholder còn sót) → sửa trước khi output. Kết quả không ghi vào file.
 
 ## Deduplication Rules
 
-Áp dụng trước khi output. Chi tiết và ví dụ xem `references/deduplication-rules.md`.
+Áp dụng trong Phase 4 khi sinh test case — không cần pass riêng trước output. Tham khảo `references/deduplication-rules.md` nếu gặp trường hợp không chắc chắn.
 
 Hai case bị coi là trùng khi **tất cả** giống nhau: module, role/context, preconditions, action under test, input category, expected result.
 
@@ -204,12 +209,11 @@ Xác định tham chiếu requirement dựa trên tài liệu nguồn:
    - Ví dụ: `[Prompt] > "Login phải hỗ trợ 2FA"`, `[Prompt] > "Giỏ hàng tối đa 99 items"`
 5. **User chỉ cung cấp high-level requirement** (mô tả tổng quát, chưa chi tiết) → AI tự phân rã thành các sub-requirement, dùng format: `[High-level] > "Feature" > "Sub-requirement"`
    - Ví dụ: `[High-level] > "Checkout" > "Validate payment method"`, `[High-level] > "Checkout" > "Calculate shipping fee"`
-   - Ghi rõ trong section **Assumptions** rằng đây là sub-requirement do AI phân rã, chưa được user confirm
+   - Sub-requirement chưa được user confirm → đưa vào **Open Questions**, không viết test case cho đến khi user xác nhận
 
 ### Coverage target: ≥ 95%
 
-- Requirement không được cover → cảnh báo trong output
-- Ghi Traceability Matrix ở cuối file output
+- Requirement không được cover → đưa vào **Open Questions**
 
 ## Live Mockup / Prototype URL Review
 
@@ -219,22 +223,10 @@ Khi user cung cấp URL:
 2. Navigate qua pages/tabs/menus/buttons
 3. Mở dropdown, modal, filter (non-destructive only)
 4. Ghi nhận mọi UI element, states, fields, controls
-5. So sánh với requirements → Gap Analysis
+5. So sánh với requirements — nếu phát hiện **gap** (thiếu, thừa, xung đột) → **dừng lại, báo user** danh sách gap trước khi tiếp tục. Không lưu gap analysis vào file output.
 6. Không submit destructive actions trừ khi user cho phép rõ ràng
 
-Khi không truy cập được (login required, broken, blank) → ghi limitation, tiếp tục với requirement + screenshot.
-
-## Gap Analysis (Requirement vs Mockup)
-
-Khi có cả requirement và mockup/screenshot/URL:
-
-| Loại gap | Mô tả |
-|----------|--------|
-| ✅ Requirement có trong mockup | UI đã implement đúng |
-| ⚠️ Requirement thiếu trong mockup | UI chưa implement |
-| 🆕 Mockup có thừa | UI có tính năng ngoài spec |
-| ❌ Xung đột | Requirement nói khác mockup |
-| ❓ Cần clarification | Không đủ thông tin kết luận |
+Khi không truy cập được (login required, broken, blank) → thông báo user, tiếp tục với requirement + screenshot.
 
 ## Test Case Contract
 
@@ -421,26 +413,17 @@ Trường `version` trong frontmatter tuân thủ semver (`MAJOR.MINOR.PATCH`).
 
 Xem template đầy đủ tại `templates/test.md`.
 
-### Các section bắt buộc trong output
+### Các section trong output
 
-Mọi file test case sinh ra **phải** chứa đầy đủ các section sau (theo đúng thứ tự):
+Mọi file test case sinh ra theo đúng thứ tự sau:
 
 1. YAML frontmatter (metadata header)
 2. `# Test Cases: {Spec Name}`
 3. `## Requirement Summary`
-4. `## Live Mockup Observation Summary` (chỉ khi có URL)
-5. `## Requirement vs Mockup Gap Analysis` (chỉ khi có mockup)
-6. `## Assumptions`
-7. `## Clarifications Needed`
-8. `## Test Coverage Strategy`
-9. `## Test Cases` (với các subsection coverage area + category)
-10. `## Traceability Matrix`
-11. `## Quality Gate Results`
-12. `## Conventions & Terminology` — **bắt buộc**, copy nguyên từ template, giúp người đọc file hiểu ký hiệu mà không cần tài liệu bên ngoài
-13. `## Missing/Unclear Requirements`
-14. `## Suggested Improvements`
-
-Không được bỏ bất kỳ section bắt buộc nào. Section không áp dụng thì ghi "None" hoặc "Not applicable".
+4. `## Open Questions` — **chỉ khi có** requirement chưa rõ, thiếu thông tin, hoặc sub-requirement chưa được user confirm. Mỗi item ghi rõ: câu hỏi + requirement liên quan + tại sao không thể viết test case. Không viết test case cho requirement còn trong Open Questions.
+5. `## Test Coverage Strategy`
+6. `## Test Cases` (với các subsection coverage area + category)
+7. `## Conventions & Terminology` — bắt buộc cho **file mới**; bỏ qua khi append bug fix. Lấy cấu trúc từ `templates/test.md`, **dịch toàn bộ nội dung sang cùng ngôn ngữ với test case** (nếu test case tiếng Anh → section này tiếng Anh; tiếng Nhật → tiếng Nhật; ...). Không thêm/bớt mục, chỉ dịch.
 
 ## Workflow
 
@@ -451,6 +434,7 @@ Không được bỏ bất kỳ section bắt buộc nào. Section không áp d�
 3. Đọc `docs/test/perspective.md` nếu tồn tại (quan điểm test chung)
 4. Đọc test case cũ `docs/test/cases/{spec_name}.md` nếu tồn tại (cho fix bug)
 5. Nhận các input bổ sung: spreadsheet, mockup, URL, screenshot
+6. **Không đọc** `references/` ở phase này — chỉ đọc khi Phase 4 gặp case thực sự cần tra cứu. Đọc `templates/test.md` trước Phase 6 để lấy cấu trúc output
 
 ### Phase 2: Requirement Analysis
 
@@ -462,14 +446,13 @@ Không được bỏ bất kỳ section bắt buộc nào. Section không áp d�
    - Nếu user nhập trực tiếp trong prompt → `[Prompt] > "Tóm tắt yêu cầu"`
    - Nếu user chỉ cung cấp high-level → AI phân rã: `[High-level] > "Feature" > "Sub-requirement"`
 3. Phân loại requirement theo module/area
-4. Nhận diện ambiguity → chỉ hỏi P0/P1 critical, còn lại self-decide
+4. Nhận diện gap (ambiguity, thiếu thông tin, conflict) → tổng hợp thành danh sách, **dừng lại báo user**, chờ xác nhận. Không tiếp tục và không ghi file cho đến khi user trả lời. Những item user không xác nhận được → ghi vào `## Open Questions`, bỏ qua khi viết test case.
 
 ### Phase 3: Mockup/Prototype Review (nếu có)
 
 1. Mở URL hoặc đọc screenshot/wireframe
 2. Ghi nhận UI elements, states, flows
-3. So sánh với requirements → Gap Analysis
-4. Ghi conflicts cần clarification
+3. So sánh với requirements → nếu phát hiện gap → **dừng lại, báo user** danh sách gap, chờ xác nhận trước khi tiếp tục
 
 ### Phase 4: Test Design
 
@@ -482,25 +465,21 @@ Không được bỏ bất kỳ section bắt buộc nào. Section không áp d�
 
 Đảm bảo cover 7 mandatory areas (Navigation, UI, Response, Data Flow, Performance, Security, Impact).
 
-### Phase 5: Quality Gate
+**Kiểm soát P0 chủ động**: Trong khi sinh, giữ P0 ≤ 15% tổng số cases đã sinh. Nếu P0 đang vượt ngưỡng, downgrade case biên sang P1 trước khi tiếp tục. P0 = chỉ happy path cốt lõi hoặc security/money critical — không gán P0 cho mọi "important" case.
 
-1. Kiểm coverage ≥ 95%
-2. Kiểm priority distribution
-3. Kiểm deduplication
-4. Kiểm format contract (no placeholder, steps = expected count)
-5. Nếu fail → tự sửa → kiểm lại
+### Phase 5: Quality Gate (nội bộ — không ghi vào output)
+
+1. Đếm nhanh: coverage ≥ 95%? % P0/P1 có đúng phân bổ?
+2. Spot-check: có placeholder? có case trùng rõ ràng? steps = expected count?
+3. Nếu phát hiện vấn đề nghiêm trọng (coverage thiếu hẳn, placeholder còn sót) → sửa trước khi output. Kết quả không ghi vào file.
 
 ### Phase 6: Output
 
 1. Sinh file `docs/test/cases/{spec_name}.md` theo Output Structure
 2. Nếu fix bug: append case mới vào file cũ
 3. Hiển thị summary cho user
-4. **Nếu có "Missing/Unclear Requirements"** → thông báo user review:
-   - Liệt kê danh sách missing/unclear items
-   - Hỏi: _"Có {N} requirements chưa rõ. Bạn muốn review/trả lời ngay hay để sau?"_
-   - Nếu user trả lời → cập nhật test case tương ứng
-   - Nếu user bỏ qua → giữ nguyên section, ghi note "Pending clarification"
-5. **Nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/{spec_name}/test-{YYMMDD}.md` cho developer/tester review. Bỏ qua nếu skill không tồn tại.
+4. **Nếu có Open Questions** → hỏi user trả lời. Khi user trả lời → bổ sung test case tương ứng vào file
+5. **Nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/{spec_name}/test-{YYMMDD}.md`. Bỏ qua nếu skill không tồn tại.
 
 ### Phase 7: Excel Export (khi user yêu cầu)
 
@@ -530,10 +509,9 @@ Khi user yêu cầu tạo file Excel (bao gồm cả trường hợp export cho 
    ```
 
 4. File Excel gồm **2 sheets**:
-   - **Overview**: Chứa toàn bộ nội dung NGOẠI TRỪ danh sách test case (Requirement Summary, Gap Analysis, Assumptions, Clarifications, Coverage Strategy, Traceability Matrix, Quality Gate Results, Missing/Unclear Requirements, Suggested Improvements)
+   - **Overview**: Chứa toàn bộ nội dung NGOẠI TRỪ danh sách test case (Requirement Summary, Open Questions, Test Coverage Strategy, Conventions & Terminology)
    - **Testcases**: Bảng test case với đầy đủ columns
 5. Định dạng đặc biệt:
-   - Title "Missing/Unclear Requirements" trong sheet overview được **bôi đỏ (red font)**
    - Cột "Status" trong sheet testcases có **dropdown** với các giá trị: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
    - Markdown styles được convert sang font style tương ứng trong Excel: `**bold**` → **bold**, `*italic*` → *italic*, `__underline__` → underline, `~~strikethrough~~` → strikethrough
    - Các mục dạng bảng (Traceability Matrix, Quality Gate Results) được render thành **table có border**, header bold + center
@@ -559,12 +537,14 @@ Skill này hoạt động trên mọi nền tảng AI coding assistant:
 
 ## Tài liệu tham khảo
 
+> **Không đọc theo mặc định** — chỉ đọc khi gặp case cụ thể cần tra cứu. Mọi guidance cần thiết cho trường hợp thông thường đã có inline ở trên.
+
 - `references/test-design-methods.md` — 4 phương pháp thiết kế test chi tiết
 - `references/test-priority.md` — Quy tắc priority và distribution
 - `references/boundary-edge-case-checklist.md` — Checklist boundary/edge case
 - `references/deduplication-rules.md` — Quy tắc loại bỏ trùng lặp
 - `references/coverage-checklist.md` — QA coverage checklist
-- `templates/test.md` — Template output file test case
+- `templates/test.md` — Template output file test case (bắt buộc đọc trước Phase 6)
 - `scripts/generate_excel.py` — Script sinh file Excel từ test case markdown (layout mặc định)
 - `scripts/generate_excel_from_template.py` — Script sinh file Excel theo template tuỳ chỉnh
 - `docs/excel-template-guide.md` — Hướng dẫn tạo file Excel template với danh sách shortcode
