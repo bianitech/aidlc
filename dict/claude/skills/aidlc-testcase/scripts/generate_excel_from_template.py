@@ -49,6 +49,7 @@ TC_SHORTCODES = {
     "{no}": "_no",
     "{id}": "id",
     "{category}": "category",
+    "{platform}": "platform",
     "{title}": "title",
     "{priority}": "priority",
     "{test_type}": "test_type",
@@ -129,6 +130,11 @@ HEADER_FILL = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="s
 SECTION_TITLE_FONT = Font(bold=True, size=12)
 DOC_TITLE_FONT = Font(bold=True, size=14)
 METADATA_FONT = Font(italic=True, size=10, color="555555")
+TABLE_HEADER_FONT = Font(bold=True, size=10)
+TABLE_HEADER_FILL = PatternFill(start_color="D9E2F3", end_color="D9E2F3", fill_type="solid")
+
+_CATEGORY_LEVEL_RE = re.compile(r'\{category_level(\d+)\}')
+_FRONTMATTER_RE = re.compile(r'^---\s*\n(.*?)\n---\s*\n', re.DOTALL)
 
 
 # --- Markdown Parsing (reused from generate_excel.py) ---
@@ -178,27 +184,23 @@ def parse_markdown_styles(text: str):
     return CellRichText(*blocks) if blocks else text
 
 
-def parse_metadata_frontmatter(content: str) -> dict:
-    """Parse YAML frontmatter into a dict."""
+def parse_metadata_frontmatter(content: str) -> tuple[dict, str]:
+    """Parse YAML frontmatter. Returns (metadata_dict, content_without_frontmatter)."""
     meta = {}
-    match = re.match(r'^---\s*\n(.*?)\n---\s*\n', content, re.DOTALL)
+    match = _FRONTMATTER_RE.match(content)
     if match:
         for line in match.group(1).strip().split('\n'):
             line = line.strip()
             if ':' in line:
                 key, _, value = line.partition(':')
                 meta[key.strip()] = value.strip()
-    return meta
+        return meta, content[match.end():]
+    return meta, content
 
 
 def parse_markdown(content: str):
     """Parse markdown test case file into structured data."""
-    metadata = parse_metadata_frontmatter(content)
-
-    # Remove frontmatter
-    frontmatter_match = re.match(r'^---\s*\n(.*?)\n---\s*\n', content, re.DOTALL)
-    if frontmatter_match:
-        content = content[frontmatter_match.end():]
+    metadata, content = parse_metadata_frontmatter(content)
 
     # Split by ## headers
     sections = re.split(r'^## ', content, flags=re.MULTILINE)
@@ -238,18 +240,19 @@ def _parse_test_cases(content: str) -> list[dict]:
     """Parse test case blocks from markdown content."""
     tc_pattern = re.compile(
         r'###+ \[P(\d)\] (TC-[\w-]+-\d+): (.+?)\n\n?'
-        r'- \*\*Category:\*\* (.+?)\n'
-        r'- \*\*Test Type:\*\* (.+?)\n'
-        r'- \*\*Design Method:\*\* (.+?)\n'
-        r'- \*\*Requirement:\*\* (.+?)\n'
-        r'- \*\*Precondition:\*\* (.+?)\n'
+        r'- \*\*Category:\*\* ([^\n]+?)\n'
+        r'(?:- \*\*Platform:\*\* ([^\n]*?)\n)?'
+        r'- \*\*Test Type:\*\* ([^\n]+?)\n'
+        r'- \*\*Design Method:\*\* ([^\n]+?)\n'
+        r'- \*\*Requirement:\*\* ([^\n]+?)\n'
+        r'- \*\*Precondition:\*\* ([^\n]+?)\n'
         r'- \*\*Test Steps:\*\*\n(.*?)'
-        r'- \*\*Test Data:\*\* (.+?)\n'
+        r'(?:- \*\*Test Data:\*\*[ ]?([^\n]*?)\n)?'
         r'- \*\*Expected Results:\*\*\n(.*?)'
-        r'- \*\*Notes:\*\* (.+?)\n'
-        r'- \*\*Status:\*\* (.+?)\n'
-        r'- \*\*Actual Result:\*\*(.*?)\n'
-        r'- \*\*Tester:\*\*(.*?)(?=\n\n|\n###|\Z)',
+        r'- \*\*Notes:\*\* ([^\n]+?)\n'
+        r'- \*\*Status:\*\* ([^\n]+?)\n'
+        r'- \*\*Actual Result:\*\*([^\n]*?)\n'
+        r'- \*\*Tester:\*\*([^\n]*?)(?=\n\n|\n###|\Z)',
         re.DOTALL
     )
 
@@ -266,35 +269,26 @@ def _parse_test_cases(content: str) -> list[dict]:
             "id": m.group(2),
             "title": m.group(3).strip(),
             "category": m.group(4).strip(),
-            "test_type": m.group(5).strip(),
-            "design_method": m.group(6).strip(),
-            "requirement": m.group(7).strip(),
-            "precondition": m.group(8).strip(),
-            "test_steps": clean_steps(m.group(9)),
-            "test_data": m.group(10).strip(),
-            "expected_results": clean_steps(m.group(11)),
-            "notes": m.group(12).strip(),
-            "status": m.group(13).strip(),
-            "actual_result": m.group(14).strip(),
-            "tester": m.group(15).strip(),
+            "platform": m.group(5).strip() if m.group(5) else "",
+            "test_type": m.group(6).strip(),
+            "design_method": m.group(7).strip(),
+            "requirement": m.group(8).strip(),
+            "precondition": m.group(9).strip(),
+            "test_steps": clean_steps(m.group(10)),
+            "test_data": (m.group(11) or "").strip(),
+            "expected_results": clean_steps(m.group(12)),
+            "notes": m.group(13).strip(),
+            "status": m.group(14).strip(),
+            "actual_result": m.group(15).strip(),
+            "tester": m.group(16).strip(),
         })
     return cases
 
 
 # --- Template Processing ---
 
-def copy_cell_style(src_cell, dst_cell):
-    """Copy style from source cell to destination cell."""
-    if src_cell.font:
-        dst_cell.font = copy(src_cell.font)
-    if src_cell.fill and src_cell.fill.fill_type:
-        dst_cell.fill = copy(src_cell.fill)
-    if src_cell.alignment:
-        dst_cell.alignment = copy(src_cell.alignment)
-    if src_cell.border:
-        dst_cell.border = copy(src_cell.border)
-    if src_cell.number_format:
-        dst_cell.number_format = src_cell.number_format
+def _apply_utility_shortcodes(text: str) -> str:
+    return text.replace("{nl}", "\n").replace("{hr}", "───────────").replace("{tab}", "\t")
 
 
 def resolve_shortcode(value: str, tc: dict, idx: int) -> str:
@@ -318,19 +312,13 @@ def resolve_shortcode(value: str, tc: dict, idx: int) -> str:
     if not value or not isinstance(value, str):
         return value
 
-    result = value
-
-    # Utility shortcodes (separators)
-    result = result.replace("{nl}", "\n")
-    result = result.replace("{hr}", "───────────")
-    result = result.replace("{tab}", "\t")
+    result = _apply_utility_shortcodes(value)
 
     # Category level shortcodes — resolve before {category} to avoid partial match
-    category_level_pattern = re.compile(r'\{category_level(\d+)\}')
-    if category_level_pattern.search(result):
+    if _CATEGORY_LEVEL_RE.search(result):
         category_raw = tc.get("category", "")
         levels = [lvl.strip() for lvl in category_raw.split(">")]
-        for match in category_level_pattern.finditer(result):
+        for match in _CATEGORY_LEVEL_RE.finditer(result):
             level_num = int(match.group(1))
             level_value = levels[level_num - 1] if level_num <= len(levels) else ""
             result = result.replace(match.group(0), level_value)
@@ -353,12 +341,7 @@ def resolve_meta_shortcode(value: str, context: dict) -> str:
     if not value or not isinstance(value, str):
         return value
 
-    result = value
-
-    # Utility shortcodes
-    result = result.replace("{nl}", "\n")
-    result = result.replace("{hr}", "───────────")
-    result = result.replace("{tab}", "\t")
+    result = _apply_utility_shortcodes(value)
 
     for shortcode, key in META_SHORTCODES.items():
         if shortcode in result:
@@ -651,10 +634,83 @@ def is_markdown_table(text: str) -> bool:
     return pipe_lines >= 2 and '|' in lines[0]
 
 
+def has_mixed_content(text: str) -> bool:
+    """True if text mixes table rows with non-table lines (headings/bullets/text)."""
+    has_table = False
+    has_other = False
+    for line in text.split('\n'):
+        stripped = line.strip()
+        if not stripped or re.match(r'^[-=]{3,}$', stripped):
+            continue
+        if '|' in stripped:
+            has_table = True
+        else:
+            has_other = True
+        if has_table and has_other:
+            return True
+    return False
+
+
+def parse_mixed_content_blocks(text: str) -> list:
+    """
+    Split mixed content into typed blocks for rendering.
+    Returns list of dicts:
+      {'type': 'heading', 'content': str, 'level': int}
+      {'type': 'table',   'content': str}
+      {'type': 'text',    'content': str}
+    """
+    blocks = []
+    lines = text.split('\n')
+    i = 0
+    while i < len(lines):
+        stripped = lines[i].strip()
+
+        # Skip blank lines and horizontal rules
+        if not stripped or re.match(r'^[-=]{3,}$', stripped):
+            i += 1
+            continue
+
+        # Heading
+        m = re.match(r'^(#{1,6})\s+(.*)', stripped)
+        if m:
+            blocks.append({'type': 'heading', 'content': m.group(2).strip(), 'level': len(m.group(1))})
+            i += 1
+            continue
+
+        # Table: collect consecutive table/separator lines
+        if '|' in stripped:
+            table_lines = []
+            while i < len(lines):
+                sl = lines[i].strip()
+                if '|' in sl or re.match(r'^[\s:|–-]+$', sl):
+                    if sl:
+                        table_lines.append(lines[i])
+                    i += 1
+                else:
+                    break
+            if table_lines:
+                blocks.append({'type': 'table', 'content': '\n'.join(table_lines)})
+            continue
+
+        # Text: collect consecutive non-heading, non-table lines
+        text_lines = []
+        while i < len(lines):
+            sl = lines[i].strip()
+            if not sl or re.match(r'^[-=]{3,}$', sl):
+                i += 1
+                break
+            if re.match(r'^#{1,6}\s+', sl) or '|' in sl:
+                break
+            text_lines.append(sl)
+            i += 1
+        if text_lines:
+            blocks.append({'type': 'text', 'content': '\n'.join(text_lines)})
+
+    return blocks
+
+
 def write_table_to_overview(ws, start_row: int, headers: list, rows: list) -> int:
     """Write markdown table as formatted Excel rows in Overview sheet. Returns next row."""
-    TABLE_HEADER_FONT = Font(bold=True, size=10)
-    TABLE_HEADER_FILL = PatternFill(start_color="D9E2F3", end_color="D9E2F3", fill_type="solid")
     num_cols = len(headers)
 
     # Header row
@@ -691,35 +747,9 @@ def write_table_to_overview(ws, start_row: int, headers: list, rows: list) -> in
     return current_row
 
 
-def resolve_section_with_table(ws, row: int, col: int, section_body: str, cell) -> int:
-    """
-    Resolve a section shortcode that may contain a markdown table.
-    If it's a table, insert each line as a separate row.
-    Returns the next available row.
-    """
-    if not section_body or not section_body.strip():
-        cell.value = ""
-        return row + 1
-
-    # Check if section body contains a markdown table
-    if is_markdown_table(section_body):
-        headers, table_rows = parse_markdown_table(section_body)
-        if headers and table_rows is not None:
-            # Clear the shortcode cell
-            cell.value = None
-            # Write table starting at current row
-            next_row = write_table_to_overview(ws, row, headers, table_rows)
-            return next_row
-
-    # Not a table — write as plain text (original behavior)
-    rich = parse_markdown_styles(section_body)
-    cell.value = rich if isinstance(rich, CellRichText) else section_body
-    return row + 1
-
-
 def process_overview_sheet(ws, context: dict):
     """Replace shortcodes in Overview sheet with actual content.
-    
+
     For section shortcodes containing markdown tables, insert each table line
     as a separate row. For multi-line text content, insert each line as a
     separate row. Column widths auto-sized (max MAX_COL_WIDTH).
@@ -746,8 +776,50 @@ def process_overview_sheet(ws, context: dict):
     expansions.sort(key=lambda x: x[0], reverse=True)
 
     for (row, col, section_body, original_value, shortcode) in expansions:
-        if is_markdown_table(section_body):
-            # Markdown table → render as formatted table
+        if has_mixed_content(section_body):
+            # Mixed content (headings + text + tables) → parse into blocks
+            blocks = parse_mixed_content_blocks(section_body)
+
+            # Calculate total rows needed
+            total_rows = 0
+            for block in blocks:
+                if block['type'] == 'table':
+                    hdrs, trows = parse_markdown_table(block['content'])
+                    total_rows += (1 + len(trows)) if hdrs and trows is not None else 1
+                else:
+                    total_rows += max(len([l for l in block['content'].split('\n') if l.strip()]), 1)
+
+            extra_rows = total_rows - 1
+            if extra_rows > 0:
+                ws.insert_rows(row + 1, extra_rows)
+            ws.cell(row=row, column=col).value = None
+
+            current_write_row = row
+            for block in blocks:
+                if block['type'] == 'heading':
+                    cell = ws.cell(row=current_write_row, column=col)
+                    cell.value = block['content']
+                    font_size = max(10, 14 - block['level'])
+                    cell.font = Font(bold=True, size=font_size)
+                    current_write_row += 1
+                elif block['type'] == 'table':
+                    hdrs, trows = parse_markdown_table(block['content'])
+                    if hdrs and trows is not None:
+                        current_write_row = write_table_to_overview(ws, current_write_row, hdrs, trows)
+                    else:
+                        cell = ws.cell(row=current_write_row, column=col)
+                        cell.value = block['content']
+                        current_write_row += 1
+                else:
+                    for line in block['content'].split('\n'):
+                        if line.strip():
+                            cell = ws.cell(row=current_write_row, column=col)
+                            rich = parse_markdown_styles(line)
+                            cell.value = rich if isinstance(rich, CellRichText) else line
+                            current_write_row += 1
+
+        elif is_markdown_table(section_body):
+            # Pure markdown table → render as formatted table
             headers, table_rows = parse_markdown_table(section_body)
             if headers and table_rows is not None:
                 total_table_rows = 1 + len(table_rows)
