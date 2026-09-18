@@ -16,6 +16,7 @@ Cách dùng:
 
 import json
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -26,25 +27,26 @@ def _random_seed() -> int:
     return random.randint(1, 2**31 - 1)
 
 
-def _make_label_element(component_id: str, x: float, y: float) -> dict:
-    """Tạo text element hiển thị UI Component ID tại góc trên-trái của element."""
+def _make_label_element(component_id: str, x: float, y: float) -> list:
+    """Tạo badge (rounded rect + text) hiển thị UI Component ID tại góc trên-trái của element."""
     now = int(time.time() * 1000)
-    return {
-        "id": f"__label_{component_id}__",
-        "type": "text",
-        "x": x,
-        "y": y - 18,
-        "width": len(component_id) * 8,
-        "height": 20,
+    group_id = f"__label_group_{component_id}__"
+    m = re.search(r"(\d+)$", component_id)
+    display_text = m.group(1) if m else component_id
+    pad_h, pad_v = 6, 3
+    text_width = len(display_text) * 8
+    badge_w = text_width + pad_h * 2
+    badge_h = 20
+    badge_x = x
+    badge_y = y - badge_h - 2
+
+    shared = {
         "angle": 0,
         "strokeColor": "#e03131",
-        "backgroundColor": "transparent",
-        "fillStyle": "solid",
-        "strokeWidth": 1,
+        "strokeWidth": 1.5,
         "roughness": 0,
         "opacity": 100,
-        "groupIds": [],
-        "roundness": None,
+        "groupIds": [group_id],
         "seed": _random_seed(),
         "version": 1,
         "versionNonce": _random_seed(),
@@ -53,16 +55,44 @@ def _make_label_element(component_id: str, x: float, y: float) -> dict:
         "updated": now,
         "link": None,
         "locked": True,
-        "text": component_id,
+    }
+
+    badge_rect = {
+        **shared,
+        "id": f"__label_{component_id}_bg__",
+        "type": "rectangle",
+        "x": badge_x,
+        "y": badge_y,
+        "width": badge_w,
+        "height": badge_h,
+        "backgroundColor": "#ffffff",
+        "fillStyle": "solid",
+        "roundness": {"type": 3, "value": 10},
+    }
+
+    label_text = {
+        **shared,
+        "id": f"__label_{component_id}__",
+        "type": "text",
+        "x": badge_x + pad_h,
+        "y": badge_y + pad_v,
+        "width": text_width,
+        "height": badge_h - pad_v * 2,
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "roundness": None,
+        "text": display_text,
         "fontSize": 12,
         "fontFamily": 3,
         "textAlign": "left",
         "verticalAlign": "top",
         "baseline": 14,
         "containerId": None,
-        "originalText": component_id,
+        "originalText": display_text,
         "lineHeight": 1.25,
     }
+
+    return [badge_rect, label_text]
 
 
 def mark_excalidraw_ids(input_path: str, output_path: Optional[str] = None) -> None:
@@ -92,7 +122,7 @@ def mark_excalidraw_ids(input_path: str, output_path: Optional[str] = None) -> N
             continue
         x = el.get("x", 0)
         y = el.get("y", 0)
-        new_labels.append(_make_label_element(component_id, x, y))
+        new_labels.extend(_make_label_element(component_id, x, y))
         marked += 1
 
     data["elements"] = elements + new_labels
