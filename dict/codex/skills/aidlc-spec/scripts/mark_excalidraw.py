@@ -54,7 +54,7 @@ def _make_label_element(component_id: str, x: float, y: float) -> list:
         "boundElements": None,
         "updated": now,
         "link": None,
-        "locked": True,
+        "locked": False,
     }
 
     badge_rect = {
