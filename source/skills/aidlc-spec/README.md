@@ -38,7 +38,8 @@ aidlc-spec/
     └── srs-extended-flows/           # Flow files chi tiết cho SRS
         ├── elicit-flow.md            # Kỹ thuật elicitation + context ledger
         ├── data-model-flow.md        # Mô hình hóa dữ liệu chi tiết
-        └── nfr-flow.md               # Viết NFR chi tiết với metric
+        ├── nfr-flow.md               # Viết NFR chi tiết với metric
+        └── wireframe-marking-flow.md # Quy trình đánh dấu UI Component ID vào wireframe
 ```
 
 ## Output
@@ -66,6 +67,20 @@ docs/specs/{spec-name}/
 2. **STEP 1:** Brainstorm & lập kế hoạch BD (kiến trúc, flow mapping, entity model)
 3. **STEP 2:** Generate BD theo template (10 sections)
 4. **STEP 3:** Verify quality gates & trình user review
+
+## Wireframe support
+
+Skill hỗ trợ đánh dấu UI Component ID tự động cho các định dạng sau (theo thứ tự ưu tiên):
+
+| Ưu tiên | Định dạng | Phương thức |
+|---------|-----------|-------------|
+| 1 | HTML (`.html`) | Tự động — AI inject `data-component-id` + `mark_html.py` |
+| 2 | Excalidraw (`.excalidraw`) | Tự động — AI inject `customData.componentId` + `mark_excalidraw.py` |
+| 3 | Image (`.png`, `.jpg`, `.gif`, `.svg`, `.webp`) | Thủ công |
+| 4 | PDF (`.pdf`) | Thủ công |
+| 5 | Khác | Thủ công |
+
+Chi tiết quy trình: `references/srs-extended-flows/wireframe-marking-flow.md`
 
 ## Kích hoạt
 

@@ -102,10 +102,11 @@ This skill has 3 supporting flow files for deeper analysis, **read when needed**
 | `./references/srs-extended-flows/elicit-flow.md` | Elicitation techniques + context ledger for STEP 0-1 | **Always read** — enriches STEP 0 and STEP 1 |
 | `./references/srs-extended-flows/data-model-flow.md` | Detailed data modeling | The screen has ≥ 3 complex entities, a state machine, or the user requests it |
 | `./references/srs-extended-flows/nfr-flow.md` | Writing detailed NFRs with metrics | The domain requires compliance, the screen is on a critical path, or the user requests it |
+| `./references/srs-extended-flows/wireframe-marking-flow.md` | Process for injecting `data-component-id` and marking UI Component IDs into wireframes | User provides an HTML, Excalidraw, image, or PDF wireframe file |
 
 **Usage rules:**
 - `elicit-flow.md` always applies — it's a mandatory extension of STEP 0 + STEP 1
-- `data-model-flow.md` and `nfr-flow.md` are optional — activate only when trigger conditions are met
+- `data-model-flow.md`, `nfr-flow.md`, and `wireframe-marking-flow.md` are optional — activate only when trigger conditions are met
 
 ---
 
@@ -199,63 +200,11 @@ If you're doing ANY of the following → **STOP. Go back to the skipped step.**
 
 **C — Files & IDs:**
 - `Reference / Image` for a Wireframe is not a markdown link/image pointing to the file already copied into `docs/specs/{spec-name}/wireframes/`
-- Wireframe HTML was provided but the AI did not inject `data-component-id` and did not run `mark_component_ids.py`
-- Copying the original HTML wireframe file to `docs/specs/{spec-name}/wireframes/` — only `{wireframe}_marked.html` is allowed there
+- Wireframe HTML/Excalidraw provided but AI does not copy to output dir, does not inject component IDs, and does not run the marking script
+- Original file is edited directly instead of injecting into a copy in `docs/specs/{spec-name}/wireframes/`
+- Wireframe file copied to output dir but missing the `[{WF_ID}]_` prefix in the filename
 - UI Component IDs are not sequential — must be assigned top-to-bottom, left-to-right, in one pass
 - Deleting a requirement/item with an ID without updating cross-references that point to that ID — do not leave "orphan" IDs
-
----
-
-## Marking UI Component IDs in Wireframes
-
-When the user provides a wireframe file, the skill **processes it automatically** — no confirmation needed:
-
-1. **HTML:** AI injects `data-component-id` → runs `mark_component_ids.py` → **only copies the `{name}_marked.html` file** into `docs/specs/{spec-name}/wireframes/`. The original HTML file is not copied.
-2. **Other formats:** Copy the original file into `docs/specs/{spec-name}/wireframes/`, show a manual marking guide.
-3. **`Reference / Image`** in the Wireframe section always points to the copied file, using the correct markdown syntax:
-   - Images (png, jpg, gif, svg, webp): `![Desc](wireframes/filename.ext)`
-   - HTML: `[{name}_marked.html](wireframes/{name}_marked.html)`
-   - Other formats (pdf…): `[filename.ext](wireframes/filename.ext)`
-
-### HTML wireframe — Automated process
-
-**Step 1 — Assign UI Component IDs first:**
-
-Before injecting into HTML, the AI must complete the UI Components list in the SRS with all IDs fully assigned. Numbering rules:
-- Traverse the wireframe **top-to-bottom, left-to-right** (document order).
-- Assign `UI-NN` sequentially — no gaps, no reusing old numbers.
-- Only one pass; **do not add IDs after the list is finalized**.
-
-**Step 2 — Inject `data-component-id` into the original HTML:**
-
-The AI reads the HTML file at its original location, adds the `data-component-id="UI-NN"` attribute to each matching element, then **overwrites the original file**. **Do not copy the original file to `docs/specs/{spec-name}/wireframes/`.**
-
-```html
-<input  data-component-id="UI-01" type="email" placeholder="Email" />
-<button data-component-id="UI-05">Register</button>
-<div    data-component-id="UI-03" class="avatar">...</div>
-```
-
-**Step 3 — Run the marking script:**
-
-```bash
-python3 <skill-dir>/scripts/mark_component_ids.py \
-  {original-wireframe-path}/{wireframe}.html \
-  docs/specs/{spec-name}/wireframes/{wireframe}_marked.html
-```
-
-- Requires: `pip install beautifulsoup4`
-
-### Other wireframe formats (IMAGE, Figma, PDF…)
-
-Copy the file to the output directory, then show the message:
-
-> ⚠️ **Wireframe is not HTML — manual marking required**
->
-> Please mark UI Component IDs directly on the wireframe:
-> - **Figma:** Use annotations or sticky notes, label `UI-NN` on each component.
-> - **IMAGE:** Use an image editor (Preview, Canva, Photoshop…) to add a text label `UI-NN`.
-> - **PDF:** Use Adobe Acrobat or a PDF annotation tool to add `UI-NN` annotations.
 
 ---
 

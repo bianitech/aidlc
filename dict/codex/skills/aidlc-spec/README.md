@@ -38,7 +38,8 @@ aidlc-spec/
     └── srs-extended-flows/           # Detailed flow files for SRS
         ├── elicit-flow.md            # Elicitation techniques + context ledger
         ├── data-model-flow.md        # Detailed data modeling
-        └── nfr-flow.md               # Writing detailed NFRs with metrics
+        ├── nfr-flow.md               # Writing detailed NFRs with metrics
+        └── wireframe-marking-flow.md # Wireframe UI Component ID marking flow
 ```
 
 ## Output
@@ -66,6 +67,20 @@ docs/specs/{spec-name}/
 2. **STEP 1:** Brainstorm & plan BD (architecture, flow mapping, entity model)
 3. **STEP 2:** Generate BD per template (10 sections)
 4. **STEP 3:** Verify quality gates & present for user review
+
+## Wireframe support
+
+The skill supports automatic UI Component ID annotation for the following formats (in priority order):
+
+| Priority | Format | Method |
+|----------|--------|--------|
+| 1 | HTML (`.html`) | Automatic — AI injects `data-component-id` + `mark_html.py` |
+| 2 | Excalidraw (`.excalidraw`) | Automatic — AI injects `customData.componentId` + `mark_excalidraw.py` |
+| 3 | Image (`.png`, `.jpg`, `.gif`, `.svg`, `.webp`) | Manual |
+| 4 | PDF (`.pdf`) | Manual |
+| 5 | Other | Manual |
+
+Details: `references/srs-extended-flows/wireframe-marking-flow.md`
 
 ## Activation
 

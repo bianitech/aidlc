@@ -138,7 +138,7 @@ Ghi lại các thay đổi đáng chú ý của skill `aidlc-spec`, bắt đầu
 ### Added
 
 - Tính năng đánh dấu UI Component ID vào wireframe.
-- Script `scripts/mark_component_ids.py`.
+- Script `scripts/mark_html.py`.
 - Wireframe auto-copy vào output dir.
 
 ## [1.0.0]

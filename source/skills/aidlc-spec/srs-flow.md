@@ -102,10 +102,11 @@ Skill này có 3 flow files hỗ trợ chuyên sâu, **đọc khi cần**:
 | `./references/srs-extended-flows/elicit-flow.md` | Kỹ thuật elicitation + context ledger cho STEP 0-1 | **Luôn đọc** — enrich STEP 0 và STEP 1 |
 | `./references/srs-extended-flows/data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | MH có ≥ 3 entities phức tạp, có state machine, hoặc user yêu cầu |
 | `./references/srs-extended-flows/nfr-flow.md` | Viết NFR chi tiết với metric | Domain yêu cầu compliance, MH critical path, hoặc user yêu cầu |
+| `./references/srs-extended-flows/wireframe-marking-flow.md` | Quy trình inject `data-component-id` và đánh dấu UI Component ID vào wireframe | User cung cấp file wireframe HTML, ảnh, Figma hoặc PDF |
 
 **Quy tắc sử dụng:**
 - `elicit-flow.md` luôn áp dụng — là phần mở rộng bắt buộc của STEP 0 + STEP 1
-- `data-model-flow.md` và `nfr-flow.md` là tùy chọn — chỉ kích hoạt khi đáp ứng điều kiện trigger
+- `data-model-flow.md`, `nfr-flow.md` và `wireframe-marking-flow.md` là tùy chọn — chỉ kích hoạt khi đáp ứng điều kiện trigger
 
 ---
 
@@ -199,63 +200,11 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 
 **C — File & ID:**
 - `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/specs/{spec-name}/wireframes/`
-- Wireframe HTML được cung cấp nhưng AI không tự inject `data-component-id` và không chạy `mark_component_ids.py`
-- Copy file wireframe HTML gốc vào `docs/specs/{spec-name}/wireframes/` — chỉ `{wireframe}_marked.html` được phép tồn tại ở đó
+- Wireframe HTML/Excalidraw được cung cấp nhưng AI không copy vào output dir, không inject component ID và không chạy marking script
+- File gốc bị chỉnh sửa trực tiếp thay vì inject vào bản copy trong `docs/specs/{spec-name}/wireframes/`
+- File wireframe được copy vào output dir nhưng không có prefix `[{WF_ID}]_` trong tên file
 - UI Component ID không liên tục — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất
 - Xóa requirement/item có ID mà không cập nhật cross-reference trỏ tới ID đó — không để lại ID "mồ côi"
-
----
-
-## Đánh dấu UI Component ID vào Wireframe
-
-Khi user cung cấp file wireframe, skill **tự động xử lý** — không hỏi xác nhận:
-
-1. **HTML:** AI inject `data-component-id` → chạy `mark_component_ids.py` → **chỉ copy file `{name}_marked.html`** vào `docs/specs/{spec-name}/wireframes/`. File HTML gốc không copy.
-2. **Định dạng khác:** Copy file gốc vào `docs/specs/{spec-name}/wireframes/`, hiển thị thông báo hướng dẫn đánh dấu thủ công.
-3. **`Reference / Image`** trong mục Wireframe luôn trỏ tới file đã copy, theo đúng cú pháp markdown:
-   - Ảnh (png, jpg, gif, svg, webp): `![Desc](wireframes/filename.ext)`
-   - HTML: `[{name}_marked.html](wireframes/{name}_marked.html)`
-   - Định dạng khác (pdf…): `[filename.ext](wireframes/filename.ext)`
-
-### HTML wireframe — Quy trình tự động
-
-**Bước 1 — Xác định và đánh số UI Component ID trước:**
-
-Trước khi inject vào HTML, AI phải hoàn tất danh sách UI Components trong SRS với ID đã gán đầy đủ. Quy tắc:
-- Duyệt wireframe **từ trên xuống dưới, trái sang phải** (document order).
-- Gán `UI-NN` tuần tự liên tục — không bỏ số, không quay lại gán số cũ.
-- Chỉ gán 1 lượt duy nhất; **không bổ sung ID sau khi đã gán xong danh sách**.
-
-**Bước 2 — Inject `data-component-id` vào HTML gốc:**
-
-AI đọc file HTML tại vị trí gốc, thêm thuộc tính `data-component-id="UI-NN"` vào đúng element tương ứng, rồi **ghi đè lên chính file gốc**. **Không copy file gốc vào `docs/specs/{spec-name}/wireframes/`.**
-
-```html
-<input  data-component-id="UI-01" type="email" placeholder="Email" />
-<button data-component-id="UI-05">Đăng ký</button>
-<div    data-component-id="UI-03" class="avatar">...</div>
-```
-
-**Bước 3 — Chạy marking script:**
-
-```bash
-python3 <skill-dir>/scripts/mark_component_ids.py \
-  {original-wireframe-path}/{wireframe}.html \
-  docs/specs/{spec-name}/wireframes/{wireframe}_marked.html
-```
-
-- Yêu cầu: `pip install beautifulsoup4`
-
-### Wireframe dạng khác (IMAGE, Figma, PDF…)
-
-Copy file vào output dir, sau đó hiển thị thông báo:
-
-> ⚠️ **Wireframe không phải HTML — cần đánh dấu thủ công**
->
-> Vui lòng đánh dấu UI Component ID trực tiếp vào wireframe:
-> - **Figma:** Dùng annotation hoặc sticky note, ghi `UI-NN` lên component tương ứng.
-> - **IMAGE:** Dùng công cụ chỉnh sửa ảnh (Preview, Canva, Photoshop…) để thêm text label `UI-NN`.
-> - **PDF:** Dùng Adobe Acrobat hoặc công cụ PDF comment để thêm annotation `UI-NN`.
 
 ---
 

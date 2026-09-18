@@ -162,7 +162,7 @@ Notable changes to the `aidlc-spec` skill, starting from the current version (`v
 ### Added
 
 - UI Component ID annotation in wireframes.
-- Script `scripts/mark_component_ids.py`.
+- Script `scripts/mark_html.py`.
 - Wireframe auto-copy to output directory.
 
 ## [1.0.0]
