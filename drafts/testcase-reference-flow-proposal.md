@@ -9,15 +9,18 @@ Test case được sinh và tổ chức theo thứ tự:
 2. Permission          (nếu có)
 3. UI                  (nếu có)
    └─ Element (type, text, style, state, animation, condition, hint, datalist, responsive)
-4. Logic
+4. State / Flow        (nếu có)
+   ├─ Trạng thái trước / sau mỗi thao tác
+   ├─ Transition giữa các trạng thái (VD: chọn radio type → input đổi theo)
+   └─ Giữ / reset dữ liệu khi chuyển trạng thái hoặc quay lại bước trước
+5. Logic
    ├─ Case invalid     (invalid general + case biên + case exception)
    │   └─ Mỗi input: invalid classes (EP) → biên (BVA) → exception (EG)
    ├─ Case error        (blocking / flow-breaking errors)
-   ├─ State Flow        (transitions, data persistence)
    └─ Happy case        (tổ hợp valid input, full flow)
-5. Performance         (nếu có)
-6. Security            (nếu có)
-7. Impact              (nếu có)
+6. Performance         (nếu có)
+7. Security            (nếu có)
+8. Impact              (nếu có)
 ```
 
 ---
@@ -44,9 +47,13 @@ Hiểu đúng vai trò trước khi đọc flow:
 
 ### Phase 1 — Sinh test case (theo thứ tự 7 nhóm)
 
+**Bước 0 — Đọc `writing-principles.md` (1 lần, trước khi viết bất kỳ case nào)**
+
+Áp dụng xuyên suốt toàn bộ Phase 1.
+
 ---
 
-#### Nhóm: Navigation, Permission, UI, Performance, Security, Impact
+#### Nhóm: Navigation, Permission, UI, State / Flow, Performance, Security, Impact
 
 ```
 Nguồn: Requirement + Suggestion file
@@ -54,14 +61,24 @@ Không cần chạy 4 methods — suggestion file đã cover các case generic
 
 ├─ Navigation → navigation-cases.md
 ├─ Permission → permission-cases.md
+├─ UI > Element → 1 test case / (element × state)
+│    Mỗi state / biến thể khác nhau của 1 element = 1 test case riêng
+│    VD: Button [default] → 1 case; Button [disabled] → 1 case khác
+│    Step test: mở màn hình / trigger đúng state, quan sát element
+│    Expected result: liệt kê từng hạng mục có áp dụng:
+│      Type, text/default value, style, state, animation,
+│      điều kiện hiển thị, hint/tooltip, datalist, responsive
+├─ State / Flow → đọc requirement / mockup: xác định transition, state change, data persistence
 ├─ Performance → performance-cases.md
 ├─ Security → security-cases.md
-├─ Impact → impact-cases.md
-└─ UI > Element → đọc trực tiếp từ spec/mockup (list element, state, condition)
+└─ Impact → impact-cases.md
 ```
 
 > Suggestion file là pre-generated EG cases cho các domain không phụ thuộc
 > vào giá trị cụ thể của requirement.
+>
+> State / Flow không có suggestion file — nội dung phụ thuộc hoàn toàn vào
+> business flow của từng requirement (state machine, wizard step, conditional display).
 
 ---
 
@@ -111,6 +128,25 @@ Tham khảo: invalid-cases.md (phần Case exception)
 
 ---
 
+#### Nhóm: State / Flow
+
+```
+Nguồn: ST (basic flow + alternate flow) — đọc từ requirement / mockup
+
+ST xác định từ requirement:
+  ├─ Trạng thái trước / sau mỗi thao tác
+  │   VD: chọn radio "Có" → input bổ sung hiện ra; chọn "Không" → ẩn đi
+  ├─ Transition giữa các trạng thái
+  │   VD: button Submit chỉ enabled khi form hợp lệ; status Draft → Pending → Approved
+  └─ Giữ / reset dữ liệu khi chuyển trạng thái hoặc quay lại bước trước
+      VD: back về step 2 trong wizard → dữ liệu step 2 còn không?
+```
+
+> State / Flow không có suggestion file — nội dung hoàn toàn phụ thuộc vào
+> business logic cụ thể của requirement.
+
+---
+
 #### Nhóm: Logic > Case error
 
 ```
@@ -132,47 +168,35 @@ Nguồn: abnormal-cases.md + ST (exception flow) + EG
 
 ---
 
-#### Nhóm: Logic > State Flow
-
-```
-Nguồn: ST (basic flow + alternate flow)
-
-ST xác định từ requirement:
-  ├─ Basic flow: luồng chính thành công (A → B → C → Done)
-  ├─ Alternate flow: nhánh hợp lệ thay thế (A → B' → C → Done)
-  └─ Exception flow: nhánh lỗi (A → B → fail → xử lý)
-
-Với mỗi transition, kiểm tra:
-  ├─ Trạng thái trước / sau mỗi thao tác
-  ├─ Dữ liệu được giữ hay reset khi chuyển bước
-  └─ Transition không hợp lệ (ví dụ: Approved → Draft bị chặn)
-```
-
----
-
 #### Nhóm: Logic > Happy case
 
 ```
-Bước 1 — EP: phân tích valid classes
+Bước 1 — EP: xác định valid classes theo từng flow
 
-  Đọc requirement → với mỗi input field, xác định:
-    ├─ Lớp valid 1: giá trị tiêu biểu trong range thông thường
-    ├─ Lớp valid 2: giá trị đặc biệt vẫn hợp lệ (nếu có)
-    └─ ... (N lớp valid)
+  Xác định flow — mỗi flow là 1 tập input khác nhau:
+    ├─ Flow 1 (basic): tập input chuẩn
+    ├─ Flow 2 (alternate): thay thế 1 input bằng input khác (nếu requirement có nhánh)
+    └─ ... (N flow)
 
-  Số happy case = tích số lớp valid của tất cả input
-  Ví dụ: Input A có 2 lớp valid, Input B có 1, Input C có 1 → 2×1×1 = 2 happy cases
+  Với mỗi flow, với mỗi input, xác định các lớp valid:
+    ├─ Lớp tiêu biểu trong range thông thường
+    ├─ Lớp đặc biệt vẫn hợp lệ (nếu có)
+    ├─ Biên min (từ BVA — giá trị đúng bằng min)
+    └─ Biên max (từ BVA — giá trị đúng bằng max)
+
+  → Kết quả EP: danh sách tổ hợp (valid class₁ × valid class₂ × ...) cần test
+    Mỗi tổ hợp = 1 happy case; tổng = Σ(flow) × tích số lớp/input trong flow
 
 Bước 2 — ST: viết scenario cho từng happy case
 
-  Mỗi happy case là 1 ST basic flow / alternate flow:
+  Mỗi happy case được mô tả thành một scenario hoàn chỉnh:
     ├─ Precondition: trạng thái ban đầu
-    ├─ Steps: nhập đủ tất cả input với giá trị đại diện của lớp đã chọn
-    ├─ Expected result: verify màn hình kết quả + DB (tùy scope)
-    └─ Nếu có nhiều bước → Step test + Expected result mô tả từng bước
+    ├─ Steps: nhập các input với giá trị đại diện của valid class đã chọn
+    └─ Expected result: verify kết quả theo scope test (UI, DB, resource...)
 
-  Lưu ý: min và max (từ BVA) là boundary của valid class
-  → Thêm 2 happy case biên: case với giá trị đúng min, case với giá trị đúng max
+  Nếu có nhiều bước → Step test + Expected result mô tả từng bước.
+  Nếu case chỉ thay đổi value của 1 field → chỉ ghi điều chỉnh field đó,
+  các field còn lại không cần lặp lại.
 ```
 
 ---
@@ -200,13 +224,29 @@ Kiểm tra phân bổ: P0 10–15%, P1 30–40%, P2 30–40%, P3 10–15%
 
 ---
 
-### Phase 3 — Deduplication
+### Phase 3 — Deduplication (Light Sanity Check)
 
 ```
 Nguồn: deduplication-rules.md
-Load 1 lần sau Phase 2
-1 pass qua toàn bộ case: merge trùng, loại bỏ semantic duplicate
-Quality check 5 câu hỏi cuối
+Không quét toàn bộ — chỉ kiểm tra tại 3 vùng giao đã biết trước:
+
+  Vùng 1 — EP ↔ BVA (trong Logic > Case invalid):
+    EP "lớp invalid ngoài range" vs BVA "min-1 / max+1" cho cùng 1 field
+    → Nếu trùng: giữ BVA (có giá trị cụ thể), bỏ EP class chung
+
+  Vùng 2 — Permission ↔ Security:
+    Session expired / IDOR xuất hiện ở cả 2 nhóm
+    → Kiểm tra angle: Permission = user hợp lệ bị từ chối;
+                      Security = attacker cố bypass
+    → Nếu angle khác nhau → giữ cả 2; nếu giống → merge
+
+  Vùng 3 — Happy case ↔ Impact:
+    Happy case "lưu thành công → hiển thị đúng ở màn kết quả"
+    vs Impact "lưu thành công → module B phản ánh data mới"
+    → Scope khác nhau → thường giữ cả 2; chỉ merge nếu expected result trùng
+
+Sau khi xử lý 3 vùng, áp dụng Quality Check 5 câu hỏi
+cho toàn bộ case còn lại (xem deduplication-rules.md).
 ```
 
 ---
@@ -214,14 +254,9 @@ Quality check 5 câu hỏi cuối
 ### Phase 4 — Quality Gate Checklist
 
 ```
-□ Coverage ≥ 95% — mỗi requirement có ≥1 test case
-□ 7 nhóm đã được xem xét (có case hoặc ghi lý do bỏ qua)
-□ Mỗi input field đã qua EP (invalid classes) + BVA (biên)
-□ Mỗi flow đã qua ST (basic + alternate + exception)
-□ P0 trong khoảng 10–15%
-□ Không có placeholder trong Test Data
-□ Số bước (Test Steps) = Số expected result
-□ Không có case trùng lặp semantic
+Nguồn: perspectives/quality-gate.md
+Chạy toàn bộ checklist sau khi Phase 3 xong.
+Nếu phát hiện vấn đề → sửa trước khi output, không ghi kết quả vào file output.
 ```
 
 ---
@@ -232,13 +267,13 @@ Quality check 5 câu hỏi cuối
 |------|--------|----------------|---------|
 | Navigation | — | `navigation-cases.md` | |
 | Permission | — | `permission-cases.md` | |
-| UI | — | spec/mockup | |
+| UI | — | spec/mockup | 1 test case / (element × state); nếu element có 2 biến thể → 2 test case |
+| State / Flow | **ST** basic/alternate | requirement / mockup | State machine, conditional display, wizard step |
 | Case invalid (classes) | **EP** | `invalid-cases.md` (completeness check) | EP là primary |
 | Case biên | **BVA** (sau EP) | `boundary-cases.md` (value lookup) | BVA phụ thuộc EP |
 | Case exception | **EG** | `invalid-cases.md` (exception section) | |
 | Case error (có steps) | **ST** exception flow | `abnormal-cases.md` | |
 | Case error (trigger) | **EG** | `abnormal-cases.md` | |
-| State Flow | **ST** basic/alternate | | |
 | Happy case (đếm) | **EP** valid classes | | |
 | Happy case (viết) | **ST** basic flow | | EP→ST là cặp |
 | Performance | — | `performance-cases.md` | |
@@ -253,6 +288,7 @@ Quality check 5 câu hỏi cuối
 
 | File | Dùng ở phase | Dùng cho |
 |------|-------------|---------|
+| `writing-principles.md` | **Đầu Phase 1 — 1 lần** | Nguyên tắc viết test case, áp dụng cho toàn bộ output |
 | `test-design-methods.md` | Phase 1 | Định nghĩa + quy tắc 4 methods |
 | `invalid-cases.md` | Phase 1 | Completeness check EP + EG exception (per field type) |
 | `boundary-cases.md` | Phase 1 | Value lookup cho BVA |
@@ -261,6 +297,7 @@ Quality check 5 câu hỏi cuối
 | `permission-cases.md` | Phase 1 | Permission (auth, role-based, workflow, resource-level) cases |
 | `performance-cases.md` | Phase 1 | Performance cases |
 | `security-cases.md` | Phase 1 | Security cases |
-| `impact-cases.md` | Phase 1 | Impact + Logic API/Data Flow + Logic File Upload & Search flows |
+| `impact-cases.md` | Phase 1 | Impact cross-module: data propagation, permission propagation, config & cache, side effects |
 | `test-priority.md` | Phase 2 | Gán priority |
 | `deduplication-rules.md` | Phase 3 | Loại trùng |
+| `quality-gate.md` | Phase 4 | Quality gate checklist — bổ sung quan điểm tại đây |

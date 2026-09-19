@@ -399,7 +399,7 @@ Với file Excel: metadata header chỉ xuất hiện ở **sheet Overview**, ng
 - **Title**: Hành vi cụ thể. Cấm từ mơ hồ: "đúng", "bình thường", "hợp lệ" không kèm chi tiết
 - **Test Steps**: Mỗi bước chỉ 1 action. Cấm gộp ("nhập username và click login" → tách 2 bước). Bước chỉ chứa thao tác, không chứa "verify/kiểm tra"
 - **Expected Results**: Phải observable + verifiable. Cấm "hệ thống xử lý đúng", "hiển thị bình thường"
-- **Test Data**: Dữ liệu cụ thể (ví dụ: `email: test@example.com`). Cấm `{email}`, `{username}`
+- **Test Data**: Dữ liệu cụ thể (ví dụ: `email: test@example.com`). Cấm `{email}`, `{username}`. Với dữ liệu nhập phục thuộc vào nguồn tạo khác (VD: thông tin account để đăng nhập hệ thống - không có stesp tạo) chỉ cần nói là cần user nhập thông tin gì (VD: account admin role quản lý)
 - **Numbering**: Steps và Expected Results đánh số từ 1, liên tiếp, số lượng bằng nhau
 
 ## Output Versioning
@@ -423,7 +423,7 @@ Mọi file test case sinh ra theo đúng thứ tự sau:
 4. `## Open Questions` — **chỉ khi có** requirement chưa rõ, thiếu thông tin, hoặc sub-requirement chưa được user confirm. Mỗi item ghi rõ: câu hỏi + requirement liên quan + tại sao không thể viết test case. Không viết test case cho requirement còn trong Open Questions.
 5. `## Test Coverage Strategy`
 6. `## Test Cases` (với các subsection coverage area + category)
-7. `## Conventions & Terminology` — bắt buộc cho **file mới**; bỏ qua khi append bug fix. Lấy cấu trúc từ `templates/test.md`, **dịch toàn bộ nội dung sang cùng ngôn ngữ với test case** (nếu test case tiếng Anh → section này tiếng Anh; tiếng Nhật → tiếng Nhật; ...). Không thêm/bớt mục, chỉ dịch.
+7. `## Conventions & Terminology` — bắt buộc cho **file mới**; Lấy cấu trúc từ `templates/test.md`, **dịch toàn bộ nội dung sang cùng ngôn ngữ với test case** (nếu test case tiếng Anh → section này tiếng Anh; tiếng Nhật → tiếng Nhật; ...). Không thêm/bớt mục, chỉ dịch.
 
 ## Workflow
 

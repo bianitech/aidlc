@@ -1,6 +1,6 @@
 ---
 name: test-cases-{tên spec, kebab-case}
-version: 1.2.0
+version: 1.0.0
 description: {Tóm tắt 1 câu spec/feature nào đang được test — không lặp lại nội dung Requirement Summary}
 based-on: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
 author: {username từ user prompt}
@@ -18,64 +18,6 @@ reviewed-at:
 <!-- Mỗi item ghi: câu hỏi + requirement liên quan + lý do không thể viết test case -->
 <!-- Không viết test case cho requirement còn trong Open Questions -->
 
-## Test Coverage Strategy
-{Coverage areas, methods used, priority distribution plan}
-
-## Test Cases
-
-### Navigation
-{Cases navigation — hoặc ghi "Not applicable: {lý do}"}
-
-#### {Category Level 1} > {Category Level 2}
-
-##### [P0] TC-XXX-001: {Title}
-
-- **Category:** {Category Level 1} > {Category Level 2}
-- **Test Type:** ...
-- **Design Method:** {EP|BVA|ST|EG}
-- **Requirement:** {Tham chiếu requirement nguồn}
-- **Precondition:** {Điều kiện tiên quyết, hoặc "None"}
-- **Test Steps:**
-  1. {Bước 1}
-  2. {Bước 2}
-- **Test Data:** {Dữ liệu cụ thể — không dùng placeholder}
-- **Expected Results:**
-  1. {Kết quả tương ứng bước 1}
-  2. {Kết quả tương ứng bước 2}
-- **Notes:**
-- **Status:** Not Run
-- **Actual Result:**
-- **Tester:**
-
-##### [P1] TC-XXX-002: {Title}
-
-- **Category:** {Category Level 1} > {Category Level 2}
-- ...
-
-#### {Category Level 1} > {Category Level 2 khác}
-
-##### [P1] TC-XXX-003: {Title}
-
-- **Category:** {Category Level 1} > {Category Level 2 khác}
-- ...
-
-### UI
-{Cases UI — nhóm theo Category}
-
-### Response (API)
-{Cases API response — nhóm theo Category}
-
-### Data Flow
-{Cases data flow — nhóm theo Category}
-
-### Performance
-{Cases performance — nhóm theo Category}
-
-### Security
-{Cases security — nhóm theo Category}
-
-### Impact
-{Cases impact — nhóm theo Category}
 
 <!-- STATIC SECTION — giữ nguyên cấu trúc và nội dung; dịch toàn bộ sang ngôn ngữ của test case -->
 ## Conventions & Terminology
@@ -110,3 +52,30 @@ Kết hợp nhiều phương pháp ghi bằng dấu `+`, ví dụ: `EP+BVA`, `ST
 | **Blocked** | Bị chặn | Không thể execute do dependency/environment chưa sẵn sàng |
 | **Skipped** | Bỏ qua | Không cần test lần này (out of scope hoặc deprioritized) |
 | **In Progress** | Đang thực hiện | Tester đang test, chưa có kết luận |
+<!-- END STATIC SECTION -->
+
+## Test Coverage Strategy
+{Coverage areas, methods used, priority distribution plan}
+
+## Test Cases
+
+### {Tên danh mục: Navigation, Permision, ... Impact}
+
+##### [P0] TC-XXX-001: {Title}
+- **Flatform:** {Optinal - bỏ qua nếu testcase chỉ áp dụng cho 1 flatform}
+- **Category:** {Category Level 1} > {Category Level 2}
+- **Test Type:** ...
+- **Design Method:** {EP|BVA|ST|EG}
+- **Requirement:** {Tham chiếu requirement nguồn}
+- **Precondition:** {Điều kiện tiên quyết, hoặc "None"}
+- **Test Steps:**
+  1. {Bước 1}
+  2. {Bước 2}
+- **Test Data:** {Dữ liệu cụ thể — không dùng placeholder}
+- **Expected Results:**
+  1. {Kết quả tương ứng bước 1}
+  2. {Kết quả tương ứng bước 2}
+- **Notes:**
+- **Status:** Not Run
+- **Actual Result:**
+- **Tester:**

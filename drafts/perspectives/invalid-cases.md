@@ -22,6 +22,7 @@ Không bao gồm min-1/max+1 — xem `boundary-cases.md`.
 | Nhập chữ vào numeric-only | Field yêu cầu chỉ số, nhập `abc` | Validation error |
 | Ký tự không được phép | Nhập `<`, `>`, `"` khi field không cho phép | Validation error |
 | Trùng lặp (unique field) | Nhập giá trị đã tồn tại trong DB | Error: "Already exists" |
+| Case sensitivity | Nhập `Test` khi đã tồn tại `test` hoặc `TEST` — field unique, case-insensitive | Error: "Already exists" (nếu spec không phân biệt hoa/thường) |
 
 ### Case exception (Text)
 
@@ -103,6 +104,9 @@ Không bao gồm min-1/max+1 — xem `boundary-cases.md`.
 | File rỗng (0 byte) | Upload file không có nội dung | Validation error hoặc warning |
 | File bị hỏng (corrupted) | Upload file đã bị hỏng / truncated | Preview crash, server error 400/500 |
 | Tên file có ký tự đặc biệt | `%20`, `#`, `../`, `<script>` trong tên file | Sanitize tên file, không path traversal |
+| Tên file trùng | Upload file có tên trùng với file đã tồn tại | Tùy spec: overwrite, rename tự động, hoặc báo lỗi |
+| Quá số lượng cho phép | Upload max+1 file cùng lúc (nếu có giới hạn số lượng) | Validation error: "Exceeds max file count" |
+| Hỗn hợp valid + invalid type | Chọn nhiều file: có file đúng type và file sai type | Reject toàn bộ hoặc chỉ reject file sai type — theo spec |
 
 ---
 
@@ -115,6 +119,7 @@ Không bao gồm min-1/max+1 — xem `boundary-cases.md`.
 | Filter combination mâu thuẫn | Chọn 2 filter loại trừ nhau (VD: status=active AND status=inactive) | Empty result hoặc validation error — không crash |
 | Sort field có giá trị null | Sort theo column mà nhiều record có giá trị null | Không crash; null xếp đầu hoặc cuối nhất quán |
 | Empty state sau filter mạnh | Filter đến mức không có record nào khớp | Hiển thị empty state UI, không lỗi |
+| Thay đổi page size | Đổi số record/trang (VD: 10→50→100) | Danh sách reload đúng số lượng; trang reset về trang 1 |
 
 ---
 
