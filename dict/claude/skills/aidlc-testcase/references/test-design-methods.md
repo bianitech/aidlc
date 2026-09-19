@@ -1,12 +1,12 @@
-# 4 Test Case Design Methods
+# Test Design Methods — 4 Approaches
 
-## Order of Application
+## Application Order
 
 ```
 EP → BVA → ST → EG
 ```
 
-Each method builds on the previous one. Apply them sequentially, without skipping a step.
+Each method supplements the previous. Apply sequentially; skip no step.
 
 ---
 
@@ -14,32 +14,32 @@ Each method builds on the previous one. Apply them sequentially, without skippin
 
 ### Definition
 
-Divide the input domain into groups (classes) where, within the same class, every value has an equivalent defect-detection effectiveness. Only 1 representative value per class needs to be tested.
+Divide input domain into groups (classes) where within the same class, all values have equivalent fault detection capability. Test only 1 representative per class.
 
 ### Classification
 
-- **Valid class**: values the system must process correctly
-- **Invalid class**: values the system must reject + show an error message
+- **Valid class**: values the system must handle correctly
+- **Invalid class**: values the system must reject + show error
 
-### Partitioning rules
+### Class partitioning rules
 
 | Input condition | Valid class | Invalid class |
-|-----------------|-------------|-------------------|
-| Range [a, b] | Values within [a, b] | < a, > b |
-| Set {A, B, C} | Each element | Outside the set |
+|-----------------|-----------|----------------|
+| Range [a, b] | Values in [a, b] | < a, > b |
+| Set {A, B, C} | Each element | Outside set |
 | Boolean | true, false | Non-boolean |
 | Format (e.g., email) | Correct format | Wrong format |
-| Required | Has a valid value | Empty, null, undefined |
-| Length [m, n] | Within [m, n] | < m or > n |
+| Required | Has valid value | Empty, null, undefined |
+| Length [m, n] | In [m, n] | < m or > n |
 
-### Case generation principles
+### Case generation rules
 
-- Multiple valid classes → merge into 1 test case (reduce the count)
-- Each invalid class → **separate** 1 test case (isolate the cause)
+- Multiple valid classes → combine in 1 test case (reduce count)
+- Each invalid class → **separate** 1 test case (isolate cause)
 
-### Recognizing it from the requirement
+### Identification from requirement
 
-Keywords: `range`, `within`, `not exceeding`, `minimum`, `only accepts`, `required`, `format`
+Keywords: `range`, `within`, `not exceed`, `minimum`, `only accept`, `required`, `format`, `definition`
 
 ---
 
@@ -47,30 +47,30 @@ Keywords: `range`, `within`, `not exceeding`, `minimum`, `only accepts`, `requir
 
 ### Definition
 
-Focus testing at the boundary between equivalence classes — where errors happen most often.
+Focus testing at boundaries between equivalence classes — where faults occur most.
 
-### 3 Point Types
+### 3 boundary point types
 
-- **On Point**: exactly on the boundary
-- **Off Point**: just outside the boundary
-- **In Point**: any point within the domain
+- **On Point**: exactly on boundary
+- **Off Point**: just outside boundary
+- **In Point**: any point inside region
 
 ### Test value table
 
 | Boundary type | Test points | Example (range 1-100) |
-|-----------|-----------|---------------------|
-| Closed [a, b] | a-1, a, b, b+1 | 0, 1, 100, 101 |
-| Open (a, b) | a, a+1, b-1, b | 1, 2, 99, 100 |
+|--------------|------------|------------------------|
+| [a, b] closed | a-1, a, b, b+1 | 0, 1, 100, 101 |
+| (a, b) open | a, a+1, b-1, b | 1, 2, 99, 100 |
 | Max length N | N-1, N, N+1 | — |
 | Min length M | M-1, M, M+1 | — |
 
 ### Relationship with EP
 
-BVA always follows EP — take the boundary from each equivalence class, then test the points around it.
+BVA always follows EP — take boundaries from each equivalence class then test surrounding points.
 
-### Recognizing it from the requirement
+### Identification from requirement
 
-Keywords: `minimum`, `maximum`, `not more than`, `at least`, `≤`, `≥`, `<`, `>`, `characters`, `length`, `quantity`
+Keywords: `minimum`, `maximum`, `not exceed`, `at least`, `≤`, `≥`, `<`, `>`, `character`, `length`, `count`
 
 ---
 
@@ -78,31 +78,31 @@ Keywords: `minimum`, `maximum`, `not more than`, `at least`, `≤`, `≥`, `<`, 
 
 ### Definition
 
-Simulate real end-to-end usage flows.
+Simulate real-world end-to-end usage flows.
 
-### 3 Flow Types
+### 3 flow types
 
 | Type | Definition | Default priority |
 |------|-----------|-------------------|
-| **Basic Flow** | Happy path — the main successful flow | P0 |
-| **Alternate Flow** | A valid alternative path that still achieves the goal | P1 |
-| **Exception Flow** | Error flow, exception handling | P2 |
+| **Basic Flow** | Happy path — main successful path | P0 |
+| **Alternate Flow** | Valid alternative path, still achieves goal | P1 |
+| **Exception Flow** | Error path, exception handling | P2 |
 
-### How to determine the flow
+### Flow identification
 
-1. Extract from the requirement: user story, precondition, postcondition, steps
-2. Identify branches: `when`, `if...then`, `otherwise`, `or`, `fails when`
+1. Extract from requirement: user story, precondition, postcondition, steps
+2. Identify branches: `when`, `if...then`, `else`, `or`, `fail when`
 3. Each branch = 1 scenario test case
 
 ### Case generation rules
 
 | Scenario type | Requirement |
 |---------------|----------|
-| Basic flow | ≥1 case covering the entire main flow |
-| Alternate flow | Basic flow + alternative branches |
+| Basic flow | ≥1 case covering entire main path |
+| Alternate flow | Basic flow + alternative branch |
 | Exception flow | Trigger point + error handling |
 
-### Recognizing it from the requirement
+### Identification from requirement
 
 Keywords: `step`, `process`, `flow`, `when...then`, `if...then`, `after`, `before`, `condition`
 
@@ -112,9 +112,9 @@ Keywords: `step`, `process`, `flow`, `when...then`, `if...then`, `after`, `befor
 
 ### Definition
 
-Based on experience, guess where the system might fail. Complements the 3 methods above.
+Based on experience, guess where the system might fail. Supplement the other 3 methods.
 
-### Common Error Patterns
+### Common fault patterns
 
 #### Special input
 
@@ -122,43 +122,43 @@ Based on experience, guess where the system might fail. Complements the 3 method
 |------|-----------|
 | Empty | null, undefined, "", spaces only |
 | Special characters | `' " < > & \ / # @ ! $ % ^ * ( )` |
-| Extreme | 0, -1, MAX_INT, a 10000+ character string |
+| Extreme values | 0, -1, MAX_INT, string 10000+ chars |
 | Injection | `' OR 1=1 --`, `<script>alert(1)</script>` |
-| Unicode | Vietnamese, 日本語, emoji 🔥, special Unicode characters |
+| Unicode | Vietnamese, 日本語, emoji 🔥, special Unicode |
 
-#### Unusual actions
+#### Unusual operations
 
 | Type | Scenario |
 |------|----------|
-| Double submit | Clicking the submit button rapidly in succession |
-| Concurrent | 2 tabs/users editing the same record |
-| Interrupt | Refresh, close the browser mid-action |
-| Skip step | Directly accessing the URL of a later step |
-| Back button | Pressing back after a successful submit |
+| Double submit | Click submit button rapidly twice |
+| Concurrent | 2 tabs/users edit same record |
+| Interrupt | Refresh, close browser mid-transaction |
+| Skip step | Access next wizard step directly |
+| Back button | Press back after successful submit |
 
 #### Edge data
 
 | Type | Scenario |
 |------|----------|
-| Empty list | A page with no data |
-| First/Last record | The first, last record |
-| Duplicate | Submitting duplicate data |
-| Referenced data | Deleting a record that's being referenced |
-| Expired data | Expired data |
+| Empty list | Page has no data |
+| First/Last record | First and last record |
+| Duplicate | Submit duplicate data |
+| Referenced data | Delete record being referenced |
+| Expired data | Data past expiration |
 
 ### Trigger condition
 
-- High-risk module (many past defects)
-- Input that may contain user-generated content
-- Feature related to payment/security
-- Concurrent access exists
+- High-risk module (history of defects)
+- Input may contain user-generated content
+- Feature involves payment/security
+- Concurrent access possible
 
 ---
 
-## Mapping Method → Priority
+## Method → Priority Mapping
 
 | Priority | Source |
-|----------|-------|
+|----------|--------|
 | P0 | Basic flow (ST) + core valid class (EP) |
 | P1 | Alternate flow (ST) + BVA + main invalid class (EP) |
 | P2 | Exception flow (ST) + common EG + negative cases |
@@ -166,7 +166,7 @@ Based on experience, guess where the system might fail. Complements the 3 method
 
 ## Design Method Tag
 
-Each test case records which method(s) were used:
+Tag each test case with design method used:
 - `EP` — Equivalence Partitioning
 - `BVA` — Boundary Value Analysis
 - `ST` — Scenario Testing

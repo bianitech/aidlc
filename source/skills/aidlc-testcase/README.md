@@ -1,6 +1,6 @@
 # aidlc-testcase
 
-Skill giúp AI tự động sinh test case chuyên nghiệp từ tài liệu yêu cầu (requirements/specs).
+Skill sinh test case chuyên nghiệp từ tài liệu yêu cầu (requirements/specs), áp dụng 4 phương pháp thiết kế (EP/BVA/ST/EG) theo flow 8 nhóm có cấu trúc.
 
 ---
 
@@ -10,83 +10,100 @@ Skill giúp AI tự động sinh test case chuyên nghiệp từ tài liệu yê
 
 | Loại | Mô tả |
 |------|--------|
-| Tên spec/feature | Tên tính năng cần viết test case. Nếu không có → AI sẽ hỏi lại |
-| Nguồn yêu cầu | Ít nhất 1 trong: file requirements.md, BRD, user story, file Excel/CSV, file markdown/docx/pdf |
+| Tên spec/feature | AI tự xác định từ context; nếu không rõ → hỏi lại |
+| Nguồn yêu cầu | Ít nhất 1 trong: `requirements.md`, `design.md`, BRD, user story, file markdown/docx/pdf |
 
-### Tuỳ chọn (không bắt buộc)
+### Tuỳ chọn
 
+- `context/specs/{spec}/perspective.md` — góc nhìn test chung của dự án
 - Ảnh chụp màn hình, wireframe, mockup
-- URL prototype (mockup sống)
-- File test case cũ (khi bổ sung case cho bug fix)
-- File `docs/test/perspective.md` (góc nhìn test chung của dự án)
+- URL prototype
 
 ---
 
 ## Output (Đầu ra)
 
-File markdown tại: `docs/test/cases/{tên_spec}.md`
+File markdown tại: `docs/test/cases/{spec}/{spec}-{version}.md`
 
-Nội dung bao gồm:
+| Section | Mô tả | Khi nào có |
+|---------|--------|-----------|
+| Requirement Summary | Tóm tắt 3–6 bullets yêu cầu chính | Luôn có |
+| Open Questions | Gap/câu hỏi chưa xác nhận — không sinh TC cho những mục này | Chỉ khi có gap |
+| Conventions & Terminology | Bảng Design Method, Priority, Status | Luôn có (static) |
+| Test Coverage Strategy | Các nhóm được cover, method sử dụng, phân bổ priority | Luôn có |
+| Test Cases | Danh sách TC phân nhóm theo 8 nhóm bên dưới | Luôn có |
 
-| Phần | Mô tả |
-|------|--------|
-| Tóm tắt yêu cầu | Liệt kê ngắn gọn các yêu cầu |
-| Gap Analysis | So sánh yêu cầu vs mockup (nếu có) |
-| Test Cases | Danh sách test case đầy đủ, phân nhóm theo: Navigation, UI, API, Data Flow, Performance, Security, Impact |
-| Traceability Matrix | Bảng liên kết yêu cầu ↔ test case |
-| Quality Gate | Kết quả kiểm tra chất lượng |
+**8 nhóm test case:**
 
-Ngoài ra, có thể xuất file **Excel (.xlsx)** khi bạn yêu cầu.
+| # | Nhóm | Nội dung |
+|---|------|----------|
+| 1 | Navigation | Điều hướng, entry point, redirect |
+| 2 | Permission | Phân quyền truy cập theo role |
+| 3 | UI | Hiển thị, validation, responsive |
+| 4 | State / Flow | Luồng nghiệp vụ, trạng thái màn hình |
+| 5 | Logic | Case invalid, case error, happy case |
+| 6 | Performance | Thời gian phản hồi, tải dữ liệu lớn |
+| 7 | Security | Xác thực, phân quyền API, injection |
+| 8 | Impact | Ảnh hưởng đến module/tính năng liên quan |
+
+Ngoài ra, có thể xuất **Excel (.xlsx)** khi yêu cầu — xem [Xuất Excel](#xuất-excel).
 
 ---
 
-## Cách kích hoạt & sử dụng
+## Cách kích hoạt
 
-### Kích hoạt
-
-**Cách 1 (chính):** Gõ `/aidlc-testcase` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
+**Cách 1 — Gọi trực tiếp:**
 
 ```text
 /aidlc-testcase
-Viết test case cho feature đăng nhập, detail requirement ở các files: {đường dẫn đến file}, ... 
+Viết test case cho feature đăng nhập, requirement ở: context/specs/login/requirements.md
 ```
 
-**Cách 2:** Prompt trực tiếp — nếu nội dung chứa từ khoá kích hoạt (như "viết test case", "sinh test case", "bổ sung test case"), rule `aidlc-testcase-trigger` sẽ tự động nhận diện và gọi skill:
+**Cách 2 — Trigger tự động** qua rule `aidlc-testcase-trigger` khi prompt chứa từ khoá:
+`test case`, `viết test`, `sinh test`, `tạo test`, `QA`, `test plan`, `generate test`
 
-```
+```text
 Viết test case cho feature đăng nhập
 Tạo test case cho spec user-management
-Bổ sung test case cho bug fix: lỗi không validate email
 ```
 
-### Bước 1: Chuẩn bị
+---
 
-Đặt tài liệu yêu cầu vào đúng nơi:
-- File requirements: `context/specs/{tên_spec}/requirements.md`
-- Hoặc chuẩn bị sẵn file BRD, user story, ảnh mockup để gửi kèm
+## Workflow tổng quan
 
-### Bước 2: Gọi AI
+```
+Chuẩn bị → Phase 1 (Sinh TC) → Phase 2 (Priority) → Phase 3 (Dedup) → Phase 4 (Quality Gate) → Output
+```
 
-Dùng một trong hai cách kích hoạt ở trên.
+1. **Chuẩn bị** — Đọc requirement theo thứ tự ưu tiên, xem mockup, áp dụng Gap Policy
+2. **Phase 1** — Sinh TC theo 8 nhóm với 4 design method (EP/BVA/ST/EG)
+3. **Phase 2** — Gán priority P0–P3 theo impact và frequency
+4. **Phase 3** — Loại trùng, kiểm tra 5 câu hỏi chất lượng
+5. **Phase 4** — Quality gate checklist trước khi xuất file
 
-### Bước 3: Trả lời câu hỏi (nếu có)
+---
 
-AI có thể hỏi lại khi:
-- Thiếu thông tin quan trọng
-- Yêu cầu mâu thuẫn nhau
+## Xuất Excel
 
-→ Trả lời bình thường, AI sẽ tiếp tục.
+```bash
+# Layout mặc định
+python scripts/export_xls.py \
+    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
 
-### Bước 4: Nhận kết quả
+# Theo template tuỳ chỉnh
+python scripts/export_xls_with_template.py \
+    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+    --template "docs/test/template.xlsx" \
+    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+```
 
-- File test case được tạo tại `docs/test/cases/{tên_spec}.md`
-- Muốn xuất Excel: gõ `Xuất file Excel cho test case {tên_spec}`
+Xem hướng dẫn tạo template tại `docs/excel-template-guide.md`.
 
 ---
 
 ## Mẹo sử dụng
 
-- Gửi kèm **ảnh màn hình** để AI phát hiện thêm case từ UI thực tế
-- Gửi kèm **URL prototype** để AI tự duyệt và so sánh với yêu cầu
-- Khi fix bug, nói rõ bug gì → AI sẽ chỉ **bổ sung** case mới, không sửa case cũ
-- Không cần biết kỹ thuật, chỉ cần mô tả tính năng là đủ
+- Gửi kèm **ảnh mockup** để AI phát hiện thêm case từ UI thực tế
+- Nếu có gap lớn trong requirement → AI sẽ dừng và hỏi trước khi tiếp tục
+- Version file theo semver — file cũ không bị tự xóa khi tạo version mới

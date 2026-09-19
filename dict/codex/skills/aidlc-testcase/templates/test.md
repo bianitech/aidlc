@@ -1,9 +1,9 @@
 ---
 name: test-cases-{spec name, kebab-case}
-version: 1.2.0
-description: {1-sentence summary of which spec/feature is being tested — do not repeat the content of the Requirement Summary}
-based-on: {Path to the requirement document / URL, or "user prompt"}
-author: {username from the user prompt}
+version: 1.0.0
+description: {One-sentence summary of which spec/feature is being tested — don't repeat Requirement Summary content}
+based-on: {Path to requirement document / URL, or "user prompt"}
+author: {username from git config or OS}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
@@ -12,125 +12,72 @@ reviewed-at:
 # Test Cases: {Spec Name}
 
 ## Requirement Summary
-{3-6 bullet requirement summary}
 
-## Live Mockup Observation Summary
-{Only when there is a URL — pages observed, elements, states, limitations}
+{3–6 bullet requirement summary}
 
-## Requirement vs Mockup Gap Analysis
-{Only when there is a mockup — 5 gap types}
+<!-- ## Open Questions — add this section only when gaps exist -->
+<!-- **[OQ-XXX]** Question + related requirement + why test case can't be written. -->
+<!-- Don't write test cases for requirements in Open Questions -->
 
-## Assumptions
-{Assumptions made when the requirement is unclear}
-
-## Clarifications Needed
-{Questions that need the user's answer — or "None"}
-
-## Test Coverage Strategy
-{Coverage areas, methods used, priority distribution plan}
-
-## Test Cases
-
-### Navigation
-{Navigation cases — or write "Not applicable: {reason}"}
-
-#### {Category Level 1} > {Category Level 2}
-
-##### [P0] TC-XXX-001: {Title}
-
-- **Category:** {Category Level 1} > {Category Level 2}
-- **Test Type:** ...
-- ...
-
-##### [P1] TC-XXX-002: {Title}
-
-- **Category:** {Category Level 1} > {Category Level 2}
-- ...
-
-#### {Category Level 1} > {Different Category Level 2}
-
-##### [P1] TC-XXX-003: {Title}
-
-- **Category:** {Category Level 1} > {Different Category Level 2}
-- ...
-
-### UI
-{UI cases — grouped by Category}
-
-### Response (API)
-{API response cases — grouped by Category}
-
-### Data Flow
-{Data flow cases — grouped by Category}
-
-### Performance
-{Performance cases — grouped by Category}
-
-### Security
-{Security cases — grouped by Category}
-
-### Impact
-{Impact cases — grouped by Category}
-
-## Traceability Matrix
-
-| Requirement ID | Test Case IDs | Coverage |
-|---|---|---|
-| FR-001 | TC-XXX-001, TC-XXX-002 | ✅ |
-| "Payment Spec" > "Checkout Rules" | TC-XXX-003 | ✅ |
-| [Prompt] > "Login must support 2FA" | TC-XXX-004, TC-XXX-005 | ✅ |
-| [High-level] > "Checkout" > "Validate payment method" | TC-XXX-006 | ✅ |
-| "BRD v2" > "Security" > Line 45 | — | ⚠️ Not covered |
-
-## Quality Gate Results
-
-| Criteria | Status |
-|----------|--------|
-| Coverage ≥ 95% | ✅ 98% |
-| P0: 10-15% | ✅ 12% |
-| P1: 30-40% | ✅ 35% |
-| No placeholders | ✅ |
-| Steps = Expected count | ✅ |
-| No duplicates | ✅ |
-| Category valid & grouped | ✅ |
-
-
+<!-- STATIC SECTION — keep structure; translate all content to test case language -->
 ## Conventions & Terminology
 
 ### Design Method
 
-| Symbol | Full name | Meaning |
+| Symbol | Full Name | Meaning |
 |----------|------------|----------|
-| **EP** | Equivalence Partitioning | Divide inputs into similar groups, choose 1 representative value per group to test |
-| **BVA** | Boundary Value Analysis | Test values right at the boundary (min, max, min−1, max+1) — where errors happen most often |
-| **ST** | Scenario Testing | Test based on real end-to-end usage scenarios (happy path, alternate branch, error branch) |
-| **EG** | Error Guessing | Guess where errors are likely based on experience (unusual input, abnormal actions, edge data) |
+| **EP** | Equivalence Partitioning | Divide input into equivalent groups, select 1 representative value per group to test |
+| **BVA** | Boundary Value Analysis | Test values near boundaries (min, max, min−1, max+1) — where errors occur most |
+| **ST** | Scenario Testing | Test by real-world use scenarios from start to end (happy path, branches, error paths) |
+| **EG** | Error Guessing | Guess error-prone spots based on experience (unusual input, abnormal actions, edge data) |
 
-Combine multiple methods with a `+` sign, e.g.: `EP+BVA`, `ST+EG`.
+Combine multiple methods using `+`, example: `EP+BVA`, `ST+EG`.
 
 ### Priority
 
-| Level | Meaning | Target ratio |
+| Level | Meaning | Target Percentage |
 |-----|----------|-----------------|
-| **P0** | Blocking — Core function, unusable = the system stops working | 10–15% |
-| **P1** | Critical — Main function, affects the business flow | 30–40% |
-| **P2** | Major — Secondary function, doesn't affect the main flow | 30–40% |
-| **P3** | Minor — UX, edge case, UI issue | 10–15% |
+| **P0** | Blocking — Core function, unusable = system down | 10–15% |
+| **P1** | Critical — Main function, affects business flow | 30–40% |
+| **P2** | Major — Secondary function, doesn't affect main flow | 30–40% |
+| **P3** | Minor — UX, edge cases, UI issues | 10–15% |
 
 ### Status
 
 | Value | Meaning | When to use |
 |---------|----------|--------------|
-| **Not Run** | Not yet executed | Default when generating test cases |
-| **Passed** | Passed | Actual result matches the expected result |
-| **Failed** | Failed | Actual result differs from the expected result |
-| **Blocked** | Blocked | Cannot be executed due to dependency/environment not being ready |
-| **Skipped** | Skipped | Not needed this time (out of scope or deprioritized) |
-| **In Progress** | In progress | Tester is currently testing, no conclusion yet |
+| **Not Run** | Not executed | Default when generating test cases |
+| **Passed** | Passed | Actual result matches expected result |
+| **Failed** | Failed | Actual result differs from expected result |
+| **Blocked** | Blocked | Cannot execute due to dependency/environment not ready |
+| **Skipped** | Skipped | Don't need to test this time (out of scope or deprioritized) |
+| **In Progress** | In progress | Tester is testing, conclusion pending |
+<!-- END STATIC SECTION -->
 
-## Missing/Unclear Requirements
-{Requirements that are unclear or missing}
+## Test Coverage Strategy
 
-## Suggested Improvements
-{Suggestions for improving the requirement/feature}
+{Coverage areas, methods used, priority distribution plan}
 
+## Test Cases
+
+### {Category name: Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact}
+
+### [P0] TC-XXX-001: {Title}
+
+- **Platform:** {Optional — omit if spec doesn't require multi-platform}
+- **Category:** {Category Level 1} > {Category Level 2}
+- **Test Type:** {Functional | Negative | Boundary | Validation | UI | Permission | Workflow | Security | Performance | Compatibility | Usability | Data Persistence}
+- **Design Method:** {EP | BVA | ST | EG or combination}
+- **Requirement:** {Source requirement reference}
+- **Precondition:** {Prerequisite condition, or "None"}
+- **Test Steps:**
+  1. {Step 1}
+  2. {Step 2}
+- **Test Data:** {Concrete data — no placeholders}
+- **Expected Results:**
+  1. {Expected result for step 1}
+  2. {Expected result for step 2}
+- **Notes:**
+- **Status:** Not Run
+- **Actual Result:**
+- **Tester:**

@@ -3,7 +3,7 @@ name: test-cases-{tên spec, kebab-case}
 version: 1.0.0
 description: {Tóm tắt 1 câu spec/feature nào đang được test — không lặp lại nội dung Requirement Summary}
 based-on: {Đường dẫn tài liệu requirement / URL, hoặc "user prompt"}
-author: {username từ user prompt}
+author: {username từ git config hoặc OS}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
@@ -12,14 +12,14 @@ reviewed-at:
 # Test Cases: {Spec Name}
 
 ## Requirement Summary
-{Tóm tắt requirement 3-6 bullets}
+
+{Tóm tắt requirement 3–6 bullets}
 
 <!-- ## Open Questions — chỉ thêm section này khi có gap chưa được user xác nhận -->
-<!-- Mỗi item ghi: câu hỏi + requirement liên quan + lý do không thể viết test case -->
+<!-- **[OQ-XXX]** Câu hỏi + requirement liên quan + lý do không thể viết test case. -->
 <!-- Không viết test case cho requirement còn trong Open Questions -->
 
-
-<!-- STATIC SECTION — giữ nguyên cấu trúc và nội dung; dịch toàn bộ sang ngôn ngữ của test case -->
+<!-- STATIC SECTION — giữ nguyên cấu trúc; dịch toàn bộ nội dung sang ngôn ngữ của test case -->
 ## Conventions & Terminology
 
 ### Design Method
@@ -55,17 +55,19 @@ Kết hợp nhiều phương pháp ghi bằng dấu `+`, ví dụ: `EP+BVA`, `ST
 <!-- END STATIC SECTION -->
 
 ## Test Coverage Strategy
+
 {Coverage areas, methods used, priority distribution plan}
 
 ## Test Cases
 
-### {Tên danh mục: Navigation, Permision, ... Impact}
+### {Tên danh mục: Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact}
 
-##### [P0] TC-XXX-001: {Title}
-- **Flatform:** {Optinal - bỏ qua nếu testcase chỉ áp dụng cho 1 flatform}
+### [P0] TC-XXX-001: {Title}
+
+- **Platform:** {Tuỳ chọn — bỏ qua nếu spec không có yêu cầu multi-platform}
 - **Category:** {Category Level 1} > {Category Level 2}
-- **Test Type:** ...
-- **Design Method:** {EP|BVA|ST|EG}
+- **Test Type:** {Functional | Negative | Boundary | Validation | UI | Permission | Workflow | Security | Performance | Compatibility | Usability | Data Persistence}
+- **Design Method:** {EP | BVA | ST | EG hoặc kết hợp}
 - **Requirement:** {Tham chiếu requirement nguồn}
 - **Precondition:** {Điều kiện tiên quyết, hoặc "None"}
 - **Test Steps:**

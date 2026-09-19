@@ -1,92 +1,109 @@
 # aidlc-testcase
 
-A skill that helps the AI automatically generate professional test cases from requirement documents (requirements/specs).
+Skill to generate professional test cases from requirement documents (requirements/specs), applying 4 design methods (EP/BVA/ST/EG) following an 8-group structured flow.
 
 ---
 
-## Input
+## Input (Inputs)
 
 ### Required
 
 | Type | Description |
 |------|--------|
-| Spec/feature name | Name of the feature to write test cases for. If missing → the AI will ask |
-| Requirement source | At least 1 of: a requirements.md file, BRD, user story, Excel/CSV file, markdown/docx/pdf file |
+| Spec/feature name | AI determines from context; if unclear → ask |
+| Requirement source | At least 1 of: `requirements.md`, `design.md`, BRD, user story, markdown/docx/pdf file |
 
-### Optional (not required)
+### Optional
 
+- `context/specs/{spec}/perspective.md` — project-wide test perspective
 - Screenshots, wireframes, mockups
-- Prototype URL (live mockup)
-- Old test case file (when adding cases for a bug fix)
-- `docs/test/perspective.md` file (the project's general test perspective)
+- Prototype URL
 
 ---
 
-## Output
+## Output (Outputs)
 
-Markdown file at: `docs/test/cases/{spec_name}.md`
+Markdown file at: `docs/test/cases/{spec}/{spec}-{version}.md`
 
-Content includes:
+| Section | Description | When Present |
+|---------|--------|-----------|
+| Requirement Summary | 3–6 bullet summary of main requirements | Always present |
+| Open Questions | Gaps/unconfirmed questions — no TC generated for these | Only when gaps exist |
+| Conventions & Terminology | Design Method, Priority, Status table | Always present (static) |
+| Test Coverage Strategy | Covered groups, methods used, priority distribution | Always present |
+| Test Cases | TC list grouped by 8 groups below | Always present |
 
-| Section | Description |
-|------|--------|
-| Requirement Summary | A concise list of requirements |
-| Gap Analysis | Comparison of requirements vs mockup (if available) |
-| Test Cases | The full list of test cases, grouped by: Navigation, UI, API, Data Flow, Performance, Security, Impact |
-| Traceability Matrix | Table linking requirements ↔ test cases |
-| Quality Gate | Quality check results |
+**8 test case groups:**
 
-You can also export an **Excel (.xlsx)** file when requested.
+| # | Group | Content |
+|---|------|----------|
+| 1 | Navigation | Navigation, entry points, redirects |
+| 2 | Permission | Access permissions by role |
+| 3 | UI | Display, validation, responsive |
+| 4 | State / Flow | Business flow, screen states |
+| 5 | Logic | Invalid cases, error cases, happy cases |
+| 6 | Performance | Response time, large data loading |
+| 7 | Security | Authentication, API permissions, injection |
+| 8 | Impact | Effects on related modules/features |
+
+Also can export **Excel (.xlsx)** when requested — see [Export Excel](#export-excel).
 
 ---
 
-## Activation & Usage
+## How to Activate
 
-### Activation
-
-**Way 1 (primary):** Type `/aidlc-testcase` to activate the skill directly, then describe your request:
+**Method 1 — Call directly:**
 
 ```text
 /aidlc-testcase
-Write test cases for the login feature, requirement details are in these files: {file paths}, ...
+Generate test cases for login feature, requirement at: context/specs/login/requirements.md
 ```
 
-**Way 2:** Prompt directly — if the content contains trigger keywords (like "write test cases", "generate test cases", "add test cases"), the `aidlc-testcase-trigger` rule will automatically detect it and invoke the skill:
+**Method 2 — Auto-trigger** via rule `aidlc-testcase-trigger` when prompt contains keywords:
+`test case`, `write test`, `generate test`, `create test`, `QA`, `test plan`, `export test`
+
+```text
+Generate test cases for login feature
+Create test cases for user-management spec
+```
+
+---
+
+## Workflow Overview
 
 ```
-Write test cases for the login feature
-Create test cases for the user-management spec
-Add test cases for the bug fix: email validation not working
+Preparation → Phase 1 (Generate TC) → Phase 2 (Priority) → Phase 3 (Dedup) → Phase 4 (Quality Gate) → Output
 ```
 
-### Step 1: Prepare
+1. **Preparation** — Read requirements in priority order, view mockups, apply Gap Policy
+2. **Phase 1** — Generate TC across 8 groups using 4 design methods (EP/BVA/ST/EG)
+3. **Phase 2** — Assign priority P0–P3 by impact and frequency
+4. **Phase 3** — Remove duplicates, check 5 quality questions
+5. **Phase 4** — Quality gate checklist before exporting file
 
-Place the requirement document in the correct location:
-- Requirements file: `context/specs/{spec_name}/requirements.md`
-- Or prepare a BRD file, user story, or mockup images to attach
+---
 
-### Step 2: Invoke the AI
+## Export Excel
 
-Use one of the two activation methods above.
+```bash
+# Default layout
+python scripts/export_xls.py \
+    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
 
-### Step 3: Answer questions (if any)
+# Using custom template
+python scripts/export_xls_with_template.py \
+    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+    --template "docs/test/template.xlsx" \
+    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+```
 
-The AI may ask follow-up questions when:
-- Important information is missing
-- Requirements conflict with each other
-
-→ Answer normally, and the AI will continue.
-
-### Step 4: Get the result
-
-- The test case file is created at `docs/test/cases/{spec_name}.md`
-- To export to Excel: type `Export Excel file for test case {spec_name}`
+See guide for creating template at `docs/excel-template-guide.md`.
 
 ---
 
 ## Usage Tips
 
-- Attach **screenshots** so the AI can detect additional cases from the actual UI
-- Attach a **prototype URL** so the AI can browse it and compare against the requirements
-- When fixing a bug, clearly describe the bug → the AI will only **add** new cases, without modifying old ones
-- No technical knowledge required — simply describing the feature is enough
+- Attach **mockup image** so AI can detect additional cases from actual UI
+- If large gaps in requirement → AI will stop and ask before continuing
+- File versioning uses semver — old file not auto-deleted when creating new version

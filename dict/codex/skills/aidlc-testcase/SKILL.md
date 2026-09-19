@@ -1,240 +1,87 @@
 ---
 name: aidlc-testcase
-version: 1.5.0
+version: 3.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Generates professional test cases from requirements/specs: applies 4 design
-  methods (EP/BVA/ST/EG), bidirectional requirement ↔ test case traceability,
-  self-checking quality gate, deduplication, and Excel export (with or without
-  a template). Accepts diverse inputs: spec markdown, spreadsheet, mockup URL,
-  screenshot, wireframe, or direct requirements in the prompt. Always use this
-  skill when the user mentions: writing test cases, creating tests, generating
-  test scenarios, feature QA, supplementing tests for a bug fix, creating a
-  test plan, exporting test cases to Excel — even when the user says just
-  "create tests for X", "gen test case", "write tests", or "QA this".
+  Generate professional test cases from requirement/spec: apply 4 design methods
+  (EP/BVA/ST/EG) following an 8-group structured flow, bidirectional requirement ↔ test case
+  traceability, self-checking quality gate, deduplication, and Excel export (with or without template).
+  Accepts diverse inputs: spec markdown, spreadsheet, mockup URL, screenshot, wireframe, or
+  direct prompt input. Always use this skill when the user mentions: writing test cases,
+  creating tests, generating test scenarios, feature QA, supplementing tests for a bug fix,
+  creating a test plan, exporting test cases to Excel — even when the user says
+  only "create tests for X", "gen test case", "write tests", or "QA this".
 ---
 
 # aidlc test case
 
 ## Scope
 
-Generates test cases for each spec/feature, with output at:
+Generate test cases for each spec/feature, output at:
 
 ```
-docs/test/cases/{spec_name}.md
+docs/test/cases/{spec}/{spec}-{version}.md
 ```
+
+- `{spec}` — feature name, kebab-case (e.g.: `payment-checkout`)
+- `{version}` — semver inherited from template when creating new (e.g.: `1.0.0`), incremented on update
+
+**When updating:** new file is created with new version; old file is **not automatically deleted** — by default left for user to manage. If user wants to replace old file → ask for confirmation before deleting.
 
 ## Input
 
 ### Required
 
-- Name of the spec/feature to generate test cases for. **If missing → ask the user.**
+- Spec/feature name — inferred from file name, requirement content, or user context. **Only ask again if cannot be determined.**
 - Requirement source (at least 1 of the following forms):
-  - `context/specs/{spec_name}/requirements.md` (highest priority if it exists)
-  - BRD, user story, acceptance criteria, ticket text
-  - Spreadsheet (.xlsx, .csv)
-  - Markdown/docx/pdf file
+  - SRS, Basic Design, BRD, user story, acceptance criteria, high-level requirement, or any input containing requirements
+  - If user enters only spec name → prioritize searching in `docs/specs/{spec}/` and `context/specs/{spec}/`
 
 ### Optional
 
-- `docs/test/perspective.md` — the project's general test perspective (if it exists, applied as an addition to the current spec)
-- Live mockup/prototype URL
-- Screenshot, wireframe, UI mockup (image)
-- An existing test case template
-- Old test cases (`docs/test/cases/{spec_name}.md`) — when adding cases for a bug fix
-
-### Bug fix flow
-
-When the user requests test case generation for a bug fix:
-1. Identify which spec/feature the bug belongs to
-2. Read the existing test cases at `docs/test/cases/{spec_name}.md`
-3. Append new cases to the end of the file — do not delete/modify existing cases
-4. Mark new cases with the comment `<!-- Added for bug fix: {short description} -->`
+- `docs/test/perspective.md` — project-wide test perspective; apply additionally but **personalize for current spec** (don't copy verbatim; if conflict with requirement → requirement wins)
+- Live mockup/prototype URL, screenshot, wireframe, UI mockup (image)
 
 ## Core Principles
 
-### Independent from code
+### Independent from Code
 
-The test perspective **must be independent from the implementation**. Test cases are based on requirements and expected behavior, not on how the code is written. Code can be wrong — the test case is the yardstick for right/wrong based on the spec.
+Test perspective **must be independent of implementation**. Test cases are based on requirement and expected behavior, not on how code is written. Code may be wrong — test cases are the measure of right/wrong based on spec.
 
-### Conflict resolution
+*(Do not apply this principle if user says generate test cases based on code.)*
 
-When requirements, mockup/prototype, and other sources conflict with each other:
-- **Ask the user to clarify** — record it in the `Clarifications Needed` section
-- Only ask when the conflict affects P0/P1 test cases
-- Minor conflicts (P2/P3): make your own assumption, and note it clearly in `Assumptions`
-- Don't ask when it's not necessary — proceed automatically when things are fine
+### Gap Policy — applies to all input types
 
-### Interaction control
+When a gap is detected in **any input source** (requirement, spec, user story, mockup, screenshot, prompt):
 
-- Only ask when: required information is missing, there's a serious conflict, or ambiguity affects P0/P1
-- Don't ask when: there's enough information to decide independently, or it's only a P2/P3 edge case
-- Batch multiple questions together in a single ask — avoid asking one at a time
+**Small, isolated gap** (does not affect other parts) → record in `## Open Questions`, continue generating test cases for remaining parts.
 
-## 4 Test Design Methods (applied systematically)
+**Large or widespread gap** (affects many requirements, scope unclear) → stop, report user complete list of gaps in one go, don't save file until clarified.
 
-Apply sequentially, each method building on the previous one:
+After user answers → continue, record remaining open items in `## Open Questions`.
 
-```
-EP (Equivalence Partitioning)
-    ↓
-BVA (Boundary Value Analysis)
-    ↓
-ST (Scenario Testing)
-    ↓
-EG (Error Guessing)
-```
+**Gap includes:** unclear requirements, conflict between sources, insufficient information to write test case, unconfirmed sub-requirement.
 
-See `references/test-design-methods.md` for details on each method.
+### Interaction Control
 
-## Mandatory Test Coverage Areas
+- Only ask when gap or blocking issue prevents continuing
+- Combine all questions in one ask, avoid asking one-by-one
+- Gaps user cannot answer → record in `## Open Questions`, don't write test cases for those parts
 
-Depending on the feature/screen, you **must** cover at least the following groups (a group can be skipped if not applicable, but the reason must be documented):
+## Role of 4 Design Methods
 
-| Group | Description | When it applies |
-|------|--------|-----------------|
-| **Navigation** | Navigation, routing, breadcrumb, menu, tab, deep link | Has UI navigation |
-| **UI** | Style, type, display conditions, value, hint, label/text, placeholder, tooltip, validation, events | Has a UI |
-| **Response (API)** | Status code, response body, error response, timeout, retry | Has API calls |
-| **Data Flow** | User input → API request → DB storage → Display on the result screen | Has a data flow |
-| **Performance** | Load time, response time, concurrent users, large dataset | Feature has performance requirements or high traffic |
-| **Security** | Authentication, authorization, injection, XSS, CSRF, data exposure | Handles sensitive data or access control |
-| **Impact** | Effect on other modules/features when changed | Feature has dependencies on other modules |
+| Method | Question Answered | Output |
+|--------|-------------------|--------|
+| **EP** | *"What input classes does this requirement have?"* | List of valid + invalid classes (requirement-specific) |
+| **BVA** | *"At each class boundary, what specific values need testing?"* | Boundary points: min-1, min, max, max+1 |
+| **ST** | *"What flows will real users actually go through?"* | Step-by-step scenario: precondition → steps → expected |
+| **EG** | *"Based on experience, where is prone to break that 3 methods above didn't think of?"* | Supplementary cases outside EP/BVA/ST |
 
-### Test data for each case
-
-For each input field/parameter, test the following cases:
-
-| Type | Description |
-|------|--------|
-| **Valid** | Valid data, happy path |
-| **Invalid** | Invalid data (format, type, logic) |
-| **Boundary** | Values at the boundary (min, max, min-1, max+1) |
-| **Special** | Null, empty, special chars, unicode, emoji, SQL injection, XSS, extremely long, concurrent |
-
-See `references/boundary-edge-case-checklist.md` for details on boundary/edge cases.
-
-## Test Type
-
-Each test case must be assigned 1 of 12 types:
-
-- Functional
-- Negative
-- Boundary
-- Validation
-- UI
-- Permission
-- Workflow
-- Security
-- Performance
-- Compatibility
-- Usability
-- Data Persistence
-
-## Priority & Distribution
-
-### Target distribution ratio
-
-| Priority | Ratio | Primary source |
-|----------|--------|-------------|
-| **P0** | 10–15% | Basic flow (ST) + core valid class (EP) |
-| **P1** | 30–40% | Alternate flow + BVA + main invalid class |
-| **P2** | 30–40% | Exception flow + common EG + negative cases |
-| **P3** | 10–15% | Edge EG + compatibility + minor UX |
-
-### Priority assignment rules
-
-1. Determine the case type → assign a default priority
-2. Increase condition (+1): related to money, security, high frequency, defect history
-3. Decrease condition (-1): rarely used, has a fallback, UX-only
-4. Clamp within [P0, P3]
-
-See `references/test-priority.md` for details.
-
-## Quality Gate (self-check before output)
-
-Before producing the output, you **must** pass all of the following criteria:
-
-```
-□ Coverage ≥ 95% — each requirement has ≥1 test case
-□ P0 within 10–15%
-□ P1 within 30–40%
-□ Each requirement is covered by ≥1 design method
-□ 7 mandatory coverage areas have been reviewed (either covered or the reason for skipping is documented)
-□ No "invented" test case outside the requirements
-□ No semantically duplicate test cases
-□ No placeholders ({username}, {password}, ...) — must use concrete data
-□ Number of Test Steps = Number of expected results
-□ Each case has exactly 1 clear purpose
-□ Each test case has a valid Category (not empty, correct multi-level format)
-□ Test cases in the same Category are placed adjacent to each other in the output
-```
-
-If any criterion fails → fix it yourself → re-check → only output once everything passes.
-
-## Deduplication Rules
-
-Apply before output. Details and examples: see `references/deduplication-rules.md`.
-
-Two cases are considered duplicates when **all** of the following match: module, role/context, preconditions, action under test, input category, expected result.
-
-- **Merge** when only differing in specific values → combine into Test Data of one case
-- **Keep separate** when differing in role, workflow stage, validation rule, error message, severity, UI vs backend
-- **Do not** create extra "simultaneous/mixed" variants that verify the same objective — ask: "what does this new case verify that's different from the existing one?"
-
-## Requirement ↔ Test Case Traceability
-
-### Bidirectional traceability
-
-- **Requirement → Test Cases**: each requirement ID maps to a list of test case IDs
-- **Test Case → Requirement**: each test case clearly states which requirement it covers
-
-### Requirement ID
-
-Determine the requirement reference based on the source document:
-
-1. **Source document HAS a clear requirement code** → use it directly
-   - Example: `FR-001`, `BR-001`, `GBR-001`, `REQ-001`, `US-001`
-2. **Source document has NO code** → use the format: `"Short document name" > "Category"`
-   - Example: `"Payment Spec" > "Checkout Rules"`, `"User Story #42" > "Validation"`
-3. **Category too large (many requirements in the same category)** → add a line/row reference
-   - Example: `"Payment Spec" > "Checkout Rules" > Line 45`, `"BRD v2" > "Security" > Row 12`
-4. **User enters the requirement directly in the prompt** (no document) → use the format: `[Prompt] > "Brief summary of the requirement"`
-   - Example: `[Prompt] > "Login must support 2FA"`, `[Prompt] > "Cart max 99 items"`
-5. **User only provides a high-level requirement** (general description, not yet detailed) → the AI decomposes it into sub-requirements, using the format: `[High-level] > "Feature" > "Sub-requirement"`
-   - Example: `[High-level] > "Checkout" > "Validate payment method"`, `[High-level] > "Checkout" > "Calculate shipping fee"`
-   - Clearly note in the **Assumptions** section that this is an AI-decomposed sub-requirement not yet confirmed by the user
-
-### Coverage target: ≥ 95%
-
-- Uncovered requirements → flag a warning in the output
-- Record the Traceability Matrix at the end of the output file
-
-## Live Mockup / Prototype URL Review
-
-When the user provides a URL:
-
-1. Open the URL, note the page title and load status
-2. Navigate through pages/tabs/menus/buttons
-3. Open dropdowns, modals, filters (non-destructive only)
-4. Record every UI element, state, field, and control
-5. Compare against requirements → Gap Analysis
-6. Do not submit destructive actions unless the user explicitly allows it
-
-When the site is inaccessible (login required, broken, blank) → record the limitation and continue with requirements + screenshots.
-
-## Gap Analysis (Requirement vs Mockup)
-
-When both requirements and mockup/screenshot/URL are available:
-
-| Gap type | Description |
-|----------|--------|
-| ✅ Requirement present in mockup | UI correctly implemented |
-| ⚠️ Requirement missing from mockup | UI not yet implemented |
-| 🆕 Mockup has extra | UI has a feature outside the spec |
-| ❌ Conflict | Requirement says something different from the mockup |
-| ❓ Needs clarification | Not enough information to conclude |
+**Principles:**
+- EP and BVA are a pair: EP determines boundary → BVA tests points at that boundary
+- EP and ST are a pair: EP counts valid classes → ST writes scenario for each class
+- EG **does not replace** EP/BVA/ST — only supplements after 3 methods are run
 
 ## Test Case Contract
 
@@ -243,19 +90,20 @@ Each test case must follow this format:
 ```markdown
 ### [P{0-3}] TC-{MODULE}-{NNN}: {Title}
 
-- **Category:** {Test case classification — see the Category rules below}
+- **Platform:** {Optional — omit if spec doesn't require multi-platform}
+- **Category:** {Test case classification — see Category rules below}
 - **Test Type:** {1 of 12 types}
-- **Design Method:** {EP|BVA|ST|EG or a combination}
-- **Requirement:** {Reference to the source requirement — see Requirement ID rules}
-- **Precondition:** {precondition, or "None"}
+- **Design Method:** {EP|BVA|ST|EG or combination}
+- **Requirement:** {Reference to source requirement — see Requirement ID rules}
+- **Precondition:** {prerequisite condition, or "None"}
 - **Test Steps:**
   1. {Step 1}
   2. {Step 2}
   ...
 - **Test Data:** {concrete data, no placeholders}
 - **Expected Results:**
-  1. {Result corresponding to step 1}
-  2. {Result corresponding to step 2}
+  1. {Expected result for step 1}
+  2. {Expected result for step 2}
   ...
 - **Notes:** {Source tag, assumption, dependency}
 - **Status:** Not Run
@@ -263,119 +111,94 @@ Each test case must follow this format:
 - **Tester:**
 ```
 
-### Category (test case classification)
+### Test Type (12 Types)
+
+Functional · Negative · Boundary · Validation · UI · Permission · Workflow · Security · Performance · Compatibility · Usability · Data Persistence
+
+### Category (Test Case Classification)
 
 Category is used to group related test cases by function/area, making review and test execution easier.
 
-#### Category structure
+**Structure:** `{Level 1} > {Level 2} > {Level 3}` (separated by `>`)
+- Level 1 (required): Main functional group (e.g.: Login Form, Shopping Cart)
+- Level 2 (optional): More detailed subgroup (e.g.: Email Field, Save Button)
+- Level 3 (optional): Use only when Level 2 group has >10 cases and needs smaller divisions for easier review
 
-Category supports **multiple levels** (hierarchical), separated by `>`:
+**Assignment rules:**
+1. Group by function/UI component that the test case checks
+2. Consistent within same spec — same component must use same Category
+3. Name in **English**, concise, Title Case
+4. Each test case has **exactly 1 Category**
+5. Category must group **≥2 test cases** — if only 1 case → merge to parent level
+6. Don't repeat test case title content — Category is group, title is specific description
 
-```
-{Level 1} > {Level 2} > {Level 3}
-```
+**Cross-category** (test case involving multiple components): assign by **primary purpose (action under test)**.
+- e.g.: "Enter invalid email + short password + click Save → 3 errors" → `Login Form > Form Submission`
+- e.g.: "Enter invalid email format" → `Login Form > Email Field`
 
-- **Level 1** (required): Main functional group (e.g., Login Form, User Profile, Shopping Cart)
-- **Level 2** (optional): More detailed sub-group (e.g., Email Field, Save Button, Filter Panel)
-- **Level 3** (optional): Sub-sub-group if needed (e.g., Format Validation, Click Event)
+**Order in output:**
+1. Same Category placed adjacent
+2. Within same Category: main case → variation → by frequency → by natural flow
+3. Child category placed right after parent category
+4. Order between Level 1 categories follows natural usage flow
 
-Examples:
-- `Login Form > Email Field > Format Validation`
-- `Login Form > Save Button`
-- `Checkout > Payment Method > Credit Card`
-- `User Profile > Avatar Upload`
+### Writing Rules
 
-#### Category assignment rules
+- **Title**: Specific behavior. Forbidden vague terms: "correct", "normal", "valid" without details
+- **Test Steps**: Each step has 1 action. Forbidden combining ("enter username and click login" → split into 2 steps). Step contains only action, not "verify/check"
+- **Expected Results**: Must be observable + verifiable. Forbidden "system processes correctly", "displays normally"
+- **Test Data**: Concrete data (e.g.: `email: test@example.com`). Forbidden `{email}`, `{username}`. For data dependent on other sources (e.g.: account for login) → clearly specify data type needed (e.g.: admin role account)
+- **Numbering**: Steps and Expected Results numbered from 1, consecutive, equal quantity
 
-1. **Based on function/UI component**: Group by the UI component or business function that the test case checks
-2. **Consistent within the same spec**: Test cases that check the same component/function must use the same Category
-3. **Appropriate granularity**: Not too generic (the whole feature is 1 category) and not too detailed (each case is its own category)
-4. **Category names in English**, concise, easy to understand, using Title Case
-5. **Each test case has exactly 1 Category** — Category is an organization/grouping tool, not a tagging system
+### Execution Fields
 
-#### Cross-category (test case involving multiple components)
+| Field | Default when generating | Tester fills |
+|-------|--------------------------|--------------|
+| **Status** | `Not Run` | Update based on actual results |
+| **Actual Result** | _(empty)_ | Record observed actual result |
+| **Tester** | _(empty)_ | Name/ID of test executor |
 
-When a test case operates on multiple inputs/components at once (e.g., submitting a form with multiple invalid fields simultaneously), assign the Category based on the **primary purpose (action under test)**, not on each individual input:
-
-- Determine: **what behavior is this test case checking?** → that is the Category
-- Example:
-  - "Enter invalid email + short password + click Save → 3 errors" → `Login Form > Form Submission` (purpose: check submit behavior)
-  - "Click Save when the form is empty" → `Login Form > Form Submission`
-  - "Enter email with wrong format" → `Login Form > Email Field` (purpose: check email validation)
-- **Do not** create multiple Categories for 1 case, **do not** duplicate a case across multiple groups
-
-#### Granularity principles for Category
-
-- A Category must be able to **group ≥2 test cases**. If a category only contains 1 case → merge it up to the parent level
-- **Do not repeat the test case title's content** — Category is the grouping, title is the specific description
-- Usually **2 levels** is enough. Only use a 3rd level when a level-2 group has >10 cases and needs to be split further for easier review
-- Good example: `Login Form > Email Field` (groups 5 different email validation cases)
-- Bad example: `Login Form > Email Field > Format Validation` (too detailed, overlaps with the title)
-
-#### Category ordering rules
-
-In the output, test cases **must be grouped by Category** and sorted as follows:
-
-1. Same Category placed adjacent to each other
-2. Within the same Category, sort by Priority (P0 → P3)
-3. Child Category placed right after the parent Category
-4. Order among level-1 Categories follows the natural usage flow (navigation flow) or level of importance
-
-#### Displaying Category in the output
-
-In the output markdown file, add a heading for each Category group:
-
-```markdown
-## Test Cases
-
-### Navigation
-
-#### Login Form > Email Field
-
-##### [P0] TC-LOGIN-001: ...
-##### [P1] TC-LOGIN-002: ...
-
-#### Login Form > Submit Button
-
-##### [P1] TC-LOGIN-003: ...
-
-### UI
-
-#### User Profile > Avatar Upload
-
-##### [P1] TC-PROF-001: ...
-```
-
-Note: Category headings use a heading level lower than the coverage area heading.
-
-### Execution Fields (filled in by the tester during execution)
-
-| Field | Default when generated | Filled in by tester |
-|-------|-------------------|-------------|
-| **Status** | `Not Run` | Update based on the actual result |
-| **Actual Result** | _(empty)_ | Record the actually observed result |
-| **Tester** | _(empty)_ | Name/ID of the person who performed the test |
-
-### Status values
+**Status values:**
 
 | Status | Meaning | When to use |
-|--------|----------|--------------|
-| `Not Run` | Not yet executed | Default when generating test cases |
-| `Passed` | Passed | Actual result matches the expected result |
-| `Failed` | Failed | Actual result differs from the expected result |
-| `Blocked` | Blocked | Cannot be executed (dependency/environment not ready) |
-| `Skipped` | Skipped | Not needed for this round (out of scope, deprioritized) |
-| `In Progress` | In progress | Tester is currently testing, no conclusion yet |
+|--------|---------|------------|
+| `Not Run` | Not executed | Default when generating test cases |
+| `Passed` | Passed | Actual result matches expected |
+| `Failed` | Failed | Actual result differs from expected |
+| `Blocked` | Blocked | Cannot execute (dependency/environment not ready) |
+| `Skipped` | Skipped | Don't need to test this time (out of scope, deprioritized) |
+| `In Progress` | In progress | Tester is testing, conclusion pending |
 
-### Metadata Header
+## Requirement ↔ Test Case Traceability
 
-Each test case (markdown) file must have YAML frontmatter at the very top of the file (before the title):
+### Bidirectional Traceability
+
+- **Requirement → Test Cases**: each requirement ID maps to list of test case IDs
+- **Test Case → Requirement**: each test case clearly states which requirement it covers
+
+### Requirement ID
+
+| Case | Format | Example |
+|------|--------|---------|
+| Document has clear code | Use directly | `FR-001`, `BR-001` |
+| Document has no code | `"Document name" > "Category"` | `"Payment Spec" > "Checkout Rules"` |
+| Category too large | Add line reference | `"Payment Spec" > "Checkout Rules" > Line 45` |
+| User input directly in prompt | `[Prompt] > "Requirement summary"` | `[Prompt] > "Cart max 99 items"` |
+| High-level requirement | `[High-level] > "Feature" > "Sub-req"` | `[High-level] > "Checkout" > "Validate payment"` |
+
+Sub-requirement from high-level not confirmed by user → add to **Open Questions**.
+
+**Coverage target: ≥ 95%** — Uncovered requirement → add to Open Questions.
+
+## Metadata Header
+
+Each test case file must have YAML frontmatter at start:
 
 ```markdown
 ---
 name: test-cases-{spec name, kebab-case}
-version: {version from the template}
-description: {1-sentence summary of which spec/feature is being tested}
+version: {version from template}
+description: {One-sentence summary of which spec/feature is being tested}
 based-on: {Document path / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -386,185 +209,272 @@ reviewed-at:
 # Test Cases: {Spec Name}
 ```
 
-- **name**: output name, kebab-case format, following the pattern in the template (e.g., `test-cases-payment-checkout`)
-- **version**: handled based on the case:
-  - **Create (new):** inherit the `version` value from the template as-is at the time of generation. Do not change it automatically.
-  - **Update:** increment the version according to the semver rules in the [Output Versioning](#output-versioning) section. Version only increases, never decreases.
-- **description**: a 1-sentence short description of which spec/feature is being tested — do not repeat the content of the Requirement Summary (e.g., "Test cases for the order payment feature")
-- **based-on**: path to the source requirement file (e.g., `context/specs/payment/requirements.md`) or a URL. If the user wrote the requirement directly in the prompt (no document) → use the value `user prompt`
-- **author**: the user's name, determined in this priority order:
-  1. `git config user.name` (if available in the workspace)
-  2. OS username (`whoami` / `$USER`)
-  3. The user's name from the AI assistant's context/prompt (final fallback)
-- **created-at**: the file creation date, filled in automatically by the AI with the current date (format `YYYY-MM-DD`)
-- **reviewer**: leave empty, the reviewer will fill in their name
-- **reviewed-at**: leave empty, the reviewer will fill in the review date
-
-For Excel files: the metadata header only appears on the **Overview sheet**, right below the doc title.
-
-### Writing rules
-
-- **Title**: Specific behavior. Vague words are forbidden: "correct", "normal", "valid" without accompanying detail
-- **Test Steps**: Each step is exactly 1 action. Combining steps is forbidden ("enter username and click login" → split into 2 steps). A step contains only the action, not "verify/check"
-- **Expected Results**: Must be observable + verifiable. "the system processes correctly", "displays normally" are forbidden
-- **Test Data**: Concrete data (e.g., `email: test@example.com`). `{email}`, `{username}` are forbidden
-- **Numbering**: Steps and Expected Results are numbered starting from 1, consecutively, with equal counts
+- **version**: create new → inherit from template; update → increment semver (Patch/Minor/Major)
+- **author**: prioritize `git config user.name` → OS username → name from AI context
+- **based-on**: requirement file path, URL, or `user prompt` if user entered directly
+- **created-at**: current date (YYYY-MM-DD)
 
 ## Output Versioning
 
-The `version` field in the frontmatter follows semver (`MAJOR.MINOR.PATCH`).
-
-- **Create (new):** inherit from template as-is at the time of generation. Do not change it automatically.
-- **Update:** increment based on the degree of change: Patch (typo/formatting) → Minor (add/modify section, new coverage area) → Major (structural change, breaking change). Version only increases, never decreases.
+The `version` field in frontmatter follows semver (`MAJOR.MINOR.PATCH`):
+- **Create new**: inherit as-is from template — don't change
+- **Update**: Patch (typo/formatting) → Minor (add/modify cases, new coverage) → Major (structure change, breaking change). Version only increases, never decreases.
 
 ## Output Structure
 
-See the full template at `templates/test.md`.
+See full template at `templates/test.md`.
 
-### Mandatory sections in the output
+Every test case file is generated in this order:
 
-Every generated test case file **must** contain all of the following sections (in this exact order):
-
-1. YAML frontmatter (metadata header)
+1. YAML frontmatter
 2. `# Test Cases: {Spec Name}`
 3. `## Requirement Summary`
-4. `## Live Mockup Observation Summary` (only when there is a URL)
-5. `## Requirement vs Mockup Gap Analysis` (only when there is a mockup)
-6. `## Assumptions`
-7. `## Clarifications Needed`
-8. `## Test Coverage Strategy`
-9. `## Test Cases` (with coverage area + category subsections)
-10. `## Traceability Matrix`
-11. `## Quality Gate Results`
-12. `## Conventions & Terminology` — **mandatory**, copy exactly from the template, helps the reader understand the notation without needing external documentation
-13. `## Missing/Unclear Requirements`
-14. `## Suggested Improvements`
-
-None of the mandatory sections may be omitted. If a section doesn't apply, write "None" or "Not applicable".
+4. `## Open Questions` — **only when** there are unclear requirements, missing information, or unconfirmed sub-requirements. Each item clearly states: question + related requirement + why test case can't be written. Don't write test cases for requirements in Open Questions.
+5. `## Conventions & Terminology` — required for new files; take structure from `templates/test.md`, **translate all content to same language as test case**. Place before Test Cases so readers understand conventions before seeing tests.
+6. `## Test Coverage Strategy`
+7. `## Test Cases` (subsections by coverage area + category)
 
 ## Workflow
 
-### Phase 1: Intake & Context
+### Preparation — Read input and context
 
-1. Determine the spec/feature name (ask if missing)
-2. Read `context/specs/{spec_name}/requirements.md` if it exists
-3. Read `docs/test/perspective.md` if it exists (the project's general test perspective)
-4. Read the old test cases at `docs/test/cases/{spec_name}.md` if it exists (for bug fixes)
-5. Take in additional inputs: spreadsheet, mockup, URL, screenshot
+Perform before generating any test cases:
 
-### Phase 2: Requirement Analysis
+1. Determine `{spec}` from context (file name, content, or user input)
+2. Read requirements in priority order:
+   `context/specs/{spec}/requirements.md` → `docs/specs/{spec}/SRS.md` → `docs/specs/{spec}/BD.md` → direct user input
+3. If `docs/test/perspective.md` exists → read and remember to apply additionally
+4. If mockup URL / screenshot / wireframe exists → review to understand UI flow and screen states
+5. Apply Gap Policy: classify small gaps (record Open Questions, continue) vs large gaps (stop, ask user)
 
-1. Extract features, modules, screens, fields, actions, business rules
-2. Assign requirement references:
-   - If the source has a clear code (FR-xxx, BR-xxx, ...) → use it directly
-   - If there's no code → use `"Short document name" > "Category"`
-   - If the category is too large → add a line/row reference: `"Doc" > "Category" > Line N`
-   - If the user entered it directly in the prompt → `[Prompt] > "Requirement summary"`
-   - If the user only provided a high-level requirement → the AI decomposes it: `[High-level] > "Feature" > "Sub-requirement"`
-3. Classify requirements by module/area
-4. Identify ambiguity → only ask about P0/P1 critical items, self-decide the rest
+---
 
-### Phase 3: Mockup/Prototype Review (if available)
+### Phase 1 — Generate test cases (following 8-group order)
 
-1. Open the URL or read the screenshot/wireframe
-2. Record UI elements, states, flows
-3. Compare against requirements → Gap Analysis
-4. Record conflicts that need clarification
+**Step 0 — Read `references/writing-principles.md` (once before writing any cases)**
 
-### Phase 4: Test Design
+Apply throughout Phase 1.
 
-Apply EP → BVA → ST → EG sequentially for each requirement:
+Test cases are generated and organized in this order:
 
-1. **EP**: Equivalence partitioning for every input (valid/invalid)
-2. **BVA**: Boundary testing for each equivalence class
-3. **ST**: Build basic/alternate/exception flow scenarios
-4. **EG**: Add cases based on experience + risk
+```
+1. Navigation          (if applicable)
+2. Permission          (if applicable)
+3. UI                  (if applicable)
+4. State / Flow        (if applicable)
+5. Logic
+   ├─ Invalid cases    (invalid classes + boundary cases + exception cases)
+   ├─ Error cases      (blocking / flow-breaking errors)
+   └─ Happy cases      (combination of valid input, full flow)
+6. Performance         (if applicable)
+7. Security            (if applicable)
+8. Impact              (if applicable)
+```
 
-Make sure to cover the 7 mandatory areas (Navigation, UI, Response, Data Flow, Performance, Security, Impact).
+Each group only applies when spec is relevant — clearly state reason if skipping.
 
-### Phase 5: Quality Gate
+---
 
-1. Check coverage ≥ 95%
-2. Check priority distribution
-3. Check deduplication
-4. Check the format contract (no placeholder, steps = expected count)
-5. If failing → fix it yourself → re-check
+#### 1. Navigation
 
-### Phase 6: Output
+Refer to `references/navigation-cases.md` — select cases matching spec's navigation structure (menu, tab, breadcrumb, deep link, routing).
 
-1. Generate the `docs/test/cases/{spec_name}.md` file according to the Output Structure
-2. If it's a bug fix: append new cases to the old file
-3. Show a summary to the user
-4. **If there are "Missing/Unclear Requirements"** → notify the user to review:
-   - List the missing/unclear items
-   - Ask: _"There are {N} unclear requirements. Would you like to review/answer now or later?"_
-   - If the user answers → update the corresponding test cases
-   - If the user skips → keep the section as-is, note "Pending clarification"
-5. **If skill `aidlc-checklist` is available in the project** → activate it to generate `checklists/{spec_name}/test-{YYMMDD}.md` for developer/tester review. Skip if the skill does not exist.
+---
 
-### Phase 7: Excel Export (when requested by the user)
+#### 2. Permission
 
-When the user requests creating an Excel file (including exporting an already-existing test case in `docs/test/cases/`):
+Refer to `references/permission-cases.md` — select cases by spec's role/workflow (authentication, role-based access, workflow stage permission, resource-level permission).
 
-1. Determine the source markdown file: `docs/test/cases/{spec_name}.md`
-2. **Check for a template**: check whether the file `docs/test/template.xlsx` exists
-3. **Run the appropriate script**:
+---
 
-   **Case A — WITH a template** (`docs/test/template.xlsx` exists):
+#### 3. UI
+
+**1 test case / (element × state)** — each state or variation of 1 element is a separate test case.
+
+- **Test step**: open screen / trigger correct state → observe element
+- **Expected result**: list each applicable item: type, text/default value, style, state, animation, display condition, hint/tooltip, datalist, responsive
+
+---
+
+#### 4. State / Flow
+
+Read requirement/mockup, determine:
+- State before/after each action (e.g.: select radio "Yes" → additional input appears; "No" → hidden)
+- Transition between states (e.g.: Submit button only enabled when form valid; status Draft → Pending → Approved)
+- Data retention/reset when changing state or returning to previous step
+
+No suggestion file — entirely depends on requirement's business flow.
+
+---
+
+#### 5. Logic
+
+##### Invalid cases
+
+**Step 1 — EP: determine invalid classes (requirement-specific)**
+
+For each input field, classify:
+- Empty / missing (if required)
+- Wrong data type
+- Wrong format (email, phone, date...)
+- Outside allowed range (< min or > max)
+- Violates specific business rule of requirement
+
+Each invalid class → 1 separate test case (isolate root cause).
+
+**Step 2 — Suggestion file as completeness check**
+
+After EP, compare with `references/invalid-cases.md`: "Any common invalid type that EP didn't catch?" → Supplement if missing, skip if already covered.
+
+**Step 3 — BVA: boundary cases for each range-having class**
+
+Get boundary values from `references/boundary-cases.md` by field type → 4 points: min-1, min, max, max+1:
+- min-1 and max+1 → Invalid boundary cases
+- min and max → Happy cases (valid)
+
+**Step 4 — EG: exception cases**
+
+Supplement after EP+BVA, only cases experience knows break easily: injection (SQL, XSS), unicode/emoji, extremely long string, precision errors, overflow. Refer to "Exception cases" section in `references/invalid-cases.md`.
+
+---
+
+##### Error cases
+
+Refer to `references/abnormal-cases.md`. Classify cases:
+
+- **ST exception flow** (clear step order): refresh/back mid-form, session timeout, slow network, skip workflow step, invalid transition
+- **EG single trigger** (no sequential steps): double-click submit, concurrent edit, disable JavaScript
+
+---
+
+##### Happy cases
+
+**Step 1 — EP: determine valid classes for each flow**
+
+Determine flow — each flow is different input set:
+- Flow 1 (basic): standard input set
+- Flow 2 (alternate): replace ≥1 input with different choice (if requirement has branches)
+
+For each flow, for each input, determine valid classes: representative class, special class still valid, min boundary, max boundary.
+
+EP result: list of combinations (valid class₁ × valid class₂ × ...). Each combination = 1 happy case.
+
+**Step 2 — ST: write scenario for each happy case**
+
+Each happy case is complete scenario:
+- Precondition: initial state
+- Steps: enter inputs with values representing chosen valid class
+- Expected result: verify result per test scope (UI, DB, API response...)
+
+If multiple happy cases only change 1 field value → only record field change, don't repeat other fields.
+
+---
+
+#### 6. Performance
+
+Refer to `references/performance-cases.md` — load time, response time, concurrent users, large dataset.
+
+---
+
+#### 7. Security
+
+Refer to `references/security-cases.md` — authentication, injection, XSS, CSRF, IDOR, data exposure.
+
+---
+
+#### 8. Impact
+
+Refer to `references/impact-cases.md` — data propagation, permission propagation, config & cache, side effects.
+
+---
+
+### Phase 2 — Priority Assignment
+
+Load `references/test-priority.md` (once after all cases generated), assign P0/P1/P2/P3 to all cases in one pass.
+
+Default priority by method:
+- ST basic flow → P0
+- EP valid core → P0/P1
+- BVA (min, max valid) → P1; ST alternate flow → P1
+- ST/EP invalid class → P1/P2; BVA (min-1, max+1 invalid) → P1/P2
+- ST exception flow → P2; EG common → P2
+- EG edge → P3
+
+Check distribution: P0 10–15%, P1 30–40%, P2 30–40%, P3 10–15%.
+
+### Phase 3 — Deduplication
+
+Don't scan all — only check at **3 known intersection areas**:
+
+- **Area 1 — EP ↔ BVA** (within Logic > Invalid cases): EP "class outside range" vs BVA "min-1/max+1" for same field → if duplicate: keep BVA (has concrete value), drop EP generic class
+- **Area 2 — Permission ↔ Security**: session expired/IDOR appears in both groups → check angle (Permission = valid user denied; Security = attacker tries bypass) → if angle different: keep both; if same: merge
+- **Area 3 — Happy case ↔ Impact**: "save success → display correct on result screen" vs "save success → module B reflects new data" → different scope → usually keep both; only merge if expected result identical
+
+After handling 3 areas, apply Quality Check 5 questions to all remaining cases (see `references/deduplication-rules.md`).
+
+### Phase 4 — Quality Gate (internal — not recorded in output)
+
+Run complete checklist at `references/quality-gate.md`. If issues found → fix before output.
+
+### Output
+
+1. Save file `docs/test/cases/{spec}/{spec}-{version}.md` per Output Structure
+2. Display summary to user
+3. **If Open Questions exist** → notify user; when user answers → supplement corresponding test cases
+4. **If skill `aidlc-checklist` available in project** → activate to generate `checklists/{spec}/test-{YYMMDD}.md`
+
+### Excel Export (when user requests)
+
+1. Identify source markdown file: `docs/test/cases/{spec}/{spec}-{version}.md`
+2. **Check template**: does `docs/test/template.xlsx` exist
+
+   **Case A — TEMPLATE EXISTS**:
    ```bash
-   python3 scripts/generate_excel_from_template.py \
-     --input "docs/test/cases/{spec_name}.md" \
+   python3 scripts/export_xls_with_template.py \
+     --input "docs/test/cases/{spec}/{spec}-{version}.md" \
      --template "docs/test/template.xlsx" \
-     --output "docs/test/cases/{spec_name}.xlsx"
+     --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
    ```
-   - The script reads the template, finds shortcodes in the "Testcases" sheet, and duplicates the template row for each test case
-   - If the template has an "Overview" sheet → replace the shortcodes within it
-   - If the template has no "Overview" sheet → automatically create a default Overview sheet
-   - Keeps all style/formatting from the template intact
 
-   **Case B — WITHOUT a template**:
+   **Case B — NO TEMPLATE**:
    ```bash
-   python3 scripts/generate_excel.py \
-     --input "docs/test/cases/{spec_name}.md" \
-     --output "docs/test/cases/{spec_name}.xlsx"
+   python3 scripts/export_xls.py \
+     --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+     --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
    ```
 
-4. The Excel file contains **2 sheets**:
-   - **Overview**: Contains all content EXCEPT the test case list (Requirement Summary, Gap Analysis, Assumptions, Clarifications, Coverage Strategy, Traceability Matrix, Quality Gate Results, Missing/Unclear Requirements, Suggested Improvements)
-   - **Testcases**: The test case table with all columns
-5. Special formatting:
-   - The "Missing/Unclear Requirements" title in the overview sheet is highlighted in **red font**
-   - The "Status" column in the testcases sheet has a **dropdown** with the values: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
-   - Markdown styles are converted to the corresponding font style in Excel: `**bold**` → **bold**, `*italic*` → *italic*, `__underline__` → underline, `~~strikethrough~~` → strikethrough
-   - Table-like items (Traceability Matrix, Quality Gate Results) are rendered as a **table with borders**, header bold + centered
-   - The Priority cell automatically has a background color (P0=red, P1=orange, P2=green, P3=blue)
+3. Excel file has **2 sheets**:
+   - **Overview**: Requirement Summary, Open Questions, Test Coverage Strategy, Conventions & Terminology
+   - **Testcases**: Test case table with all columns
 
-See `docs/excel-template-guide.md` for details on how to create the template.
+4. Special formatting:
+   - "Status" column has **dropdown**: `Not Run`, `Passed`, `Failed`, `Blocked`, `Skipped`, `In Progress`
+   - Markdown styles → corresponding font style: `**bold**`, `*italic*`, `__underline__`, `~~strikethrough~~`
+   - Tables (Traceability Matrix) → bordered table, header bold + centered
+   - Priority cell background color: P0=red, P1=orange, P2=green, P3=blue
 
-## Perspective File
-
-If `docs/test/perspective.md` exists, it contains the project's general test perspective. Apply it as an addition but **it must be tailored to the current spec**:
-
-- Do not copy it verbatim — adjust it based on the context of the feature under test
-- General perspective + specific requirement = specific test case
-- If the perspective conflicts with the requirement → the requirement wins
-
-## Compatibility
-
-This skill works across every AI coding assistant platform:
-- **Claude Code**: place at `.claude/skills/aidlc-test-case/`
-- **Cursor**: place at `.cursor/skills/aidlc-test-case/` or `.cursorrules`
-- **Kiro**: place at `.kiro/skills/aidlc-test-case/`
-- **Codex**: place at `.codex/skills/aidlc-test-case/`
+See details at `docs/excel-template-guide.md`.
 
 ## Reference Documents
 
-- `references/test-design-methods.md` — Details on the 4 test design methods
-- `references/test-priority.md` — Priority and distribution rules
-- `references/boundary-edge-case-checklist.md` — Boundary/edge case checklist
-- `references/deduplication-rules.md` — Duplicate removal rules
-- `references/coverage-checklist.md` — QA coverage checklist
-- `templates/test.md` — Output template for the test case file
-- `scripts/generate_excel.py` — Script to generate an Excel file from the markdown test cases (default layout)
-- `scripts/generate_excel_from_template.py` — Script to generate an Excel file using a custom template
-- `docs/excel-template-guide.md` — Guide for creating an Excel template file with the shortcode list
+> **Don't read by default** — only read per instructions in each Workflow phase.
+
+| File | Used in Phase | Purpose |
+|------|---------------|---------| 
+| `references/writing-principles.md` | **Start Phase 1 — once** | Test case writing principles, apply throughout |
+| `references/test-design-methods.md` | Phase 1 as needed | Definition + detailed examples of 4 methods |
+| `references/navigation-cases.md` | Phase 1 (group 1) | Navigation cases |
+| `references/permission-cases.md` | Phase 1 (group 2) | Permission cases |
+| `references/invalid-cases.md` | Phase 1 (Logic > Invalid cases) | Completeness check EP + EG exception |
+| `references/boundary-cases.md` | Phase 1 (Logic > Invalid cases) | Value lookup for BVA by field type |
+| `references/abnormal-cases.md` | Phase 1 (Logic > Error cases) | Suggestion cases for Logic > Error cases |
+| `references/performance-cases.md` | Phase 1 (group 6) | Performance cases |
+| `references/security-cases.md` | Phase 1 (group 7) | Security cases |
+| `references/impact-cases.md` | Phase 1 (group 8) | Impact cross-module cases |
+| `references/test-priority.md` | Phase 2 | Assign priority P0–P3 |
+| `references/deduplication-rules.md` | Phase 3 | Deduplication rules + 5-question quality check |
+| `references/quality-gate.md` | Phase 4 | Quality gate checklist |
+| `templates/test.md` | Before Output | Template output file for test cases |
+| `scripts/export_xls.py` | Excel Export | Generate Excel with default layout |
+| `scripts/export_xls_with_template.py` | Excel Export | Generate Excel using custom template |
+| `docs/excel-template-guide.md` | Excel Export | Guide to creating Excel template |

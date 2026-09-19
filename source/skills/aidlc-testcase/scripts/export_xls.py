@@ -1,8 +1,10 @@
 """
-Generate Excel test case file from aidlc-testcase markdown output.
+Export test case markdown to Excel.
 
 Usage:
-    python3 generate_excel.py --input docs/test/cases/{spec}.md --output docs/test/cases/{spec}.xlsx
+    python export_xls.py \
+        --input docs/test/cases/{spec}/{spec}-{version}.md \
+        --output docs/test/cases/{spec}/{spec}-{version}.xlsx
 
 Requirements:
     pip install openpyxl
@@ -32,7 +34,7 @@ MAX_COL_WIDTH = 50
 STATUS_VALUES = ["Not Run", "Passed", "Failed", "Blocked", "Skipped", "In Progress"]
 
 TC_HEADERS = [
-    "No", "Test Case ID", "Category", "Title", "Priority", "Test Type",
+    "No", "Test Case ID", "Platform", "Category", "Title", "Priority", "Test Type",
     "Design Method", "Requirement", "Precondition", "Test Steps",
     "Test Data", "Expected Results", "Notes", "Status", "Actual Result", "Tester",
 ]
@@ -45,11 +47,14 @@ PRIORITY_FILLS = {
 }
 
 PRIORITY_FONTS = {
-    "P0": Font(bold=True, color="FFFFFF"),
-    "P1": Font(bold=True, color="000000"),
-    "P2": Font(bold=True, color="000000"),
-    "P3": Font(bold=True, color="000000"),
+    "P0": Font(bold=True, color="C00000"),  # dark red
+    "P1": Font(bold=True, color="FF8C00"),  # amber
+    "P2": Font(bold=True, color="0070C0"),  # blue
+    "P3": Font(bold=True, color="7F7F7F"),  # gray
 }
+
+GROUP_FILL = PatternFill(start_color="95B3D7", end_color="95B3D7", fill_type="solid")
+GROUP_FONT = Font(bold=True, color="000000", size=11)
 
 HEADER_FONT = Font(bold=True, color="FFFFFF", size=11)
 HEADER_FILL = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
@@ -276,8 +281,10 @@ def parse_markdown(content: str):
     test_cases = []
     test_case_section_started = False
 
-    coverage_areas = {"Navigation", "UI", "Response (API)", "Data Flow",
-                      "Performance", "Security", "Impact"}
+    coverage_areas = {
+        "Navigation", "Permission", "UI", "State / Flow", "Logic",
+        "Performance", "Security", "Impact",
+    }
 
     for section in sections[1:]:
         lines = section.strip().split('\n', 1)
@@ -288,29 +295,45 @@ def parse_markdown(content: str):
             test_case_section_started = True
             test_cases = parse_test_cases(body)
         elif test_case_section_started and title in coverage_areas:
-            test_cases.extend(parse_test_cases(body))
+            test_cases.extend(parse_test_cases(body, forced_group=title))
         else:
             overview_sections.append({"title": title, "body": body})
 
     return doc_title, metadata_lines, overview_sections, test_cases
 
 
-def parse_test_cases(content: str) -> list[dict]:
-    """Parse test case blocks from markdown content."""
+def parse_test_cases(content: str, forced_group: str = None) -> list[dict]:
+    """Parse test case blocks from markdown content, tagging each with its group."""
+    group_boundaries = []
+    for m in re.finditer(r'^### (?!\[P\d\])(.+)$', content, re.MULTILINE):
+        group_boundaries.append((m.start(), m.group(1).strip()))
+
+    def find_group(pos: int) -> str:
+        if forced_group is not None:
+            return forced_group
+        current = ""
+        for gb_pos, gb_name in group_boundaries:
+            if gb_pos <= pos:
+                current = gb_name
+            else:
+                break
+        return current
+
     tc_pattern = re.compile(
         r'### \[P(\d)\] (TC-[\w-]+-\d+): (.+?)\n\n?'
-        r'- \*\*Category:\*\* (.+?)\n'
-        r'- \*\*Test Type:\*\* (.+?)\n'
-        r'- \*\*Design Method:\*\* (.+?)\n'
-        r'- \*\*Requirement:\*\* (.+?)\n'
-        r'- \*\*Precondition:\*\* (.+?)\n'
+        r'(?:- \*\*Platform:\*\* ([^\n]*?)\n)?'
+        r'- \*\*Category:\*\* ([^\n]+?)\n'
+        r'- \*\*Test Type:\*\* ([^\n]+?)\n'
+        r'- \*\*Design Method:\*\* ([^\n]+?)\n'
+        r'- \*\*Requirement:\*\* ([^\n]+?)\n'
+        r'- \*\*Precondition:\*\* ([^\n]+?)\n'
         r'- \*\*Test Steps:\*\*\n(.*?)'
-        r'- \*\*Test Data:\*\* (.+?)\n'
+        r'- \*\*Test Data:\*\* ([^\n]+?)\n'
         r'- \*\*Expected Results:\*\*\n(.*?)'
-        r'- \*\*Notes:\*\* (.+?)\n'
-        r'- \*\*Status:\*\* (.+?)\n'
-        r'- \*\*Actual Result:\*\*(.*?)\n'
-        r'- \*\*Tester:\*\*(.*?)(?=\n\n|\n###|\Z)',
+        r'- \*\*Notes:\*\* ([^\n]+?)\n'
+        r'- \*\*Status:\*\* ([^\n]+?)\n'
+        r'- \*\*Actual Result:\*\*([^\n]*?)\n'
+        r'- \*\*Tester:\*\*([^\n]*?)(?=\n\n|\n###|\Z)',
         re.DOTALL
     )
 
@@ -323,21 +346,23 @@ def parse_test_cases(content: str) -> list[dict]:
     cases = []
     for m in tc_pattern.finditer(content):
         cases.append({
+            "group": find_group(m.start()),
             "priority": f"P{m.group(1)}",
             "id": m.group(2),
             "title": m.group(3).strip(),
-            "category": m.group(4).strip(),
-            "test_type": m.group(5).strip(),
-            "design_method": m.group(6).strip(),
-            "requirement": m.group(7).strip(),
-            "precondition": m.group(8).strip(),
-            "test_steps": clean_steps(m.group(9)),
-            "test_data": m.group(10).strip(),
-            "expected_results": clean_steps(m.group(11)),
-            "notes": m.group(12).strip(),
-            "status": m.group(13).strip(),
-            "actual_result": m.group(14).strip(),
-            "tester": m.group(15).strip(),
+            "platform": m.group(4).strip() if m.group(4) else "",
+            "category": m.group(5).strip(),
+            "test_type": m.group(6).strip(),
+            "design_method": m.group(7).strip(),
+            "requirement": m.group(8).strip(),
+            "precondition": m.group(9).strip(),
+            "test_steps": clean_steps(m.group(10)),
+            "test_data": m.group(11).strip(),
+            "expected_results": clean_steps(m.group(12)),
+            "notes": m.group(13).strip(),
+            "status": m.group(14).strip(),
+            "actual_result": m.group(15).strip(),
+            "tester": m.group(16).strip(),
         })
     return cases
 
@@ -531,15 +556,35 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
 
     # Data rows
     field_order = [
-        "id", "category", "title", "priority", "test_type", "design_method",
+        "id", "platform", "category", "title", "priority", "test_type", "design_method",
         "requirement", "precondition", "test_steps", "test_data",
         "expected_results", "notes", "status", "actual_result", "tester",
     ]
 
-    for idx, tc in enumerate(test_cases, 1):
-        row = idx + 1
-        values = [idx] + [tc[field] for field in field_order]
+    current_group = None
+    row = 2
+    visible_no = 1
+    tc_rows = []
 
+    for tc in test_cases:
+        group = tc.get("group", "")
+        if group != current_group:
+            current_group = group
+            if group:
+                # Group header row — fill all cells gray, write name in col 1
+                for col in range(1, len(TC_HEADERS) + 1):
+                    cell = ws.cell(row=row, column=col)
+                    cell.fill = GROUP_FILL
+                    cell.border = THIN_BORDER
+                first = ws.cell(row=row, column=1, value=group.upper())
+                first.font = GROUP_FONT
+                first.alignment = Alignment(horizontal="left", vertical="center", indent=1)
+                ws.row_dimensions[row].height = 22
+                row += 1
+
+        # TC data row
+        tc_rows.append(row)
+        values = [visible_no] + [tc[field] for field in field_order]
         for col, val in enumerate(values, 1):
             cell = ws.cell(row=row, column=col)
             if isinstance(val, str) and "**" in val:
@@ -550,18 +595,18 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
             cell.alignment = WRAP_ALIGNMENT
             cell.border = THIN_BORDER
 
-    # Priority color coding (column 5: No, ID, Category, Title, Priority)
-    for r in range(2, len(test_cases) + 2):
-        cell = ws.cell(row=r, column=5)
-        p = cell.value
-        if p in PRIORITY_FILLS:
-            cell.fill = PRIORITY_FILLS[p]
-            cell.font = PRIORITY_FONTS[p]
-            cell.alignment = Alignment(horizontal="center", vertical="top")
+        # Priority color (column 6)
+        p_cell = ws.cell(row=row, column=6)
+        p = tc.get("priority", "")
+        if p in PRIORITY_FONTS:
+            p_cell.font = PRIORITY_FONTS[p]
+            p_cell.alignment = Alignment(horizontal="center", vertical="top")
 
-    # Status dropdown (column 14)
-    last_row = len(test_cases) + 1
-    if last_row >= 2:
+        row += 1
+        visible_no += 1
+
+    # Status dropdown — only on TC data rows
+    if tc_rows:
         status_dv = DataValidation(
             type="list",
             formula1=f'"{",".join(STATUS_VALUES)}"',
@@ -572,14 +617,19 @@ def create_testcases_sheet(wb: Workbook, test_cases: list):
         status_dv.prompt = "Select test execution status"
         status_dv.promptTitle = "Status"
         ws.add_data_validation(status_dv)
-        for r in range(2, last_row + 1):
-            status_dv.add(ws.cell(row=r, column=14))
+        for r in tc_rows:
+            status_dv.add(ws.cell(row=r, column=15))
 
     # Column widths
-    col_widths = [5, 18, 30, 50, 8, 14, 14, 20, 45, 55, 50, 55, 40, 12, 40, 12]
+    col_widths = [5, 18, 15, 30, 50, 8, 14, 14, 20, 45, 55, 50, 55, 40, 12, 40, 12]
     for i, w in enumerate(col_widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
 
+    # Hide columns beyond TC table
+    for col_idx in range(len(TC_HEADERS) + 1, len(TC_HEADERS) + 100):
+        ws.column_dimensions[get_column_letter(col_idx)].hidden = True
+
+    last_row = row - 1
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = f"A1:{get_column_letter(len(TC_HEADERS))}{last_row}"
 

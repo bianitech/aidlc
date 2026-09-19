@@ -1,32 +1,32 @@
 # Test Priority & Distribution
 
-## Priority Definitions
+## Priority Definition
 
-| Level | Name | Definition | Impact when a defect is found |
+| Level | Name | Definition | Impact when bug found |
 |-------|-----|-----------|-------------------------------|
-| **P0** | Blocking | Core function, unusable = system is broken | Blocks release |
-| **P1** | Critical | Main functionality, affects the business flow | Must be fixed before release |
-| **P2** | Major | Secondary functionality, doesn't affect the main flow | Can be released with a known issue |
-| **P3** | Minor | UX, edge case, cosmetic | Fixed when resources are available |
+| **P0** | Blocking | Core function broken = system dead | Blocks release |
+| **P1** | Critical | Core function affected, impacts business | Must fix before release |
+| **P2** | Major | Secondary function, doesn't affect main flow | Can release with known issue |
+| **P3** | Minor | UX, edge case, cosmetic | Fix when resource available |
 
 ## Target Distribution Ratio
 
 | Priority | Ratio | Too high means | Too low means |
 |----------|--------|-------------------|-------------------|
-| P0 | 10–15% | Priority inflation | Missing core cases |
+| P0 | 10–15% | Priority inflation | Missing core coverage |
 | P1 | 30–40% | — | — |
 | P2 | 30–40% | — | — |
 | P3 | 10–15% | Too many edge cases | — |
 
-### Imbalance signals
+### Imbalance Signals
 
-- P0 > 25% → priorities set too high, needs to be lowered
-- P0 < 5% → missing cases for the core flow, needs additions
-- P3 > 30% → too many edge cases, needs trimming
+- P0 > 25% → priority too high, lower some
+- P0 < 5% → missing core flow cases, add more
+- P3 > 30% → too many edge cases, trim
 
 ## Priority Assignment Rules
 
-### Step 1: Default priority by test design method
+### Step 1: Default priority by design method
 
 | Case source | Default priority |
 |------------|-------------------|
@@ -39,23 +39,23 @@
 | Error guessing — common (EG) | P2 |
 | Error guessing — edge (EG) | P3 |
 
-### Step 2: Conditions to INCREASE priority (+1 level)
+### Step 2: INCREASE priority (+1 level) if
 
 | Condition | Example |
 |-----------|-------|
-| Related to money | Payment, refund, balance calculation |
-| Related to security | Login, permissions, sensitive data |
-| High-frequency function | Login, search, place order |
-| Module with defect history | Based on experience/bug logs |
-| Related to external dependency | Payment gateway, SMS service |
+| Money-related | Payment, refund, balance calculation |
+| Security-related | Login, permission, sensitive data |
+| High-frequency function | Login, search, order |
+| Module with defect history | Based on previous bugs |
+| External dependency | Payment gateway, SMS service |
 
-### Step 3: Conditions to DECREASE priority (-1 level)
+### Step 3: DECREASE priority (-1 level) if
 
 | Condition | Example |
 |-----------|-------|
-| Rarely used function | Advanced settings, advanced export |
-| Has a fallback on failure | Recommendation fails → uses the default list |
-| Only affects UX | Animation, spacing, cosmetics |
+| Low-frequency function | Advanced settings, advanced export |
+| Has fallback | Recommendation fails → use default |
+| UX-only impact | Animation, spacing, cosmetic |
 
 ### Step 4: Clamp
 
@@ -67,15 +67,15 @@
 | Priority | Regression Set | When to run |
 |----------|---------------|--------------|
 | P0 | Smoke Test | Every build |
-| P0 + P1 | Core Regression | Every day / every test submission |
+| P0 + P1 | Core Regression | Daily / per test submission |
 | All | Full Regression | Before release |
 
 ## Quality Gate Check
 
-Before output, check:
+Before output, verify:
 
-1. Calculate P0% = number of P0 cases / total cases
-2. If P0% is outside [10%, 15%] → adjust
+1. Calculate P0% = P0 count / total count
+2. If P0% outside [10%, 15%] → adjust
 3. Same for P1, P2, P3
-4. If the total case count < 10 → allow more flexibility (±5%)
-5. Record the result in the Quality Gate Results section
+4. If total < 10 cases → allow ±5% flexibility
+5. Record results in Quality Gate Results section

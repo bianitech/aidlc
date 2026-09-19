@@ -2,6 +2,31 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.0.0]
+
+### Added
+
+- **Trường `Platform`** (tùy chọn) — xuất hiện trước `Category` trong contract test case; bỏ qua nếu spec không có yêu cầu multi-platform.
+- **Group header row trong Excel** — mỗi nhóm test (Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact) được chèn một dòng tiêu đề riêng biệt vào bảng test case, nền `#95B3D7`, chữ đen, tên viết HOA.
+- **Blank row giữa các sub-section** trong `{conventions}` khi export Excel qua template (Priority, Status, Design Method không còn dính sát nhau).
+- **Section `## Open Questions`** — chỉ sinh khi có gap chưa xác nhận; không sinh test case cho requirement còn trong Open Questions.
+- **`### Chuẩn bị`** — bước đọc requirement có cấu trúc trước khi sinh test case: xác định spec, đọc requirement theo thứ tự ưu tiên, đọc `perspective.md`, xem mockup, áp dụng Gap Policy.
+- **Gap Policy 2 tầng** — gap nhỏ/cô lập → tiếp tục + ghi Open Questions; gap lớn/lan rộng → dừng + hỏi user.
+
+### Changed
+
+- **SKILL.md** viết lại hoàn toàn (3.0.0): workflow 4 phase, 8 nhóm có đánh số rõ ràng (Navigation=1 … Impact=8), section `## Conventions & Terminology` đặt trước `## Test Coverage Strategy`.
+- **Output path** đổi sang `docs/test/cases/{spec}/{spec}-{version}.md`; version theo semver; file cũ không tự xóa.
+- **`coverage_areas`** trong cả 2 script cập nhật đúng 8 nhóm mới: `Navigation`, `Permission`, `UI`, `State / Flow`, `Logic`, `Performance`, `Security`, `Impact`.
+- **`SECTION_SHORTCODES`** rút gọn còn 4 section thực sự được sinh ra: `{requirement_summary}`, `{open_questions}`, `{coverage_strategy}`, `{conventions}`.
+- **Priority styling** trong Excel: bỏ tô màu nền cell, chuyển sang tô màu text — P0 đỏ đậm, P1 cam, P2 xanh dương, P3 xám.
+- **Ẩn cột thừa** trong `export_xls.py`: sheet Testcases chỉ hiển thị đúng 17 cột field, ẩn các cột trống còn lại.
+
+### Renamed
+
+- `scripts/generate_excel.py` → `scripts/export_xls.py`
+- `scripts/generate_excel_from_template.py` → `scripts/export_xls_with_template.py`
+
 ## [1.5.0]
 
 ### Added
@@ -38,7 +63,7 @@ Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đ
 ### Added
 
 - Trường `Category` (phân loại test case đa cấp, phân cách bằng `>`) cho mỗi test case, kèm quy tắc gán, sắp xếp và hiển thị theo nhóm trong output.
-- Hỗ trợ sinh Excel theo template tuỳ chỉnh qua `scripts/generate_excel_from_template.py`, cùng hướng dẫn tạo template tại `docs/excel-template-guide.md`.
+- Hỗ trợ sinh Excel theo template tuỳ chỉnh qua `scripts/export_xls_with_template.py`, cùng hướng dẫn tạo template tại `docs/excel-template-guide.md`.
 - Tô màu nền tự động cho cột Priority (P0–P3) trong file Excel xuất ra.
 
 ### Changed
