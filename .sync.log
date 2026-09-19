@@ -23,8 +23,8 @@
       ]
     },
     "rules/aidlc-testcase-trigger.md": {
-      "version": "1.0.0",
-      "synced_at": "2026-08-14T10:00:00Z",
+      "version": "1.2.0",
+      "synced_at": "2026-09-19T00:00:00Z",
       "platforms": [
         "claude",
         "cursor",

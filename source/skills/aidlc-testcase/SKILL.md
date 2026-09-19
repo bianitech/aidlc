@@ -132,6 +132,7 @@ Category dùng để nhóm các test case liên quan cùng chức năng/khu vự
 4. Mỗi test case có **đúng 1 Category**
 5. Category phải nhóm được **≥2 test case** — nếu chỉ 1 case → gộp lên level cha
 6. Không lặp lại nội dung test case title — Category là nhóm, title là mô tả cụ thể
+7. **Level 1 không được trùng tên nhóm test** (Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact) — đây là tên nhóm kỹ thuật, không phải tên chức năng
 
 **Cross-category** (test case liên quan nhiều component): gán theo **mục đích chính (action under test)**.
 - VD: "Nhập email invalid + password ngắn + click Save → 3 lỗi" → `Login Form > Form Submission`

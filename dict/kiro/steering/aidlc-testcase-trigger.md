@@ -1,5 +1,5 @@
 ---
-description: Trigger aidlc-test-case skill to generate test cases after spec completion, fix bug, code generation, or user request
+description: Trigger aidlc-testcase skill to generate test cases after spec completion, fix bug, code generation, or user request
 alwaysApply: true
 ---
 
@@ -11,7 +11,7 @@ alwaysApply: true
 
 When `tasks.md` has just been created in `context/specs/<slug>/` (final step of Phase A — skill `aidlc-workflow`, spec flow):
 
-- Check whether `docs/test/cases/<slug>.md` already exists
+- Check whether the `docs/test/cases/<slug>/` directory already has test case files
 - If **not present** → ask: _"Spec is complete. Would you like to generate test cases for `<slug>`?"_
 - If **already exists** → do not ask (test cases already exist)
 
@@ -20,14 +20,13 @@ When `tasks.md` has just been created in `context/specs/<slug>/` (final step of 
 When the user requests a bug fix (detected via keywords: `fix`, `bug`, `hotfix`, `patch`, `defect`, `issue`):
 
 - Identify which spec/feature the bug belongs to
-- Ask: _"Would you like to add test cases for this bug to `docs/test/cases/<slug>.md`?"_
-- If the user agrees → use skill `aidlc-testcase` with the fix bug flow (append new cases to existing file)
+- **Do not ask for confirmation** — automatically use skill `aidlc-testcase` to create a new test case file for the bug
 
 ### 3. After completing code generation
 
 When the agent has just finished implementing code (executing tasks in `tasks.md`, checking off checkboxes):
 
-- Check whether `docs/test/cases/<slug>.md` already exists
+- Check whether the `docs/test/cases/<slug>/` directory already has test case files
 - If **not present** → ask: _"Code implementation is complete. Would you like to generate test cases for `<slug>`?"_
 - If **already exists** → do not ask
 
@@ -42,15 +41,17 @@ When the user explicitly requests test case generation (detected via keywords: `
 
 When the user requests an Excel file for test cases (detected via keywords: `excel`, `export excel`, `xlsx`):
 
-- Identify the source test case file in `docs/test/cases/`
-- If the `.md` file exists → run `scripts/generate_excel.py` from skill `aidlc-testcase` to convert
+- Identify the source test case file at `docs/test/cases/{spec}/{spec}-{version}.md`
+- If the `.md` file exists:
+  - If `docs/test/template.xlsx` exists → run `scripts/export_xls_with_template.py`
+  - If no template → run `scripts/export_xls.py`
 - If the `.md` file does not exist → ask the user whether to create test cases first or just export an existing file
 
 ## Execution rules
 
-- **Triggers 1, 2, 3**: Ask only once per event — do not repeat if the user has declined.
-- **Triggers 4, 5**: Execute immediately, no confirmation needed.
-- If the user agrees (triggers 1/2/3) or requests directly (triggers 4/5) → **read and follow skill `aidlc-testcase`**.
+- **Triggers 1, 3**: Ask only once per event — do not repeat if the user has declined.
+- **Triggers 2, 4, 5**: Execute immediately, no confirmation needed.
+- If the user agrees (triggers 1/3) or requests directly (triggers 2/4/5) → **read and follow skill `aidlc-testcase`**.
 - If the user declines → continue the normal workflow, do not ask again.
 - Do not automatically generate test cases without asking (except triggers 4/5 — user has explicitly requested).
 - Keep prompts short, one sentence, no lengthy explanations.
@@ -58,5 +59,5 @@ When the user requests an Excel file for test cases (detected via keywords: `exc
 ## Applies to all IDEs/agents
 
 This rule applies regardless of whether the spec/code workflow is performed via a standalone skill or built into the IDE:
-- IDEs using skills (Claude, Cursor, Codex): `context/specs/`, `docs/test/cases/`
-- Kiro (built-in): `.kiro/specs/`, `docs/test/cases/`
+- IDEs using skills (Claude, Cursor, Codex): `context/specs/`, `docs/test/cases/{spec}/`
+- Kiro (built-in): `.kiro/specs/`, `docs/test/cases/{spec}/`

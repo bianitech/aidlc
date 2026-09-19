@@ -1,6 +1,6 @@
 ---
-version: 1.0.0
-description: Trigger aidlc-test-case skill to generate test cases after spec completion, fix bug, code generation, or user request
+version: 1.2.0
+description: Trigger aidlc-testcase skill to generate test cases after spec completion, fix bug, code generation, or user request
 alwaysApply: true
 ---
 
@@ -12,7 +12,7 @@ alwaysApply: true
 
 Khi vừa tạo xong `tasks.md` trong `context/specs/<slug>/` (bước cuối của Giai đoạn A — skill `aidlc-workflow`, spec flow):
 
-- Kiểm tra `docs/test/cases/<slug>.md` đã tồn tại chưa
+- Kiểm tra thư mục `docs/test/cases/<slug>/` đã có file test case chưa
 - Nếu **chưa có** → hỏi: _"Spec đã hoàn thành. Bạn có muốn tạo test case cho `<slug>` không?"_
 - Nếu **đã có** → không hỏi (test case đã tồn tại)
 
@@ -21,14 +21,13 @@ Khi vừa tạo xong `tasks.md` trong `context/specs/<slug>/` (bước cuối c�
 Khi user yêu cầu fix bug (nhận diện qua keyword: `fix`, `bug`, `hotfix`, `patch`, `lỗi`, `sửa lỗi`, `defect`, `issue`):
 
 - Xác định bug thuộc spec/feature nào
-- Hỏi: _"Bạn có muốn bổ sung test case cho bug này vào `docs/test/cases/<slug>.md` không?"_
-- Nếu user đồng ý → dùng skill `aidlc-test-case` với fix bug flow (append case mới vào file cũ)
+- **Không cần hỏi xác nhận** — tự động dùng skill `aidlc-testcase` để tạo file test case mới cho bug đó
 
 ### 3. Hoàn thành code generation
 
 Khi agent vừa implement code xong (thực thi tasks trong `tasks.md`, đánh dấu checkbox hoàn thành):
 
-- Kiểm tra `docs/test/cases/<slug>.md` đã tồn tại chưa
+- Kiểm tra thư mục `docs/test/cases/<slug>/` đã có file test case chưa
 - Nếu **chưa có** → hỏi: _"Code đã implement xong. Bạn có muốn tạo test case cho `<slug>` không?"_
 - Nếu **đã có** → không hỏi
 
@@ -43,15 +42,17 @@ Khi user yêu cầu tạo test case (nhận diện qua keyword: `test case`, `t�
 
 Khi user yêu cầu tạo file Excel cho test case (nhận diện qua keyword: `excel`, `export excel`, `xuất excel`, `tạo excel`, `xlsx`):
 
-- Xác định file test case nguồn trong `docs/test/cases/`
-- Nếu file `.md` tồn tại → chạy `scripts/generate_excel.py` của skill `aidlc-testcase` để convert
+- Xác định file test case nguồn trong `docs/test/cases/{spec}/{spec}-{version}.md`
+- Nếu file `.md` tồn tại:
+  - Nếu `docs/test/template.xlsx` tồn tại → chạy `scripts/export_xls_with_template.py`
+  - Nếu không có template → chạy `scripts/export_xls.py`
 - Nếu file `.md` chưa có → hỏi user muốn tạo test case trước hay chỉ cần export file có sẵn
 
 ## Quy tắc thực hiện
 
-- **Trigger 1, 2, 3**: Chỉ hỏi 1 lần cho mỗi event — không lặp lại nếu user đã từ chối.
-- **Trigger 4, 5**: Thực hiện ngay, không cần hỏi xác nhận.
-- Nếu user đồng ý (trigger 1/2/3) hoặc yêu cầu trực tiếp (trigger 4/5) → **đọc và thực hiện theo skill `aidlc-testcase`**.
+- **Trigger 1, 3**: Chỉ hỏi 1 lần cho mỗi event — không lặp lại nếu user đã từ chối.
+- **Trigger 2, 4, 5**: Thực hiện ngay, không cần hỏi xác nhận.
+- Nếu user đồng ý (trigger 1/3) hoặc yêu cầu trực tiếp (trigger 2/4/5) → **đọc và thực hiện theo skill `aidlc-testcase`**.
 - Nếu user từ chối → tiếp tục quy trình bình thường, không hỏi lại.
 - Không tự động tạo test case mà không hỏi (trừ trigger 4/5 — user đã yêu cầu rõ).
 - Hỏi ngắn gọn, 1 câu, không giải thích dài dòng.
@@ -59,5 +60,5 @@ Khi user yêu cầu tạo file Excel cho test case (nhận diện qua keyword: `
 ## Áp dụng cho mọi IDE/agent
 
 Rule này áp dụng bất kể quy trình spec/code được thực hiện qua skill riêng hay tích hợp sẵn trong IDE:
-- Các IDE dùng skill (Claude, Cursor, Codex): `context/specs/`, `docs/test/cases/`
-- Kiro (tích hợp sẵn): `.kiro/specs/`, `docs/test/cases/`
+- Các IDE dùng skill (Claude, Cursor, Codex): `context/specs/`, `docs/test/cases/{spec}/`
+- Kiro (tích hợp sẵn): `.kiro/specs/`, `docs/test/cases/{spec}/`

@@ -131,6 +131,7 @@ Category is used to group related test cases by function/area, making review and
 4. Each test case has **exactly 1 Category**
 5. Category must group **≥2 test cases** — if only 1 case → merge to parent level
 6. Don't repeat test case title content — Category is group, title is specific description
+7. **Level 1 must not duplicate test group names** (Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact) — these are technical group names, not functional names
 
 **Cross-category** (test case involving multiple components): assign by **primary purpose (action under test)**.
 - e.g.: "Enter invalid email + short password + click Save → 3 errors" → `Login Form > Form Submission`
