@@ -113,9 +113,16 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 
 1. Rà nhanh code vừa triển khai theo `references/code-criteria.md`. Tiêu chí không áp dụng thì ghi chú ngắn và bỏ qua.
 2. Tiêu chí nào không pass: sửa code, verify lại tiêu chí đó — không cần chạy lại toàn bộ danh sách.
-3. **Nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/<feature-slug>/code-{YYMMDD}.md` cho người dùng review. Bỏ qua nếu skill không tồn tại.
 
 ### 5. Kết thúc
 
 - Sau các chỉnh sửa thực chất, chạy lint/test thông thường theo steering; sửa lỗi từ thay đổi này.
 - Không mở rộng phạm vi ngoài spec trừ khi người dùng yêu cầu.
+
+---
+
+## Sau khi hoàn thành workflow — Đề xuất review
+
+Khi toàn bộ Giai đoạn A và Giai đoạn B đã xong (steering đã có, spec đã approved, code đã triển khai):
+
+**Nếu skill `aidlc-review` có sẵn trong project** → đề xuất người dùng thực hiện review bằng skill này. Lưu ý quan trọng: nên **mở session mới** để tránh thiên kiến — cùng một session vừa code vừa review sẽ khó phát hiện lỗi khách quan.

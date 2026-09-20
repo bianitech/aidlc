@@ -2,6 +2,20 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.3.0]
+
+### Added
+
+- **Section "Sau khi hoàn thành workflow — Đề xuất review"** trong `spec-flow.md` — sau khi Giai đoạn A và B hoàn tất, đề xuất người dùng dùng skill `aidlc-review` (nhắc mở session mới để tránh thiên kiến).
+
+### Removed
+
+- **Bước kích hoạt `aidlc-checklist`** — xóa bước 3 trong Quality Gate của `spec-flow.md` và dòng checkbox trong `spec-quality-checklist.md` (skill `aidlc-checklist` đã được loại bỏ khỏi bộ công cụ).
+
+### Changed
+
+- **`spec-quality-checklist.md`** — cập nhật tham chiếu `code-checklist.md` → `code-criteria.md`.
+
 ## [3.2.0]
 
 ### Added

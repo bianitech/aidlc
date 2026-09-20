@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -422,7 +422,6 @@ Run complete checklist at `references/quality-gate.md`. If issues found → fix 
 1. Save file `docs/test/cases/{spec}/{spec}-{version}.md` per Output Structure
 2. Display summary to user
 3. **If Open Questions exist** → notify user; when user answers → supplement corresponding test cases
-4. **If skill `aidlc-checklist` available in project** → activate to generate `checklists/{spec}/test-{YYMMDD}.md`
 
 ### Excel Export (when user requests)
 

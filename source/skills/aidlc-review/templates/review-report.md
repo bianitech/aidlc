@@ -45,6 +45,8 @@ _{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. Mỗi vấn đề =
 
 > Tick **[x]** khi bạn đã verify từng mục. Đây là điều kiện để push MR.
 >
+> _{Nếu Light review: thay toàn bộ nội dung section này bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI review (Step 1) là đủ để merge.)_`}_
+>
 > _{Nếu dev đang tự fix lỗi từ Step 1: thay toàn bộ nội dung section này bằng `_(Chưa thực hiện — dev đang tự fix. Chạy lại review sau khi fix xong.)_`}_
 
 ### Xác nhận phạm vi ảnh hưởng
@@ -61,6 +63,8 @@ _{AI sinh checklist bên dưới dựa trên dev-review-guide.md, lọc theo sco
 ## Step 3 — Pair Review (Tech Lead trên MR)
 
 > Gợi ý focus point cho tech lead khi review MR. Feedback comment trực tiếp trên MR — không cần tick vào file này.
+>
+> _{Nếu Light review: thay toàn bộ nội dung section này bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI review (Step 1) là đủ để merge.)_`}_
 >
 > _{Nếu dev đang tự fix lỗi từ Step 1: thay toàn bộ nội dung section này bằng dòng `> _(Chưa thực hiện — chạy lại review sau khi fix xong.)_`}_
 

@@ -2,6 +2,20 @@
 
 Records notable changes to the `aidlc-workflow` skill, starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [3.3.0]
+
+### Added
+
+- **"After completing the workflow — Suggest a review" section** in `spec-flow.md` — when Phase A and Phase B are both done, suggests the user run `aidlc-review` (with a reminder to open a fresh session to avoid bias).
+
+### Removed
+
+- **Step to activate `aidlc-checklist`** — removed step 3 from the Quality Gate in `spec-flow.md` and the corresponding checkbox in `spec-quality-checklist.md` (skill `aidlc-checklist` has been removed from the toolset).
+
+### Changed
+
+- **`spec-quality-checklist.md`** — updated reference from `code-checklist.md` → `code-criteria.md`.
+
 ## [3.2.0]
 
 ### Added

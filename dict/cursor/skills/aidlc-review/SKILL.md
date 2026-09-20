@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -44,6 +44,41 @@ Determine the following information — ask the user if you don't have enough:
 3. **Steering** (if any): Read `context/steering/` to understand coding conventions and architecture. If absent, apply common best practices for the tech stack in use.
 
 4. **Spec documents** (if any — AIDLC workflow): Read `requirements.md` and `design.md` to review with full business context and technical decisions.
+
+---
+
+## Review flow classification
+
+Before starting Step 1, assess the scope of the change to choose the appropriate flow:
+
+| Flow | When to apply | Steps to run |
+|------|---------------|--------------|
+| **Full review** | Significant change: multiple files, business logic, DB, API, or cross-module | Step 1 → Step 2 → Step 3 |
+| **Light review** | Small change, low risk (see criteria below) | Step 1 only; skip Step 2 and Step 3 |
+
+**Criteria for applying Light review** — assess based on the nature of the change and actual risk:
+
+**Nature of change** (change belongs to a low-risk category):
+- Text/copy edits, labels, messages, string literals that do not affect logic
+- Single config, env var, or constant unrelated to a flow
+- Pure rename with no behavior change
+- Format/style, import order, linting auto-fix
+- Adding a log or explanatory comment, no logic change
+- Small isolated helper (< ~20 lines), no side effects
+
+**Impact scope** (no risk of broad spread):
+- No DB change (schema, migration, new query)
+- No public API/interface change (endpoint, contract, event)
+- Does not affect existing business flows
+- Does not affect cross-module or cross-service
+- Change scope ≤ 2 files and meaningful diff ≤ ~20 lines (excluding blank lines, imports, formatting)
+
+**Judgment rule:** If the change **cannot cause a user-facing bug** and **does not affect business flows**, Light review is sufficient. When unsure → use Full review.
+
+When running Light review:
+- Record in the report header: `Flow: Light review — Step 2 and Step 3 skipped (small change, low risk).`
+- **Step 2** section in the report: replace the entire content with `_(Skipped — Light review: small change, low risk. Step 1 AI review alone is sufficient to merge.)_`
+- **Step 3** section in the report: replace the entire content with `_(Skipped — Light review: small change, low risk. Step 1 AI review alone is sufficient to merge.)_`
 
 ---
 

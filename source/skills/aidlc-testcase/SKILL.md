@@ -1,6 +1,6 @@
 ---
 name: aidlc-testcase
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -423,7 +423,6 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 1. Lưu file `docs/test/cases/{spec}/{spec}-{version}.md` theo Output Structure
 2. Hiển thị summary cho user
 3. **Nếu có Open Questions** → thông báo cho user; khi user trả lời → bổ sung test case tương ứng
-4. **Nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/{spec}/test-{YYMMDD}.md`
 
 ### Excel Export (khi user yêu cầu)
 

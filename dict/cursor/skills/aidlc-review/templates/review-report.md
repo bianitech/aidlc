@@ -45,6 +45,8 @@ _{Only list criteria that were ❌ or ⚠️. Each issue = one independent entry
 
 > Tick **[x]** once you have verified each item. This is a precondition for pushing the MR.
 >
+> _{If Light review: replace this entire section with `_(Skipped — Light review: small change, low risk. Step 1 AI review alone is sufficient to merge.)_`}_
+>
 > _{If the dev is self-fixing issues from Step 1: replace this entire section with `_(Not done — dev is fixing. Re-run the review after fixing.)_`}_
 
 ### Impact scope confirmation
@@ -61,6 +63,8 @@ _{The AI generates the checklist below based on dev-review-guide.md, filtered to
 ## Step 3 — Pair Review (Tech Lead on the MR)
 
 > Suggested focus points for the tech lead when reviewing the MR. Feedback is commented directly on the MR — no need to tick this file.
+>
+> _{If Light review: replace this entire section with `_(Skipped — Light review: small change, low risk. Step 1 AI review alone is sufficient to merge.)_`}_
 >
 > _{If the dev is self-fixing issues from Step 1: replace this entire section with the line `> _(Not done — re-run the review after fixing.)_`}_
 

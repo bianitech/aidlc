@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-testcase` skill, starting from current version (version in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), version per [Semantic Versioning](https://semver.org/).
 
+## [3.1.0]
+
+### Removed
+
+- **Step to activate `aidlc-checklist`** — removed step 4 that auto-generated `checklists/{spec}/test-{YYMMDD}.md` after test case completion (skill `aidlc-checklist` has been removed from the toolset).
+
 ## [3.0.0]
 
 ### Added

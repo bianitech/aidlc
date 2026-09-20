@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.1.0]
+
+### Removed
+
+- **Bước kích hoạt `aidlc-checklist`** — xóa bước 4 tự động sinh `checklists/{spec}/test-{YYMMDD}.md` sau khi hoàn thành test case (skill `aidlc-checklist` đã được loại bỏ khỏi bộ công cụ).
+
 ## [3.0.0]
 
 ### Added

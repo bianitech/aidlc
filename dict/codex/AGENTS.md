@@ -68,41 +68,6 @@ If the workspace has `context/steering/`, read and follow its Markdown files as 
 If project instructions and `context/steering/` conflict, project instructions win. Non-conflicting steering content remains in effect.
 
 
-## aidlc Checklist — Trigger
-
-After completing any of the following actions, **read the `aidlc-checklist` skill** and create the corresponding checklist file:
-
-I. When to create a checklist
-
-1. **Steering** — **As soon as the first file** in `context/steering/` is created
-   → Create `checklists/steering-{YYMMDD}.md`
-
-2. **Spec** — **As soon as the first file** in `context/specs/<slug>/` is created
-   → Create `checklists/{slug}/spec-{YYMMDD}.md`
-
-3. **Code** — After completing code implementation according to `context/specs/<slug>/tasks.md`
-   → Create `checklists/{slug}/code-{YYMMDD}.md`
-
-4. **Test** — After completing test case generation by the `aidlc-testcase` skill or a test case file is created in docs/test/cases/
-   → Create `checklists/{slug}/test-{YYMMDD}.md`
-
-II. Execution rules
-
-- **Steering, Spec:** Create the checklist **as soon as the first file** of that type is created. Do not wait for all output to complete.
-- **Code, Test:** Creating the checklist is the **final step** before presenting results for user review.
-- Use templates from the `aidlc-checklist` skill — do not invent additional items.
-- `{YYMMDD}` = current date (e.g., `260710` for 10/07/2026).
-- `{slug}` = feature slug from the spec directory name.
-- Create the `checklists/` and `checklists/{slug}/` directories if they do not exist.
-- If checklist creation encounters an error, log it and continue — do not block the main workflow.
-
-III. Applies to all IDEs/agents
-
-This rule applies regardless of whether the steering/spec workflow is performed via a standalone skill or built into the IDE. The trigger is based on **actual file creation/modification actions**:
-- IDEs using skills (Claude, Cursor, Codex): `context/steering/`, `context/specs/`
-- Kiro (built-in): `.kiro/steering/`, `.kiro/specs/`
-
-
 ## aidlc Spec — Trigger
 
 Use `$aidlc-spec` to create or update SRS and BD documents in the following situations:
@@ -150,6 +115,32 @@ This rule applies regardless of IDE/agent:
 - SRS output always saved at `docs/specs/<spec-name>/SRS.md` (workspace root)
 - BD output always saved at `docs/specs/<spec-name>/BD.md` (same directory as SRS)
 - DOCX output (if requested) saved in same directory: `docs/specs/<spec-name>/SRS.docx` or `BD.docx`
+
+
+## aidlc Review — Trigger
+
+Suggest using `$aidlc-review` **whenever new code has been written or existing code has changed significantly**, including:
+
+- Finished implementing code from `context/specs/<slug>/tasks.md` (Phase B of aidlc-workflow)
+- Developer wrote code manually and wants a second opinion or is ready to merge/ship
+- Vibe coding — AI generated code quickly without going through a spec
+- Refactor, bug fix, or feature added from a direct request
+- Any situation that ends with a meaningful amount of new code
+
+Check whether the `aidlc-review` skill exists in the project:
+- If **present** → suggest the user run a review using this skill.
+- If **not present** → skip; do not mention it.
+
+After announcing completion, add one short suggestion, for example:
+
+> _"Would you like to review the code you just wrote using the `aidlc-review` skill? It's best to open a fresh session to avoid bias — reviewing in the same session where you wrote the code makes it harder to catch issues objectively."_
+
+Skip the review suggestion when the change is too small or has no real risk: text/copy edits, single config change, pure rename, format/style, adding a log or comment, fixing a typo, or a small isolated helper (< ~20 lines). Judgment rule: if the change **cannot cause a user-facing bug** and **does not affect business flows**, a review is not needed.
+
+Execution rules:
+- This is a **suggestion**, not a mandatory step — do not block if the user skips it.
+- Ask **once only** after the code is done; do not repeat if the user declines.
+- `aidlc-review` is an **independent phase** — it does not belong to any step of any workflow.
 
 
 ## aidlc Test Case — Trigger

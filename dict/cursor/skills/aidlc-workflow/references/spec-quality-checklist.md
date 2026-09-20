@@ -45,5 +45,4 @@
 - [ ] Steering has been read and followed.
 - [ ] Requirements and design have been consulted; `tasks.md` governs the order.
 - [ ] Checkboxes are updated; verification at checkpoints/end has been run.
-- [ ] **Quality Gate:** Code self-checked against `references/code-checklist.md`; all items pass before reporting completion.
-- [ ] **Activate skill `aidlc-checklist`** to generate `checklists/{feature}/code-{YYMMDD}.md` for user review (see `spec-flow.md` § Quality Gate step 5).
+- [ ] **Quality Gate:** Code self-checked against `references/code-criteria.md`; all items pass before reporting completion.

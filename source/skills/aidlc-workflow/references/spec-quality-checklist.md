@@ -45,5 +45,4 @@
 - [ ] Đã đọc và tuân theo steering.
 - [ ] Đã tham khảo requirements và design; `tasks.md` điều phối thứ tự.
 - [ ] Checkbox được cập nhật; xác minh tại checkpoint/cuối đã chạy.
-- [ ] **Quality Gate:** Đã tự check code theo `references/code-checklist.md`; mọi mục pass trước khi báo hoàn thành.
-- [ ] **Kích hoạt skill `aidlc-checklist`** để sinh `checklists/{feature}/code-{YYMMDD}.md` cho người dùng review (xem `spec-flow.md` § Quality Gate bước 5).
+- [ ] **Quality Gate:** Đã tự check code theo `references/code-criteria.md`; mọi mục pass trước khi báo hoàn thành.

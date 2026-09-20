@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -44,6 +44,41 @@ Xác định những thông tin sau — hỏi người dùng nếu không có đ
 3. **Steering** (nếu có): Đọc `context/steering/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
 
 4. **Tài liệu spec** (nếu có — AIDLC workflow): Đọc `requirements.md` và `design.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
+
+---
+
+## Phân loại luồng review
+
+Trước khi bắt đầu Step 1, đánh giá quy mô thay đổi để chọn luồng phù hợp:
+
+| Luồng | Khi nào áp dụng | Các bước thực hiện |
+|-------|-----------------|-------------------|
+| **Full review** | Thay đổi đáng kể: nhiều file, có logic nghiệp vụ, DB, API, hoặc cross-module | Step 1 → Step 2 → Step 3 |
+| **Light review** | Thay đổi nhỏ, rủi ro thấp (xem tiêu chí bên dưới) | Chỉ Step 1; bỏ qua Step 2 và Step 3 |
+
+**Tiêu chí áp dụng Light review** — đánh giá theo bản chất thay đổi và rủi ro thực chất:
+
+**Bản chất thay đổi** (thay đổi thuộc loại thấp rủi ro):
+- Chỉnh sửa text/copy, label, message, string literal không ảnh hưởng logic
+- Config đơn lẻ, env var, constant không liên quan đến flow
+- Rename thuần túy không thay đổi behavior
+- Format/style, import order, linting auto-fix
+- Thêm log hoặc comment giải thích, không đổi logic
+- Hàm helper nhỏ isolated (< ~20 dòng), không có side effect
+
+**Phạm vi ảnh hưởng** (không có rủi ro lan rộng):
+- Không có thay đổi DB (schema, migration, query mới)
+- Không có thay đổi API/interface public (endpoint, contract, event)
+- Không ảnh hưởng luồng nghiệp vụ hiện có
+- Không ảnh hưởng cross-module hoặc cross-service
+- Phạm vi thay đổi ≤ 2 file và diff có nghĩa ≤ ~20 dòng (không tính blank line, import, format)
+
+**Nguyên tắc phán đoán:** Nếu thay đổi **không thể gây bug cho người dùng** và **không ảnh hưởng luồng nghiệp vụ** thì Light review là đủ. Khi không chắc → dùng Full review.
+
+Khi chạy Light review:
+- Ghi rõ trong header report: `Luồng: Light review — Step 2 và Step 3 bỏ qua (thay đổi nhỏ, rủi ro thấp).`
+- Mục **Step 2** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI review (Step 1) là đủ để merge.)_`
+- Mục **Step 3** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI review (Step 1) là đủ để merge.)_`
 
 ---
 

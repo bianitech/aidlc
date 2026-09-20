@@ -113,9 +113,16 @@ Use this phase when the goal is to **execute** the checklist, not draft a spec.
 
 1. Quickly review the code just implemented against `references/code-criteria.md`. If a criterion does not apply, note it briefly and skip.
 2. Any criterion that does not pass: fix the code, then re-verify that criterion only — no need to rerun the whole list.
-3. **If skill `aidlc-checklist` is available in the project** → activate it to generate `checklists/<feature-slug>/code-{YYMMDD}.md` for user review. Skip if the skill does not exist.
 
 ### 5. Wrap Up
 
 - After substantive edits, run standard lint/test per steering; fix errors from this change.
 - Do not expand scope beyond the spec unless the user requests it.
+
+---
+
+## After completing the workflow — Suggest a review
+
+When all of Phase A and Phase B are done (steering in place, spec approved, code implemented):
+
+**If the `aidlc-review` skill is available in the project** → suggest the user run a review using this skill. Important: it's best to **open a fresh session** to avoid bias — reviewing in the same session where the code was written makes it harder to catch issues objectively.
