@@ -1,0 +1,215 @@
+---
+name: aidlc-review
+version: 1.1.0
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
+description: >-
+  Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file review-report-YYMMDD-HHmm.md trong reviews/{scope-name}/. Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review".
+---
+
+# aidlc-review
+
+## Tổng quan
+
+Skill thực hiện 3 lượt review liên tiếp và gộp tất cả vào một file report:
+
+```
+[Code bất kỳ] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Pair Review on MR]
+```
+
+Không yêu cầu quy trình AIDLC — hoạt động với bất kỳ codebase nào. Khi dùng trong quy trình AIDLC, tận dụng thêm `tasks.md`, `requirements.md`, `design.md` để review có ngữ cảnh hơn.
+
+**Ai làm gì:**
+
+| Bước | Người thực hiện | Hành động |
+|------|----------------|-----------|
+| Step 1 | AI | Tự review code, ghi kết quả vào report |
+| Step 2 | Developer | Tick checklist trong file report |
+| Step 3 | Tech Lead | Review MR, comment trực tiếp trên MR (không tick file) |
+
+---
+
+## Trước khi bắt đầu
+
+Xác định những thông tin sau — hỏi người dùng nếu không có đủ:
+
+1. **Scope review**: File/module/PR/feature cần review. Nếu người dùng không chỉ định cụ thể, hỏi một câu ngắn. Nếu là AIDLC workflow, đọc `context/specs/{spec-name}/tasks.md` để lấy danh sách file.
+
+2. **Scope name** (dùng đặt tên thư mục output): Ưu tiên theo thứ tự:
+   - Tên feature/spec trong `context/specs/`
+   - Tên PR / ticket (ví dụ: `feat-user-auth`, `pr-123`)
+   - Tên do người dùng cung cấp
+   - Nếu không suy ra được từ các nguồn trên: hỏi người dùng một câu ngắn trước khi tạo file (thống nhất với section "Tạo file report").
+
+3. **Steering** (nếu có): Đọc `context/steering/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
+
+4. **Tài liệu spec** (nếu có — AIDLC workflow): Đọc `requirements.md` và `design.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
+
+---
+
+## Step 1 — AI Review
+
+> **Mục tiêu:** AI tự kiểm tra code đã triển khai theo các tiêu chí kỹ thuật có thể xác minh được từ source code. Đây là lượt review tự động, bắt lỗi trước khi dev tốn thời gian đọc.
+
+Đọc `references/ai-review-criteria.md` để biết danh sách tiêu chí đầy đủ và giải thích từng nhóm.
+
+**Quy trình:**
+
+1. Xác định danh sách file trong scope (từ `tasks.md` nếu có, hoặc do người dùng chỉ định, hoặc từ PR diff).
+2. Đọc từng file trong scope.
+3. Phân tích và báo cáo **phạm vi ảnh hưởng** — xem hướng dẫn bên dưới.
+4. Đánh giá từng tiêu chí trong `ai-review-criteria.md`.
+5. Ghi kết quả vào report theo bảng chuẩn.
+
+**Phân tích phạm vi ảnh hưởng (bước 3):**
+
+Đọc `references/impact-analysis-strategy.md` và làm theo. Chiến lược đó tối ưu token — dùng `git diff` + `grep` để trace thay vì quét toàn bộ source. Kết quả điền vào bảng "Phạm vi ảnh hưởng" của report gồm: file thay đổi trực tiếp, downstream phụ thuộc, thay đổi API/interface, thay đổi DB, cross-team/service.
+
+Nếu không xác định chắc chắn, ghi `(chưa rõ — dev cần xác nhận)` thay vì quét thêm hàng chục file — dev sẽ xác nhận lại ở Step 2.
+
+**Tiêu chí động:** Ngoài danh sách tĩnh trong `ai-review-criteria.md`, bổ sung thêm tiêu chí nếu ngữ cảnh review có yêu cầu đặc thù (ví dụ: idempotency cho payment flow, rate limiting cho public API, RBAC cho tính năng phân quyền).
+
+**Quy ước kết quả:**
+
+| Ký hiệu | Ý nghĩa |
+|---------|---------|
+| ✅ Pass | Đạt, không cần action |
+| ❌ Fail | Không đạt — phải fix trước khi merge |
+| ⚠️ Warning | Đáng chú ý nhưng không block merge |
+| N/A | Không áp dụng cho feature/tech stack này |
+
+Khi đánh N/A, ghi lý do ngắn trong cột Ghi chú (ví dụ: "N/A — không có DB trong feature này").
+
+**Quy tắc ghi kết quả review:**
+
+Vẫn **đánh giá tất cả tiêu chí** để lấy số đếm cho dòng Tóm tắt (`✅ X / ❌ Y / ⚠️ Z / N/A W`), nhưng phần chi tiết chỉ **ghi dạng danh sách entry** cho tiêu chí đã từng ❌ hoặc ⚠️ — không dùng table, tiêu chí ✅ không cần đưa vào entry. Nếu tất cả pass, chỉ ghi "AI review pass — không có vấn đề cần xử lý."
+
+Mỗi vấn đề là một entry độc lập. Nếu một tiêu chí có nhiều vấn đề riêng biệt, tạo nhiều entry (cùng ID, khác nội dung). Format mỗi entry:
+
+```
+#### {❌/⚠️} [{ID}] {Tên tiêu chí}
+- **Vấn đề:** {mô tả rõ tại sao sai và tác động}
+- **Vị trí:** `file:line`, `file:line`
+- **Chú thích:** {đề xuất fix | context bổ sung | để trống nếu không có}
+- **Lịch sử re-review:** _(để trống ở lần review đầu — chỉ điền khi re-review)_
+```
+
+**Vấn đề** và **Vị trí** phải đủ thông tin để fix ngay — không ghi chung chung. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Chú thích thay vì để trống.
+
+---
+
+## Sau Step 1 — Tạo report và hỏi dev
+
+**Bước bắt buộc — luôn thực hiện trước tiên:** Tạo file report với đầy đủ kết quả Step 1 (phạm vi ảnh hưởng, toàn bộ trạng thái tiêu chí, danh sách ❌ Fail và ⚠️ Warning). Xem hướng dẫn tạo file ở section "Tạo file report" bên dưới.
+
+Sau khi file report đã được tạo và thông báo kết quả Step 1:
+
+**Nếu không có ❌ Fail** → tiếp tục Step 2 và Step 3 ngay.
+
+**Nếu có ít nhất một ❌ Fail** → hỏi dev một câu ngắn:
+
+> _"Có [Y] lỗi cần fix trước khi merge. Bạn muốn tôi fix luôn hay tự fix?"_
+
+- **Dev tự fix:** Đánh dấu Step 2 và Step 3 trong report là `_(Chưa thực hiện — dev đang tự fix. Chạy lại review sau khi fix xong.)_`, rồi thông báo _"Fix xong thì chạy lại review nhé."_ Dừng tại đây.
+- **AI fix:** Fix các ❌ Fail, sau đó tiếp tục Step 2 và Step 3 như bình thường.
+
+---
+
+## Re-review (Lần 2+)
+
+Khi dev báo đã fix xong và yêu cầu review lại:
+
+**Phạm vi re-review — chỉ kiểm tra:**
+- Các tiêu chí đã ❌ Fail trong lần review trước
+- Code mới / thay đổi trong bản fix (không đọc lại file ngoài phạm vi sửa đổi)
+
+Kết quả ✅ Pass và N/A từ report lần trước được giữ nguyên — không re-run lại.
+
+**Kiểm tra design drift (nếu có tài liệu design):**
+
+Nếu project có `design.md` hoặc tài liệu thiết kế tương đương: đối chiếu code fix với tài liệu. Nếu code fix đi khác so với thiết kế đã ghi — dù fix đúng về mặt kỹ thuật — ghi vào report:
+
+> `[Design Drift]` {mô tả điểm sai khác} — Dev cần cập nhật lại tài liệu design.
+
+Áp dụng cho cả fix của AI lẫn fix của dev.
+
+**Cập nhật file report hiện tại — không tạo file mới.** Re-review thuộc cùng phiên review ban đầu. Với mỗi entry đã ❌ Fail: cập nhật emoji ở dòng tiêu đề `#### {❌/⚠️}` theo kết quả mới, và thêm một dòng vào field **Lịch sử re-review** của chính entry đó:
+
+```
+#### {❌→✅} [{ID}] {Tên tiêu chí}
+- **Vấn đề:** {giữ nguyên nội dung gốc}
+- **Vị trí:** `file:line`
+- **Chú thích:** {giữ nguyên hoặc bổ sung}
+- **Lịch sử re-review:**
+  - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
+  - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}
+```
+
+Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và ghi ngay dòng `Lần N` tương ứng vào field Lịch sử re-review của entry đó.
+
+---
+
+## Step 2 — Dev Self-Review Checklist
+
+> **Mục tiêu:** Sinh danh sách checklist cho developer tự verify những điểm **chỉ con người mới có thể xác nhận** — đặc biệt là điểm AI agent thường bỏ sót hoặc làm sai trong thực tế.
+
+Đọc `references/dev-review-guide.md` để biết toàn bộ tiêu chí tĩnh.
+
+**Quan trọng — chỉ đưa vào checklist những mục phù hợp với scope:** Không liệt kê tất cả mọi tiêu chí. Dựa vào loại code đang review để lọc:
+
+| Nhóm | Chỉ đưa vào khi |
+|------|----------------|
+| Xác nhận phạm vi ảnh hưởng | Luôn có |
+| A — Đúng nghiệp vụ & tích hợp | Luôn có |
+| B — Dữ liệu & Database | Có DB migration, query, hoặc thay đổi schema |
+| C — Đặt tên & dễ đọc | Luôn có |
+
+**Giới hạn tổng số mục: tối đa 10 checkbox** (gồm cả tĩnh và động). Checklist quá dài mất giá trị thực tế — người review dễ tick qua loa. Nếu sau khi lọc nhóm mà vẫn vượt 10, ưu tiên giữ những mục có rủi ro cao nhất và bỏ bớt mục ít khả năng AI sai với feature này.
+
+**Tiêu chí động:** Chỉ thêm khi còn ngân sách (tổng < 10). Ưu tiên rủi ro cụ thể quan sát được ở Step 1 — không thêm tiêu chí chung chung đã có trong nhóm tĩnh.
+
+**Format output:** Danh sách checkbox markdown `- [ ] tiêu chí`. Dev sẽ tick trong file report sau khi verify từng mục.
+
+---
+
+## Step 3 — Pair Review Suggestions (Tech Lead on MR)
+
+> **Mục tiêu:** Gợi ý focus point cho tech lead khi review merge request. Pair review bổ sung góc nhìn hệ thống mà dev không thể tự thấy — không phải xác nhận lại những gì dev đã làm ở Step 2.
+
+Đọc `references/pair-review-guide.md` để biết danh sách strategic lenses và hướng dẫn cách sinh gợi ý.
+
+**Cách thực hiện:** Đọc diff của PR → chọn **2–4 câu hỏi cụ thể** từ các lens phù hợp với thay đổi thực tế trong diff. Không chọn đều tất cả lens — chỉ lens nào có liên quan mới sinh câu hỏi.
+
+**Không lặp lại Step 2:** Những điểm dev đã xác nhận (test pass, nghiệp vụ đúng, thông báo các bên, DB safety, đặt tên) — tech lead không cần kiểm lại.
+
+**Format output:** Danh sách gạch đầu dòng (`- câu hỏi cụ thể`). Đây là input gợi ý cho tech lead — không phải checklist cần tick trong file. Feedback sẽ được comment trực tiếp trên MR.
+
+---
+
+## Tạo file report
+
+**Đọc template:** `templates/review-report.md`
+
+**Tên file:** `review-report-YYMMDD-HHmm.md`
+- Ví dụ: `review-report-260920-1435.md`
+
+**Vị trí:** `reviews/{scope-name}/review-report-YYMMDD-HHmm.md`
+
+**Xác định scope-name** — ưu tiên theo thứ tự:
+1. Tên feature/spec (AIDLC: tên thư mục trong `context/specs/`)
+2. Tên PR hoặc branch (ví dụ: `feat-user-auth`, `pr-123`)
+3. Tên do người dùng cung cấp
+4. Không rõ → hỏi một câu ngắn trước khi tạo file
+
+Tạo thư mục `reviews/{scope-name}/` nếu chưa tồn tại. Điền nội dung đầy đủ theo template — không để trống bất kỳ section nào.
+
+---
+
+## Thông báo kết quả
+
+Sau khi tạo xong file report, thông báo ngắn:
+
+1. Path đầy đủ của file report.
+2. Tóm tắt Step 1: `X ✅ / Y ❌ / Z ⚠️`.
+3. Nếu có ❌ Fail: liệt kê ngắn các item cần fix (ID + mô tả một dòng).
+4. Nhắc dev tiếp tục tick Step 2 và forward gợi ý Step 3 cho tech lead khi mở MR.

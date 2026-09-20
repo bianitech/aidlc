@@ -1,0 +1,22 @@
+/skill-creator
+tạo skill "aidlc-review" mới vào. Yêu cầu:
+Bối cảnh: skill review này phục vụ để check / verìy / report lại kết quả outpull của skill aidlc-workflow hoặc code do dev viết, vibe code, ....
+
+Tổng quan workflow: Develop sẽ dùng skill aidlc-workflow để tạo spec (requirememnt, design, task) (dev chủ động review - ngoài scope của aidlc-review) và cho AI coding theo tài liệu spec đó -> output: code. Hoặc dev tự code, vibe code,
+ ...
+
+Skill sẽ phục vụ bước này
+Quaility gate của workflow sẽ là 3 lượt review code:
+
+1. AI review lại code theo các tiêu chí mà bạn có thể có thể làm được. (Task: Các tiêu chí này tôi để ở tmp\coding-checklist.md. Bạn cần đánh giá thêm về các tiêu chi này. Tôi ưu lại hoặc loại bỏ nếu nó không hợp lý, hiệu quả nhưng cần report thông báo để tôi xác nhận)
+2. Dev-self review theo các tiêu chí mà chỉ con người mới làm được (task: bạn sẽ sinh các tiêu chi này. Ưu tiên các tiêu chí mà AI agant hay bị sai khi làm để dev verify lại)
+3. Pair review. 1 Member sẽ review treo lại 1 lần nữa trên merge request, các feedback sẽ được comment trên merge request thay vì checked trong file report. (Task: bạn cũng đề xuất các tiêu chí này, member review thường là technical leader nên hãy sinh ra các tiêu chi phù hợp với bước review này)
+
+Mô tả output của skill "aidlc-review": Tạo ra 1 file review report vào thư mục /context/specs/{spec name}/review-report-YYMMDDHHII.md (II: phút)
+
+Trong file này sẽ gồm 3 mục:
+1. Kết quẩ review ở bước 1
+2. Danh sach tiêu chí dev cần tiếp tục review ở bước 2 dạnh checklist md (- [ ] tiêu chí)
+3. Danh sách tiêu chí tech nên review ở bước 3. danh sách này ở dạng gạch đầu dòng để sugest member review thôi. member sẽ không thực hiện check ở trong file.
+
+Lưu ý: với từng bước các tiêu chi là động do bạn đề xuất nhưng cũng có thể có các tiêu chí tĩnh mà bạn thấy luôn cần phải có - đó là quyết định của bạn.

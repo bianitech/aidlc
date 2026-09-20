@@ -1,0 +1,215 @@
+---
+name: aidlc-review
+version: 1.1.0
+license: Apache-2.0
+author: TuyenNV <tuyennv.se@gmail.com>
+description: >-
+  Code review skill with a 3-step quality gate: (1) AI self-reviews code against automatically verifiable technical criteria; (2) generates a checklist for the dev to verify points AI commonly misses or gets wrong; (3) suggests criteria for the tech lead to review on the merge request. Works with any codebase — does not require the AIDLC process. Output is a review-report-YYMMDD-HHmm.md file in reviews/{scope-name}/. Always use this skill when the user mentions: "review code", "quality gate", "check code", "review report", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — even when they say something short like "review this", "check the code", or "show me the review results".
+---
+
+# aidlc-review
+
+## Overview
+
+The skill runs 3 consecutive review passes and merges them all into a single report file:
+
+```
+[Any code] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Pair Review on MR]
+```
+
+Does not require the AIDLC process — works with any codebase. When used inside an AIDLC process, additionally leverage `tasks.md`, `requirements.md`, `design.md` for more context-aware reviews.
+
+**Who does what:**
+
+| Step | Performed by | Action |
+|------|--------------|--------|
+| Step 1 | AI | Self-reviews code, writes results into the report |
+| Step 2 | Developer | Ticks the checklist in the report file |
+| Step 3 | Tech Lead | Reviews the MR, comments directly on the MR (does not tick the file) |
+
+---
+
+## Before you start
+
+Determine the following information — ask the user if you don't have enough:
+
+1. **Review scope**: The file/module/PR/feature to review. If the user does not specify, ask a short question. In an AIDLC workflow, read `context/specs/{spec-name}/tasks.md` to get the file list.
+
+2. **Scope name** (used to name the output directory): Prefer, in order:
+   - Feature/spec name in `context/specs/`
+   - PR / ticket name (e.g. `feat-user-auth`, `pr-123`)
+   - A name provided by the user
+   - If none can be derived from the sources above: ask the user a short question before creating the file (consistent with the "Creating the report file" section).
+
+3. **Steering** (if any): Read `context/steering/` to understand coding conventions and architecture. If absent, apply common best practices for the tech stack in use.
+
+4. **Spec documents** (if any — AIDLC workflow): Read `requirements.md` and `design.md` to review with full business context and technical decisions.
+
+---
+
+## Step 1 — AI Review
+
+> **Goal:** The AI self-checks the implemented code against technical criteria that can be verified from the source code. This is the automated review pass, catching issues before the dev spends time reading.
+
+Read `references/ai-review-criteria.md` for the full criteria list and an explanation of each group.
+
+**Procedure:**
+
+1. Determine the list of files in scope (from `tasks.md` if available, or as specified by the user, or from the PR diff).
+2. Read each file in scope.
+3. Analyze and report the **impact scope** — see the guidance below.
+4. Evaluate each criterion in `ai-review-criteria.md`.
+5. Write the results into the report following the standard table.
+
+**Impact analysis (step 3):**
+
+Read `references/impact-analysis-strategy.md` and follow it. That strategy is token-optimized — it uses `git diff` + `grep` to trace instead of scanning the entire source. Fill the results into the report's "Impact scope" table, including: directly changed files, downstream dependents, API/interface changes, DB changes, cross-team/service.
+
+If you cannot determine something with confidence, write `(unclear — dev to confirm)` instead of scanning dozens more files — the dev will confirm again in Step 2.
+
+**Dynamic criteria:** Beyond the static list in `ai-review-criteria.md`, add extra criteria if the review context has specific needs (e.g. idempotency for a payment flow, rate limiting for a public API, RBAC for a permission feature).
+
+**Result convention:**
+
+| Symbol | Meaning |
+|--------|---------|
+| ✅ Pass | Meets the bar, no action needed |
+| ❌ Fail | Does not meet — must fix before merge |
+| ⚠️ Warning | Noteworthy but does not block merge |
+| N/A | Does not apply to this feature/tech stack |
+
+When marking N/A, write a short reason in the Notes column (e.g. "N/A — no DB in this feature").
+
+**Rules for recording review results:**
+
+Still **evaluate all criteria** to get the counts for the Summary line (`✅ X / ❌ Y / ⚠️ Z / N/A W`), but the detail section only **records an entry list** for criteria that were ❌ or ⚠️ — do not use a table; criteria that are ✅ do not need an entry. If everything passes, just write "AI review passed — no issues to address."
+
+Each issue is an independent entry. If one criterion has multiple distinct issues, create multiple entries (same ID, different content). Format of each entry:
+
+```
+#### {❌/⚠️} [{ID}] {Criterion name}
+- **Issue:** {clearly describe why it's wrong and the impact}
+- **Location:** `file:line`, `file:line`
+- **Note:** {suggested fix | extra context | leave blank if none}
+- **Re-review history:** _(leave blank on the first review — fill only when re-reviewing)_
+```
+
+**Issue** and **Location** must carry enough information to fix immediately — do not be vague. If you're unsure how to fix, write `(dev to review — {reason})` in Note instead of leaving it blank.
+
+---
+
+## After Step 1 — Create the report and ask the dev
+
+**Mandatory step — always do this first:** Create the report file with the full Step 1 results (impact scope, the full criteria status, the list of ❌ Fail and ⚠️ Warning). See the guidance in the "Creating the report file" section below.
+
+After the report file has been created and the Step 1 results announced:
+
+**If there is no ❌ Fail** → continue to Step 2 and Step 3 immediately.
+
+**If there is at least one ❌ Fail** → ask the dev a short question:
+
+> _"There are [Y] issues to fix before merge. Do you want me to fix them now, or fix them yourself?"_
+
+- **Dev fixes:** Mark Step 2 and Step 3 in the report as `_(Not done — dev is fixing. Re-run the review after fixing.)_`, then announce _"Re-run the review once you're done fixing."_ Stop here.
+- **AI fixes:** Fix the ❌ Fail issues, then continue to Step 2 and Step 3 as usual.
+
+---
+
+## Re-review (Round 2+)
+
+When the dev reports the fixes are done and asks for another review:
+
+**Re-review scope — only check:**
+- The criteria that were ❌ Fail in the previous review
+- New/changed code in the fix (do not re-read files outside the modified scope)
+
+The ✅ Pass and N/A results from the previous report are kept as-is — not re-run.
+
+**Check for design drift (if design docs exist):**
+
+If the project has `design.md` or an equivalent design document: compare the fixed code against it. If the fixed code diverges from the documented design — even if the fix is technically correct — record it in the report:
+
+> `[Design Drift]` {describe the divergence} — Dev needs to update the design document.
+
+Applies to both AI fixes and dev fixes.
+
+**Update the existing report file — do not create a new one.** A re-review belongs to the same original review session. For each entry that was ❌ Fail: update the emoji on the `#### {❌/⚠️}` heading line to reflect the new result, and add one line to the **Re-review history** field of that same entry:
+
+```
+#### {❌→✅} [{ID}] {Criterion name}
+- **Issue:** {keep the original content}
+- **Location:** `file:line`
+- **Note:** {keep or supplement}
+- **Re-review history:**
+  - Round 2 (YYYY-MM-DD HH:mm): {short result}
+  - Round 3 (YYYY-MM-DD HH:mm): {short result}
+```
+
+If a fix introduces a new issue, create a new entry following the Step 1 format and immediately record the corresponding `Round N` line in that entry's Re-review history field.
+
+---
+
+## Step 2 — Dev Self-Review Checklist
+
+> **Goal:** Generate a checklist for the developer to verify the points that **only a human can confirm** — especially the ones AI agents commonly miss or get wrong in practice.
+
+Read `references/dev-review-guide.md` for the full static criteria.
+
+**Important — only include checklist items relevant to the scope:** Do not list every possible criterion. Filter based on the type of code under review:
+
+| Group | Include only when |
+|-------|-------------------|
+| Impact scope confirmation | Always |
+| A — Business correctness & integration | Always |
+| B — Data & Database | There is a DB migration, query, or schema change |
+| C — Naming & readability | Always |
+
+**Total item limit: at most 10 checkboxes** (static and dynamic combined). A checklist that is too long loses its practical value — the reviewer ticks through carelessly. If after group filtering it still exceeds 10, prioritize the highest-risk items and drop the ones least likely for AI to get wrong for this feature.
+
+**Dynamic criteria:** Add only when there is budget left (total < 10). Prioritize concrete risks observed in Step 1 — do not add generic criteria already covered by the static groups.
+
+**Output format:** A markdown checkbox list `- [ ] criterion`. The dev will tick them in the report file after verifying each item.
+
+---
+
+## Step 3 — Pair Review Suggestions (Tech Lead on MR)
+
+> **Goal:** Suggest focus points for the tech lead when reviewing the merge request. Pair review adds a systems-level perspective the dev cannot see for themselves — it is not about re-confirming what the dev already did in Step 2.
+
+Read `references/pair-review-guide.md` for the list of strategic lenses and guidance on generating suggestions.
+
+**How to do it:** Read the PR diff → pick **2–4 specific questions** from the lenses relevant to the actual changes in the diff. Do not pick evenly across all lenses — only generate questions for lenses that are actually relevant.
+
+**Do not repeat Step 2:** Points the dev already confirmed (tests pass, business correctness, notifying stakeholders, DB safety, naming) — the tech lead does not need to re-check.
+
+**Output format:** A bullet list (`- specific question`). This is suggested input for the tech lead — not a checklist to tick in the file. Feedback will be commented directly on the MR.
+
+---
+
+## Creating the report file
+
+**Read the template:** `templates/review-report.md`
+
+**File name:** `review-report-YYMMDD-HHmm.md`
+- Example: `review-report-260920-1435.md`
+
+**Location:** `reviews/{scope-name}/review-report-YYMMDD-HHmm.md`
+
+**Determine scope-name** — prefer, in order:
+1. Feature/spec name (AIDLC: directory name in `context/specs/`)
+2. PR or branch name (e.g. `feat-user-auth`, `pr-123`)
+3. A name provided by the user
+4. Unclear → ask a short question before creating the file
+
+Create the `reviews/{scope-name}/` directory if it does not exist. Fill in the full content per the template — do not leave any section blank.
+
+---
+
+## Announcing results
+
+After creating the report file, give a short announcement:
+
+1. The full path of the report file.
+2. Step 1 summary: `X ✅ / Y ❌ / Z ⚠️`.
+3. If there are ❌ Fail: a short list of items to fix (ID + one-line description).
+4. Remind the dev to continue ticking Step 2 and to forward the Step 3 suggestions to the tech lead when opening the MR.
