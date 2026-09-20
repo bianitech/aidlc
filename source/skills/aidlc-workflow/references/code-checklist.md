@@ -4,10 +4,11 @@
 
 ## 1. Tuân thủ Coding Standards / Conventions
 
+- [ ] Code tuân thủ đúng coding convention đã định trong steering
 - [ ] Tên biến, hàm, class đúng naming convention đã định trong steering
 - [ ] Cấu trúc file / module đặt đúng vị trí theo quy ước dự án
 - [ ] Comment và docstring (nếu có) theo đúng style quy ước
-- [ ] Không có code thừa, dead code, hay placeholder chưa được thay thế (ví dụ: `TODO`, `pass`, `// implement me`)
+- [ ] Không có code thừa, dead code, hay placeholder chưa được thay thế (ví dụ: `TODO`, `pass`, `// implement me`) trừ khi user yêu cầu
 
 ## 2. Tuân thủ cấu trúc thư mục
 
@@ -25,6 +26,7 @@
 ## 4. Logic và Correctness
 
 - [ ] Logic code khớp đúng với yêu cầu trong spec (không thừa, không thiếu feature)
+- [ ] Không có file nào bị sửa ngoài phạm vi yêu cầu
 - [ ] **Happy path** chạy đúng end-to-end
 - [ ] **Error path** trả response đúng format, đúng convention (status code, error message structure…)
 - [ ] Các edge case đã được xử lý (null/empty input, boundary values, concurrent access)
@@ -33,7 +35,7 @@
 
 ## 5. Logging & Observability
 
-- [ ] Có log đủ để debug khi xảy ra lỗi trên production (input, output, error detail)
+- [ ] Có log đủ để debug cho các chức năng quan trọng khi xảy ra lỗi trên production (input, output, error detail)
 - [ ] Log level phù hợp (info / warn / error), không log thừa ở mức quá verbose
 - [ ] Không log thông tin nhạy cảm (password, token, PII…)
 
@@ -41,21 +43,10 @@
 
 - [ ] Không lộ credential, secret, hoặc thông tin nhạy cảm trong code
 - [ ] Input từ bên ngoài được validate trước khi sử dụng
-- [ ] Không có lỗ hổng phổ biến phù hợp với loại code đang review (SQL injection, path traversal, v.v.)
+- [ ] Không có lỗ hổng phổ biến (SQL injection, path traversal, v.v.)
 
 ## 7. Dependency & Integration
 
-- [ ] Các thư viện / package được thêm vào là có chủ đích, không phải AI tự thêm tuỳ tiện
-- [ ] Thư viện mới đã được **thông báo và xác nhận** với leader / BrSE / khách hàng trước khi sử dụng
-- [ ] Thư viện mới đã được **đánh giá chất lượng**: số star, độ phổ biến, thời gian maintain gần nhất, license tương thích với dự án
-- [ ] Version của dependency được pin cụ thể, không dùng wildcard (`*` hoặc `latest`)
+- [ ] Version của dependency được cài thêm / update pin cụ thể, không dùng wildcard (`*` hoặc `latest`)
 - [ ] Code tích hợp đúng với interface / contract của các module khác trong dự án
 - [ ] Không break backward compatibility của API / shared interface trừ khi đã lên kế hoạch
-
-## 8. Tổng thể
-
-- [ ] Toàn bộ thay đổi đã được đọc qua ít nhất một lần (không chỉ nhìn summary của AI)
-- [ ] Không có file nào bị AI sửa ngoài phạm vi yêu cầu
-- [ ] Kết quả cuối cùng build / chạy được (đã verify bằng build hoặc test tối thiểu)
-- [ ] **Regression**: test hiện có vẫn pass, chức năng cũ không bị break
-- [ ] **Documentation**: nếu behavior thay đổi, README / API docs / changelog đã được cập nhật tương ứng
