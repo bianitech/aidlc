@@ -64,7 +64,7 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Đầu vào:** `requirements.md` đã approved + steering files. Thứ tự đọc steering chi tiết xem blockquote đầu `templates/design.md`.
 
-**Tiêu chuẩn chất lượng:** Mọi quyết định kỹ thuật truy vết đến `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference. Không thêm scope mà requirements chưa phê duyệt. Interface rõ ràng hơn prose mơ hồ; PHẢI vs NÊN rõ ràng; thứ tự migration/rollback khi liên quan persistence.
+**Tiêu chuẩn chất lượng:** Áp dụng `references/design-criteria.md` khi soạn — mọi quyết định kỹ thuật truy vết đến requirement, interface contract tường minh, chiến lược lỗi/security/logging được định nghĩa rõ trước khi xuống code.
 
 ---
 
@@ -99,24 +99,21 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 
 ### 3. Thực thi
 
+> **Trước khi viết code:** đọc `references/code-criteria.md` và code theo các tiêu chí đó ngay từ đầu (conventions, đúng phạm vi spec, không hardcode, logging/security theo design) — không code tự do rồi mới sửa ở bước 4.
+
 - Làm theo `tasks.md` từ trên xuống; chỉ sắp xếp lại khi phụ thuộc bắt buộc — nêu lý do.
 - Thay đổi tối thiểu, đúng phạm vi; tuân theo `_Requirements:_` / `_Design:_` trên task khi có.
 - Đánh dấu `- [x]` khi mỗi leaf task hoàn thành.
 - Tại checkpoint, chạy xác minh (từ nội dung task hoặc steering). Dừng và hỏi khi task yêu cầu hoặc requirements không rõ.
 - Khi task bị block hoặc spec lệch thực tế lúc triển khai, xem `references/troubleshooting.md`.
 
-### 4. Quality Gate (sau khi coding)
+### 4. Quality Gate (final check)
 
-> Bắt buộc chạy ngay sau khi hoàn thành toàn bộ (hoặc từng checkpoint lớn) của `tasks.md`, trước khi báo hoàn thành cho người dùng.
+> Code đã bám `code-criteria.md` từ bước 3; đây là lượt rà cuối để bắt sai sót trôi qua giữa chừng, chạy trước khi báo hoàn thành cho người dùng.
 
-1. Đọc checklist tại `references/code-checklist.md` (trong skill này).
-2. Tự chấm từng mục trong checklist so với code vừa triển khai.
-3. Nếu có mục **không pass**:
-   - Sửa code để đạt mục đó.
-   - Chạy lại toàn bộ checklist từ đầu (không chỉ mục vừa sửa) để đảm bảo fix không phá mục khác.
-   - Lặp lại đến khi **toàn bộ checklist pass**.
-4. Không tự bỏ qua mục nào trong checklist trừ khi mục đó rõ ràng không áp dụng (ví dụ dự án không có dependency mới) — nêu lý do ngắn gọn khi bỏ qua.
-5. Sau khi checklist pass, **nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/<feature-slug>/code-{YYMMDD}.md` cho người dùng review. Bỏ qua nếu skill không tồn tại.
+1. Rà nhanh code vừa triển khai theo `references/code-criteria.md`. Tiêu chí không áp dụng thì ghi chú ngắn và bỏ qua.
+2. Tiêu chí nào không pass: sửa code, verify lại tiêu chí đó — không cần chạy lại toàn bộ danh sách.
+3. **Nếu skill `aidlc-checklist` có sẵn trong project** → kích hoạt để sinh `checklists/<feature-slug>/code-{YYMMDD}.md` cho người dùng review. Bỏ qua nếu skill không tồn tại.
 
 ### 5. Kết thúc
 

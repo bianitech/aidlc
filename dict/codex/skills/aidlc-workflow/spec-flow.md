@@ -64,7 +64,7 @@ If the user skips a step (e.g., requests `tasks.md` without a design), warn brie
 
 **Input:** Approved `requirements.md` + steering files. For the detailed steering reading order, see the blockquote at the top of `templates/design.md`.
 
-**Quality standards:** All technical decisions trace to `Requirement N`, `GBR-XXX`, or upstream IDs that the requirement references. Do not add scope that requirements have not approved. Interfaces are clearer than vague prose; MUST vs SHOULD is explicit; migration/rollback order when persistence is involved.
+**Quality standards:** Apply `references/design-criteria.md` while drafting — every technical decision traces to a requirement, interface contracts are explicit, and the error/security/logging strategy is defined clearly before moving to code.
 
 ---
 
@@ -99,24 +99,21 @@ Use this phase when the goal is to **execute** the checklist, not draft a spec.
 
 ### 3. Execute
 
+> **Before writing code:** read `references/code-criteria.md` and code to those criteria from the start (conventions, correct spec scope, no hardcoding, logging/security per design) — do not code freely then fix at step 4.
+
 - Follow `tasks.md` top-to-bottom; only reorder when dependency requires it — state the reason.
 - Minimal, scoped changes; follow `_Requirements:_` / `_Design:_` on task when present.
 - Mark `- [x]` when each leaf task is complete.
 - At checkpoints, run verification (from task content or steering). Stop and ask when a task requires it or requirements are unclear.
 - When a task is blocked or spec diverges from reality during implementation, see `references/troubleshooting.md`.
 
-### 4. Quality Gate (after coding)
+### 4. Quality Gate (final check)
 
-> Mandatory immediately after completing all (or each major checkpoint) of `tasks.md`, before reporting completion to the user.
+> Code already follows `code-criteria.md` from step 3; this is a final pass to catch issues that slipped through mid-way, run before reporting completion to the user.
 
-1. Read the checklist at `references/code-checklist.md` (in this skill).
-2. Self-score each item in the checklist against the code just implemented.
-3. If any item **does not pass**:
-   - Fix the code to pass that item.
-   - Rerun the entire checklist from the beginning (not just the item just fixed) to ensure the fix doesn't break other items.
-   - Repeat until **all checklist items pass**.
-4. Do not skip any item in the checklist unless it clearly does not apply (e.g., the project has no new dependency) — state the reason briefly when skipping.
-5. After the checklist passes, **if skill `aidlc-checklist` is available in the project** → activate it to generate `checklists/<feature-slug>/code-{YYMMDD}.md` for user review. Skip if the skill does not exist.
+1. Quickly review the code just implemented against `references/code-criteria.md`. If a criterion does not apply, note it briefly and skip.
+2. Any criterion that does not pass: fix the code, then re-verify that criterion only — no need to rerun the whole list.
+3. **If skill `aidlc-checklist` is available in the project** → activate it to generate `checklists/<feature-slug>/code-{YYMMDD}.md` for user review. Skip if the skill does not exist.
 
 ### 5. Wrap Up
 

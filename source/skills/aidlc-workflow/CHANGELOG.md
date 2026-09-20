@@ -2,6 +2,28 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.2.0]
+
+### Added
+
+- **`references/design-criteria.md`** — Bộ tiêu chí nhúng vào khi soạn `design.md`
+  (truy vết requirements, SRP/SoC, contract tường minh, chiến lược lỗi/retry/concurrency,
+  security kiến trúc, logging, backward compatibility). "Shift-left": áp dụng khi thiết kế,
+  không để phát hiện ở cổng cuối.
+- **`references/code-criteria.md`** — Thay thế `code-checklist.md`. Bộ tiêu chí dùng ở hai
+  điểm: khi viết code (Phase B bước 3) và final check (bước 4). Bỏ checkbox, gọn hơn, gồm
+  mục "Clean code" (SRP mức hàm, DRY, KISS/YAGNI).
+
+### Changed
+
+- **`spec-flow.md`** — Mục `design.md` tham chiếu `design-criteria.md`. Phase B bước 3
+  yêu cầu đọc `code-criteria.md` và code theo tiêu chí ngay từ đầu; bước 4 đổi thành
+  "final check" (rà cuối), bỏ vòng lặp "chạy lại toàn bộ checklist".
+
+### Removed
+
+- **`references/code-checklist.md`** — Thay bằng cặp `design-criteria.md` + `code-criteria.md`.
+
 ## [3.1.0]
 
 ### Changed

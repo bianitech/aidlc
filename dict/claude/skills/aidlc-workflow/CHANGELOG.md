@@ -2,6 +2,28 @@
 
 Records notable changes to the `aidlc-workflow` skill, starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [3.2.0]
+
+### Added
+
+- **`references/design-criteria.md`** — Criteria embedded while drafting `design.md`
+  (traceability to requirements, SRP/SoC, explicit contracts, error/retry/concurrency
+  strategy, architecture-level security, logging, backward compatibility). "Shift-left":
+  applied during design, not discovered at a final gate.
+- **`references/code-criteria.md`** — Replaces `code-checklist.md`. Criteria used at two
+  points: while writing code (Phase B step 3) and as a final check (step 4). Dropped
+  checkboxes, more concise, includes a "Clean code" item (function-level SRP, DRY, KISS/YAGNI).
+
+### Changed
+
+- **`spec-flow.md`** — The `design.md` section references `design-criteria.md`. Phase B step 3
+  requires reading `code-criteria.md` and coding to the criteria from the start; step 4 becomes
+  a "final check", dropping the "rerun the entire checklist" loop.
+
+### Removed
+
+- **`references/code-checklist.md`** — Replaced by the `design-criteria.md` + `code-criteria.md` pair.
+
 ## [3.1.0]
 
 ### Changed
