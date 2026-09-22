@@ -1,21 +1,23 @@
 # Spec Flow (drafting → implementation)
 
+> **Paths:** `{specs_dir}` and `{steering_dir}` are read from `aidlc.config.yml` (see SKILL.md § Path Configuration).
+
 ## Scope
 
 Each feature resides in:
 
 ```
-context/specs/<feature-slug>/
+{specs_dir}/<feature-slug>/
 ├── requirements.md
 ├── design.md
 └── tasks.md
 ```
 
-**Repo language:** If `context/specs/` already has specs, follow the **language**, **headings**, **numbering**, and **traceability** from sibling directories. Do not assume a stack — adjust depth per task.
+**Repo language:** If `{specs_dir}/` already has specs, follow the **language**, **headings**, **numbering**, and **traceability** from sibling directories. Do not assume a stack — adjust depth per task.
 
 ### Feature slug
 
-Lowercase hyphenated: `user-auth`, `dynamic-response-templating`. Matches the name in existing `context/specs/`.
+Lowercase hyphenated: `user-auth`, `dynamic-response-templating`. Matches the name in existing `{specs_dir}/`.
 
 ---
 
@@ -87,8 +89,8 @@ Use this phase when the goal is to **execute** the checklist, not draft a spec.
 ### 1. Establish Context
 
 1. Identify the workspace root.
-2. Read **all** `context/steering/*.md` **before** writing code. Steering is the authoritative source for stack, layout, and conventions.
-3. Open `context/specs/<slug>/`; ask for `slug` if missing.
+2. Read **all** `{steering_dir}/*.md` **before** writing code. Steering is the authoritative source for stack, layout, and conventions.
+3. Open `{specs_dir}/<slug>/`; ask for `slug` if missing.
 4. If the spec requires breaking steering, or steering/spec conflict, stop and ask before modifying code.
 
 ### 2. Read Spec (in order)

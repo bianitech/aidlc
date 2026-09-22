@@ -1,21 +1,23 @@
 # Spec Flow (soạn thảo → triển khai)
 
+> **Paths:** `{specs_dir}` và `{steering_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Đọc config). Mặc định: `context/specs` và `context/steering`.
+
 ## Phạm vi
 
 Mỗi tính năng nằm trong:
 
 ```
-context/specs/<feature-slug>/
+{specs_dir}/<feature-slug>/
 ├── requirements.md
 ├── design.md
 └── tasks.md
 ```
 
-**Ngôn ngữ của repo:** Nếu `context/specs/` đã có sẵn spec, hãy theo **ngôn ngữ**, **tiêu đề**, **đánh số**, và **truy vết** từ các thư mục cùng cấp. Không giả định stack — điều chỉnh độ sâu theo từng công việc.
+**Ngôn ngữ của repo:** Nếu `{specs_dir}/` đã có sẵn spec, hãy theo **ngôn ngữ**, **tiêu đề**, **đánh số**, và **truy vết** từ các thư mục cùng cấp. Không giả định stack — điều chỉnh độ sâu theo từng công việc.
 
 ### Feature slug
 
-Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. Khớp với tên trong `context/specs/` hiện có.
+Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. Khớp với tên trong `{specs_dir}/` hiện có.
 
 ---
 
@@ -87,8 +89,8 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 ### 1. Xác định ngữ cảnh
 
 1. Xác định workspace root.
-2. Đọc **tất cả** `context/steering/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
-3. Mở `context/specs/<slug>/`; hỏi `slug` nếu thiếu.
+2. Đọc **tất cả** `{steering_dir}/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
+3. Mở `{specs_dir}/<slug>/`; hỏi `slug` nếu thiếu.
 4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
 
 ### 2. Đọc spec (theo thứ tự)

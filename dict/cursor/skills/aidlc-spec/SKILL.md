@@ -15,6 +15,19 @@ description: >-
 
 # aidlc-spec (SRS + BD for a single screen / feature)
 
+## Path Configuration
+
+Read `aidlc.config.yml` at the project root (if it exists) and map config keys to variables used throughout this skill:
+
+```yaml
+aidlc-spec:
+  specs_dir: docs/specs  # → {specs_dir}
+```
+
+If `aidlc.config.yml` does not exist or the key is missing, use the default value shown above.
+
+---
+
 ## Purpose
 
 This skill handles **two types of specification documents** in the AIDLC pipeline:
@@ -29,7 +42,7 @@ This skill handles **two types of specification documents** in the AIDLC pipelin
 When the skill activates, **automatically** determine the document type:
 
 1. User explicitly requests "write BD" / "basic design" / "design" → **BD mode** → read `./bd-flow.md`
-2. `docs/specs/{spec-name}/SRS.md` already exists and user requests "write BD for {spec-name}" → **BD mode**
+2. `{specs_dir}/{spec-name}/SRS.md` already exists and user requests "write BD for {spec-name}" → **BD mode**
 3. All other cases (SRS, spec, requirements, wireframe...) → **SRS mode** → read `./srs-flow.md`
 
 **DO NOT ASK** the user "do you want SRS or BD". Auto-detect. If the user specifies → follow their request.
@@ -39,7 +52,7 @@ When the skill activates, **automatically** determine the document type:
 ## Output location
 
 ```
-docs/specs/{spec-name}/
+{specs_dir}/{spec-name}/
 ├── SRS.md           ← SRS
 ├── SRS.docx         ← DOCX export (when requested)
 ├── BD.md            ← BD (same directory as SRS)
@@ -48,7 +61,7 @@ docs/specs/{spec-name}/
     └── {name}_marked.html
 ```
 
-- The `docs/specs/{spec-name}/` folder sits at the **workspace root**. Create it if it doesn't exist.
+- The `{specs_dir}/{spec-name}/` folder sits at the **workspace root**. Create it if it doesn't exist.
 - `{spec-name}` = kebab-case slug of the screen/feature name (e.g., `login-screen`, `payment-transfer`).
 
 ---
@@ -61,8 +74,8 @@ When the user requests `.doc` or `.docx` output:
 2. Run the export script:
 
 ```bash
-python3 <skill-dir>/scripts/export_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
-python3 <skill-dir>/scripts/export_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
+python3 <skill-dir>/scripts/export_doc.py {specs_dir}/{spec-name}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_doc.py {specs_dir}/{spec-name}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = path to the `aidlc-spec` skill directory (containing this SKILL.md file).

@@ -23,12 +23,22 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 | **SRS** — Software Requirements Specification | Khách hàng muốn gì? | `./srs-flow.md` |
 | **BD** — Basic Design | Dev đề xuất giải pháp tổng quan gì? | `./bd-flow.md` |
 
+## Đọc config
+
+Trước khi tạo output, kiểm tra `aidlc.config.yml` ở project root:
+
+- `aidlc-spec.specs_dir` → thư mục lưu SRS/BD (mặc định: `docs/specs`)
+
+Dùng giá trị này thay thế cho `{specs_dir}` trong toàn bộ skill.
+
+---
+
 ## Routing — Tự động xác định loại tài liệu
 
 Khi skill được kích hoạt, **tự động** xác định loại tài liệu:
 
 1. User yêu cầu rõ ràng "viết BD" / "basic design" / "thiết kế" → **BD mode** → đọc `./bd-flow.md`
-2. Có sẵn `docs/specs/{spec-name}/SRS.md` và user yêu cầu "viết BD cho {spec-name}" → **BD mode**
+2. Có sẵn `{specs_dir}/{spec-name}/SRS.md` và user yêu cầu "viết BD cho {spec-name}" → **BD mode**
 3. Tất cả trường hợp còn lại (SRS, spec, đặc tả, wireframe...) → **SRS mode** → đọc `./srs-flow.md`
 
 **KHÔNG HỎI user** "bạn muốn SRS hay BD". Tự detect. Nếu user chỉ rõ → ưu tiên theo yêu cầu.
@@ -38,7 +48,7 @@ Khi skill được kích hoạt, **tự động** xác định loại tài liệ
 ## Vị trí lưu output
 
 ```
-docs/specs/{spec-name}/
+{specs_dir}/{spec-name}/
 ├── SRS.md           ← SRS
 ├── SRS.docx         ← DOCX export (khi yêu cầu)
 ├── BD.md            ← BD (cùng thư mục với SRS)
@@ -47,7 +57,7 @@ docs/specs/{spec-name}/
     └── {name}_marked.html
 ```
 
-- Thư mục `docs/specs/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
+- Thư mục `{specs_dir}/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
 - `{spec-name}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`).
 
 ---
@@ -60,8 +70,8 @@ Khi user yêu cầu output định dạng `.doc` hoặc `.docx`:
 2. Chạy script export:
 
 ```bash
-python3 <skill-dir>/scripts/export_doc.py docs/specs/{spec-name}/SRS.md [output.docx]
-python3 <skill-dir>/scripts/export_doc.py  docs/specs/{spec-name}/BD.md  [output.docx]
+python3 <skill-dir>/scripts/export_doc.py {specs_dir}/{spec-name}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_doc.py  {specs_dir}/{spec-name}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = đường dẫn đến thư mục skill `aidlc-spec` (chứa file SKILL.md này).

@@ -5,9 +5,10 @@ license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Unified AIDLC workflow with two flows: (1) Steering Flow creates/updates
-  context/steering/ (product.md, tech.md, structure.md — project-wide AI
-  guidance); (2) Spec Flow drafts context/specs/<slug>/ (requirements.md,
-  design.md, tasks.md) then implements from tasks.md. Always use this skill
+  {steering_dir}/ (product.md, tech.md, structure.md — project-wide AI
+  guidance, default: context/steering/); (2) Spec Flow drafts
+  {specs_dir}/<slug>/ (requirements.md, design.md, tasks.md, default:
+  context/specs/<slug>/) then implements from tasks.md. Always use this skill
   when the user mentions any AIDLC step: write requirement / spec / design /
   tasks, create steering, update glossary or coding standards, bootstrap a
   project with AI context, implement a feature from spec, update architecture
@@ -17,20 +18,33 @@ description: >-
 
 # aidlc workflow (steering + spec)
 
+## Path Configuration
+
+Read `aidlc.config.yml` at the project root (if it exists) and map config keys to variables used throughout this skill:
+
+```yaml
+aidlc-workflow:
+  steering_dir: context/steering  # → {steering_dir}
+  specs_dir: context/specs        # → {specs_dir}
+```
+
+If `aidlc.config.yml` does not exist or a key is missing, use the default values shown above.
+
+---
+
 ## Overview
 
 This skill manages two complementary flows within a single pipeline:
 
 ```
-context/
-├── steering/                  # Project-level contract
-│   ├── product.md             # Domain & business knowledge
-│   ├── tech.md                # Tech stack & coding standards
-│   └── structure.md           # Architecture & directory structure
-└── specs/<feature-slug>/      # Feature-level decision records
-    ├── requirements.md        # What & why
-    ├── design.md              # How
-    └── tasks.md               # In what order
+{steering_dir}/                    # Project-level contract
+├── product.md                     # Domain & business knowledge
+├── tech.md                        # Tech stack & coding standards
+└── structure.md                   # Architecture & directory structure
+{specs_dir}/<feature-slug>/        # Feature-level decision records
+├── requirements.md                # What & why
+├── design.md                      # How
+└── tasks.md                       # In what order
 ```
 
 **Natural pipeline:** steering → requirements → design → tasks → implementation.
@@ -41,7 +55,7 @@ context/
 
 | User Intent | Flow | Reference |
 | --- | --- | --- |
-| Create/update `context/steering/`, `product.md`, `tech.md`, `structure.md`, project-wide rules, glossary, architecture | **Steering Flow** | `steering-flow.md` |
+| Create/update `{steering_dir}/`, `product.md`, `tech.md`, `structure.md`, project-wide rules, glossary, architecture | **Steering Flow** | `steering-flow.md` |
 | Create/update `requirements.md`, `design.md`, `tasks.md` (draft spec for a feature) | **Spec Flow — Phase A** | `spec-flow.md` |
 | Implement from existing `tasks.md` (code a feature from spec, without re-drafting) | **Spec Flow — Phase B** | `spec-flow.md` |
 | Both in the same request | Steering first (when project contract is missing/unclear), then Spec | Both files |
@@ -55,7 +69,7 @@ context/
 
 Steering is the **project-level contract**; spec is the **feature-level decision record**. Do not let steering contain detailed feature design, and do not let spec override project-wide conventions without explicit user confirmation.
 
-| Content | Steering (`context/steering/`) | Spec (`context/specs/<feature-slug>/`) |
+| Content | Steering (`{steering_dir}/`) | Spec (`{specs_dir}/<feature-slug>/`) |
 | -------- | ------------------------------ | -------------------------------------- |
 | Domain terms | Canonical project-wide glossary | Feature-specific auxiliary terms if needed; does not change canonical terms |
 | Business rules | Global rules applying to multiple features, ID `GBR-XXX` | Feature-specific rules expressed directly as acceptance criteria (EARS) in `requirements.md`; reference `GBR-XXX` when relevant |
@@ -119,15 +133,15 @@ See detailed gate process at `references/cross-model-review.md`.
 
 ### Steering templates (in `templates/`)
 
-- `product.md` → `context/steering/product.md`
-- `tech.md` → `context/steering/tech.md`
-- `structure.md` → `context/steering/structure.md`
+- `product.md` → `{steering_dir}/product.md`
+- `tech.md` → `{steering_dir}/tech.md`
+- `structure.md` → `{steering_dir}/structure.md`
 
 ### Spec templates (in `templates/`)
 
-- `requirements.md` → `context/specs/<slug>/requirements.md`
-- `design.md` → `context/specs/<slug>/design.md`
-- `tasks.md` → `context/specs/<slug>/tasks.md`
+- `requirements.md` → `{specs_dir}/<slug>/requirements.md`
+- `design.md` → `{specs_dir}/<slug>/design.md`
+- `tasks.md` → `{specs_dir}/<slug>/tasks.md`
 
 Frontmatter and Output Versioning: see `references/output-conventions.md`.
 

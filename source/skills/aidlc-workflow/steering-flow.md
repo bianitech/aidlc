@@ -1,17 +1,19 @@
 # Steering Flow (khởi tạo → bảo trì)
 
+> **Paths:** `{steering_dir}` và `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Đọc config). Mặc định: `context/steering` và `context/specs`.
+
 ## Phạm vi
 
 Steering files ghi lại kiến thức toàn dự án giúp định hướng hành vi AI trên tất cả các tính năng:
 
 ```
-context/steering/
+{steering_dir}/
 ├── product.md    # Kiến thức domain & nghiệp vụ
 ├── tech.md       # Tech stack & tiêu chuẩn coding
 └── structure.md  # Kiến trúc & cấu trúc thư mục
 ```
 
-**Dialect của repo:** Nếu `context/steering/` đã có file, hãy bắt chước **ngôn ngữ**, **độ sâu section**, **cách đặt tên**, và **cấu trúc** từ các file hiện có. Thích nghi với độ phức tạp thực tế của dự án; **không** áp đặt template một cách cứng nhắc.
+**Dialect của repo:** Nếu `{steering_dir}/` đã có file, hãy bắt chước **ngôn ngữ**, **độ sâu section**, **cách đặt tên**, và **cấu trúc** từ các file hiện có. Thích nghi với độ phức tạp thực tế của dự án; **không** áp đặt template một cách cứng nhắc.
 
 ---
 
@@ -21,8 +23,8 @@ Trước khi tạo hoặc cập nhật steering, xác định **workspace root**
 
 - `README*`, docs tổng quan, package/config files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, v.v.)
 - Cấu trúc thư mục cấp cao (`src/`, `lib/`, `app/`, `server/`, `test/`, `docs/`, v.v.)
-- Các file `context/steering/*.md` hiện có nếu có
-- Các spec trong `context/specs/` khi cần đối chiếu thuật ngữ hoặc flow đã được duyệt
+- Các file `{steering_dir}/*.md` hiện có nếu có
+- Các spec trong `{specs_dir}/` khi cần đối chiếu thuật ngữ hoặc flow đã được duyệt
 
 Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữu, **không tự chọn bên thắng**. Ghi nhận mismatch, nêu bằng chứng ngắn gọn, rồi hỏi người dùng hoặc cập nhật steering khi người dùng đã xác nhận hướng đúng.
 

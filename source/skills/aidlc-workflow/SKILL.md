@@ -5,33 +5,47 @@ license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Quy trình AIDLC hợp nhất gồm hai flow: (1) Steering Flow tạo/cập nhật
-  context/steering/ (product.md, tech.md, structure.md — kiến thức toàn dự án
-  định hướng AI); (2) Spec Flow soạn thảo context/specs/<slug>/
-  (requirements.md, design.md, tasks.md) rồi triển khai từ tasks.md. Luôn dùng
-  skill này khi người dùng đề cập bất kỳ bước nào trong AIDLC: viết
-  requirement / spec / design / tasks, tạo steering, cập nhật glossary hoặc
-  coding-standard, khởi tạo dự án mới với AI context, triển khai feature từ
-  spec, cập nhật kiến trúc — kể cả khi người dùng chỉ nói ngắn như "tạo spec
-  cho X", "viết requirement", "update steering", "làm theo tasks.md", hay "bắt
-  đầu feature mới".
+  {steering_dir}/ (product.md, tech.md, structure.md — kiến thức toàn dự án
+  định hướng AI, mặc định: context/steering/); (2) Spec Flow soạn thảo
+  {specs_dir}/<slug>/ (requirements.md, design.md, tasks.md, mặc định:
+  context/specs/<slug>/) rồi triển khai từ tasks.md. Luôn dùng skill này khi
+  người dùng đề cập bất kỳ bước nào trong AIDLC: viết requirement / spec /
+  design / tasks, tạo steering, cập nhật glossary hoặc coding-standard, khởi
+  tạo dự án mới với AI context, triển khai feature từ spec, cập nhật kiến trúc
+  — kể cả khi người dùng chỉ nói ngắn như "tạo spec cho X", "viết requirement",
+  "update steering", "làm theo tasks.md", hay "bắt đầu feature mới".
 ---
 
 # aidlc workflow (steering + spec)
+
+## Cấu hình đường dẫn
+
+Đọc `aidlc.config.yml` ở project root (nếu tồn tại):
+
+```yaml
+aidlc-workflow:
+  steering_dir: context/steering  # thư mục steering cấp dự án
+  specs_dir: context/specs        # thư mục chứa spec theo feature
+```
+
+Mặc định: `steering_dir = context/steering`, `specs_dir = context/specs`.
+Dùng `{steering_dir}` và `{specs_dir}` cho toàn bộ đường dẫn trong skill này và các flow files.
+
+---
 
 ## Tổng quan
 
 Skill này quản lý hai flow bổ sung cho nhau trong cùng một pipeline:
 
 ```
-context/
-├── steering/                  # Project-level contract
-│   ├── product.md             # Kiến thức domain & nghiệp vụ
-│   ├── tech.md                # Tech stack & tiêu chuẩn coding
-│   └── structure.md           # Kiến trúc & cấu trúc thư mục
-└── specs/<feature-slug>/      # Feature-level decision records
-    ├── requirements.md        # Cái gì & tại sao
-    ├── design.md              # Làm thế nào
-    └── tasks.md               # Theo thứ tự nào
+{steering_dir}/                # Project-level contract (mặc định: context/steering/)
+├── product.md                 # Kiến thức domain & nghiệp vụ
+├── tech.md                    # Tech stack & tiêu chuẩn coding
+└── structure.md               # Kiến trúc & cấu trúc thư mục
+{specs_dir}/<feature-slug>/    # Feature-level decision records (mặc định: context/specs/)
+├── requirements.md            # Cái gì & tại sao
+├── design.md                  # Làm thế nào
+└── tasks.md                   # Theo thứ tự nào
 ```
 
 **Pipeline tự nhiên:** steering → requirements → design → tasks → triển khai.
@@ -42,7 +56,7 @@ context/
 
 | Ý định người dùng | Flow | Tham chiếu |
 | --- | --- | --- |
-| Tạo/cập nhật `context/steering/`, `product.md`, `tech.md`, `structure.md`, quy tắc toàn dự án, glossary, kiến trúc | **Steering Flow** | `steering-flow.md` |
+| Tạo/cập nhật `{steering_dir}/`, `product.md`, `tech.md`, `structure.md`, quy tắc toàn dự án, glossary, kiến trúc | **Steering Flow** | `steering-flow.md` |
 | Tạo/cập nhật `requirements.md`, `design.md`, `tasks.md` (soạn spec cho feature) | **Spec Flow — Phase A** | `spec-flow.md` |
 | Triển khai từ `tasks.md` đã có (code feature theo spec, không cần soạn lại) | **Spec Flow — Phase B** | `spec-flow.md` |
 | Cả hai trong cùng một yêu cầu | Steering trước (khi project contract thiếu/không rõ), sau đó Spec | Cả hai file |
@@ -56,7 +70,7 @@ context/
 
 Steering là **project-level contract**; spec là **feature-level decision record**. Không để steering chứa thiết kế chi tiết của feature, và không để spec ghi đè quy ước toàn dự án nếu chưa được người dùng xác nhận.
 
-| Nội dung | Steering (`context/steering/`) | Spec (`context/specs/<feature-slug>/`) |
+| Nội dung | Steering (`{steering_dir}/`) | Spec (`{specs_dir}/<feature-slug>/`) |
 | -------- | ------------------------------ | -------------------------------------- |
 | Domain terms | Canonical glossary toàn dự án | Term phụ của feature nếu cần, không đổi canonical term |
 | Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature diễn đạt trực tiếp thành acceptance criteria (EARS) trong `requirements.md`; reference `GBR-XXX` khi liên quan |
@@ -120,15 +134,15 @@ Xem chi tiết quy trình gate tại `references/cross-model-review.md`.
 
 ### Steering templates (trong `templates/`)
 
-- `product.md` → `context/steering/product.md`
-- `tech.md` → `context/steering/tech.md`
-- `structure.md` → `context/steering/structure.md`
+- `product.md` → `{steering_dir}/product.md`
+- `tech.md` → `{steering_dir}/tech.md`
+- `structure.md` → `{steering_dir}/structure.md`
 
 ### Spec templates (trong `templates/`)
 
-- `requirements.md` → `context/specs/<slug>/requirements.md`
-- `design.md` → `context/specs/<slug>/design.md`
-- `tasks.md` → `context/specs/<slug>/tasks.md`
+- `requirements.md` → `{specs_dir}/<slug>/requirements.md`
+- `design.md` → `{specs_dir}/<slug>/design.md`
+- `tasks.md` → `{specs_dir}/<slug>/tasks.md`
 
 Frontmatter và Output Versioning: xem `references/output-conventions.md`.
 

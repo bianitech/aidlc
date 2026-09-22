@@ -9,7 +9,7 @@ alwaysApply: true
 
 Suggest a review **whenever new code has been written or existing code has changed significantly**, including:
 
-- Finished implementing code from `context/specs/<slug>/tasks.md` (Phase B of aidlc-workflow)
+- Finished implementing code from `tasks.md` in the specs dir (Phase B of aidlc-workflow — path configured via `aidlc-workflow.specs_dir` in `aidlc.config.yml`, default: `context/specs/<slug>/tasks.md`)
 - Developer wrote code manually and wants a second opinion or is ready to merge/ship
 - Vibe coding — AI generated code quickly without going through a spec
 - Refactor, bug fix, or feature added from a direct request

@@ -1,0 +1,17 @@
+# AIDLC Project Configuration
+# Copy this file to your project root (aidlc.config.yml) and adjust values to match your project structure.
+# Only override the keys you need to change — missing keys fall back to the defaults shown below.
+
+aidlc-review:
+  reviews_dir: context/reviews       # Output directory for review reports
+
+aidlc-workflow:
+  steering_dir: context/steering     # Project-level steering files (product.md, tech.md, structure.md)
+  specs_dir: context/specs           # Feature spec files (requirements.md, design.md, tasks.md)
+
+aidlc-spec:
+  specs_dir: docs/specs              # Output directory for SRS and BD documents
+
+aidlc-testcase:
+  cases_dir: docs/test/cases         # Output directory for test case files
+  test_dir: docs/test                # Directory containing perspective.md and template.xlsx

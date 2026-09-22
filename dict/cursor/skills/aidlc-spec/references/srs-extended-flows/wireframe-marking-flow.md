@@ -1,5 +1,7 @@
 # Wireframe Marking Flow — Annotating UI Component IDs in Wireframes
 
+> **Paths:** `{specs_dir}` is read from `aidlc.config.yml` (see SKILL.md § Path Configuration).
+
 ## Supported Formats
 
 | Priority | Format | Handling |
@@ -28,11 +30,11 @@ Name the output file using this pattern:
 ```bash
 # HTML / Excalidraw
 cp {original-path}/{wireframe}.{ext} \
-   "docs/specs/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.{ext}"
+   "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.{ext}"
 
 # Image, PDF, and other formats
 cp {original-path}/{filename}.{ext} \
-   "docs/specs/{spec-name}/wireframes/[{WF_ID}]_{filename}.{ext}"
+   "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{filename}.{ext}"
 ```
 
 **`Reference / Image`** in the Wireframe section always points to the copied file:
@@ -65,8 +67,8 @@ Traverse the copy in document order, assigning `UI-NN` sequentially **top-to-bot
 
 ```bash
 python3 <skill-dir>/scripts/mark_html.py \
-  "docs/specs/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.html" \
-  "docs/specs/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.html"
+  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.html" \
+  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.html"
 ```
 
 Requires: `pip install beautifulsoup4`
@@ -94,8 +96,8 @@ Sort elements by `y` then `x`, assigning `UI-NN` sequentially **top-to-bottom, l
 
 ```bash
 python3 <skill-dir>/scripts/mark_excalidraw.py \
-  "docs/specs/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw" \
-  "docs/specs/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw"
+  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw" \
+  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw"
 ```
 
 ---

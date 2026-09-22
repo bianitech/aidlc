@@ -4,10 +4,26 @@ version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Code review skill with a 3-step quality gate: (1) AI self-reviews code against automatically verifiable technical criteria; (2) generates a checklist for the dev to verify points AI commonly misses or gets wrong; (3) suggests criteria for the tech lead to review on the merge request. Works with any codebase — does not require the AIDLC process. Output is a review-report-YYMMDD-HHmm.md file in reviews/{scope-name}/. Always use this skill when the user mentions: "review code", "quality gate", "check code", "review report", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — even when they say something short like "review this", "check the code", or "show me the review results".
+  Code review skill with a 3-step quality gate: (1) AI self-reviews code against automatically verifiable technical criteria; (2) generates a checklist for the dev to verify points AI commonly misses or gets wrong; (3) suggests criteria for the tech lead to review on the merge request. Works with any codebase — does not require the AIDLC process. Output is a review-report-YYMMDD-HHmm.md file in {reviews_dir}/{scope-name}/ (default: context/reviews/{scope-name}/). Always use this skill when the user mentions: "review code", "quality gate", "check code", "review report", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — even when they say something short like "review this", "check the code", or "show me the review results".
 ---
 
 # aidlc-review
+
+## Path Configuration
+
+Read `aidlc.config.yml` at the project root (if it exists) and map config keys to variables used throughout this skill:
+
+```yaml
+aidlc-review:
+  reviews_dir: context/reviews   # → {reviews_dir}
+aidlc-workflow:
+  steering_dir: context/steering # → {steering_dir}
+  specs_dir: context/specs       # → {specs_dir}
+```
+
+If `aidlc.config.yml` does not exist or a key is missing, use the default values shown above.
+
+---
 
 ## Overview
 
@@ -31,17 +47,19 @@ Does not require the AIDLC process — works with any codebase. When used inside
 
 ## Before you start
 
+**Step 0 — Read config:** Read `aidlc.config.yml` at project root and resolve `{reviews_dir}`, `{steering_dir}`, `{specs_dir}` (see "Path Configuration" above).
+
 Determine the following information — ask the user if you don't have enough:
 
-1. **Review scope**: The file/module/PR/feature to review. If the user does not specify, ask a short question. In an AIDLC workflow, read `context/specs/{spec-name}/tasks.md` to get the file list.
+1. **Review scope**: The file/module/PR/feature to review. If the user does not specify, ask a short question. In an AIDLC workflow, read `{specs_dir}/{spec-name}/tasks.md` to get the file list.
 
 2. **Scope name** (used to name the output directory): Prefer, in order:
-   - Feature/spec name in `context/specs/`
+   - Feature/spec name in `{specs_dir}/`
    - PR / ticket name (e.g. `feat-user-auth`, `pr-123`)
    - A name provided by the user
    - If none can be derived from the sources above: ask the user a short question before creating the file (consistent with the "Creating the report file" section).
 
-3. **Steering** (if any): Read `context/steering/` to understand coding conventions and architecture. If absent, apply common best practices for the tech stack in use.
+3. **Steering** (if any): Read `{steering_dir}/` to understand coding conventions and architecture. If absent, apply common best practices for the tech stack in use.
 
 4. **Spec documents** (if any — AIDLC workflow): Read `requirements.md` and `design.md` to review with full business context and technical decisions.
 
@@ -228,15 +246,15 @@ Read `references/pair-review-guide.md` for the list of strategic lenses and guid
 **File name:** `review-report-YYMMDD-HHmm.md`
 - Example: `review-report-260920-1435.md`
 
-**Location:** `reviews/{scope-name}/review-report-YYMMDD-HHmm.md`
+**Location:** `{reviews_dir}/{scope-name}/review-report-YYMMDD-HHmm.md`
 
 **Determine scope-name** — prefer, in order:
-1. Feature/spec name (AIDLC: directory name in `context/specs/`)
+1. Feature/spec name (AIDLC: directory name in `{specs_dir}/`)
 2. PR or branch name (e.g. `feat-user-auth`, `pr-123`)
 3. A name provided by the user
 4. Unclear → ask a short question before creating the file
 
-Create the `reviews/{scope-name}/` directory if it does not exist. Fill in the full content per the template — do not leave any section blank.
+Create the `{reviews_dir}/{scope-name}/` directory if it does not exist. Fill in the full content per the template — do not leave any section blank.
 
 ---
 

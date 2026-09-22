@@ -4,10 +4,29 @@ version: 1.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file review-report-YYMMDD-HHmm.md trong reviews/{scope-name}/. Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review".
+  Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file review-report-YYMMDD-HHmm.md trong {reviews_dir}/{scope-name}/ (mặc định: context/reviews/{scope-name}/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review".
 ---
 
 # aidlc-review
+
+## Cấu hình đường dẫn
+
+Đọc `aidlc.config.yml` ở project root (nếu tồn tại):
+
+```yaml
+aidlc-review:
+  reviews_dir: context/reviews   # thư mục gốc chứa output review (output)
+
+# Đọc thêm nếu dùng trong AIDLC workflow (input):
+aidlc-workflow:
+  specs_dir: context/specs       # tìm tasks.md, requirements.md, design.md
+  steering_dir: context/steering # đọc coding convention và kiến trúc
+```
+
+Mặc định nếu thiếu key: `reviews_dir = context/reviews`, `specs_dir = context/specs`, `steering_dir = context/steering`.
+Dùng `{reviews_dir}`, `{specs_dir}`, `{steering_dir}` cho toàn bộ đường dẫn trong skill này.
+
+---
 
 ## Tổng quan
 
@@ -31,17 +50,22 @@ Không yêu cầu quy trình AIDLC — hoạt động với bất kỳ codebase 
 
 ## Trước khi bắt đầu
 
+**0. Đọc config:** Kiểm tra `aidlc.config.yml` ở project root. Lấy:
+- `aidlc-review.reviews_dir` → `{reviews_dir}` (mặc định: `context/reviews`)
+- `aidlc-workflow.steering_dir` → `{steering_dir}` (mặc định: `context/steering`)
+- `aidlc-workflow.specs_dir` → `{specs_dir}` (mặc định: `context/specs`)
+
 Xác định những thông tin sau — hỏi người dùng nếu không có đủ:
 
-1. **Scope review**: File/module/PR/feature cần review. Nếu người dùng không chỉ định cụ thể, hỏi một câu ngắn. Nếu là AIDLC workflow, đọc `context/specs/{spec-name}/tasks.md` để lấy danh sách file.
+1. **Scope review**: File/module/PR/feature cần review. Nếu người dùng không chỉ định cụ thể, hỏi một câu ngắn. Nếu là AIDLC workflow, đọc `{specs_dir}/{spec-name}/tasks.md` để lấy danh sách file.
 
 2. **Scope name** (dùng đặt tên thư mục output): Ưu tiên theo thứ tự:
-   - Tên feature/spec trong `context/specs/`
+   - Tên feature/spec trong `{specs_dir}/`
    - Tên PR / ticket (ví dụ: `feat-user-auth`, `pr-123`)
    - Tên do người dùng cung cấp
    - Nếu không suy ra được từ các nguồn trên: hỏi người dùng một câu ngắn trước khi tạo file (thống nhất với section "Tạo file report").
 
-3. **Steering** (nếu có): Đọc `context/steering/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
+3. **Steering** (nếu có): Đọc `{steering_dir}/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
 
 4. **Tài liệu spec** (nếu có — AIDLC workflow): Đọc `requirements.md` và `design.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
 
@@ -228,15 +252,15 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và g
 **Tên file:** `review-report-YYMMDD-HHmm.md`
 - Ví dụ: `review-report-260920-1435.md`
 
-**Vị trí:** `reviews/{scope-name}/review-report-YYMMDD-HHmm.md`
+**Vị trí:** `{reviews_dir}/{scope-name}/review-report-YYMMDD-HHmm.md`
 
 **Xác định scope-name** — ưu tiên theo thứ tự:
-1. Tên feature/spec (AIDLC: tên thư mục trong `context/specs/`)
+1. Tên feature/spec (AIDLC: tên thư mục trong specs dir đã cấu hình)
 2. Tên PR hoặc branch (ví dụ: `feat-user-auth`, `pr-123`)
 3. Tên do người dùng cung cấp
 4. Không rõ → hỏi một câu ngắn trước khi tạo file
 
-Tạo thư mục `reviews/{scope-name}/` nếu chưa tồn tại. Điền nội dung đầy đủ theo template — không để trống bất kỳ section nào.
+Tạo thư mục `{reviews_dir}/{scope-name}/` nếu chưa tồn tại. Điền nội dung đầy đủ theo template — không để trống bất kỳ section nào.
 
 ---
 

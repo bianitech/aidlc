@@ -17,12 +17,27 @@ description: >-
 
 # aidlc test case
 
+## Đọc config
+
+Trước khi bắt đầu, kiểm tra `aidlc.config.yml` ở project root:
+
+| Key | Mặc định | Dùng cho |
+|-----|---------|---------|
+| `aidlc-testcase.cases_dir` | `docs/test/cases` | Thư mục lưu file test case output |
+| `aidlc-testcase.test_dir` | `docs/test` | Thư mục chứa `perspective.md` và `template.xlsx` |
+| `aidlc-workflow.specs_dir` | `context/specs` | Thư mục đọc `requirements.md` (aidlc-workflow output) |
+| `aidlc-spec.specs_dir` | `docs/specs` | Thư mục đọc `SRS.md`, `BD.md` (aidlc-spec output) |
+
+Dùng các biến `{cases_dir}`, `{test_dir}`, `{workflow_specs_dir}`, `{spec_specs_dir}` thay thế cho toàn bộ đường dẫn trong skill.
+
+---
+
 ## Phạm vi
 
 Sinh test case cho từng spec/feature, output tại:
 
 ```
-docs/test/cases/{spec}/{spec}-{version}.md
+{cases_dir}/{spec}/{spec}-{version}.md
 ```
 
 - `{spec}` — tên feature, kebab-case (VD: `payment-checkout`)
@@ -37,11 +52,11 @@ docs/test/cases/{spec}/{spec}-{version}.md
 - Tên spec/feature — suy ra từ tên file, nội dung requirement, hoặc context user cung cấp. **Chỉ hỏi lại nếu không thể xác định.**
 - Nguồn requirement (ít nhất 1 trong các dạng sau):
   - SRS, Basic Design, BRD, user story, acceptance criteria, high-level requirement, hoặc bất kỳ input nào chứa requirement
-  - Nếu user chỉ nhập tên spec → ưu tiên tìm trong `docs/specs/{spec}/` và `context/specs/{spec}/`
+  - Nếu user chỉ nhập tên spec → ưu tiên tìm trong `{spec_specs_dir}/{spec}/` và `{workflow_specs_dir}/{spec}/`
 
 ### Tuỳ chọn
 
-- `docs/test/perspective.md` — quan điểm test chung của dự án; áp dụng bổ sung nhưng **cá nhân hoá cho spec hiện tại** (không copy nguyên xi; nếu conflict với requirement → requirement thắng)
+- `{test_dir}/perspective.md` — quan điểm test chung của dự án; áp dụng bổ sung nhưng **cá nhân hoá cho spec hiện tại** (không copy nguyên xi; nếu conflict với requirement → requirement thắng)
 - Live mockup/prototype URL, screenshot, wireframe, UI mockup (ảnh)
 
 ## Nguyên tắc cốt lõi
@@ -244,8 +259,8 @@ Thực hiện trước khi sinh bất kỳ test case nào:
 
 1. Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp)
 2. Đọc requirement theo thứ tự ưu tiên:
-   `context/specs/{spec}/requirements.md` → `docs/specs/{spec}/SRS.md` → `docs/specs/{spec}/BD.md` → input trực tiếp từ user
-3. Nếu `docs/test/perspective.md` tồn tại → đọc và ghi nhớ để áp dụng bổ sung
+   `{workflow_specs_dir}/{spec}/requirements.md` → `{spec_specs_dir}/{spec}/SRS.md` → `{spec_specs_dir}/{spec}/BD.md` → input trực tiếp từ user
+3. Nếu `{test_dir}/perspective.md` tồn tại → đọc và ghi nhớ để áp dụng bổ sung
 4. Nếu có mockup URL / screenshot / wireframe → xem qua để hiểu UI flow và trạng thái màn hình
 5. Áp dụng Gap Policy: phân loại gap nhỏ (ghi Open Questions, tiếp tục) vs gap lớn (dừng, hỏi user)
 
@@ -420,28 +435,28 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 
 ### Output
 
-1. Lưu file `docs/test/cases/{spec}/{spec}-{version}.md` theo Output Structure
+1. Lưu file `{cases_dir}/{spec}/{spec}-{version}.md` theo Output Structure
 2. Hiển thị summary cho user
 3. **Nếu có Open Questions** → thông báo cho user; khi user trả lời → bổ sung test case tương ứng
 
 ### Excel Export (khi user yêu cầu)
 
-1. Xác định file markdown nguồn: `docs/test/cases/{spec}/{spec}-{version}.md`
-2. **Kiểm tra template**: `docs/test/template.xlsx` có tồn tại không
+1. Xác định file markdown nguồn: `{cases_dir}/{spec}/{spec}-{version}.md`
+2. **Kiểm tra template**: `{test_dir}/template.xlsx` có tồn tại không
 
    **Trường hợp A — CÓ template**:
    ```bash
    python3 scripts/export_xls_with_template.py \
-     --input "docs/test/cases/{spec}/{spec}-{version}.md" \
-     --template "docs/test/template.xlsx" \
-     --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+     --input "{cases_dir}/{spec}/{spec}-{version}.md" \
+     --template "{test_dir}/template.xlsx" \
+     --output "{cases_dir}/{spec}/{spec}-{version}.xlsx"
    ```
 
    **Trường hợp B — KHÔNG có template**:
    ```bash
    python3 scripts/export_xls.py \
-     --input "docs/test/cases/{spec}/{spec}-{version}.md" \
-     --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+     --input "{cases_dir}/{spec}/{spec}-{version}.md" \
+     --output "{cases_dir}/{spec}/{spec}-{version}.xlsx"
    ```
 
 3. File Excel gồm **2 sheets**:

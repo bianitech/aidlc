@@ -1,0 +1,17 @@
+# AIDLC Project Configuration
+# Copy file này vào project root (aidlc.config.yml) và chỉnh giá trị theo cấu trúc dự án.
+# Chỉ override key nào cần thay đổi — key không có sẽ dùng giá trị mặc định bên dưới.
+
+aidlc-review:
+  reviews_dir: context/reviews       # Thư mục chứa review report output
+
+aidlc-workflow:
+  steering_dir: context/steering     # Thư mục steering cấp dự án (product.md, tech.md, structure.md)
+  specs_dir: context/specs           # Thư mục chứa spec theo feature (requirements.md, design.md, tasks.md)
+
+aidlc-spec:
+  specs_dir: docs/specs              # Thư mục chứa SRS và BD output
+
+aidlc-testcase:
+  cases_dir: docs/test/cases         # Thư mục chứa file test case output
+  test_dir: docs/test                # Thư mục chứa perspective.md và template.xlsx

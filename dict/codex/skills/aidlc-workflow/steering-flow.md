@@ -1,17 +1,19 @@
 # Steering Flow (bootstrap → maintenance)
 
+> **Paths:** `{steering_dir}` and `{specs_dir}` are read from `aidlc.config.yml` (see SKILL.md § Path Configuration).
+
 ## Scope
 
 Steering files capture project-wide knowledge to guide AI behavior across all features:
 
 ```
-context/steering/
+{steering_dir}/
 ├── product.md    # Domain & business knowledge
 ├── tech.md       # Tech stack & coding standards
 └── structure.md  # Architecture & directory structure
 ```
 
-**Repo dialect:** If `context/steering/` already has files, mimic the **language**, **section depth**, **naming**, and **structure** from existing files. Adapt to the actual project complexity; **do not** rigidly impose a template.
+**Repo dialect:** If `{steering_dir}/` already has files, mimic the **language**, **section depth**, **naming**, and **structure** from existing files. Adapt to the actual project complexity; **do not** rigidly impose a template.
 
 ---
 
@@ -21,8 +23,8 @@ Before creating or updating steering, identify the **workspace root** containing
 
 - `README*`, overview docs, package/config files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.)
 - High-level directory structure (`src/`, `lib/`, `app/`, `server/`, `test/`, `docs/`, etc.)
-- Existing `context/steering/*.md` files if any
-- Specs in `context/specs/` when cross-referencing terminology or approved flows is needed
+- Existing `{steering_dir}/*.md` files if any
+- Specs in `{specs_dir}/` when cross-referencing terminology or approved flows is needed
 
 If existing steering contradicts current code or documentation, **do not pick a winner on your own**. Note the mismatch, state the evidence briefly, then ask the user or update steering once the user has confirmed the correct direction.
 

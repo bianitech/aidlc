@@ -2,7 +2,7 @@
 description: >-
   Trigger aidlc-workflow for both project-level steering and feature-level specs.
   Routes internally to steering-flow or spec-flow based on user intent.
-  Treat context/steering files as project rules; Your rules take priority on conflicts.
+  Treat steering files (path configured via aidlc-workflow.steering_dir in aidlc.config.yml, default context/steering) as project rules; Your rules take priority on conflicts.
 alwaysApply: true
 ---
 
@@ -13,11 +13,13 @@ alwaysApply: true
 
 # aidlc Workflow — Trigger
 
+> **Paths:** Read `aidlc.config.yml` at project root. `aidlc-workflow.steering_dir` (default: `context/steering`) → `{steering_dir}` and `aidlc-workflow.specs_dir` (default: `context/specs`) → `{specs_dir}` used throughout this rule.
+
 When the user requests any of the following, **read and follow** the `aidlc-workflow` skill:
 
 **Steering flow** (project-level):
 
-- Create/update steering files in `context/steering/`.
+- Create/update steering files in `{steering_dir}/`.
 - Create/update `product.md`, `tech.md`, or `structure.md`.
 - Create project-wide overview/rules/conventions/knowledge.
 - Define the domain glossary, global business rules `GBR-XXX`, tech stack, coding standards, architecture, folder structure, module boundaries, or dependency rules.
@@ -25,7 +27,7 @@ When the user requests any of the following, **read and follow** the `aidlc-work
 
 **Spec flow** (feature-level):
 
-- Create/update a feature spec in `context/specs/<feature-slug>/`.
+- Create/update a feature spec in `{specs_dir}/<feature-slug>/`.
 - Create/update `requirements.md`, `design.md`, or `tasks.md` for a specific feature.
 - Continue the spec pipeline requirements → design → tasks.
 - Run/implement/complete the checklist in `tasks.md`.
@@ -42,17 +44,17 @@ When the user requests any of the following, **read and follow** the `aidlc-work
 
 ---
 
-## context/steering → Project Rules
+## {steering_dir} → Project Rules
 
-If the workspace has a `context/steering/` directory, read and follow its Markdown files as project rules:
+If the workspace has a `{steering_dir}/` directory, read and follow its Markdown files as project rules:
 
-- Automatically read all `.md` files in `context/steering/` when starting a session or when working on project-related tasks.
+- Automatically read all `.md` files in `{steering_dir}/` when starting a session or when working on project-related tasks.
 - Apply the rules, conventions, and context from steering files to code generation, architecture decisions, and answers.
 - Treat steering files as having the same priority as project rules with `alwaysApply: true`.
 
 ### Conflict Handling
 
-If a project rule and a steering file in `context/steering/` both address the same criterion but disagree:
+If a project rule and a steering file in `{steering_dir}/` both address the same criterion but disagree:
 
 > **Project rules win** — apply the project rule and ignore the conflicting steering requirement.
 

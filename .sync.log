@@ -1,10 +1,10 @@
 {
-  "last_sync": "2026-09-20T14:00:00Z",
+  "last_sync": "2026-09-22T10:00:00Z",
   "skill_version": "1.0.0",
   "entries": {
     "rules/aidlc-review-trigger.md": {
       "version": "1.2.0",
-      "synced_at": "2026-09-20T14:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -14,7 +14,7 @@
     },
     "skills/aidlc-review": {
       "version": "1.2.0",
-      "synced_at": "2026-09-20T14:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -34,7 +34,7 @@
     },
     "rules/aidlc-spec-trigger.md": {
       "version": "1.1.0",
-      "synced_at": "2026-09-16T08:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -44,7 +44,7 @@
     },
     "rules/aidlc-testcase-trigger.md": {
       "version": "1.2.0",
-      "synced_at": "2026-09-19T00:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -54,7 +54,7 @@
     },
     "rules/aidlc-workflow-trigger.md": {
       "version": "1.0.0",
-      "synced_at": "2026-08-14T10:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -74,7 +74,7 @@
     },
     "skills/aidlc-spec": {
       "version": "4.0.0",
-      "synced_at": "2026-09-18T00:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -84,7 +84,7 @@
     },
     "skills/aidlc-testcase": {
       "version": "3.1.0",
-      "synced_at": "2026-09-20T14:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -94,7 +94,17 @@
     },
     "skills/aidlc-workflow": {
       "version": "3.3.0",
-      "synced_at": "2026-09-20T14:00:00Z",
+      "synced_at": "2026-09-22T10:00:00Z",
+      "platforms": [
+        "claude",
+        "cursor",
+        "codex",
+        "kiro"
+      ]
+    },
+    "aidlc.config.yml": {
+      "version": "1.0.0",
+      "synced_at": "2026-09-22T10:00:00Z",
       "platforms": [
         "claude",
         "cursor",

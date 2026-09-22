@@ -13,7 +13,7 @@ alwaysApply: true
 
 Đề xuất review **bất cứ khi nào có code mới hoặc code vừa thay đổi đáng kể**, bao gồm:
 
-- Hoàn thành implement code theo `context/specs/<slug>/tasks.md` (Phase B của aidlc-workflow)
+- Hoàn thành implement code theo `tasks.md` trong specs dir (Phase B của aidlc-workflow — path cấu hình qua `aidlc-workflow.specs_dir` trong `aidlc.config.yml`, mặc định: `context/specs/<slug>/tasks.md`)
 - Developer tự viết code và hỏi ý kiến hoặc muốn merge/ship
 - Vibe coding — AI sinh code nhanh không qua spec
 - Refactor, fix bug, thêm feature theo yêu cầu trực tiếp

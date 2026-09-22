@@ -16,12 +16,27 @@ description: >-
 
 # aidlc test case
 
+## Path Configuration
+
+Read `aidlc.config.yml` at the project root (if it exists) and map config keys to variables used throughout this skill:
+
+| Key | Default | Variable |
+|-----|---------|----------|
+| `aidlc-testcase.cases_dir` | `docs/test/cases` | `{cases_dir}` — output directory |
+| `aidlc-testcase.test_dir` | `docs/test` | `{test_dir}` — perspective.md & template.xlsx |
+| `aidlc-workflow.specs_dir` | `context/specs` | `{workflow_specs_dir}` — requirements.md source |
+| `aidlc-spec.specs_dir` | `docs/specs` | `{spec_specs_dir}` — SRS.md, BD.md source |
+
+If `aidlc.config.yml` does not exist or a key is missing, use the default values shown above.
+
+---
+
 ## Scope
 
 Generate test cases for each spec/feature, output at:
 
 ```
-docs/test/cases/{spec}/{spec}-{version}.md
+{cases_dir}/{spec}/{spec}-{version}.md
 ```
 
 - `{spec}` — feature name, kebab-case (e.g.: `payment-checkout`)
@@ -36,11 +51,11 @@ docs/test/cases/{spec}/{spec}-{version}.md
 - Spec/feature name — inferred from file name, requirement content, or user context. **Only ask again if cannot be determined.**
 - Requirement source (at least 1 of the following forms):
   - SRS, Basic Design, BRD, user story, acceptance criteria, high-level requirement, or any input containing requirements
-  - If user enters only spec name → prioritize searching in `docs/specs/{spec}/` and `context/specs/{spec}/`
+  - If user enters only spec name → prioritize searching in `{spec_specs_dir}/{spec}/` and `{workflow_specs_dir}/{spec}/`
 
 ### Optional
 
-- `docs/test/perspective.md` — project-wide test perspective; apply additionally but **personalize for current spec** (don't copy verbatim; if conflict with requirement → requirement wins)
+- `{test_dir}/perspective.md` — project-wide test perspective; apply additionally but **personalize for current spec** (don't copy verbatim; if conflict with requirement → requirement wins)
 - Live mockup/prototype URL, screenshot, wireframe, UI mockup (image)
 
 ## Core Principles
@@ -243,8 +258,8 @@ Perform before generating any test cases:
 
 1. Determine `{spec}` from context (file name, content, or user input)
 2. Read requirements in priority order:
-   `context/specs/{spec}/requirements.md` → `docs/specs/{spec}/SRS.md` → `docs/specs/{spec}/BD.md` → direct user input
-3. If `docs/test/perspective.md` exists → read and remember to apply additionally
+   `{workflow_specs_dir}/{spec}/requirements.md` → `{spec_specs_dir}/{spec}/SRS.md` → `{spec_specs_dir}/{spec}/BD.md` → direct user input
+3. If `{test_dir}/perspective.md` exists → read and remember to apply additionally
 4. If mockup URL / screenshot / wireframe exists → review to understand UI flow and screen states
 5. Apply Gap Policy: classify small gaps (record Open Questions, continue) vs large gaps (stop, ask user)
 
@@ -419,28 +434,28 @@ Run complete checklist at `references/quality-gate.md`. If issues found → fix 
 
 ### Output
 
-1. Save file `docs/test/cases/{spec}/{spec}-{version}.md` per Output Structure
+1. Save file `{cases_dir}/{spec}/{spec}-{version}.md` per Output Structure
 2. Display summary to user
 3. **If Open Questions exist** → notify user; when user answers → supplement corresponding test cases
 
 ### Excel Export (when user requests)
 
-1. Identify source markdown file: `docs/test/cases/{spec}/{spec}-{version}.md`
-2. **Check template**: does `docs/test/template.xlsx` exist
+1. Identify source markdown file: `{cases_dir}/{spec}/{spec}-{version}.md`
+2. **Check template**: does `{test_dir}/template.xlsx` exist
 
    **Case A — TEMPLATE EXISTS**:
    ```bash
    python3 scripts/export_xls_with_template.py \
-     --input "docs/test/cases/{spec}/{spec}-{version}.md" \
-     --template "docs/test/template.xlsx" \
-     --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+     --input "{cases_dir}/{spec}/{spec}-{version}.md" \
+     --template "{test_dir}/template.xlsx" \
+     --output "{cases_dir}/{spec}/{spec}-{version}.xlsx"
    ```
 
    **Case B — NO TEMPLATE**:
    ```bash
    python3 scripts/export_xls.py \
-     --input "docs/test/cases/{spec}/{spec}-{version}.md" \
-     --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+     --input "{cases_dir}/{spec}/{spec}-{version}.md" \
+     --output "{cases_dir}/{spec}/{spec}-{version}.xlsx"
    ```
 
 3. Excel file has **2 sheets**:

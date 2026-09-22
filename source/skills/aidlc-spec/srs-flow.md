@@ -1,6 +1,7 @@
 # SRS Flow — Workflow tạo và cập nhật SRS
 
 > File này chứa toàn bộ quy trình SRS. Được đọc bởi `SKILL.md` khi routing vào SRS mode.
+> **Paths:** `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Đọc config). Mặc định: `docs/specs`.
 
 ---
 
@@ -90,7 +91,7 @@ Nếu không → chuyển thành behavior/kết quả người dùng quan sát, 
 ## Phạm vi
 
 - **Đầu vào:** URD, mockup/wireframe, user story, ticket, hoặc mô tả nghiệp vụ từ user.
-- **Đầu ra:** File `docs/specs/{spec-name}/SRS.md` cho 1 màn hình/chức năng.
+- **Đầu ra:** File `{specs_dir}/{spec-name}/SRS.md` cho 1 màn hình/chức năng.
 - **Đơn vị:** Mỗi lần chạy = 1 file SRS cho 1 màn hình/chức năng.
 
 ## Flow Files bổ trợ
@@ -135,7 +136,7 @@ Khi tạo file output, thay thế các placeholder trong frontmatter:
 Khi SRS mode được kích hoạt, **tự động** xác định create vs edit:
 
 1. Xác định `{spec-name}` (slug kebab-case) từ tên màn hình/chức năng.
-2. Kiểm tra thư mục `docs/specs/{spec-name}/` có file `SRS.md` không.
+2. Kiểm tra thư mục `{specs_dir}/{spec-name}/` có file `SRS.md` không.
    - Nếu **chưa có** → Mode **Tạo mới** → bắt đầu workflow 5 bước (STEP 0 → STEP 4)
    - Nếu **đã có** → **⚠️ EDIT MODE — DỪNG. Đọc ngay section "Mode Edit — Sửa SRS đã có" ở cuối file. Không tiếp tục workflow 5 bước.**
 
@@ -199,9 +200,9 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Screen Flow duplicate nội dung thuộc UI > Behavior
 
 **C — File & ID:**
-- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `docs/specs/{spec-name}/wireframes/`
+- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `{specs_dir}/{spec-name}/wireframes/`
 - Wireframe HTML/Excalidraw được cung cấp nhưng AI không copy vào output dir, không inject component ID và không chạy marking script
-- File gốc bị chỉnh sửa trực tiếp thay vì inject vào bản copy trong `docs/specs/{spec-name}/wireframes/`
+- File gốc bị chỉnh sửa trực tiếp thay vì inject vào bản copy trong `{specs_dir}/{spec-name}/wireframes/`
 - File wireframe được copy vào output dir nhưng không có prefix `[{WF_ID}]_` trong tên file
 - UI Component ID không liên tục — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất
 - Xóa requirement/item có ID mà không cập nhật cross-reference trỏ tới ID đó — không để lại ID "mồ côi"
@@ -712,11 +713,11 @@ Xem file `./references/srs-examples.md` để xem ví dụ đầy đủ cho BR, 
 
 ## Mode Edit — Sửa SRS đã có
 
-Khi skill detect `docs/specs/{spec-name}/SRS.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS:
+Khi skill detect `{specs_dir}/{spec-name}/SRS.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS:
 
 ### Quy trình Edit
 
-1. **Đọc SRS hiện tại** — load file `docs/specs/{spec-name}/SRS.md`
+1. **Đọc SRS hiện tại** — load file `{specs_dir}/{spec-name}/SRS.md`
 2. **Xác định scope sửa** — từ yêu cầu user hoặc từ input mới. So sánh input mới với SRS hiện tại để tìm diff.
 3. **Phân tích impact:**
    - Sửa BR → check FR nào tham chiếu BR đó

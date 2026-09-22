@@ -1,6 +1,7 @@
 # BD Flow — Workflow tạo và cập nhật Basic Design
 
 > File này chứa toàn bộ quy trình BD. Được đọc bởi `SKILL.md` khi routing vào BD mode.
+> **Paths:** `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Đọc config). Mặc định: `docs/specs`.
 
 ## Mục đích BD
 
@@ -91,8 +92,8 @@ Error Case
 
 ## Phạm vi
 
-- **Đầu vào:** File SRS đã có tại `docs/specs/{spec-name}/SRS.md` + yêu cầu BD từ user.
-- **Đầu ra:** File `docs/specs/{spec-name}/BD.md`, cùng thư mục với SRS.
+- **Đầu vào:** File SRS đã có tại `{specs_dir}/{spec-name}/SRS.md` + yêu cầu BD từ user.
+- **Đầu ra:** File `{specs_dir}/{spec-name}/BD.md`, cùng thư mục với SRS.
 - **Đơn vị:** 1 BD map 1:1 với 1 SRS.
 
 ---
@@ -102,8 +103,8 @@ Error Case
 Khi BD mode được kích hoạt:
 
 1. Xác định `{spec-name}` từ yêu cầu user.
-2. Kiểm tra `docs/specs/{spec-name}/SRS.md` — phải tồn tại. Nếu không → thông báo và dừng.
-3. Kiểm tra `docs/specs/{spec-name}/BD.md`:
+2. Kiểm tra `{specs_dir}/{spec-name}/SRS.md` — phải tồn tại. Nếu không → thông báo và dừng.
+3. Kiểm tra `{specs_dir}/{spec-name}/BD.md`:
    - Nếu **chưa có** → Mode **Tạo mới** → bắt đầu workflow 3 bước
    - Nếu **đã có** → Mode **Edit** → chuyển sang Mode Edit BD (xem cuối file)
 
@@ -155,7 +156,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** BD không thể tạo mà không có SRS.
 
-1. **Đọc SRS** tại `docs/specs/{spec-name}/SRS.md`. Load toàn bộ nội dung.
+1. **Đọc SRS** tại `{specs_dir}/{spec-name}/SRS.md`. Load toàn bộ nội dung.
 2. **Trích xuất từ SRS:**
    - FR list → xác định các công việc cần thực hiện và flow cần thiết kế
    - BR list → xác định business constraint ảnh hưởng đến giải pháp
@@ -224,7 +225,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 Đọc template `./templates/BD.md` → generate nội dung.
 
 Frontmatter:
-- `srs-ref`: đường dẫn file SRS tương ứng (VD: `docs/specs/{spec-name}/SRS.md`)
+- `srs-ref`: đường dẫn file SRS tương ứng (VD: `{specs_dir}/{spec-name}/SRS.md`)
 - `name`: `bd-{spec-name}` (kebab-case)
 - `version`: kế thừa từ template khi tạo mới
 
@@ -423,7 +424,7 @@ Nếu có issues → fix → chạy lại. Nếu PASS → trình output cho user
 
 ## Mode Edit — Sửa BD đã có
 
-Khi skill detect `docs/specs/{spec-name}/BD.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật BD:
+Khi skill detect `{specs_dir}/{spec-name}/BD.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật BD:
 
 ### Quy trình Edit
 
