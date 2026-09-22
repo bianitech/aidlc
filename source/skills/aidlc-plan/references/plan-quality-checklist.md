@@ -10,6 +10,7 @@ cả 3 loại: fixbug, cr, quick-spec.
 - [ ] Frontmatter đầy đủ: `type`, `spec`, `created`, `status`
 - [ ] Không còn placeholder chưa điền: `{...}`
 - [ ] Không có comment template còn sót trong output
+- [ ] Tất cả section bắt buộc đã có nội dung (không để trống)
 
 ---
 
@@ -31,13 +32,42 @@ cả 3 loại: fixbug, cr, quick-spec.
 
 ---
 
-## Chung (áp dụng cho cả 3 loại)
+## Danh sách file thay đổi
 
-- [ ] Danh sách file thay đổi đầy đủ — không bỏ sót file nào
-- [ ] Mỗi bước có `Làm gì` cụ thể và `Verify` có thể kiểm tra được
+- [ ] Liệt kê đủ tất cả file sẽ bị tác động — không bỏ sót
+- [ ] Mô tả thay đổi đủ cụ thể để developer hiểu scope (không ghi chung chung)
+- [ ] Đã xét downstream dependency — không chỉ liệt kê file trực tiếp
+
+---
+
+## Các bước triển khai
+
+- [ ] Mỗi bước có `Làm gì` cụ thể và `Verify` có thể quan sát được
 - [ ] Thứ tự bước đúng dependency
-- [ ] Kiểm tra kết quả dựa trên hành vi quan sát được, không phải "đã code xong"
-- [ ] Không mở rộng scope ngoài yêu cầu
+- [ ] Checkpoint cuối có điều kiện cụ thể để xác nhận "DONE" — không phải "implement xong"
+- [ ] Không có bước nào vượt scope đã nêu trong plan
+
+---
+
+## Kiểm tra kết quả
+
+- [ ] Dựa trên hành vi quan sát được — không phải "đã code xong"
+- [ ] Bao phủ happy path
+- [ ] Bao phủ error/edge case chính (nếu applicable)
+
+---
+
+## Open Questions
+
+- [ ] Nếu có câu hỏi: mô tả đủ rõ để người dùng trả lời ngay, không hỏi chung chung
+- [ ] Nếu không có câu hỏi: ghi `Không có.` — không để trống section
+
+---
+
+## Scope và rủi ro
+
+- [ ] Không có bước nào phá steering (naming, stack, folder, security) — nếu có, ghi rõ thành câu hỏi cần xác nhận
+- [ ] Rollback plan có nếu CR thay đổi API hoặc DB _(chỉ check khi applicable)_
 
 ---
 

@@ -81,3 +81,13 @@ quan trọng.}
 | Ngày | Bước | Loại | Mô tả |
 | --- | --- | --- | --- |
 | | | DEVIATION / ISSUE / QUESTION | |
+
+---
+
+## Open Questions
+
+{Những điểm chưa rõ phát hiện trong quá trình khám phá code — AI cần người
+dùng xác nhận trước khi triển khai. Ghi `Không có.` nếu không có câu hỏi.}
+
+- {Q1: Mô tả điểm chưa rõ — e.g. "Actor là user hay admin?"}
+- {Q2: ...}

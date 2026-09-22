@@ -1,6 +1,6 @@
 ---
 name: aidlc-plan
-version: 3.0.0
+version: 3.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -60,36 +60,103 @@ năng mới?
 
 ```
 Xác định luồng
-  → Thu thập thông tin còn thiếu (hỏi nếu cần)
-  → Khám phá code liên quan
+  → Làm rõ yêu cầu (hỏi nếu thiếu context tối thiểu)
+  → Khám phá code liên quan (đọc, không sửa)
   → Soạn file plan theo template tương ứng
+  → Self-review theo checklist
   → Thông báo và DỪNG chờ người dùng duyệt
   → Triển khai sau khi được approve
+  → Kiểm tra cuối
 ```
 
-### Khám phá code
+---
 
-Trước khi soạn file, đọc code liên quan:
-- Đọc steering nếu có (`context/steering/*.md`)
-- Tìm file liên quan bằng `grep` trước, sau đó mới `Read`
-- Với fixbug: tìm chỗ xảy ra bug, trace nguyên nhân
-- Với CR/quick-spec: tìm module liên quan, hiểu cấu trúc hiện có
+### Bước 1 — Làm rõ yêu cầu
 
-### Approval gate
+Nếu thiếu ít nhất một trong các thông tin sau — hỏi **một lần** trước khi
+khám phá code:
 
-Sau khi tạo xong file, thông báo:
+- Triệu chứng / yêu cầu cụ thể là gì
+- Component / feature / module liên quan
+- Constraint đặc biệt (performance, security, backward compat)
 
-> _"Đã soạn xong `{đường dẫn file}`. Xem qua và cho tôi biết có thể bắt đầu không?"_
+Nếu người dùng không cung cấp thêm, nêu rõ giả định đã dùng ngay trong
+phần đầu file plan.
+
+---
+
+### Bước 2 — Khám phá code
+
+> Chỉ đọc, không sửa. Mục tiêu: hiểu đủ để điền plan chính xác.
+
+Dùng theo thứ tự ưu tiên — dừng khi đã đủ context:
+
+```
+find / ls   → Hiểu cấu trúc thư mục liên quan
+grep        → Tìm symbol, pattern, nơi sử dụng
+Read        → Đọc file cụ thể (chỉ phần cần thiết)
+```
+
+- Đọc steering nếu có (`context/steering/*.md`) — lấy coding convention,
+  tech stack, cấu trúc thư mục.
+- `grep` để xác định file liên quan trước, sau đó mới `Read` — không đọc
+  toàn bộ codebase.
+- Nếu file dài, chỉ đọc phần liên quan bằng `offset` + `limit`.
+
+---
+
+### Bước 3 — Soạn file plan
+
+Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
+
+Trước khi trình cho người dùng, self-review theo
+`references/plan-quality-checklist.md`. Nếu có mục không pass — sửa file
+plan trước, không trình khi chưa sạch.
+
+---
+
+### Bước 4 — Approval gate (bắt buộc)
+
+Sau khi file plan sạch, thông báo:
+
+> _"Đã soạn xong `{đường dẫn file}`. Xem qua và cho tôi biết có thể bắt
+> đầu không?"_
 
 **Dừng tại đây** cho đến khi người dùng confirm. Không viết code trước.
 
-### Triển khai
+Nếu người dùng yêu cầu chỉnh sửa plan → cập nhật file → thông báo lại →
+tiếp tục chờ.
 
-- Làm từng bước theo thứ tự trong file
-- Đánh `[x]` sau mỗi bước hoàn thành
-- Ghi vào `Ghi chú` nếu phải làm khác plan — không tự đổi approach
-- Nếu phát hiện scope lớn hơn dự kiến: dừng, hỏi có nên chuyển sang
-  aidlc-workflow không
+---
+
+### Bước 5 — Triển khai
+
+> Chỉ thực hiện sau khi người dùng approve. File plan là nguồn sự thật duy
+> nhất — không improvise ngoài plan.
+
+1. Đọc lại file plan một lần trước khi bắt đầu.
+2. Làm từng bước theo thứ tự đã ghi.
+3. Đánh `- [x]` trong file plan sau mỗi bước hoàn thành.
+4. Tại mỗi **Checkpoint**, verify theo điều kiện đã ghi trước khi sang
+   bước tiếp theo.
+5. Nếu gặp vấn đề hoặc plan không khả thi khi triển khai thực tế: ghi vào
+   `Ghi chú` trong file plan và hỏi người dùng — không tự thay đổi
+   approach.
+6. Nếu phát hiện plan yêu cầu phá steering (naming, stack, folder,
+   security): dừng, ghi conflict, hỏi người dùng.
+7. Nếu phát hiện scope lớn hơn dự kiến: dừng, hỏi có nên chuyển sang
+   aidlc-workflow không.
+
+---
+
+### Bước 6 — Kiểm tra cuối
+
+Sau khi tất cả bước xong, trước khi báo hoàn thành:
+
+1. Rà lại từng bước trong plan — xác nhận đã implement đúng.
+2. Chạy lệnh verify cuối nếu plan có ghi (lint, test, build).
+3. Nếu có deviation khỏi plan đã approved → thông báo người dùng trước
+   khi đóng task.
 
 ---
 
@@ -123,7 +190,8 @@ toàn bộ.
 
 **Khám phá code:**
 - Đọc chức năng hiện có để hiểu cấu trúc
-- Xác định phạm vi thay đổi — nếu > 30% hoặc cần thay đổi nhiều module, gợi ý dùng aidlc-workflow thay thế
+- Xác định phạm vi thay đổi — nếu > 30% hoặc cần thay đổi nhiều module,
+  gợi ý dùng aidlc-workflow thay thế
 
 **File output:** `{specs_dir}/{spec}/cr-{cr}.md`  
 **Template:** `templates/cr.md`

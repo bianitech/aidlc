@@ -22,7 +22,7 @@ status: draft
 
 **Behavior sau CR:** {Mô tả cách hoạt động sau khi thay đổi}
 
-**Breaking change:** ☐ Có / ☐ Không  
+**Breaking change:** ☐ Có / ☐ Không
 _(Nếu Có: mô tả phần nào bị ảnh hưởng và cần handle như thế nào)_
 
 ---
@@ -77,3 +77,13 @@ pattern dùng, data flow, interface thay đổi nếu có.}
 | Ngày | Bước | Loại | Mô tả |
 | --- | --- | --- | --- |
 | | | DEVIATION / ISSUE / QUESTION | |
+
+---
+
+## Open Questions
+
+{Những điểm chưa rõ phát hiện trong quá trình khám phá code — AI cần người
+dùng xác nhận trước khi triển khai. Ghi `Không có.` nếu không có câu hỏi.}
+
+- {Q1: Mô tả điểm chưa rõ — e.g. "Rule mới áp dụng cho user cũ hay chỉ user mới?"}
+- {Q2: ...}
