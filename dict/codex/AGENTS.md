@@ -123,7 +123,9 @@ This rule applies regardless of IDE/agent:
 
 ## aidlc Review — Trigger
 
-Suggest using `$aidlc-review` **whenever new code has been written or existing code has changed significantly**, including:
+When the user **actively requests a code review** — direct or implied ("review this", "can you review", "check my code", "any issues?", "I want to merge this", `/review`, `/code-review`) — **activate the `aidlc-review` skill immediately** instead of reviewing in the usual way. Check whether the skill exists first: if present → activate immediately; if not → perform a regular review.
+
+Also suggest using `aidlc-review` **whenever new code has been written or existing code has changed significantly**, including:
 
 - Finished implementing code from `tasks.md` in the specs dir (Phase B of aidlc-workflow — path configured via `aidlc-workflow.specs_dir` in `aidlc.config.yml`, default: `context/specs/<slug>/tasks.md`)
 - Developer wrote code manually and wants a second opinion or is ready to merge/ship

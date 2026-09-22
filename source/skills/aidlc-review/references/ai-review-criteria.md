@@ -28,8 +28,10 @@ placeholder chưa xóa — những lỗi nhỏ nhưng gây noise lớn khi revie
 **Lý do nhóm này quan trọng:** AI có xu hướng "thêm thắt" tính năng ngoài yêu
 cầu hoặc sửa file không thuộc scope, gây side-effect khó kiểm soát.
 
+**Điều kiện áp dụng:** Nhóm này chỉ áp dụng khi có ít nhất một nguồn requirements xác định được (theo thứ tự ưu tiên: `tasks.md` → `requirements.md` → PR description → yêu cầu của người dùng trong session). **Nếu không có nguồn nào → đánh toàn bộ nhóm là N/A, ghi lý do "Không có requirements".**
+
 - **[SCOPE-01]** Logic code khớp chính xác với requirements — không thiếu feature, không thêm feature ngoài spec.
-- **[SCOPE-02]** Không có file nào bị sửa ngoài phạm vi đã thống nhất (nguồn xác định scope theo thứ tự ưu tiên: `tasks.md` → PR description → yêu cầu của người dùng). _(N/A nếu không xác định được scope rõ ràng)_
+- **[SCOPE-02]** Không có file nào bị sửa ngoài phạm vi đã thống nhất.
 
 ---
 

@@ -1,15 +1,29 @@
 ---
-version: 1.2.0
+version: 1.3.0
 description: >-
-  Đề xuất dùng skill aidlc-review sau khi có code mới — bất kể nguồn gốc:
-  implement theo tasks.md, dev tự viết, vibe coding, AI-generated, hay bất kỳ thay đổi code nào.
+  Trigger skill aidlc-review khi user yêu cầu review code trực tiếp, hoặc đề xuất sau khi có code mới —
+  bất kể nguồn gốc: implement theo tasks.md, dev tự viết, vibe coding, AI-generated, hay bất kỳ thay đổi code nào.
   aidlc-review là phase độc lập, không thuộc bất kỳ workflow nào.
 alwaysApply: true
 ---
 
 # aidlc Review — Trigger
 
-## Khi nào đề xuất
+## Trigger ngay lập tức: User yêu cầu review code
+
+Khi user **chủ động yêu cầu review code** — dù nói thẳng hay ngụ ý — hãy **kích hoạt ngay skill `aidlc-review`** thay vì tự review theo cách thông thường.
+
+Các dạng yêu cầu cần trigger:
+- Yêu cầu trực tiếp: "review code này", "review giúp tôi", "can you review", "please review", "check my code"
+- Ngụ ý cần review: "code này có ổn không?", "có vấn đề gì không?", "nhìn qua code này giúp tôi", "code này có lỗi gì không?"
+- Review trước khi merge/ship: "tôi muốn merge cái này", "chuẩn bị ship", "sắp push lên"
+- Dùng `/review`, `/code-review` hoặc lệnh tương tự
+
+Kiểm tra xem skill `aidlc-review` có tồn tại trong project không:
+- Nếu **có** → kích hoạt skill ngay, không tự review.
+- Nếu **không có** → thực hiện review thông thường.
+
+## Đề xuất sau khi code xong
 
 Đề xuất review **bất cứ khi nào có code mới hoặc code vừa thay đổi đáng kể**, bao gồm:
 
@@ -23,7 +37,7 @@ Kiểm tra xem skill `aidlc-review` có tồn tại trong project không:
 - Nếu **có** → đề xuất người dùng thực hiện review bằng skill này.
 - Nếu **không có** → bỏ qua, không đề cập.
 
-## Cách đề xuất
+## Cách đề xuất (sau khi code xong)
 
 Sau khi báo hoàn thành, thêm một dòng gợi ý ngắn gọn, ví dụ:
 

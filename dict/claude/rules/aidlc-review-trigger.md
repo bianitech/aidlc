@@ -1,11 +1,25 @@
 ---
-description: Suggest using the aidlc-review skill after new code is written — regardless of source: implemented from tasks.md, hand-written by dev, vibe coding, AI-generated, or any other code change. aidlc-review is an independent phase, not part of any workflow.
+description: Trigger the aidlc-review skill when the user directly requests a code review, or suggest it after new code is written — regardless of source: implemented from tasks.md, hand-written by dev, vibe coding, AI-generated, or any other code change. aidlc-review is an independent phase, not part of any workflow.
 alwaysApply: true
 ---
 
 # aidlc Review — Trigger
 
-## When to suggest
+## Trigger immediately: User requests a code review
+
+When the user **actively requests a code review** — whether stated directly or implied — **activate the `aidlc-review` skill immediately** instead of reviewing in the usual way.
+
+Request patterns that should trigger:
+- Direct requests: "review this code", "review for me", "can you review", "please review", "check my code"
+- Implied need for review: "is this code OK?", "any issues?", "can you look over this?", "does this code have any bugs?"
+- Pre-merge/ship review: "I want to merge this", "getting ready to ship", "about to push"
+- Using `/review`, `/code-review`, or a similar command
+
+Check whether the `aidlc-review` skill exists in the project:
+- If **present** → activate the skill immediately; do not self-review.
+- If **not present** → perform a regular review.
+
+## Suggest after code is done
 
 Suggest a review **whenever new code has been written or existing code has changed significantly**, including:
 
@@ -19,7 +33,7 @@ Check whether the `aidlc-review` skill exists in the project:
 - If **present** → suggest the user run a review using this skill.
 - If **not present** → skip; do not mention it.
 
-## How to suggest
+## How to suggest (after code is done)
 
 After announcing completion, add one short suggestion, for example:
 

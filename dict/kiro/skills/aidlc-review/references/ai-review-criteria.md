@@ -23,8 +23,10 @@
 
 **Why this group matters:** AI tends to "add on" features beyond the requirements or edit files outside the scope, causing side effects that are hard to control.
 
+**Prerequisite:** This group applies only when at least one identifiable requirements source exists (in priority order: `tasks.md` → `requirements.md` → PR description → the user's request in session). **If no source exists → mark the entire group as N/A with reason "No requirements".**
+
 - **[SCOPE-01]** The code logic matches the requirements exactly — no missing features, no features beyond the spec.
-- **[SCOPE-02]** No file was modified outside the agreed scope (source for determining scope, in priority order: `tasks.md` → PR description → the user's request). _(N/A if a clear scope cannot be determined)_
+- **[SCOPE-02]** No file was modified outside the agreed scope.
 
 ---
 
