@@ -1,0 +1,83 @@
+---
+type: quick-spec
+spec: {spec-name}
+created: {YYYY-MM-DD}
+status: draft
+---
+
+# Quick Spec: {Tên tính năng}
+
+## Mục đích
+
+**Tính năng làm gì:** {Mô tả ngắn — đủ để hiểu WHY trước khi đọc phần còn lại}
+
+**Người dùng / actor:** {Ai dùng tính năng này}
+
+---
+
+## Yêu cầu
+
+{Danh sách yêu cầu ngắn gọn — những gì tính năng PHẢI làm. Không cần EARS
+đầy đủ như requirements.md, nhưng phải đủ để verify.}
+
+- {Yêu cầu 1}
+- {Yêu cầu 2}
+- {Yêu cầu 3 — edge case chính nếu có}
+
+**Out of scope:** {Những gì KHÔNG làm trong scope này — tránh scope creep}
+
+---
+
+## Thiết kế
+
+{Cách implement — pattern, data flow, component chính. Đủ chi tiết để code
+mà không cần đoán. Không cần viết dài như design.md — chỉ những quyết định
+quan trọng.}
+
+**Tích hợp với:** {Module / service hiện có sẽ kết nối}
+
+---
+
+## File thay đổi
+
+| File | Thao tác | Mô tả |
+| --- | --- | --- |
+| `path/to/file.ts` | Tạo mới | {Nội dung / mục đích} |
+| `path/to/file.ts` | Sửa | {Thay đổi cụ thể} |
+
+---
+
+## Các bước triển khai
+
+- [ ] **1.** {Tên bước}
+  - **File:** `path/to/file.ts`
+  - **Làm gì:** {Mô tả cụ thể}
+  - **Verify:** {Làm sao biết bước này đúng}
+
+- [ ] **2.** {Tên bước}
+  - **File:** `path/to/file.ts`
+  - **Làm gì:** {Mô tả}
+  - **Verify:** {Tiêu chí}
+
+**✓ Checkpoint:** {Điều kiện xác nhận tính năng đã implement xong}
+
+---
+
+## Kiểm tra kết quả
+
+- [ ] {Yêu cầu 1 — mô tả cách verify bằng action thật}
+- [ ] {Yêu cầu 2}
+- [ ] {Edge case chính không bị lỗi}
+
+**Lệnh test (nếu có):**
+```bash
+{lệnh chạy test liên quan}
+```
+
+---
+
+## Ghi chú
+
+| Ngày | Bước | Loại | Mô tả |
+| --- | --- | --- | --- |
+| | | DEVIATION / ISSUE / QUESTION | |
