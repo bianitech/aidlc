@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.4.0
+version: 1.5.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -141,18 +141,23 @@ Still **evaluate all criteria** to get the counts for the Summary line (`✅ X /
 - Only write a detail entry for ❌ Fail and ⚠️ Warning criteria.
 - If **all criteria pass** → write exactly one line: `"✅ No issues found — all criteria passed."` and stop; do not add anything else.
 
-Each issue is an independent entry. If one criterion has multiple distinct issues, create multiple entries (same ID, different content). Format of each entry:
+Each issue is an independent entry, numbered sequentially `#1`, `#2`, … from the top of the report. One criterion with multiple distinct issues → multiple entries, each with its own number. Format of each entry:
 
 ```
-#### {❌/⚠️} [{ID} ({short name of ID})] {Criterion name}
-- **Issue:** {short sentence — what specifically is wrong}
-- **Consequence:** {what happens if not fixed}
-- **Location:** `file:line`, `file:line`
-- **Fix suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
-- **Re-review history:** _(leave blank on the first review — fill only when re-reviewing)_
+- [ ] #{n} {❌/⚠️}: {Criterion name}
+- **Current state:** {observable fact from the code — fact only, no inference}
+- **Issue / Risk:** {consequence or risk — inference only, no fact}
+- **Location:** [`path/to/file.go:42`](path/to/file.go#L42), [`path/to/file.go:18`](path/to/file.go#L18)
+- **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
+- **Feedback:** _(Dev fills in response or notes for this issue)_
+- **Action:** _(Dev or agent fills in the action taken when fixing)_
 ```
 
-**Issue** and **Location** must carry enough information to fix immediately — do not be vague. The three fields **Issue**, **Consequence**, **Fix suggestion** must be separate sentences/lines — do not pack all three into one sentence. If you're unsure how to fix, write `(dev to review — {reason})` in Fix suggestion instead of leaving it blank.
+The **History** field is omitted on the first review — added only when re-reviewing.
+
+> **Important rule:** The dev or agent performing the fix must fill in **Action**; the reviewer only ticks `[ ]` → `[x]` after verifying.
+
+**Current state** records only pure fact: what is observable in the code. **Issue / Risk** records only inference: what may happen as a consequence. Never mix fact and inference in the same field. **Location** must be a full path from the project root as a markdown link with a line number. Do not use nested parentheticals. If you are unsure how to fix, write `(dev to review — {reason})` in Suggestion instead of leaving it blank.
 
 ---
 
@@ -191,20 +196,22 @@ If the project has `design.md` or an equivalent design document: compare the fix
 
 Applies to both AI fixes and dev fixes.
 
-**Update the existing report file — do not create a new one.** A re-review belongs to the same original review session. For each entry that was ❌ Fail: update the emoji on the `#### {❌/⚠️}` heading line to reflect the new result, and add one line to the **Re-review history** field of that same entry:
+**Update the existing report file — do not create a new one.** A re-review belongs to the same original review session. For each entry that was ❌ Fail: tick `[ ]` → `[x]` and update the emoji if resolved, then **append** a new line to the end of the **History** field — do not delete previous history lines:
 
 ```
-#### {❌→✅} [{ID} ({short name of ID})] {Criterion name}
-- **Issue:** {keep the original content}
-- **Consequence:** {keep the original content}
-- **Location:** `file:line`
-- **Fix suggestion:** {keep or supplement}
-- **Re-review history:**
+- [x] #{n} ✅: {Criterion name}
+- **Current state:** {keep the original content}
+- **Issue / Risk:** {keep the original content}
+- **Location:** [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Suggestion:** {keep or supplement}
+- **Feedback:** {dev's response}
+- **Action:** {action taken}
+- **History:**
   - Round 2 (YYYY-MM-DD HH:mm): {short result}
-  - Round 3 (YYYY-MM-DD HH:mm): {short result}
+  - Round 3 (YYYY-MM-DD HH:mm): {short result}  ← append, do not delete the line above
 ```
 
-If a fix introduces a new issue, create a new entry following the Step 1 format and immediately record the corresponding `Round N` line in that entry's Re-review history field.
+If a fix introduces a new issue, create a new entry following the Step 1 format (with the next sequential number).
 
 ---
 
@@ -227,7 +234,19 @@ Read `references/dev-review-guide.md` for the full static criteria.
 
 **Dynamic criteria:** Add only when there is budget left (total < 10). Prioritize concrete risks observed in Step 1 — do not add generic criteria already covered by the static groups.
 
-**Output format:** A markdown checkbox list `- [ ] criterion`. The dev will tick them in the report file after verifying each item.
+**Output format:** Each item uses the full format — same structure as an AI Review entry. The AI pre-fills the fields that can be determined from the code (Current state, Location, Suggestion); leave Feedback and Action blank for the dev to fill in:
+
+```
+- [ ] #{n}: {checklist item description}
+- **Current state:** {what the AI observed related to this criterion — fact}
+- **Issue / Risk:** {risk if the criterion is not satisfied — inference}
+- **Location:** [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Suggestion:** {concrete guidance for the dev to self-verify}
+- **Feedback:** _(Dev fills in response)_
+- **Action:** _(Dev fills in the action taken)_
+```
+
+Use sequential numbers continuing from the AI Review section (do not reset to #1). The dev ticks `[x]` in the report file after verifying each item.
 
 ---
 
@@ -256,14 +275,21 @@ Applies to all content in the report — AI Review entries, Dev Self-Review chec
 **When citing an ID:** Every ID must include two things — (1) a one-sentence summary so the reader understands immediately without looking it up, and (2) a link to the source file if the line can be identified.
 
 - **If you know the source file and line:** use a markdown link `[ID](file-path#Lxx)`, followed by a dash and the content summary.
-  - Example: `[SCOPE-01](references/ai-review-criteria.md#L18) — implementation logic must match approved requirements`
   - Example: `[BR-014](context/specs/order/requirements.md#L45) — maximum 99 products per order`
-- **If you cannot identify file:line (fallback):** write the ID with a summary in parentheses — `DEV-A03 (implicit business rule not recorded in the spec)`.
+- **If you cannot identify file:line (fallback):** write the ID with a summary in parentheses — `BR-014 (maximum 99 products per order)`.
 - **Never write a bare ID** under any circumstance.
 
 To find the line of an ID in the spec: grep `BR-014` in `{specs_dir}/{spec-name}/requirements.md` and `design.md`. For technical criteria: grep the ID in `references/ai-review-criteria.md` and `references/dev-review-guide.md`.
 
-**❌/⚠️ entry structure:** The three fields **Issue**, **Consequence**, **Fix suggestion** must be three separate sentences/lines — do not pack all three into one sentence, do not use nested parentheticals like `[assertion] — [concept] ([reference code])`.
+**File references in the report:** Every mention of a file name anywhere in the report MUST use the full path from the project root as a markdown link with a line number:
+- Correct: [`src/services/order_service.go:42`](src/services/order_service.go#L42)
+- Wrong: `` `order_service.go:42` `` (missing full path), `src/services/order_service.go:42` (missing markdown link)
+
+**Method/function references in the report:** Every mention of a method name anywhere in the report MUST include the full `file:method` path from the project root as a markdown link pointing to the definition line:
+- Correct: [`src/services/order_service.go:OrderService.Create`](src/services/order_service.go#L15)
+- Wrong: `` `Create()` `` (no file path), `` `OrderService.Create` `` (missing file path and link)
+
+**❌/⚠️ entry structure:** The fields **Current state**, **Issue / Risk**, **Suggestion** must be three separate lines — do not pack all three into one sentence, do not use nested parentheticals like `[assertion] — [concept] ([reference code])`. **Current state** records only fact; **Issue / Risk** records only inference.
 
 ---
 
@@ -292,5 +318,6 @@ After creating the report file, give a short announcement:
 
 1. The full path of the report file.
 2. Step 1 summary: `X ✅ / Y ❌ / Z ⚠️`.
-3. If there are ❌ Fail: a short list of items to fix (ID + one-line description).
-4. Remind the dev to continue ticking Step 2 and to forward the Step 3 suggestions to the tech lead when opening the MR.
+3. If there are ❌ Fail: a short list of items to fix (`#{n}` + one-line description).
+4. If there are ⚠️ Warning: a short list of warning items (`#{n}` + one-line description) and suggest the user evaluate each issue to decide whether to fix it before merging.
+5. Remind the dev to continue ticking Step 2 and to forward the Step 3 suggestions to the tech lead when opening the MR.

@@ -28,16 +28,17 @@ _(If no impact found: replace the table with "No affected dependencies identifie
 
 _{If everything passes: replace the section below with **"AI review passed — no issues to address."**}_
 
-_{Only list criteria that were ❌ or ⚠️. NEVER print ✅ Pass criteria. Each issue = one independent entry — the same ID may appear in multiple entries if there are multiple distinct issues. Dynamic criteria use the IDs `DYN-01`, `DYN-02`…_
+_{Only list criteria that were ❌ or ⚠️. NEVER print ✅ Pass criteria. Each issue = one independent entry, numbered #1, #2, … from the top of the report. One criterion with multiple issues → multiple entries, each with its own number._
 
-#### {❌/⚠️} [{ID} ({short name of ID})] {Criterion name}
-- **Issue:** {short sentence — what specifically is wrong}
-- **Consequence:** {what happens if not fixed}
-- **Location:** `{file:line}`, `{file:line}`
-- **Fix suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
-- **Re-review history:** _(leave blank on the first review)_
-  - Round 2 (YYYY-MM-DD HH:mm): {result}
-  - Round 3 (YYYY-MM-DD HH:mm): {result}
+> Dev or agent performing the fix must fill in **Action**; the reviewer only ticks `[ ]` → `[x]` after verifying.
+
+- [ ] #{n} {❌/⚠️}: {Criterion name}
+- **Current state:** {observable fact from the code — fact only}
+- **Issue / Risk:** {consequence or risk — inference only}
+- **Location:** [`path/to/file.go:line`](path/to/file.go#Lline), [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
+- **Feedback:** _(Dev fills in response or notes)_
+- **Action:** _(Dev or agent fills in the action taken when fixing)_
 
 ---
 
@@ -54,7 +55,7 @@ _{Only list criteria that were ❌ or ⚠️. NEVER print ✅ Pass criteria. Eac
 - [ ] The impact scope the AI analyzed in Step 1 is accurate and complete
   - **Correction:** _{leave blank if you agree}_
 
-_{The AI generates the checklist below based on dev-review-guide.md, filtered to the actual scope}_
+_{The AI generates the checklist below based on dev-review-guide.md, filtered to the actual scope. Each item uses the same full format as AI Review entries — sequential numbers continuing from Step 1, AI pre-fills Current state/Location/Suggestion, dev fills in Feedback/Action._
 
 {checklist}
 

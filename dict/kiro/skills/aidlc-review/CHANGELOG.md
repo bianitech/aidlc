@@ -2,6 +2,18 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [1.5.0]
+
+### Changed
+
+- **❌/⚠️ entry format** — removed criterion IDs (`[CORR-03 (edge cases)]`) from entry headers; replaced with sequential numbers `#{n}`. Entries are now markdown checkbox list items `- [ ] #{n} {❌/⚠️}: {Criterion name}` instead of `####` headings.
+- **Entry fields** — renamed `Issue` → `Current state` (fact only), `Consequence` → `Issue / Risk` (inference only), `Fix suggestion` → `Suggestion`; added two new fields `Feedback` and `Action` for the dev/agent to fill in when fixing.
+- **Location field** — now requires a full path from the project root as a markdown link with a line number (e.g. [`src/file.go:42`](src/file.go#L42)).
+- **Dev Self-Review format** — checklist items now use the same full format as AI Review entries (`- [ ] #{n}: {item}` with all fields); sequential numbers continue from the AI Review section.
+- **Re-review flow** — entries are updated by ticking `[x]` and appending a new line to the **History** field (never overwrite previous history); removed the old inline `Re-review history` field.
+- **Output writing rules** — added mandatory file reference rule (full path markdown link) and method/function reference rule (full `file:method` path markdown link); updated entry structure description; removed SCOPE-01/DEV-A03 examples, kept BR-xxx.
+- **Announcing results** — added step 4: if there are ⚠️ Warnings, list them and suggest the user evaluate each to decide whether to fix before merging.
+
 ## [1.3.0]
 
 ### Added
