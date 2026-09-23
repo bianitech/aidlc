@@ -38,9 +38,16 @@ Khi user yêu cầu một trong các việc sau, hãy **đọc và làm theo** s
 
 - Làm steering trước nếu project contract thiếu/không rõ, sau đó mới sang spec.
 
+**Quick Flow** (task nhỏ — một file plan):
+
+- Fix bug / lỗi / crash / behavior sai trong chức năng hiện có → luồng **fixbug** (`templates/fixbug.md`).
+- Change request nhỏ (≤ ~30% logic chức năng đã có) → luồng **cr** (`templates/cr.md`).
+- Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ → luồng **plan** (`templates/plan.md`).
+
+> Quick Flow tạo một file plan duy nhất, chờ user duyệt trước khi code. Nếu scope thực tế lớn hơn dự kiến → escalate lên Spec Flow.
+
 **Bỏ qua rule này khi:**
 
-- User chỉ yêu cầu thay đổi nhỏ (copy/UI text/config nhỏ/validation nhỏ) và không yêu cầu spec — làm theo chỉ định của user hoặc hỏi ngắn gọn có cần spec không.
 - User chỉ định rõ quy trình khác — làm theo chỉ định đó.
 
 ---

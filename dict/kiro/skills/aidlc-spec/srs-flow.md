@@ -116,17 +116,8 @@ Use the template at `./templates/SRS.md` (relative path from SKILL.md) in this s
 
 ### Frontmatter
 
-When creating the output file, replace the placeholders in the frontmatter:
-
-| Placeholder | Value |
-|-------------|-------|
-| `{screen / feature name, kebab-case}` in `name:` | Output name, kebab-case format, following the existing pattern in the template (e.g., `srs-login-screen`) |
-| `{One-sentence summary...}` in `description:` | A short one-sentence description of this specific output's scope/purpose |
-| `{Document path / URL}` in `based-on:` | Path or URL of the source input document |
-| `{username}` in `author:` | Determined in order: `git config user.name` → OS username (`whoami` / `$USER`) → name from context |
-| `{YYYY-MM-DD}` in `created-at:` | Current date (format `YYYY-MM-DD`) |
-| `version:` | **Create (new):** inherit the exact `version` value from the template. **Update (edit):** bump per Semantic Versioning — Patch: typo/formatting; Minor: adding/editing items; Major: major structural changes. |
-| `reviewer:` / `reviewed-at:` | Leave blank (the reviewer fills these in) |
+When creating the output file, replace the frontmatter placeholders following the conventions at `./references/output-conventions.md`.
+- `name`: `srs-{spec-name}` (kebab-case)
 
 ---
 

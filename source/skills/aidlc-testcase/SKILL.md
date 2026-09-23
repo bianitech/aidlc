@@ -209,7 +209,7 @@ Sub-requirement từ high-level chưa được user confirm → đưa vào **Ope
 
 ## Metadata Header
 
-Mỗi file test case phải có YAML frontmatter ngay đầu file:
+Mỗi file test case phải có YAML frontmatter ngay đầu file theo quy ước tại `references/output-conventions.md`.
 
 ```markdown
 ---
@@ -221,21 +221,13 @@ author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # Test Cases: {Spec Name}
 ```
 
-- **version**: tạo mới → kế thừa từ template; cập nhật → tăng semver (Patch/Minor/Major)
-- **author**: ưu tiên `git config user.name` → OS username → tên từ context AI
-- **based-on**: đường dẫn file requirement, URL, hoặc `user prompt` nếu user nhập trực tiếp
-- **created-at**: ngày hiện tại (YYYY-MM-DD)
-
-## Output Versioning
-
-Trường `version` trong frontmatter tuân thủ semver (`MAJOR.MINOR.PATCH`):
-- **Tạo mới**: kế thừa nguyên từ template — không thay đổi
-- **Cập nhật**: Patch (typo/formatting) → Minor (thêm/sửa case, coverage mới) → Major (đổi cấu trúc, breaking change). Version chỉ tăng, không giảm.
+Xem `references/output-conventions.md` để biết đầy đủ quy tắc viết từng trường và quy tắc tăng version (semver).
 
 ## Output Structure
 
@@ -490,6 +482,7 @@ Xem chi tiết tại `docs/excel-template-guide.md`.
 | `references/test-priority.md` | Phase 2 | Gán priority P0–P3 |
 | `references/deduplication-rules.md` | Phase 3 | Quy tắc loại trùng + 5-question quality check |
 | `references/quality-gate.md` | Phase 4 | Quality gate checklist |
+| `references/output-conventions.md` | Metadata Header | Quy ước YAML frontmatter và versioning semver |
 | `templates/test.md` | Trước Output | Template output file test case |
 | `scripts/export_xls.py` | Excel Export | Sinh Excel layout mặc định |
 | `scripts/export_xls_with_template.py` | Excel Export | Sinh Excel theo template tuỳ chỉnh |

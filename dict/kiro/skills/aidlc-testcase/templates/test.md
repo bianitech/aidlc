@@ -7,6 +7,7 @@ author: {username from git config or OS}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # Test Cases: {Spec Name}

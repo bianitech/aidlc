@@ -8,6 +8,7 @@ created-at: "{YYYY-MM-DD}"
 updated-at: "{YYYY-MM-DD}"
 reviewer: ""
 reviewed-at: ""
+status: draft
 ---
 
 # BD: {Tên màn hình / chức năng}

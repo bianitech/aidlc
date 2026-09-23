@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-09-23T00:00:00Z",
+  "last_sync": "2026-09-23T07:00:00Z",
   "skill_version": "1.0.0",
   "entries": {
     "rules/aidlc-review-trigger.md": {
@@ -54,7 +54,7 @@
     },
     "rules/aidlc-workflow-trigger.md": {
       "version": "1.0.0",
-      "synced_at": "2026-09-22T10:00:00Z",
+      "synced_at": "2026-09-23T07:30:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -74,7 +74,7 @@
     },
     "skills/aidlc-spec": {
       "version": "4.0.0",
-      "synced_at": "2026-09-22T10:00:00Z",
+      "synced_at": "2026-09-23T07:00:00Z",
       "platforms": [
         "claude",
         "cursor",
@@ -84,7 +84,7 @@
     },
     "skills/aidlc-testcase": {
       "version": "3.1.0",
-      "synced_at": "2026-09-22T10:00:00Z",
+      "synced_at": "2026-09-23T07:00:00Z",
       "platforms": [
         "claude",
         "cursor",

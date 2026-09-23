@@ -208,7 +208,7 @@ Sub-requirement from high-level not confirmed by user → add to **Open Question
 
 ## Metadata Header
 
-Each test case file must have YAML frontmatter at start:
+Each test case file must have YAML frontmatter at the start of the file following the conventions in `references/output-conventions.md`.
 
 ```markdown
 ---
@@ -220,21 +220,13 @@ author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # Test Cases: {Spec Name}
 ```
 
-- **version**: create new → inherit from template; update → increment semver (Patch/Minor/Major)
-- **author**: prioritize `git config user.name` → OS username → name from AI context
-- **based-on**: requirement file path, URL, or `user prompt` if user entered directly
-- **created-at**: current date (YYYY-MM-DD)
-
-## Output Versioning
-
-The `version` field in frontmatter follows semver (`MAJOR.MINOR.PATCH`):
-- **Create new**: inherit as-is from template — don't change
-- **Update**: Patch (typo/formatting) → Minor (add/modify cases, new coverage) → Major (structure change, breaking change). Version only increases, never decreases.
+See `references/output-conventions.md` for complete rules for each field and version increment rules (semver).
 
 ## Output Structure
 
@@ -489,6 +481,7 @@ See details at `docs/excel-template-guide.md`.
 | `references/test-priority.md` | Phase 2 | Assign priority P0–P3 |
 | `references/deduplication-rules.md` | Phase 3 | Deduplication rules + 5-question quality check |
 | `references/quality-gate.md` | Phase 4 | Quality gate checklist |
+| `references/output-conventions.md` | Metadata Header | YAML frontmatter conventions and semver versioning rules |
 | `templates/test.md` | Before Output | Template output file for test cases |
 | `scripts/export_xls.py` | Excel Export | Generate Excel with default layout |
 | `scripts/export_xls_with_template.py` | Excel Export | Generate Excel using custom template |

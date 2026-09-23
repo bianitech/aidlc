@@ -223,10 +223,9 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 Read template `./templates/BD.md` → generate content.
 
-Frontmatter:
-- `srs-ref`: path to corresponding SRS file (e.g., `docs/specs/{spec-name}/SRS.md`)
+Frontmatter — following conventions at `./references/output-conventions.md`:
+- `srs-ref`: path to corresponding SRS file (e.g., `{specs_dir}/{spec-name}/SRS.md`)
 - `name`: `bd-{spec-name}` (kebab-case)
-- `version`: inherit from template on creation
 
 **Generation order must go from general → specific:**
 

@@ -117,17 +117,8 @@ Sử dụng template tại `./templates/SRS.md` (đường dẫn tương đối 
 
 ### Frontmatter
 
-Khi tạo file output, thay thế các placeholder trong frontmatter:
-
-| Placeholder | Giá trị |
-|-------------|---------|
-| `{tên ..., kebab-case}` trong `name:` | Tên output, format kebab-case, theo pattern có sẵn trong template (ví dụ: `srs-login-screen`) |
-| `{Tóm tắt 1 câu ...}` trong `description:` | Mô tả ngắn 1 câu phạm vi/mục đích output cụ thể này |
-| `{Đường dẫn tài liệu / URL}` trong `based-on:` | Đường dẫn file input hoặc URL tài liệu nguồn |
-| `{username}` trong `author:` | Xác định theo thứ tự: `git config user.name` → OS username (`whoami` / `$USER`) → tên từ context |
-| `{YYYY-MM-DD}` trong `created-at:` | Ngày hiện tại (format `YYYY-MM-DD`) |
-| `version:` | **Tạo mới:** kế thừa nguyên giá trị `version` từ template. **Cập nhật:** tăng theo Semantic Versioning — Patch: typo/formatting; Minor: thêm/sửa mục; Major: thay đổi cấu trúc lớn. |
-| `reviewer:` / `reviewed-at:` | Giữ trống (reviewer sẽ tự điền) |
+Khi tạo file output, thay thế các placeholder trong frontmatter theo quy ước tại `./references/output-conventions.md`.
+- `name`: `srs-{spec-name}` (kebab-case)
 
 ---
 

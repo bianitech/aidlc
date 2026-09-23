@@ -7,6 +7,7 @@ author: {username từ git config hoặc OS}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # Test Cases: {Spec Name}

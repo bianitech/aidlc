@@ -52,9 +52,16 @@ Use `$aidlc-workflow` before acting when the user asks to:
 
 - Do steering first when the project contract is missing or unclear, then use the spec flow for the feature spec.
 
+**Quick Flow** (small task — single plan file):
+
+- Fix bug / error / crash / incorrect behavior in existing functionality → **fixbug** flow (`templates/fixbug.md`).
+- Small change request (≤ ~30% of existing feature logic) → **cr** flow (`templates/cr.md`).
+- New small feature, no existing spec, doesn't need full flow → **plan** flow (`templates/plan.md`).
+
+> Quick Flow creates a single plan file, waits for user approval before coding. If actual scope is larger than expected → escalate to Spec Flow.
+
 **Skip this rule when:**
 
-- The user only asks for a small change (copy/UI text/small config/small validation) and does not ask for a spec — follow the user's instruction or briefly ask whether a spec is needed.
 - The user explicitly requests a different process — follow that process.
 
 ### {steering_dir} → Project Rules

@@ -224,10 +224,9 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 Đọc template `./templates/BD.md` → generate nội dung.
 
-Frontmatter:
+Frontmatter — theo quy ước tại `./references/output-conventions.md`:
 - `srs-ref`: đường dẫn file SRS tương ứng (VD: `{specs_dir}/{spec-name}/SRS.md`)
 - `name`: `bd-{spec-name}` (kebab-case)
-- `version`: kế thừa từ template khi tạo mới
 
 **Thứ tự generate phải đi từ tổng quát → chi tiết:**
 
