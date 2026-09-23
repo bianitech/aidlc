@@ -34,7 +34,7 @@ AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước k
 
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
 
-Trước khi trình cho người dùng, self-review theo `references/plan-quality-checklist.md`. Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.
+Trước khi trình cho người dùng, chạy self-review theo `references/cross-model-review.md`, truyền `references/plan-quality-checklist.md` làm checklist. Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.
 
 ---
 

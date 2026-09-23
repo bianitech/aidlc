@@ -1,8 +1,11 @@
 ---
-type: cr
-spec: {spec-name}
-cr: {cr-name}
-created: {YYYY-MM-DD}
+name: cr-{cr-name, kebab-case}
+version: 1.0.0
+description: {Tóm tắt 1 câu thay đổi này là gì và tại sao}
+author: {username}
+created-at: {YYYY-MM-DD}
+reviewer:
+reviewed-at:
 status: draft
 ---
 

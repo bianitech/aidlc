@@ -39,11 +39,10 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 | Bước | Hành động của Agent | Hành động của Người dùng |
 |------|---------------------|--------------------------|
 | 1 | Tạo/cập nhật `product.md`. | Review, trả lời câu hỏi mở. **Xác nhận trước khi sang tech.md.** |
-| 1.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/steering-quality-checklist.md`). Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 | 2 | Tạo/cập nhật `tech.md` từ `product.md` đã xác nhận. | Review, trả lời câu hỏi mở. **Xác nhận trước khi sang structure.md.** |
-| 2.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/steering-quality-checklist.md`). Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 | 3 | Tạo/cập nhật `structure.md` từ `tech.md` đã xác nhận. | Review. **Xác nhận khi sẵn sàng.** |
-| 3.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/steering-quality-checklist.md`). Cross-model review bắt buộc cho large complexity (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
+
+> **Cổng chất lượng (sau mỗi bước):** Chạy self-review theo `references/cross-model-review.md`, truyền `references/steering-quality-checklist.md` làm checklist. Bắt buộc với large complexity, khuyến nghị với medium. Ghi chú issues đã giải quyết trước khi trình người dùng.
 
 Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muốn tiến tiếp hay hoàn thành gate còn thiếu.
 
@@ -87,4 +86,4 @@ Dùng khi steering đã tồn tại và cần cập nhật do refactor, tính n�
 2. Chỉ cập nhật sections liên quan; giữ nguyên dialect hiện có.
 3. Hỏi trước khi xóa nội dung steering.
 4. Kiểm tra tính nhất quán giữa `product.md`, `tech.md`, và `structure.md`.
-5. Cho thay đổi lớn, áp dụng cổng chất lượng (xem `SKILL.md § Cổng chất lượng cross-model`) sau khi cập nhật.
+5. Cho thay đổi lớn, chạy self-review theo `references/cross-model-review.md` (truyền `references/steering-quality-checklist.md` làm checklist) sau khi cập nhật.

@@ -30,11 +30,10 @@ Chỉ tiến khi người dùng **xác nhận rõ ràng** artifact hiện tại.
 | Bước | Hành động của agent | Hành động của người dùng |
 |------|---------------------|--------------------------|
 | 1 | Từ yêu cầu high-level, tạo hoặc cập nhật `requirements.md`. | Xem xét; trả lời câu hỏi mở. **Xác nhận trước khi làm design.** |
-| 1.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/spec-quality-checklist.md`). Cross-model review khuyến nghị cho medium, bắt buộc cho large (xem SKILL.md § Cổng chất lượng cross-model). Ghi chú issues đã giải quyết. | — |
 | 2 | Từ `requirements.md` đã xác nhận, tạo hoặc cập nhật `design.md`. | Xem xét; trả lời câu hỏi mở. **Xác nhận trước khi làm tasks.** |
-| 2.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/spec-quality-checklist.md`). Cross-model review khuyến nghị cho medium, bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
 | 3 | Từ `design.md` đã xác nhận, tạo hoặc cập nhật `tasks.md`. | Xem xét. **Xác nhận khi sẵn sàng triển khai.** |
-| 3.Q | **Cổng chất lượng:** Chạy self-review checklist (xem `references/spec-quality-checklist.md`). Cross-model review bắt buộc cho large. Ghi chú issues đã giải quyết. | — |
+
+> **Cổng chất lượng (sau mỗi bước):** Chạy self-review theo `references/cross-model-review.md`, truyền `references/spec-quality-checklist.md` làm checklist. Bắt buộc với large complexity; khuyến nghị với medium cho `requirements.md` và `design.md`. Ghi chú issues đã giải quyết trước khi trình người dùng.
 
 Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa có design), cảnh báo ngắn gọn và hỏi có nên tiếp tục hay hoàn thành bước còn thiếu.
 
@@ -125,6 +124,6 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 ## Sau khi hoàn thành workflow — Đề xuất review
 
-Khi toàn bộ Phase A và Phase B đã xong (steering đã có, spec đã approved, code đã triển khai):
+Khi toàn bộ Phase A và Phase B đã xong (code đã triển khai):
 
 **Nếu skill `aidlc-review` có sẵn trong project** → đề xuất người dùng thực hiện review bằng skill này. Lưu ý quan trọng: nên **mở session mới** để tránh thiên kiến — cùng một session vừa code vừa review sẽ khó phát hiện lỗi khách quan.

@@ -1,8 +1,11 @@
 ---
-type: fixbug
-spec: {spec-name}
-bug: {bug-name}
-created: {YYYY-MM-DD}
+name: fixbug-{bug-name, kebab-case}
+version: 1.0.0
+description: {Tóm tắt 1 câu bug này là gì — triệu chứng chính}
+author: {username}
+created-at: {YYYY-MM-DD}
+reviewer:
+reviewed-at:
 status: draft
 ---
 

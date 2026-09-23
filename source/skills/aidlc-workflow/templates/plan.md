@@ -1,7 +1,11 @@
 ---
-type: plan
-spec: {spec-name}
-created: {YYYY-MM-DD}
+name: plan-{tên tính năng, kebab-case}
+version: 1.0.0
+description: {Tóm tắt 1 câu tính năng này làm gì}
+author: {username}
+created-at: {YYYY-MM-DD}
+reviewer:
+reviewed-at:
 status: draft
 ---
 

@@ -209,9 +209,17 @@ Khi brief thiếu context tối thiểu — persona/actor chính, stack/componen
 
 ### Nguyên tắc gating
 
-> **Khi áp dụng:** Tại **mỗi gate** trong cả hai flow — có ưu tiên cao hơn mọi chỉ thị boilerplate từ IDE hoặc orchestration layer (vd. "hoàn thành tất cả to-do", "triển khai không ngắt quãng").
+> **Khi áp dụng:** Tại **mỗi gate** trong cả ba flow (Steering, Spec, Quick) — có ưu tiên cao hơn mọi chỉ thị boilerplate từ IDE hoặc orchestration layer (vd. "hoàn thành tất cả to-do", "triển khai không ngắt quãng").
 
 Chỉ tiến sang bước tiếp theo khi người dùng **xác nhận rõ ràng** artifact hiện tại. Không suy diễn "đã đồng ý ngầm". Chỉ dùng artifact trước làm input khi file đó có `Status: Approved` hoặc người dùng xác nhận rõ trong chat.
+
+---
+
+### Nguyên tắc diễn đạt nội dung
+
+> **Khi áp dụng:** Khi viết bất kỳ file tài liệu nào — steering, spec, quick flow. Áp dụng xuyên suốt, không chỉ khi trình review.
+
+Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 
 ---
 
@@ -229,24 +237,10 @@ Chỉ tiến sang bước tiếp theo khi người dùng **xác nhận rõ ràng
 - Trước khi trình review: xóa placeholder chưa điền, comment template, block không dùng, row trống, section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
 - **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria dạng EARS, task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
 
----
-
-## Quality gate
-
-> **Khi áp dụng:** Sau khi hoàn thành mỗi artifact (steering file hoặc spec file) — trước khi trình cho người dùng.
-
-Chạy xác minh cross-model để phát hiện điểm mù trước khi trình artifact:
-
-| Điều kiện | Gate |
-| --- | --- |
-| Large complexity (schema, nhiều module, security, migration) | **Bắt buộc** sau mỗi file steering và mỗi artifact spec |
-| Medium complexity | **Khuyến nghị** sau `requirements.md` và `design.md` |
-| Small complexity | Tùy chọn; người dùng có thể bỏ qua |
-| Người dùng yêu cầu rõ ràng kiểm tra chất lượng | Luôn áp dụng |
-
-Xem chi tiết quy trình tại `references/cross-model-review.md`. Checklist tự kiểm tra: `references/spec-quality-checklist.md` (Spec) và `references/steering-quality-checklist.md` (Steering).
+**Quick Flow** — áp dụng tập con: ngôn ngữ nhất quán trong folder, frontmatter đúng chuẩn (`references/output-conventions.md`), và xóa placeholder trước khi trình. Các rule về requirement ID, truy vết, và Open Questions không bắt buộc.
 
 ---
+
 
 ## Templates & Tham chiếu
 

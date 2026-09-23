@@ -14,6 +14,7 @@ author: {username}
 created-at: {YYYY-MM-DD}
 reviewer:
 reviewed-at:
+status: draft
 ---
 
 # {Tên file}
@@ -32,6 +33,10 @@ reviewed-at:
 - **created-at**: ngày tạo file, AI tự điền theo ngày hiện tại (format `YYYY-MM-DD`)
 - **reviewer**: để trống, reviewer sẽ tự điền tên
 - **reviewed-at**: để trống, reviewer sẽ tự điền ngày review
+- **status**: vòng đời của artifact:
+  - `draft` — mặc định khi tạo mới
+  - `reviewed` — sau khi user self-review hoàn thành
+  - `approved` — sau khi user peer-review xác nhận artifact
 
 ## 2. Output Versioning (semver)
 
