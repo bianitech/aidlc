@@ -2,6 +2,21 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [1.3.0]
+
+### Added
+
+- **"Output writing rules" section** — writing voice, ID citation format (always include a one-sentence summary + link to file:line), and ❌/⚠️ entry 3-field separation rule (Issue / Consequence / Fix suggestion).
+- **`references/peer-review-guide.md`** — replaces `pair-review-guide.md`; same strategic lenses, updated gate checklist referencing DEV-A04.
+- **`references/writing-principles.md`** — new reference file covering content writing principles for all report output.
+
+### Changed
+
+- **"Do not print ✅" instruction** — strengthened from "no need to record" (soft) to "DO NOT print any group or criterion with a ✅ Pass result" (hard) to prevent AI from outputting redundant content.
+- **❌/⚠️ entry format** — split `Note` into two separate fields: `Consequence` and `Fix suggestion`, preventing AI from packing problem + consequence + fix into a single sentence.
+- **Step 3 renamed** from "Pair Review" to "Peer Review" throughout SKILL.md and review-report.md.
+- **Template review-report.md** — updated entry template to match the new entry format.
+
 ## [1.2.0]
 
 ### Changed

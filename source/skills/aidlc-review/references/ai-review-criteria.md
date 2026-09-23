@@ -1,4 +1,4 @@
-# Tiêu chí AI Review (Step 1)
+# Tiêu chí AI Review
 
 > AI sử dụng danh sách này ở Step 1 để tự review code đã triển khai. Nếu dự án
 > có `context/steering/`, ưu tiên quy ước trong steering hơn best practice mặc định.

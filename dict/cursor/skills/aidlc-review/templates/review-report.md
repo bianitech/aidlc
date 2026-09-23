@@ -29,12 +29,13 @@
 
 _{If everything passes: replace the section below with **"AI review passed — no issues to address."**}_
 
-_{Only list criteria that were ❌ or ⚠️. Each issue = one independent entry — the same ID may appear in multiple entries if there are multiple distinct issues. Dynamic criteria use the IDs `DYN-01`, `DYN-02`…_
+_{Only list criteria that were ❌ or ⚠️. NEVER print ✅ Pass criteria. Each issue = one independent entry — the same ID may appear in multiple entries if there are multiple distinct issues. Dynamic criteria use the IDs `DYN-01`, `DYN-02`…_
 
-#### {❌/⚠️} [{ID}] {Criterion name}
-- **Issue:** {clearly describe why it's wrong and the impact}
+#### {❌/⚠️} [{ID} ({short name of ID})] {Criterion name}
+- **Issue:** {short sentence — what specifically is wrong}
+- **Consequence:** {what happens if not fixed}
 - **Location:** `{file:line}`, `{file:line}`
-- **Note:** {suggested fix | reason for N/A | design drift | leave blank if none}
+- **Fix suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
 - **Re-review history:** _(leave blank on the first review)_
   - Round 2 (YYYY-MM-DD HH:mm): {result}
   - Round 3 (YYYY-MM-DD HH:mm): {result}
@@ -60,7 +61,7 @@ _{The AI generates the checklist below based on dev-review-guide.md, filtered to
 
 ---
 
-## Step 3 — Pair Review (Tech Lead on the MR)
+## Step 3 — Peer Review (Tech Lead on the MR)
 
 > Suggested focus points for the tech lead when reviewing the MR. Feedback is commented directly on the MR — no need to tick this file.
 >
@@ -70,7 +71,7 @@ _{The AI generates the checklist below based on dev-review-guide.md, filtered to
 
 **Gate (check first):** The MR has all team-required deliverables, the workflow is correct (CI passes, Step 2 self-review done, linked ticket…), and relevant stakeholders have confirmed. If it's not sufficient → send it back to the dev, do not review further.
 
-_{The AI picks 2–4 specific questions based on the diff — see pair-review-guide.md}_
+_{The AI picks 2–4 specific questions based on the diff — see peer-review-guide.md}_
 
 - {Suggestion 1}
 - {Suggestion 2}

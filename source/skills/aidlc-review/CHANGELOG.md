@@ -2,6 +2,18 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [1.3.0]
+
+### Added
+
+- **Section "Quy tắc viết output"** — quy tắc giọng văn, cách trích dẫn ID kèm mô tả, cấu trúc entry 3 trường tách biệt (Vấn đề / Hệ quả / Gợi ý fix).
+
+### Changed
+
+- **Instruction ẩn pass groups** — đổi từ "không cần ghi" (mềm) sang "KHÔNG in ra bất kỳ nhóm hay tiêu chí nào có kết quả ✅ Pass" (cứng) để AI không output phần thừa.
+- **Format entry ❌/⚠️** — tách `Chú thích` thành hai trường riêng: `Hệ quả` và `Gợi ý fix`, ngăn AI nhồi vấn đề + hệ quả + fix vào một câu duy nhất.
+- **Template review-report.md** — cập nhật entry template phù hợp với format entry mới.
+
 ## [1.2.0]
 
 ### Changed

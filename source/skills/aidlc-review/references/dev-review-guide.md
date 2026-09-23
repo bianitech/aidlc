@@ -1,4 +1,4 @@
-# Hướng dẫn Dev tự review (Step 2)
+# Hướng dẫn Dev tự review
 
 > Đây là những điểm **chỉ con người mới xác nhận được** — hoặc vì cần chạy app thật, hoặc vì cần hiểu bối cảnh nghiệp vụ mà AI không có. Đó cũng là những chỗ AI hay làm sai, nên dev phải tự kiểm.
 

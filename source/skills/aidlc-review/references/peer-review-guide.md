@@ -1,4 +1,4 @@
-# Pair Review Guide — Tech Lead (Step 3)
+# Peer Review Guide — Tech Lead
 
 > Gợi ý **focus point** cho tech lead khi review merge request. Đây là góc nhìn **chiến lược và hệ thống** — bổ sung điều dev không thể tự thấy được, không phải xác nhận lại những gì dev đã làm.
 >

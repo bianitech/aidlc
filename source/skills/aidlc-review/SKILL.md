@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.2.0
+version: 1.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -33,7 +33,7 @@ Dùng `{reviews_dir}`, `{specs_dir}`, `{steering_dir}` cho toàn bộ đường 
 Skill thực hiện 3 lượt review liên tiếp và gộp tất cả vào một file report:
 
 ```
-[Code bất kỳ] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Pair Review on MR]
+[Code bất kỳ] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Peer Review on MR]
 ```
 
 Không yêu cầu quy trình AIDLC — hoạt động với bất kỳ codebase nào. Khi dùng trong quy trình AIDLC, tận dụng thêm `tasks.md`, `requirements.md`, `design.md` để review có ngữ cảnh hơn.
@@ -101,12 +101,12 @@ Trước khi bắt đầu Step 1, đánh giá quy mô thay đổi để chọn l
 
 Khi chạy Light review:
 - Ghi rõ trong header report: `Luồng: Light review — Step 2 và Step 3 bỏ qua (thay đổi nhỏ, rủi ro thấp).`
-- Mục **Step 2** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI review (Step 1) là đủ để merge.)_`
-- Mục **Step 3** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI review (Step 1) là đủ để merge.)_`
+- Mục **Dev Self-Review** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI Review là đủ để merge.)_`
+- Mục **Peer Review** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI Review là đủ để merge.)_`
 
 ---
 
-## Step 1 — AI Review
+## AI Review
 
 > **Mục tiêu:** AI tự kiểm tra code đã triển khai theo các tiêu chí kỹ thuật có thể xác minh được từ source code. Đây là lượt review tự động, bắt lỗi trước khi dev tốn thời gian đọc.
 
@@ -141,23 +141,28 @@ Khi đánh N/A, ghi lý do ngắn trong cột Ghi chú (ví dụ: "N/A — khôn
 
 **Quy tắc ghi kết quả review:**
 
-Vẫn **đánh giá tất cả tiêu chí** để lấy số đếm cho dòng Tóm tắt (`✅ X / ❌ Y / ⚠️ Z / N/A W`), nhưng phần chi tiết chỉ **ghi dạng danh sách entry** cho tiêu chí đã từng ❌ hoặc ⚠️ — không dùng table, tiêu chí ✅ không cần đưa vào entry. Nếu tất cả pass, chỉ ghi "AI review pass — không có vấn đề cần xử lý."
+Vẫn **đánh giá tất cả tiêu chí** để lấy số đếm cho dòng Tóm tắt (`✅ X / ❌ Y / ⚠️ Z / N/A W`), nhưng phần chi tiết tuân theo các quy tắc sau:
+
+- **KHÔNG in ra bất kỳ nhóm hay tiêu chí nào có kết quả ✅ Pass** — dù ở dạng bảng, heading, danh sách, hay ghi chú.
+- Chỉ ghi entry chi tiết cho tiêu chí ❌ Fail và ⚠️ Warning.
+- Nếu **toàn bộ tiêu chí đều pass** → ghi đúng một dòng: `"✅ Không phát hiện vấn đề — toàn bộ tiêu chí pass."` và dừng, không ghi thêm gì.
 
 Mỗi vấn đề là một entry độc lập. Nếu một tiêu chí có nhiều vấn đề riêng biệt, tạo nhiều entry (cùng ID, khác nội dung). Format mỗi entry:
 
 ```
 #### {❌/⚠️} [{ID}] {Tên tiêu chí}
-- **Vấn đề:** {mô tả rõ tại sao sai và tác động}
+- **Vấn đề:** {câu ngắn — vấn đề cụ thể là gì, không dùng từ hàm lâm}
+- **Hệ quả:** {nếu không fix, sẽ xảy ra điều gì — câu riêng}
 - **Vị trí:** `file:line`, `file:line`
-- **Chú thích:** {đề xuất fix | context bổ sung | để trống nếu không có}
+- **Gợi ý fix:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
 - **Lịch sử re-review:** _(để trống ở lần review đầu — chỉ điền khi re-review)_
 ```
 
-**Vấn đề** và **Vị trí** phải đủ thông tin để fix ngay — không ghi chung chung. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Chú thích thay vì để trống.
+**Vấn đề** và **Vị trí** phải đủ thông tin để fix ngay — không ghi chung chung. Không nhồi vấn đề, hệ quả và gợi ý vào một câu duy nhất. Không dùng parenthetical lồng nhau. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Gợi ý fix thay vì để trống.
 
 ---
 
-## Sau Step 1 — Tạo report và hỏi dev
+## Sau AI Review — Tạo report và hỏi dev
 
 **Bước bắt buộc — luôn thực hiện trước tiên:** Tạo file report với đầy đủ kết quả Step 1 (phạm vi ảnh hưởng, toàn bộ trạng thái tiêu chí, danh sách ❌ Fail và ⚠️ Warning). Xem hướng dẫn tạo file ở section "Tạo file report" bên dưới.
 
@@ -197,8 +202,9 @@ Nếu project có `design.md` hoặc tài liệu thiết kế tương đương: 
 ```
 #### {❌→✅} [{ID}] {Tên tiêu chí}
 - **Vấn đề:** {giữ nguyên nội dung gốc}
+- **Hệ quả:** {giữ nguyên nội dung gốc}
 - **Vị trí:** `file:line`
-- **Chú thích:** {giữ nguyên hoặc bổ sung}
+- **Gợi ý fix:** {giữ nguyên hoặc bổ sung}
 - **Lịch sử re-review:**
   - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
   - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}
@@ -208,7 +214,7 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và g
 
 ---
 
-## Step 2 — Dev Self-Review Checklist
+## Dev Self-Review Checklist
 
 > **Mục tiêu:** Sinh danh sách checklist cho developer tự verify những điểm **chỉ con người mới có thể xác nhận** — đặc biệt là điểm AI agent thường bỏ sót hoặc làm sai trong thực tế.
 
@@ -231,17 +237,39 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và g
 
 ---
 
-## Step 3 — Pair Review Suggestions (Tech Lead on MR)
+## Peer Review Suggestions (Tech Lead on MR)
 
-> **Mục tiêu:** Gợi ý focus point cho tech lead khi review merge request. Pair review bổ sung góc nhìn hệ thống mà dev không thể tự thấy — không phải xác nhận lại những gì dev đã làm ở Step 2.
+> **Mục tiêu:** Gợi ý focus point cho tech lead khi review merge request. Peer review bổ sung góc nhìn hệ thống mà dev không thể tự thấy — không phải xác nhận lại những gì dev đã làm ở Step 2.
 
-Đọc `references/pair-review-guide.md` để biết danh sách strategic lenses và hướng dẫn cách sinh gợi ý.
+Đọc `references/peer-review-guide.md` để biết danh sách strategic lenses và hướng dẫn cách sinh gợi ý.
 
 **Cách thực hiện:** Đọc diff của PR → chọn **2–4 câu hỏi cụ thể** từ các lens phù hợp với thay đổi thực tế trong diff. Không chọn đều tất cả lens — chỉ lens nào có liên quan mới sinh câu hỏi.
 
 **Không lặp lại Step 2:** Những điểm dev đã xác nhận (test pass, nghiệp vụ đúng, thông báo các bên, DB safety, đặt tên) — tech lead không cần kiểm lại.
 
 **Format output:** Danh sách gạch đầu dòng (`- câu hỏi cụ thể`). Đây là input gợi ý cho tech lead — không phải checklist cần tick trong file. Feedback sẽ được comment trực tiếp trên MR.
+
+---
+
+## Quy tắc viết output
+
+Áp dụng cho tất cả nội dung trong report — entry AI Review, checklist Dev Self-Review, gợi ý Peer Review.
+
+**Nguyên tắc diễn đạt:** Đọc và tuân theo toàn bộ `references/writing-principles.md` trước khi viết bất kỳ nội dung nào vào report.
+
+**Giọng văn:** Viết như đồng nghiệp giải thích vấn đề cho nhau — không phải viết tài liệu kỹ thuật học thuật.
+
+**Khi trích dẫn ID:** Mỗi ID phải kèm hai thứ — (1) tóm tắt nội dung 1 câu ngắn để người đọc hiểu ngay không cần tra cứu, và (2) link đến file nguồn nếu xác định được dòng.
+
+- **Nếu biết file nguồn và dòng:** dùng markdown link `[ID](đường-dẫn-file#Lxx)`, tiếp theo là dấu gạch ngang và tóm tắt nội dung.
+  - Ví dụ: `[SCOPE-01](references/ai-review-criteria.md#L18) — logic triển khai phải khớp với requirements đã duyệt`
+  - Ví dụ: `[BR-014](context/specs/order/requirements.md#L45) — số lượng tối đa 99 sản phẩm mỗi đơn hàng`
+- **Nếu không xác định được file:line (fallback):** viết ID kèm tóm tắt trong ngoặc đơn — `DEV-A03 (quy tắc nghiệp vụ ngầm không ghi trong spec)`.
+- **Không viết ID đơn độc** trong bất kỳ trường hợp nào.
+
+Để tìm dòng của ID trong spec: grep `BR-014` trong `{specs_dir}/{spec-name}/requirements.md` và `design.md`. Để tìm tiêu chí kỹ thuật: grep ID trong `references/ai-review-criteria.md` và `references/dev-review-guide.md`.
+
+**Cấu trúc entry ❌/⚠️:** Ba trường **Vấn đề**, **Hệ quả**, **Gợi ý fix** phải là ba câu/dòng riêng biệt — không nhồi cả ba vào một câu, không dùng parenthetical lồng nhau kiểu `[khẳng định] — [khái niệm] ([mã tham chiếu])`.
 
 ---
 

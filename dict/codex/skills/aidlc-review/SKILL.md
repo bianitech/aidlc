@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.2.0
+version: 1.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -30,7 +30,7 @@ If `aidlc.config.yml` does not exist or a key is missing, use the default values
 The skill runs 3 consecutive review passes and merges them all into a single report file:
 
 ```
-[Any code] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Pair Review on MR]
+[Any code] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Peer Review on MR]
 ```
 
 Does not require the AIDLC process — works with any codebase. When used inside an AIDLC process, additionally leverage `tasks.md`, `requirements.md`, `design.md` for more context-aware reviews.
@@ -135,19 +135,24 @@ When marking N/A, write a short reason in the Notes column (e.g. "N/A — no DB 
 
 **Rules for recording review results:**
 
-Still **evaluate all criteria** to get the counts for the Summary line (`✅ X / ❌ Y / ⚠️ Z / N/A W`), but the detail section only **records an entry list** for criteria that were ❌ or ⚠️ — do not use a table; criteria that are ✅ do not need an entry. If everything passes, just write "AI review passed — no issues to address."
+Still **evaluate all criteria** to get the counts for the Summary line (`✅ X / ❌ Y / ⚠️ Z / N/A W`), but the detail section follows these rules:
+
+- **DO NOT print any group or criterion with a ✅ Pass result** — not in a table, heading, list, or note.
+- Only write a detail entry for ❌ Fail and ⚠️ Warning criteria.
+- If **all criteria pass** → write exactly one line: `"✅ No issues found — all criteria passed."` and stop; do not add anything else.
 
 Each issue is an independent entry. If one criterion has multiple distinct issues, create multiple entries (same ID, different content). Format of each entry:
 
 ```
-#### {❌/⚠️} [{ID}] {Criterion name}
-- **Issue:** {clearly describe why it's wrong and the impact}
+#### {❌/⚠️} [{ID} ({short name of ID})] {Criterion name}
+- **Issue:** {short sentence — what specifically is wrong}
+- **Consequence:** {what happens if not fixed}
 - **Location:** `file:line`, `file:line`
-- **Note:** {suggested fix | extra context | leave blank if none}
+- **Fix suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
 - **Re-review history:** _(leave blank on the first review — fill only when re-reviewing)_
 ```
 
-**Issue** and **Location** must carry enough information to fix immediately — do not be vague. If you're unsure how to fix, write `(dev to review — {reason})` in Note instead of leaving it blank.
+**Issue** and **Location** must carry enough information to fix immediately — do not be vague. The three fields **Issue**, **Consequence**, **Fix suggestion** must be separate sentences/lines — do not pack all three into one sentence. If you're unsure how to fix, write `(dev to review — {reason})` in Fix suggestion instead of leaving it blank.
 
 ---
 
@@ -189,10 +194,11 @@ Applies to both AI fixes and dev fixes.
 **Update the existing report file — do not create a new one.** A re-review belongs to the same original review session. For each entry that was ❌ Fail: update the emoji on the `#### {❌/⚠️}` heading line to reflect the new result, and add one line to the **Re-review history** field of that same entry:
 
 ```
-#### {❌→✅} [{ID}] {Criterion name}
+#### {❌→✅} [{ID} ({short name of ID})] {Criterion name}
 - **Issue:** {keep the original content}
+- **Consequence:** {keep the original content}
 - **Location:** `file:line`
-- **Note:** {keep or supplement}
+- **Fix suggestion:** {keep or supplement}
 - **Re-review history:**
   - Round 2 (YYYY-MM-DD HH:mm): {short result}
   - Round 3 (YYYY-MM-DD HH:mm): {short result}
@@ -225,17 +231,39 @@ Read `references/dev-review-guide.md` for the full static criteria.
 
 ---
 
-## Step 3 — Pair Review Suggestions (Tech Lead on MR)
+## Step 3 — Peer Review Suggestions (Tech Lead on MR)
 
-> **Goal:** Suggest focus points for the tech lead when reviewing the merge request. Pair review adds a systems-level perspective the dev cannot see for themselves — it is not about re-confirming what the dev already did in Step 2.
+> **Goal:** Suggest focus points for the tech lead when reviewing the merge request. Peer review adds a systems-level perspective the dev cannot see for themselves — it is not about re-confirming what the dev already did in Step 2.
 
-Read `references/pair-review-guide.md` for the list of strategic lenses and guidance on generating suggestions.
+Read `references/peer-review-guide.md` for the list of strategic lenses and guidance on generating suggestions.
 
 **How to do it:** Read the PR diff → pick **2–4 specific questions** from the lenses relevant to the actual changes in the diff. Do not pick evenly across all lenses — only generate questions for lenses that are actually relevant.
 
 **Do not repeat Step 2:** Points the dev already confirmed (tests pass, business correctness, notifying stakeholders, DB safety, naming) — the tech lead does not need to re-check.
 
 **Output format:** A bullet list (`- specific question`). This is suggested input for the tech lead — not a checklist to tick in the file. Feedback will be commented directly on the MR.
+
+---
+
+## Output writing rules
+
+Applies to all content in the report — AI Review entries, Dev Self-Review checklist, Peer Review suggestions.
+
+**Writing principles:** Read and follow all of `references/writing-principles.md` before writing any content into the report.
+
+**Voice:** Write as a colleague explaining a problem to another colleague — not writing academic technical documentation.
+
+**When citing an ID:** Every ID must include two things — (1) a one-sentence summary so the reader understands immediately without looking it up, and (2) a link to the source file if the line can be identified.
+
+- **If you know the source file and line:** use a markdown link `[ID](file-path#Lxx)`, followed by a dash and the content summary.
+  - Example: `[SCOPE-01](references/ai-review-criteria.md#L18) — implementation logic must match approved requirements`
+  - Example: `[BR-014](context/specs/order/requirements.md#L45) — maximum 99 products per order`
+- **If you cannot identify file:line (fallback):** write the ID with a summary in parentheses — `DEV-A03 (implicit business rule not recorded in the spec)`.
+- **Never write a bare ID** under any circumstance.
+
+To find the line of an ID in the spec: grep `BR-014` in `{specs_dir}/{spec-name}/requirements.md` and `design.md`. For technical criteria: grep the ID in `references/ai-review-criteria.md` and `references/dev-review-guide.md`.
+
+**❌/⚠️ entry structure:** The three fields **Issue**, **Consequence**, **Fix suggestion** must be three separate sentences/lines — do not pack all three into one sentence, do not use nested parentheticals like `[assertion] — [concept] ([reference code])`.
 
 ---
 
