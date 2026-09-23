@@ -22,10 +22,24 @@ description: >-
 | Task | Dùng skill nào |
 | --- | --- |
 | Bug trong chức năng hiện có | **aidlc-plan** → luồng `fixbug` |
-| Change request ≤ 30% code chức năng hiện có | **aidlc-plan** → luồng `cr` |
-| Tính năng nhỏ, mới, chưa có spec | **aidlc-plan** → luồng `quick-spec` |
-| Tính năng lớn, nhiều module, thay đổi schema/API | **aidlc-workflow** |
-| Cần requirements + design + tasks đầy đủ | **aidlc-workflow** |
+| Change request nhỏ trong chức năng đã có | **aidlc-plan** → luồng `cr` |
+| Tính năng mới — xem tiêu chí bên dưới | **aidlc-plan** hoặc **aidlc-workflow** |
+
+### Tiêu chí phân loại tính năng mới
+
+Chuyển sang **aidlc-workflow (Full Process)** nếu tính năng có **bất kỳ** đặc điểm nào sau:
+
+1. Tạo màn hình quản lý mới có thao tác dữ liệu (CRUD)
+2. Tạo một workflow hoặc business flow mới
+3. Thay đổi architecture hoặc system design
+4. Thay đổi DB schema/data với migration không trivial
+5. Thay đổi API/public contract cần compatibility hoặc coordination đáng kể
+6. Cần integration mới hoặc integration flow phức tạp
+7. Thay đổi security/authorization hoặc data integrity đáng kể
+8. Có business rule/workflow phức tạp hoặc nhiều trạng thái
+9. Có technical/business uncertainty đáng kể cần investigation hoặc design
+
+Nếu **không có** điều kiện nào ở trên → **aidlc-plan (Quick Process)** → luồng `quick-spec`.
 
 ---
 
@@ -43,31 +57,35 @@ Mặc định: `specs_dir = context/specs`. Dùng `{specs_dir}` cho toàn bộ
 
 ---
 
-## Điều hướng luồng
-
-| Ý định người dùng | Luồng | File output |
-| --- | --- | --- |
-| Bug, lỗi, fix, crash, không hoạt động | **fixbug** | `{specs_dir}/{spec}/fixbug-{bug}.md` |
-| CR, change request, thay đổi chức năng hiện có | **cr** | `{specs_dir}/{spec}/cr-{cr}.md` |
-| Thêm tính năng nhỏ, quick feature, chưa có spec | **quick-spec** | `{specs_dir}/{spec}/quick-spec.md` |
-
-**Nếu không rõ luồng:** Hỏi người dùng một câu — đây là bug, CR hay tính
-năng mới?
-
----
-
 ## Quy trình chung (áp dụng cho cả 3 luồng)
 
 ```
-Xác định luồng
-  → Làm rõ yêu cầu (hỏi nếu thiếu context tối thiểu)
-  → Khám phá code liên quan (đọc, không sửa)
-  → Soạn file plan theo template tương ứng
-  → Self-review theo checklist
-  → Thông báo và DỪNG chờ người dùng duyệt
-  → Triển khai sau khi được approve
-  → Kiểm tra cuối
+Bước 0 — Xác định luồng ban đầu (fixbug / cr / quick-spec)
+  → Bước 1 — Làm rõ yêu cầu
+  → Bước 2 — Khám phá code
+  → Bước 3 — Xác nhận luồng (escalate nếu cần)
+  → Bước 4 — Soạn file plan theo template tương ứng
+  → Bước 5 — Approval gate
+  → Bước 6 — Triển khai sau khi được approve
+  → Bước 7 — Kiểm tra cuối
 ```
+
+---
+
+### Bước 0 — Xác định luồng ban đầu
+
+Dựa vào lời người dùng, xác định luồng **tạm thời** (chưa cần khám phá code):
+
+| Ý định người dùng | Luồng tạm thời | File output |
+| --- | --- | --- |
+| Bug, lỗi, fix, crash, không hoạt động | **fixbug** ✓ | `{specs_dir}/{spec}/fixbug-{bug}.md` |
+| CR, change request, thay đổi chức năng hiện có | **cr** ⚠ xác nhận lại ở Bước 3 | `{specs_dir}/{spec}/cr-{cr}.md` |
+| Thêm tính năng mới, quick feature, chưa có spec | **quick-spec** ⚠ xác nhận lại ở Bước 3 | `{specs_dir}/{spec}/quick-spec.md` |
+
+- `fixbug`: quyết định cuối, không cần xác nhận lại.
+- `cr` / `quick-spec`: **chưa chắc chắn** — cần khám phá code (Bước 2) rồi xác nhận ở Bước 3 trước khi soạn plan.
+
+**Nếu không rõ:** Hỏi người dùng một câu — đây là bug, CR hay tính năng mới?
 
 ---
 
@@ -105,7 +123,21 @@ Read        → Đọc file cụ thể (chỉ phần cần thiết)
 
 ---
 
-### Bước 3 — Soạn file plan
+### Bước 3 — Xác nhận luồng
+
+Chỉ áp dụng cho `cr` và `quick-spec`. `fixbug` bỏ qua bước này.
+
+| Luồng | Kiểm tra | Kết quả |
+| --- | --- | --- |
+| **cr** | Scope thực tế > 30% logic chức năng hiện có? | Có → escalate aidlc-workflow |
+| **quick-spec** | Tính năng có bất kỳ điều kiện nào trong 9 tiêu chí ở mục "Tiêu chí phân loại tính năng mới"? | Có → escalate aidlc-workflow |
+
+Nếu escalate: thông báo người dùng lý do cụ thể → chuyển sang
+`aidlc-workflow`, không tiếp tục soạn plan.
+
+---
+
+### Bước 4 — Soạn file plan
 
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
 
@@ -115,7 +147,7 @@ plan trước, không trình khi chưa sạch.
 
 ---
 
-### Bước 4 — Approval gate (bắt buộc)
+### Bước 5 — Approval gate (bắt buộc)
 
 Sau khi file plan sạch, thông báo:
 
@@ -129,7 +161,7 @@ tiếp tục chờ.
 
 ---
 
-### Bước 5 — Triển khai
+### Bước 6 — Triển khai
 
 > Chỉ thực hiện sau khi người dùng approve. File plan là nguồn sự thật duy
 > nhất — không improvise ngoài plan.
@@ -149,7 +181,7 @@ tiếp tục chờ.
 
 ---
 
-### Bước 6 — Kiểm tra cuối
+### Bước 7 — Kiểm tra cuối
 
 Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
@@ -180,8 +212,8 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 ## Luồng 2 — cr (Change Request)
 
-**Kích hoạt:** Thay đổi ≤ 30% logic chức năng đã có, không cần thiết kế lại
-toàn bộ.
+**Kích hoạt:** Người dùng yêu cầu thay đổi chức năng đã có (CR, change
+request). Scope thực tế được xác nhận ở Routing 2 sau khi khám phá code.
 
 **Thu thập thông tin trước khi soạn:**
 - Yêu cầu thay đổi cụ thể là gì
@@ -190,8 +222,8 @@ toàn bộ.
 
 **Khám phá code:**
 - Đọc chức năng hiện có để hiểu cấu trúc
-- Xác định phạm vi thay đổi — nếu > 30% hoặc cần thay đổi nhiều module,
-  gợi ý dùng aidlc-workflow thay thế
+- Ước lượng phạm vi thay đổi so với tổng logic hiện có
+- Kết quả dùng tại Bước 3 — Xác nhận luồng
 
 **File output:** `{specs_dir}/{spec}/cr-{cr}.md`  
 **Template:** `templates/cr.md`
@@ -211,8 +243,8 @@ toàn bộ.
 - Tìm module liên quan, hiểu pattern hiện có
 - Xác định chỗ cần thêm code mới
 
-**Giới hạn quick-spec:** Nếu tính năng cần thay đổi schema DB, nhiều module,
-hoặc thiết kế API mới phức tạp → gợi ý dùng aidlc-workflow.
+**Khám phá code:** Kết quả dùng tại Bước 3 — Xác nhận luồng để kiểm tra 9
+tiêu chí phân loại tính năng mới.
 
 **File output:** `{specs_dir}/{spec}/quick-spec.md`  
 **Template:** `templates/quick-spec.md`
