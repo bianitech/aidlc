@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.3.0
+version: 1.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -122,9 +122,9 @@ Khi chạy Light review:
 
 **Phân tích phạm vi ảnh hưởng (bước 3):**
 
-Đọc `references/impact-analysis-strategy.md` và làm theo. Chiến lược đó tối ưu token — dùng `git diff` + `grep` để trace thay vì quét toàn bộ source. Kết quả điền vào bảng "Phạm vi ảnh hưởng" của report gồm: file thay đổi trực tiếp, downstream phụ thuộc, thay đổi API/interface, thay đổi DB, cross-team/service.
+Đọc `references/impact-analysis-strategy.md` và làm theo toàn bộ quy trình đó. Kết quả điền vào bảng "Phạm vi ảnh hưởng" của report theo format 2 cột: `Chức năng bị ảnh hưởng` (dạng `Screen > Logic` hoặc `HTTP Method /endpoint > Logic`) và `Refer` (dạng `cause:line → evidence:line`).
 
-Nếu không xác định chắc chắn, ghi `(chưa rõ — dev cần xác nhận)` thay vì quét thêm hàng chục file — dev sẽ xác nhận lại ở Step 2.
+Impact Scope chỉ gồm các dependency bị ảnh hưởng bởi code change — không đưa bản thân chức năng được requirement yêu cầu thay đổi vào. Mọi entry phải có evidence từ codebase; không suy đoán.
 
 **Tiêu chí động:** Ngoài danh sách tĩnh trong `ai-review-criteria.md`, bổ sung thêm tiêu chí nếu ngữ cảnh review có yêu cầu đặc thù (ví dụ: idempotency cho payment flow, rate limiting cho public API, RBAC cho tính năng phân quyền).
 

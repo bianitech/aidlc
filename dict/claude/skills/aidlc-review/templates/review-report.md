@@ -14,14 +14,13 @@
 
 ### Impact scope
 
-> AI analyzes based on the code. The dev confirms in Step 2.
+> AI analyzes based on evidence from the codebase. The dev confirms in Step 2.
 
-| Type | Content | Cause | Notes |
-|------|---------|-------|-------|
-| App/Web — screen & feature | {Screen name — affected feature name} | {E.g. "Because updating the function `validateProductId`, used by screens X, Y"} | N/A if none |
-| API — endpoint & logic | {`METHOD /path` — affected logic} | {E.g. "Because of the response shape change of `ProductService.create`"} | breaking / non-breaking / N/A if none |
-| DB change | {schema, migration, index, constraint} | {E.g. "Migration adds column `sku` to table `products`"} | N/A if none |
-| Cross-team / cross-service | {other team or service that may be affected} | {E.g. "The inventory service subscribes to the event `product.created`"} | N/A if none |
+| # | Affected Feature | Refer |
+|---|------------------|-------|
+| 1 | {`Screen name (Url)`} or {`API name (HTTP Method /endpoint)`} > {Affected logic name} | `{changed file}:{line}` → `{evidence file}:{line}` |
+
+_(If no impact found: replace the table with "No affected dependencies identified from the code change based on available evidence.")_
 
 ### Review results
 

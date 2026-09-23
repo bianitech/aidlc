@@ -1,109 +1,574 @@
-# Chiến lược phân tích phạm vi ảnh hưởng (tối ưu token)
+# Chiến lược phân tích phạm vi ảnh hưởng (Impact Scope)
 
-> Mục tiêu: xác định phạm vi ảnh hưởng **chính xác đủ dùng** mà không quét toàn bộ source code. Nguyên tắc cốt lõi: **Search, don't read** — dùng `git diff` và `grep` (chỉ trả về path + dòng khớp) thay vì đọc nguyên file. Chỉ đọc đầy đủ một file khi thật sự cần phán đoán ở ranh giới rủi ro cao.
+## 1. Mục tiêu
 
----
+Phân tích một code change và liệt kê **phạm vi ảnh hưởng (Impact Scope)** của thay đổi đó.
 
-## Nguyên tắc
+### Định nghĩa
 
-1. **Diff là nguồn sự thật, không đọc lại cả file.** Cái đã thay đổi nằm trong diff — đó là điểm bắt đầu duy nhất. Không đọc toàn bộ file chỉ để biết dòng nào đổi.
-2. **Chỉ "public surface" mới lan ra ngoài.** Thay đổi biến local, logic bên trong một hàm private → không ảnh hưởng downstream. Chỉ symbol public (hàm/class exported, API route, DB table, event, config key) mới có thể ảnh hưởng nơi khác.
-3. **Trace 1 hop, không đệ quy toàn bộ.** Tìm nơi gọi trực tiếp symbol đã đổi là đủ. Chỉ đi tiếp hop 2 khi hop 1 chạm vào shared service / boundary rủi ro cao.
-4. **Có ngân sách.** Đặt trần số file đọc đầy đủ (mặc định ≤ 5). Nếu một symbol bị tham chiếu quá nhiều nơi (ví dụ > 20), báo "blast radius rộng" thay vì liệt kê hết.
+**Impact = các dependency bị ảnh hưởng bởi code change.**
 
----
-
-## Quy trình 4 bước
-
-### Bước 0 — Lấy diff (không đọc file)
-
-Chọn nguồn diff theo trạng thái code đang review (ưu tiên `--stat` trước để nắm quy mô, rồi mới xem diff chi tiết):
-
-- **Thay đổi chưa commit ở working directory** (trường hợp review local phổ biến nhất): `git diff` (unstaged) và `git diff --staged` (đã stage). Gộp cả hai để không bỏ sót.
-- **So với một base rõ ràng** (feature branch, chưa cần mở MR/PR): `git diff <base>...<head>` — ví dụ `git diff main...HEAD`. Nếu vừa code xong và có cả commit lẫn thay đổi chưa commit, gộp thêm `git diff`/`git diff --staged` để không bỏ sót.
-- **Không xác định được base**: hỏi người dùng base cần so, hoặc mặc định so với nhánh chính (`main`/`master`) nếu suy ra được.
-- **Không có git** (review code lẻ): dùng danh sách file trong scope người dùng cung cấp.
-
-### Bước 1 — Trích "public surface" đã thay đổi
-
-Chỉ nhìn trong diff, liệt kê những thứ có thể lan ra ngoài:
-
-| Loại | Dấu hiệu trong diff |
-|------|--------------------|
-| Hàm/method public đổi signature | dòng `+`/`-` ở khai báo hàm exported/public |
-| Class/type/interface exported đổi | thêm/bớt field, đổi kiểu |
-| API endpoint | route definition mới/sửa (path, method, request/response) |
-| DB schema | file migration mới, đổi cột/bảng/index/constraint |
-| Event / message / queue | tên event, topic, payload đổi |
-| Config / env / constant public | key mới/đổi/xóa |
-
-Nếu **không có** thay đổi public surface nào (chỉ sửa nội bộ hàm) → phạm vi ảnh hưởng chỉ gói trong các file trực tiếp. **Dừng ở đây**, ghi rõ "không có thay đổi public surface" và bỏ qua Bước 2–3.
-
-### Bước 2 — Trace downstream bằng grep (không đọc file)
-
-Với mỗi symbol public đã đổi ở Bước 1, grep tên symbol trên codebase:
-
-- Dùng `output_mode: "files_with_matches"` (hoặc `count`) trước để đếm/liệt kê file tham chiếu — rẻ nhất.
-- Loại trừ chính file đã đổi và file test khi cần bức tranh production.
-
-Heuristic:
-- Symbol có tên đặc trưng (ví dụ `calculateInvoiceTax`) → grep thẳng, kết quả sạch.
-- Symbol tên chung chung (ví dụ `handle`, `data`, `get`) → thu hẹp bằng cách grep kèm namespace/prefix, hoặc grep import path của module thay vì tên hàm.
-
-### Bước 3 — Đọc đầy đủ chỉ khi cần phán đoán
-
-Chỉ đọc nguyên một file khi cả hai điều kiện đúng:
-- Grep cho kết quả **mơ hồ** (không rõ đây có phải usage thật hay trùng tên), **và**
-- File đó ở **ranh giới rủi ro cao** (shared service, module cross-team, code liên quan tiền/quyền/bảo mật).
-
-Trong ngân sách ≤ 5 file. Vượt trần → báo "cần dev xác nhận thủ công" cho phần còn lại.
-
----
-
-## Điền report: từ kết quả grep → tên màn hình / endpoint
-
-Phạm vi ảnh hưởng phải ở mức **tên chức năng / màn hình / endpoint** — không liệt kê file, class, hay module.
-
-### Xác định tên màn hình / chức năng (App/Web)
-
-Từ danh sách file tham chiếu (Bước 2), suy ra tên màn hình theo thứ tự ưu tiên:
-
-1. **Tên file/component**: `ProductListPage.tsx` → "Màn hình danh sách sản phẩm", `AddProductForm.tsx` → "Màn hình thêm sản phẩm". Dùng tên file để suy, không cần đọc nội dung.
-2. **File router** (nếu cần xác nhận): grep tên component trong router file để tìm route path, từ đó suy tên màn hình. Chỉ làm khi tên file không đủ rõ.
-3. **Không xác định được**: ghi "(chưa rõ — dev cần xác nhận)".
-
-### Xác định endpoint & logic (API)
-
-Lấy trực tiếp từ Bước 1 (route definition trong diff). Ghi dạng "`METHOD /path` — mô tả logic bị ảnh hưởng". Ghi rõ breaking hay non-breaking:
-- Breaking: xóa/đổi kiểu tham số, đổi response shape, xóa field
-- Non-breaking: chỉ thêm field optional
-
-### Ghi cột "Nguyên nhân"
-
-Cột Nguyên nhân ghi lại **chuỗi suy luận** dẫn đến kết luận ảnh hưởng — để dev và tech lead có thể verify hoặc bác bỏ. Format:
-
-> "Do `{symbol thay đổi}` đang được `{màn hình / endpoint / service}` sử dụng"
+Không đưa bản thân chức năng được requirement yêu cầu thay đổi vào Impact Scope.
 
 Ví dụ:
-- "Do update hàm `validateProductId` đang được màn hình Thêm sản phẩm và Sửa sản phẩm cùng gọi"
-- "Do thay đổi response shape của `ProductService.create` — `POST /api/products` phụ thuộc trực tiếp"
-- "Do migration xóa cột `legacy_sku` — bảng `products` đang có data ở cột này"
 
-Nếu không chắc chuỗi suy luận → ghi "(chưa rõ — dev cần xác nhận)" thay vì bịa.
+* Requirement yêu cầu thay đổi chức năng `A`.
+* Code change sửa logic `A`.
+* `B` gọi hoặc phụ thuộc vào `A`.
+* `C` sử dụng output/data do `A` tạo ra.
 
-### DB và Cross-team / Cross-service
+Kết quả:
 
-- **Thay đổi DB**: lấy từ file migration / schema trong diff (Bước 1). Không cần quét DB.
-- **Cross-team / cross-service**: nếu downstream (Bước 2) chạm vào thư mục/module của team khác, shared library, hoặc API client gọi service ngoài → đánh dấu. Nếu không chắc ranh giới team → ghi "(chưa rõ — dev cần xác nhận)".
+* `A` = **không phải Impact Scope** nếu `A` chính là chức năng được requirement yêu cầu thay đổi.
+* `B`, `C` = **Impact Scope** nếu có evidence cho thấy chúng bị ảnh hưởng bởi code change.
+
+Nếu không có requirement:
+
+> Không có predefined scope để loại trừ. Liệt kê tất cả vùng có bằng chứng bị ảnh hưởng bởi code change.
 
 ---
 
-## Khi nào ghi "(chưa rõ — dev cần xác nhận)"
+## 2. Input
 
-Thà báo không chắc còn hơn quét thêm hàng chục file để chắc chắn. Ghi nhãn này khi:
-- Symbol tên quá chung, grep nhiễu, không đáng bỏ token lọc thủ công.
-- Vượt ngân sách file đọc.
-- Tên file/component không đủ rõ để suy tên màn hình.
-- Ranh giới team/service không xác định được từ cấu trúc thư mục.
+Skill có thể nhận:
 
-Đây không phải thất bại — dev sẽ xác nhận lại toàn bộ phạm vi ở Step 2.
+* Code diff / changed files
+* Pull request
+* Commit
+* Requirement / ticket / specification, nếu có
+* Repository source code
+* Architecture / API / screen documentation nếu có
+
+Requirement là **optional**.
+
+---
+
+## 3. Phân biệt 2 trường hợp
+
+### Case A — Có requirement rõ ràng
+
+Trước tiên xác định:
+
+> Những chức năng nào requirement trực tiếp yêu cầu thay đổi?
+
+Đây là **Requirement Scope**.
+
+Requirement Scope **không được đưa vào Impact Scope**.
+
+Sau đó phân tích các dependency của code change để tìm những chức năng khác bị ảnh hưởng.
+
+Ví dụ:
+
+```text
+Requirement:
+Thay đổi logic tính phí giao hàng.
+
+Changed:
+ShippingFeeCalculator
+
+Dependency:
+Checkout → ShippingFeeCalculator
+Invoice → Order.shippingFee
+Reporting → Order.shippingFee
+```
+
+Impact Scope:
+
+```text
+Checkout Screen > Display Shipping Fee
+Invoice Screen > Calculate/Display Shipping Fee
+Reporting > Shipping Fee Data
+```
+
+Không liệt kê:
+
+```text
+Shipping fee calculation
+```
+
+nếu đó chính là chức năng requirement yêu cầu thay đổi.
+
+#### Important
+
+Không được loại bỏ một dependency chỉ vì requirement nói chức năng đó "out of scope".
+
+Nếu code change thực tế gây ảnh hưởng đến một chức năng được requirement đánh dấu out of scope thì vẫn phải liệt kê chức năng đó trong Impact Scope.
+
+Ví dụ:
+
+```text
+Requirement:
+- In scope: Product search
+- Out of scope: Recommendation
+
+Code change:
+Shared SearchQuery model changed.
+
+Recommendation → RecommendationService
+                 → Shared SearchQuery
+```
+
+Kết quả:
+
+```text
+Recommendation > recommendation logic
+```
+
+vẫn là Impact Scope vì đây là dependency thực tế bị ảnh hưởng.
+
+---
+
+### Case B — Không có requirement
+
+Không có predefined scope để loại trừ.
+
+Phân tích toàn bộ repository để tìm các dependency bị ảnh hưởng bởi code change.
+
+Chỉ đưa vào Impact Scope khi có evidence.
+
+Không được suy đoán dựa trên tên module, tên file hoặc business assumption.
+
+Nếu không đủ evidence thì không liệt kê là impacted.
+
+---
+
+## 4. Cách xác định dependency bị ảnh hưởng
+
+Phân tích theo các hướng sau.
+
+### 4.1. Direct dependency
+
+Tìm các function, class, service, module hoặc component trực tiếp:
+
+* gọi function/method bị sửa
+* import module bị sửa
+* implement/extend interface bị sửa
+* consume API bị sửa
+* sử dụng type/model/schema bị sửa
+* đọc output của logic bị sửa
+* ghi/read data mà behavior bị thay đổi
+
+Ví dụ:
+
+```text
+SearchService.search()
+        ↑
+SearchController
+```
+
+Nếu `SearchService.search()` thay đổi và `SearchController` phụ thuộc vào behavior của nó:
+
+```text
+SearchController → search endpoint
+```
+
+là impacted.
+
+---
+
+### 4.2. Indirect dependency
+
+Trace dependency nhiều tầng.
+
+Ví dụ:
+
+```text
+A
+↓
+B
+↓
+C
+↓
+D
+```
+
+Nếu code change tại `A` làm thay đổi behavior mà `C` hoặc `D` phụ thuộc vào, phải xem xét `C`, `D` là impacted.
+
+Không giới hạn impact analysis ở caller trực tiếp.
+
+---
+
+### 4.3. Data dependency
+
+Phân tích cả dependency thông qua data.
+
+Ví dụ:
+
+```text
+TaxCalculator
+    ↓
+Order.taxAmount
+    ↓
+InvoiceService
+```
+
+`InvoiceService` không gọi `TaxCalculator` trực tiếp nhưng sử dụng data bị thay đổi.
+
+Nếu có evidence rằng behavior của `InvoiceService` phụ thuộc vào data đó, phải liệt kê:
+
+```text
+Invoice Screen > Tax Calculation/Display
+```
+
+---
+
+### 4.4. API / contract dependency
+
+Nếu code change làm thay đổi:
+
+* API request
+* API response
+* HTTP status
+* validation
+* DTO
+* schema
+* event
+* message
+* serialization format
+
+thì tìm tất cả consumer của contract đó.
+
+Ví dụ:
+
+```text
+GET /orders/{id}
+        ↓
+OrderResponse
+        ↓
+Web UI
+Mobile API consumer
+External service
+```
+
+Các consumer bị ảnh hưởng phải được đưa vào Impact Scope nếu có evidence.
+
+---
+
+### 4.5. Configuration dependency
+
+Phân tích dependency thông qua:
+
+* configuration
+* feature flag
+* environment variable
+* routing
+* dependency injection
+* build configuration
+
+Nếu code change làm thay đổi behavior của configuration hoặc configuration consumer thì xem xét consumer đó.
+
+---
+
+### 4.6. Shared component dependency
+
+Đặc biệt chú ý:
+
+* shared utility
+* common library
+* base class
+* shared component
+* common model
+* shared DTO
+* shared validation
+* shared middleware
+
+Một thay đổi ở shared component có thể ảnh hưởng nhiều chức năng.
+
+Phải trace các consumer thực tế trước khi kết luận.
+
+---
+
+## 5. Evidence rule
+
+Mọi Impact Scope phải có **evidence từ codebase**.
+
+Evidence ưu tiên theo thứ tự:
+
+1. Direct code reference
+2. Call/reference relationship
+3. Data flow
+4. API/contract usage
+5. Configuration/dependency relationship
+6. Documentation có mapping rõ ràng với code
+
+Không coi những điều sau là evidence đủ mạnh:
+
+* Tên file có vẻ liên quan
+* Tên module có vẻ liên quan
+* Suy đoán business behavior
+* "Có thể" bị ảnh hưởng nhưng không tìm thấy reference
+* Kiến thức chung về domain
+
+Nếu không tìm được evidence thì **không đưa vào Impact Scope**.
+
+---
+
+## 6. Xác định "chức năng bị ảnh hưởng"
+
+Output phải biểu diễn dependency dưới dạng:
+
+```text
+<Tên màn hình (Url)> hoặc <Tên API (HTTP Method /endpoint)> > <Tên logic bị ảnh hưởng>
+```
+
+Ví dụ:
+
+```text
+Order Detail (/orders/:id) > Calculate Order Total
+GET /orders/{id} > Build Order Response
+Checkout (/checkout) > Calculate Shipping Fee
+POST /orders > Validate Order Price
+```
+
+### Mapping
+
+Nếu dependency thuộc UI:
+
+```text
+<Tên màn hình (Url)> > <Tên logic>
+```
+
+Ví dụ:
+
+```text
+Checkout (/checkout) > Display Shipping Fee
+Order Detail (/orders/:id) > Calculate Order Total
+```
+
+Nếu dependency thuộc API:
+
+```text
+<Tên API (HTTP Method /endpoint)> > <Tên logic>
+```
+
+Ví dụ:
+
+```text
+GET /orders/{id} > Build Order Detail Response
+POST /orders > Validate Order Amount
+```
+
+Nếu không xác định được screen hoặc endpoint:
+
+```text
+<Module/Component> > <Tên logic>
+```
+
+Ví dụ:
+
+```text
+InvoiceService > Calculate Tax Amount
+```
+
+Không được tự tạo tên màn hình hoặc endpoint nếu repository không cung cấp evidence.
+
+### Nguyên tắc đặt tên chung
+
+Áp dụng cho tên màn hình, tên API và tên logic:
+
+- **Ưu tiên tên đã thống nhất trong dự án**: Nếu đã đọc qua tài liệu dự án (steering, spec, requirements, design, API docs...) và tên màn hình / API / chức năng đã được định nghĩa ở đó, dùng đúng tên đó — không tự đặt lại.
+- **Đặt tên dựa trên ý nghĩa, không phải tên kỹ thuật**: Đọc code hoặc tài liệu để hiểu *chức năng đó làm gì*, rồi đặt tên mô tả đúng hành động nghiệp vụ. Tránh dùng tên kỹ thuật chung chung (`handleRequest`, `processData`, `execute`) nếu không mô tả được nghiệp vụ thực tế.
+- **Tên phải trả lời được**: *"Màn hình / API / chức năng này đang làm gì cho người dùng hoặc hệ thống?"*
+
+### Cách xác định tên màn hình và URL
+
+Áp dụng nguyên tắc đặt tên chung, sau đó tìm nguồn kỹ thuật theo thứ tự:
+
+1. **Tên file/component**: Suy từ tên file nếu đã đủ rõ. Ví dụ: `CheckoutPage.tsx` → `Checkout (/checkout)`.
+2. **Router file**: Nếu chưa có URL, grep tên component trong router file để lấy route path.
+3. **Không xác định được**: Bỏ qua phần tên, không điền placeholder.
+
+### Cách xác định tên API và endpoint
+
+Áp dụng nguyên tắc đặt tên chung, sau đó tìm nguồn kỹ thuật theo thứ tự:
+
+1. **Route definition trong diff hoặc controller**: Lấy `HTTP Method + /path` từ decorator hoặc route registration (`@Get`, `router.get`, `app.get`...).
+2. **Không xác định được**: Bỏ qua phần tên, không điền placeholder.
+
+### Cách xác định tên logic bị ảnh hưởng
+
+Tên logic mô tả **chức năng cụ thể bị ảnh hưởng** trong màn hình hoặc API đó — không phải tên file hay tên class.
+
+Áp dụng nguyên tắc đặt tên chung, sau đó tìm nguồn kỹ thuật theo thứ tự:
+
+1. **Tên function/method**: Dùng như gợi ý nếu tên hàm đã mô tả đủ rõ nghiệp vụ. Ví dụ: `calculateShippingFee()` → `Calculate Shipping Fee`.
+2. **Không xác định được**: Bỏ qua phần tên, không điền placeholder.
+
+---
+
+## 7. Cột Refer
+
+Mỗi impact phải có reference đến code gây ra ảnh hưởng.
+
+Cột `Refer` phải chứa:
+
+```text
+<file path>:<line> → <file evidence>:<line>
+```
+
+Trong đó:
+
+* **Phần trước `→`**: file/line trong code change gây ra impact
+* **Phần sau `→`**: file/line chứng minh dependency (có thể bỏ nếu cùng file với phần trước)
+
+Ví dụ:
+
+```text
+src/services/TaxCalculator.ts:42 → src/services/InvoiceService.ts:87
+```
+
+Nếu môi trường cung cấp repository URL thì tạo link markdown trực tiếp đến file/line.
+
+### Reference phải chỉ ra:
+
+> File/line nào trong code change gây ra dependency này bị ảnh hưởng.
+
+Không chỉ reference tới file của dependency.
+
+---
+
+## 8. Output format
+
+Chỉ trả về bảng Impact Scope chính.
+
+| # | Chức năng bị ảnh hưởng                              | Refer                                          |
+|---|------------------------------------------------------|------------------------------------------------|
+| 1 | Checkout (/checkout) > Calculate Order Total         | `TaxCalculator.ts:42` → `OrderService.ts:87`   |
+| 2 | Get Order Detail (GET /orders/:id) > Build Response  | `OrderService.ts:87`                           |
+| 3 | Invoice Detail (/invoices/:id) > Display Tax Amount  | `TaxCalculator.ts:42` → `InvoiceService.ts:31` |
+
+Nếu không tìm thấy Impact:
+
+```text
+Không xác định được dependency nào bị ảnh hưởng từ code change dựa trên evidence hiện có.
+```
+
+---
+
+## 9. Quy tắc loại trừ
+
+Không đưa vào bảng:
+
+### 9.1. Chính chức năng được requirement yêu cầu thay đổi
+
+Nếu:
+
+```text
+Requirement Scope:
+Checkout > Calculate Shipping Fee
+```
+
+và code change nằm trong logic này thì không đưa vào Impact Scope.
+
+### 9.2. File/module chỉ bị sửa nhưng không phải dependency
+
+Changed file không đồng nghĩa với impacted functionality.
+
+### 9.3. Caller không thực sự phụ thuộc vào behavior bị thay đổi
+
+Việc một module import hoặc gọi một function không tự động có nghĩa module đó bị ảnh hưởng.
+
+Phải xác định behavior/data/contract mà caller đang sử dụng có bị thay đổi hay không.
+
+### 9.4. Hypothetical impact
+
+Không liệt kê:
+
+```text
+Có thể ảnh hưởng Mobile App
+Có thể ảnh hưởng External System
+Có thể ảnh hưởng Reporting
+```
+
+nếu không có evidence trong repository hoặc documentation.
+
+---
+
+## 10. Nguyên tắc phân tích
+
+### Rule 1 — Impact không phải Change Scope
+
+```text
+Change Scope:
+Những gì code change trực tiếp thay đổi.
+
+Impact Scope:
+Những dependency bị ảnh hưởng bởi change đó.
+```
+
+### Rule 2 — Requirement chỉ dùng để loại trừ intended scope
+
+Có requirement:
+
+```text
+Impact = Dependencies affected by change
+          - Functions explicitly/directly targeted by requirement
+```
+
+Không có requirement:
+
+```text
+Impact = All evidenced affected dependencies
+```
+
+### Rule 3 — Không suy đoán
+
+Chỉ kết luận impacted khi có evidence.
+
+### Rule 4 — Trace nhiều tầng
+
+Không dừng ở direct caller.
+
+### Rule 5 — Trace cả code dependency và data dependency
+
+Không chỉ tìm function call.
+
+### Rule 6 — Impact phải giải thích được
+
+Với mỗi row, phải trả lời được:
+
+> "Code change ở đâu khiến chức năng này bị ảnh hưởng?"
+
+Nếu không trả lời được bằng code reference thì không đưa vào kết quả.
+
+### Rule 7 — Ưu tiên precision hơn recall
+
+Khi không chắc chắn giữa "Có evidence" và "Có khả năng", chỉ đưa trường hợp có evidence vào Impact Scope.
+
+Không mở rộng phạm vi chỉ để tránh bỏ sót hypothetical impact.
+
+---
+
+## 11. Quy trình thực hiện
+
+Thực hiện theo thứ tự:
+
+1. Đọc code diff và xác định chính xác behavior/contract/data bị thay đổi.
+2. Nếu có requirement:
+   * xác định các chức năng requirement trực tiếp yêu cầu thay đổi;
+   * đánh dấu chúng là `Change Scope` và loại khỏi Impact Scope.
+3. Tìm direct dependencies.
+4. Trace indirect dependencies.
+5. Trace data dependencies.
+6. Trace API/contract/event dependencies nếu có.
+7. Map dependency về screen, endpoint hoặc component/logic.
+8. Kiểm tra evidence cho từng dependency.
+9. Loại bỏ các dependency chỉ dựa trên assumption.
+10. Xuất bảng Impact Scope theo format yêu cầu.
+11. Mỗi row phải có file và line của code change gây ra impact, kèm evidence nếu cần.
+12. Nếu có thể, tạo link markdown trực tiếp đến file/line trong repository.
+
+---
+
+## 12. Output quality criteria
+
+Một kết quả hợp lệ phải đảm bảo:
+
+* Không đưa intended requirement scope vào Impact Scope.
+* Không bỏ qua indirect dependency có evidence.
+* Không đưa hypothetical dependency vào kết quả.
+* Mỗi impact có code evidence.
+* `Refer` trỏ được về code change gây ra impact; nếu cần thêm evidence thì dùng format `cause → evidence`.
+* Tên chức năng theo format `Screen > Logic` hoặc `HTTP Method Endpoint > Logic`.
+* Không tự đặt tên screen/endpoint khi không có evidence.
+* Không claim "all impacted areas" nếu repository không đủ thông tin để kiểm chứng.

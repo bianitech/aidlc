@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.3.0
+version: 1.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -116,9 +116,9 @@ Read `references/ai-review-criteria.md` for the full criteria list and an explan
 
 **Impact analysis (step 3):**
 
-Read `references/impact-analysis-strategy.md` and follow it. That strategy is token-optimized — it uses `git diff` + `grep` to trace instead of scanning the entire source. Fill the results into the report's "Impact scope" table, including: directly changed files, downstream dependents, API/interface changes, DB changes, cross-team/service.
+Read `references/impact-analysis-strategy.md` and follow the full process there. Fill the results into the report's "Impact scope" table using a 2-column format: `Affected Feature` (as `Screen name (Url) > Logic` or `API name (HTTP Method /endpoint) > Logic`) and `Refer` (as `cause:line → evidence:line`).
 
-If you cannot determine something with confidence, write `(unclear — dev to confirm)` instead of scanning dozens more files — the dev will confirm again in Step 2.
+Impact Scope contains only dependencies affected by the code change — do not include the feature the requirement explicitly asked to change. Every entry must have evidence from the codebase; no guessing.
 
 **Dynamic criteria:** Beyond the static list in `ai-review-criteria.md`, add extra criteria if the review context has specific needs (e.g. idempotency for a payment flow, rate limiting for a public API, RBAC for a permission feature).
 

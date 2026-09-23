@@ -14,14 +14,13 @@
 
 ### Phạm vi ảnh hưởng
 
-> AI phân tích dựa trên code. Dev xác nhận ở Step 2.
+> AI phân tích dựa trên evidence từ codebase. Dev xác nhận ở Step 2.
 
-| Loại | Nội dung | Nguyên nhân | Ghi chú |
-|------|----------|-------------|---------|
-| App/Web — màn hình & chức năng | {Tên màn hình — tên chức năng bị ảnh hưởng} | {VD: "Do update hàm `validateProductId` đang được màn hình X, Y cùng sử dụng"} | N/A nếu không có |
-| API — endpoint & logic | {`METHOD /path` — logic bị ảnh hưởng} | {VD: "Do thay đổi response shape của `ProductService.create`"} | breaking / non-breaking / N/A nếu không có |
-| Thay đổi DB | {schema, migration, index, constraint} | {VD: "Migration thêm cột `sku` vào bảng `products`"} | N/A nếu không có |
-| Cross-team / cross-service | {team hoặc service khác có thể bị ảnh hưởng} | {VD: "Service inventory đang subscribe event `product.created`"} | N/A nếu không có |
+| # | Chức năng bị ảnh hưởng | Refer |
+|---|------------------------|-------|
+| 1 | {`Tên màn hình (Url)` hoặc `Tên API (HTTP Method /endpoint)`} > {Tên logic bị ảnh hưởng} | `{file thay đổi}:{line}` → `{file evidence}:{line}` |
+
+_{Nếu không tìm thấy impact: thay bảng bằng "Không xác định được dependency nào bị ảnh hưởng từ code change dựa trên evidence hiện có."}_
 
 ### Kết quả review
 
