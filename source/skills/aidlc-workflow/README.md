@@ -1,6 +1,6 @@
 # aidlc-workflow
 
-Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự án) và **spec** (thiết kế cấp tính năng). AI tự nhận diện ý định của bạn và chạy đúng flow.
+Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự án), **spec** (thiết kế cấp tính năng), **Quick Flow** (một file plan cho task nhỏ) và **Vibe code** (sửa thẳng cho light change). AI tự nhận diện ý định của bạn và chạy đúng flow.
 
 ---
 
@@ -11,6 +11,8 @@ Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự �
 | Tạo/cập nhật steering (product, tech, structure) | Mô tả dự án, stack, kiến trúc — hoặc repo có sẵn code để AI tự phân tích |
 | Tạo/cập nhật spec cho feature | Mô tả tính năng cần xây dựng |
 | Triển khai code từ spec | Tên feature-slug (thư mục spec đã có sẵn) |
+| Fix bug / CR nhỏ / tính năng nhỏ (Quick Flow) | Mô tả bug/CR/tính năng — AI soạn một file plan để bạn duyệt |
+| Thay đổi cực nhỏ (Vibe code) | Mô tả thay đổi — AI sửa thẳng, không tạo file tài liệu |
 
 ---
 
@@ -96,6 +98,20 @@ Triển khai tasks của feature user-auth.
 
 AI đọc steering + spec rồi code theo `tasks.md` từ trên xuống.
 
+### Quick Flow (task nhỏ)
+
+Cho bug, change request nhỏ, hoặc tính năng mới nhỏ chưa có spec. AI soạn **một file plan duy nhất** (`fixbug-{bug}.md` / `cr-{cr}.md` / `plan.md`) trong thư mục spec, dừng chờ bạn duyệt rồi mới code.
+
+```text
+Fix bug: nút "Lưu" ở màn hình profile không hoạt động khi email rỗng.
+```
+
+Nếu scope thực tế lớn hơn dự kiến (chạm schema, nhiều module, business flow mới...), AI sẽ đề xuất escalate lên Spec Flow.
+
+### Vibe code (light change)
+
+Cho thay đổi cực nhỏ, thấp rủi ro (sửa copy/label, config đơn lẻ, rename, thêm log, helper nhỏ isolated) với phạm vi ≤ 2 file và ≤ ~20 dòng, không chạm DB/API/business flow. AI sửa thẳng, không tạo file tài liệu.
+
 ### Quy trình chung
 
 1. Gửi prompt với đủ context (mô tả hoặc tài liệu đính kèm)
@@ -109,6 +125,6 @@ AI đọc steering + spec rồi code theo `tasks.md` từ trên xuống.
 ## Mẹo sử dụng
 
 - Steering nên làm trước Spec — steering là "hợp đồng" giúp AI nhất quán xuyên suốt dự án
-- Thay đổi nhỏ (copy/config/validation) không cần spec — AI sẽ hỏi bạn xác nhận
+- Thay đổi cực nhỏ (copy/config/rename) → Vibe code, AI sửa thẳng; task nhỏ (bug/CR/tính năng nhỏ) → Quick Flow một file plan
 - Có thể yêu cầu AI tạo cả 3 file steering cùng lúc (one-shot draft) rồi review sau
 - Templates sẵn trong `templates/` — AI tự dùng, bạn không cần quan tâm

@@ -2,6 +2,24 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.7.0]
+
+### Added
+
+- **Quick Flow** — gộp skill `aidlc-plan` vào `aidlc-workflow` thành flow thứ ba: một file plan duy nhất cho task nhỏ với 3 luồng `fixbug` / `cr` / `plan`. Thêm `quick-flow.md` (Bước 1–4: Soạn plan → Approval gate → Triển khai → Kiểm tra cuối), 3 template (`templates/fixbug.md`, `cr.md`, `plan.md`) và `references/plan-quality-checklist.md`. Việc chọn sub-flow (`fixbug`/`cr`/`plan`) và quyết định escalate đều nằm ở SKILL.md § Điều hướng flow (sau Các bước tiền đề); flow file bắt đầu khi luồng đã được xác định — không lặp bước route/clarify/explore.
+- **Vibe code** — nhánh cho light change: sửa thẳng, không tạo file tài liệu. `SKILL.md` § Điều hướng flow bổ sung "Tiêu chí Light change" (bản chất thay đổi + phạm vi ảnh hưởng).
+- **Cây quyết định** trong `SKILL.md` § Điều hướng flow: Steering → Vibe code → Quick Flow → Spec Flow, kèm "Tiêu chí phân loại tính năng mới" (9 điều kiện escalate lên Spec Flow, chuyển từ `aidlc-plan`).
+
+### Changed
+
+- **Description** — mở rộng: hai flow → ba flow, bổ sung trigger `fix bug`, `CR nhỏ`, `thêm tính năng nhỏ`.
+- **`SKILL.md` § Templates & Tham chiếu** — thêm nhóm template Quick Flow, danh sách flow files, và `references/plan-quality-checklist.md`.
+- **`SKILL.md` § Các bước tiền đề** — đổi "Spec Flow" thành "Spec Flow & Quick Flow", áp dụng bước Làm rõ yêu cầu + Khám phá ngữ cảnh cho cả Quick Flow và Vibe code. Nêu rõ đây là điều kiện để chốt điều hướng: phải ước lượng phạm vi thực tế trước mới đánh giá được tiêu chí Light change / phân loại tính năng mới. Cây quyết định bổ sung ghi chú route sơ bộ chỉ là tạm thời. Thêm "Thủ thuật — thứ tự tool" (`find/ls → grep → Read`, offset+limit) dùng chung (chuyển từ quick-flow cũ).
+
+### Removed
+
+- **Skill `aidlc-plan`** — nội dung đã gộp toàn bộ vào `aidlc-workflow` (Quick Flow). Không mất hành vi nào.
+
 ## [3.6.0]
 
 ### Changed

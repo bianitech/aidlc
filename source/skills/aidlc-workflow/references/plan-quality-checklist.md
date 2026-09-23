@@ -1,7 +1,7 @@
 # Plan Quality Checklist
 
 Dùng để self-review trước khi trình file plan cho người dùng. Áp dụng cho
-cả 3 loại: fixbug, cr, quick-spec.
+cả 3 loại: fixbug, cr, plan.
 
 ---
 
@@ -26,7 +26,7 @@ cả 3 loại: fixbug, cr, quick-spec.
 - [ ] Breaking change đã được xác định (Có/Không)
 - [ ] Thiết kế thay đổi đủ chi tiết để implement
 
-### quick-spec
+### plan
 - [ ] Out of scope được ghi rõ — tránh scope creep
 - [ ] Thiết kế ghi rõ các quyết định quan trọng
 

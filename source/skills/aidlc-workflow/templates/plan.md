@@ -1,11 +1,11 @@
 ---
-type: quick-spec
+type: plan
 spec: {spec-name}
 created: {YYYY-MM-DD}
 status: draft
 ---
 
-# Quick Spec: {Tên tính năng}
+# Plan: {Tên tính năng}
 
 ## Mục đích
 
