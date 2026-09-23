@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.4.0
+version: 1.5.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -147,18 +147,23 @@ Vẫn **đánh giá tất cả tiêu chí** để lấy số đếm cho dòng T�
 - Chỉ ghi entry chi tiết cho tiêu chí ❌ Fail và ⚠️ Warning.
 - Nếu **toàn bộ tiêu chí đều pass** → ghi đúng một dòng: `"✅ Không phát hiện vấn đề — toàn bộ tiêu chí pass."` và dừng, không ghi thêm gì.
 
-Mỗi vấn đề là một entry độc lập. Nếu một tiêu chí có nhiều vấn đề riêng biệt, tạo nhiều entry (cùng ID, khác nội dung). Format mỗi entry:
+Mỗi vấn đề là một entry độc lập, đánh số thứ tự liên tiếp `#1`, `#2`, … từ đầu report. Một tiêu chí có nhiều vấn đề riêng biệt → tạo nhiều entry, mỗi entry mang số riêng. Format mỗi entry:
 
 ```
-#### {❌/⚠️} [{ID}] {Tên tiêu chí}
-- **Vấn đề:** {câu ngắn — vấn đề cụ thể là gì, không dùng từ hàm lâm}
-- **Hệ quả:** {nếu không fix, sẽ xảy ra điều gì — câu riêng}
-- **Vị trí:** `file:line`, `file:line`
-- **Gợi ý fix:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-- **Lịch sử re-review:** _(để trống ở lần review đầu — chỉ điền khi re-review)_
+- [ ] #{n} {❌/⚠️}: {Tên tiêu chí}
+- **Hiện trạng:** {mô tả sự thật quan sát được từ code — chỉ fact, không inference}
+- **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference, không fact}
+- **Vị trí:** [`path/to/file.go:42`](path/to/file.go#L42), [`path/to/file.go:18`](path/to/file.go#L18)
+- **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
+- **Feedback:** _(Dev điền phản hồi hoặc ghi chú cho issue này)_
+- **Action:** _(Dev hoặc agent điền hành động thực hiện khi fix)_
 ```
 
-**Vấn đề** và **Vị trí** phải đủ thông tin để fix ngay — không ghi chung chung. Không nhồi vấn đề, hệ quả và gợi ý vào một câu duy nhất. Không dùng parenthetical lồng nhau. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Gợi ý fix thay vì để trống.
+Field **History** không xuất hiện ở lần review đầu — chỉ thêm vào khi có re-review.
+
+> **Quy tắc quan trọng:** Dev hoặc agent thực hiện fix phải ghi rõ **Action**; reviewer chỉ chuyển `[ ]` → `[x]` sau khi verify.
+
+**Hiện trạng** chỉ ghi fact thuần túy: điều quan sát được trong code. **Vấn đề / Rủi ro** chỉ ghi inference: hệ quả có thể xảy ra. Không trộn fact và inference vào cùng một trường. **Vị trí** phải là đường dẫn đầy đủ từ project root, dạng markdown link có số dòng. Không dùng parenthetical lồng nhau. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Đề xuất.
 
 ---
 
@@ -197,20 +202,22 @@ Nếu project có `design.md` hoặc tài liệu thiết kế tương đương: 
 
 Áp dụng cho cả fix của AI lẫn fix của dev.
 
-**Cập nhật file report hiện tại — không tạo file mới.** Re-review thuộc cùng phiên review ban đầu. Với mỗi entry đã ❌ Fail: cập nhật emoji ở dòng tiêu đề `#### {❌/⚠️}` theo kết quả mới, và thêm một dòng vào field **Lịch sử re-review** của chính entry đó:
+**Cập nhật file report hiện tại — không tạo file mới.** Re-review thuộc cùng phiên review ban đầu. Với mỗi entry đã ❌ Fail: cập nhật `[ ]` → `[x]` và emoji nếu đã resolve, **append** một dòng mới vào cuối field **History** — không xóa các dòng history trước đó:
 
 ```
-#### {❌→✅} [{ID}] {Tên tiêu chí}
-- **Vấn đề:** {giữ nguyên nội dung gốc}
-- **Hệ quả:** {giữ nguyên nội dung gốc}
-- **Vị trí:** `file:line`
-- **Gợi ý fix:** {giữ nguyên hoặc bổ sung}
-- **Lịch sử re-review:**
+- [x] #{n} ✅: {Tên tiêu chí}
+- **Hiện trạng:** {giữ nguyên nội dung gốc}
+- **Vấn đề / Rủi ro:** {giữ nguyên nội dung gốc}
+- **Vị trí:** [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Đề xuất:** {giữ nguyên hoặc bổ sung}
+- **Feedback:** {phản hồi của dev}
+- **Action:** {hành động đã thực hiện}
+- **History:**
   - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
-  - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}
+  - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}  ← append, không xóa dòng trên
 ```
 
-Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và ghi ngay dòng `Lần N` tương ứng vào field Lịch sử re-review của entry đó.
+Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 (với số thứ tự tiếp theo).
 
 ---
 
@@ -233,7 +240,19 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và g
 
 **Tiêu chí động:** Chỉ thêm khi còn ngân sách (tổng < 10). Ưu tiên rủi ro cụ thể quan sát được ở Step 1 — không thêm tiêu chí chung chung đã có trong nhóm tĩnh.
 
-**Format output:** Danh sách checkbox markdown `- [ ] tiêu chí`. Dev sẽ tick trong file report sau khi verify từng mục.
+**Format output:** Mỗi mục dùng format đầy đủ — cùng cấu trúc với entry AI Review. AI điền sẵn các trường có thể xác định từ code (Hiện trạng, Vị trí, Đề xuất); để trống Feedback và Action cho dev tự điền:
+
+```
+- [ ] #{n}: {nội dung tiêu chí}
+- **Hiện trạng:** {điều AI quan sát được liên quan đến tiêu chí này — fact}
+- **Vấn đề / Rủi ro:** {rủi ro nếu tiêu chí không được thỏa mãn — inference}
+- **Vị trí:** [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Đề xuất:** {gợi ý cụ thể để dev tự verify}
+- **Feedback:** _(Dev điền phản hồi)_
+- **Action:** _(Dev điền hành động đã thực hiện)_
+```
+
+Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). Dev sẽ tick `[x]` trong file report sau khi verify từng mục.
 
 ---
 
@@ -262,14 +281,21 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 và g
 **Khi trích dẫn ID:** Mỗi ID phải kèm hai thứ — (1) tóm tắt nội dung 1 câu ngắn để người đọc hiểu ngay không cần tra cứu, và (2) link đến file nguồn nếu xác định được dòng.
 
 - **Nếu biết file nguồn và dòng:** dùng markdown link `[ID](đường-dẫn-file#Lxx)`, tiếp theo là dấu gạch ngang và tóm tắt nội dung.
-  - Ví dụ: `[SCOPE-01](references/ai-review-criteria.md#L18) — logic triển khai phải khớp với requirements đã duyệt`
   - Ví dụ: `[BR-014](context/specs/order/requirements.md#L45) — số lượng tối đa 99 sản phẩm mỗi đơn hàng`
-- **Nếu không xác định được file:line (fallback):** viết ID kèm tóm tắt trong ngoặc đơn — `DEV-A03 (quy tắc nghiệp vụ ngầm không ghi trong spec)`.
+- **Nếu không xác định được file:line (fallback):** viết ID kèm tóm tắt trong ngoặc đơn — `BR-014 (số lượng tối đa 99 sản phẩm mỗi đơn hàng)`.
 - **Không viết ID đơn độc** trong bất kỳ trường hợp nào.
 
 Để tìm dòng của ID trong spec: grep `BR-014` trong `{specs_dir}/{spec-name}/requirements.md` và `design.md`. Để tìm tiêu chí kỹ thuật: grep ID trong `references/ai-review-criteria.md` và `references/dev-review-guide.md`.
 
-**Cấu trúc entry ❌/⚠️:** Ba trường **Vấn đề**, **Hệ quả**, **Gợi ý fix** phải là ba câu/dòng riêng biệt — không nhồi cả ba vào một câu, không dùng parenthetical lồng nhau kiểu `[khẳng định] — [khái niệm] ([mã tham chiếu])`.
+**Tham chiếu file trong report:** Mọi đề cập đến file name ở bất kỳ chỗ nào trong report PHẢI dùng đường dẫn đầy đủ từ project root, dạng markdown link có số dòng:
+- Đúng: [`src/services/order_service.go:42`](src/services/order_service.go#L42)
+- Sai: `` `order_service.go:42` `` (thiếu full path), `src/services/order_service.go:42` (thiếu markdown link)
+
+**Tham chiếu method/function trong report:** Mọi đề cập đến method name ở bất kỳ chỗ nào trong report PHẢI kèm đường dẫn đầy đủ file:method từ project root, dạng markdown link đến dòng định nghĩa:
+- Đúng: [`src/services/order_service.go:OrderService.Create`](src/services/order_service.go#L15)
+- Sai: `` `Create()` `` (không rõ file), `` `OrderService.Create` `` (thiếu file path và link)
+
+**Cấu trúc entry ❌/⚠️:** Các trường **Hiện trạng**, **Vấn đề / Rủi ro**, **Đề xuất** phải là ba dòng riêng biệt — không nhồi cả ba vào một câu, không dùng parenthetical lồng nhau kiểu `[khẳng định] — [khái niệm] ([mã tham chiếu])`. **Hiện trạng** chỉ ghi fact; **Vấn đề / Rủi ro** chỉ ghi inference.
 
 ---
 
@@ -298,5 +324,6 @@ Sau khi tạo xong file report, thông báo ngắn:
 
 1. Path đầy đủ của file report.
 2. Tóm tắt Step 1: `X ✅ / Y ❌ / Z ⚠️`.
-3. Nếu có ❌ Fail: liệt kê ngắn các item cần fix (ID + mô tả một dòng).
-4. Nhắc dev tiếp tục tick Step 2 và forward gợi ý Step 3 cho tech lead khi mở MR.
+3. Nếu có ❌ Fail: liệt kê ngắn các item cần fix (`#{n}` + mô tả một dòng).
+4. Nếu có ⚠️ Warning: liệt kê ngắn các item warning (`#{n}` + mô tả một dòng) và đề xuất user đánh giá lại từng issue để quyết định có fix không trước khi merge.
+5. Nhắc dev tiếp tục tick Step 2 và forward gợi ý Step 3 cho tech lead khi mở MR.

@@ -2,6 +2,17 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [1.5.0]
+
+### Changed
+
+- **Format entry ❌/⚠️** — bỏ ID tiêu chí (`[CORR-03 (edge cases)]`) khỏi header, thay bằng số thứ tự `#{n}`. Entry giờ là danh sách checkbox `- [ ] #{n} {❌/⚠️}: {Tên tiêu chí}` thay vì heading `####`.
+- **Trường entry** — đổi `Vấn đề` → `Hiện trạng` (chỉ fact), đổi `Hệ quả` → `Vấn đề / Rủi ro` (chỉ inference), đổi `Gợi ý fix` → `Đề xuất`; thêm hai trường mới `Feedback` và `Action` cho dev/agent điền khi fix.
+- **Trường Vị trí** — bắt buộc dùng đường dẫn đầy đủ từ project root dạng markdown link có số dòng (ví dụ: `[src/file.go:42](src/file.go#L42)`).
+- **Dev Self-Review format** — checklist item dùng `- [ ] #{n}: {tiêu chí}` thay cho `- [ ] [DEV-A01] ...`.
+- **Re-review flow** — cập nhật entry bằng cách tick `[x]` và ghi kết quả vào Feedback/Action; bỏ trường `Lịch sử re-review`.
+- **Quy tắc viết output** — cập nhật ví dụ trích dẫn ID (giữ lại BR-xxx, bỏ SCOPE-01/DEV-A03); cập nhật mô tả cấu trúc entry.
+
 ## [1.3.0]
 
 ### Added

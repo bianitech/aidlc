@@ -28,16 +28,17 @@ _{Nếu không tìm thấy impact: thay bảng bằng "Không xác định đư�
 
 _{Nếu tất cả pass: thay phần bên dưới bằng **"AI review pass — không có vấn đề cần xử lý."**}_
 
-_{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. KHÔNG in ra tiêu chí ✅ Pass. Mỗi vấn đề = một entry độc lập — cùng ID có thể xuất hiện nhiều entry nếu có nhiều vấn đề riêng biệt. Tiêu chí động dùng ID `DYN-01`, `DYN-02`…_
+_{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. KHÔNG in ra tiêu chí ✅ Pass. Mỗi vấn đề = một entry độc lập, đánh số thứ tự #1, #2, … từ đầu report. Một tiêu chí nhiều vấn đề → nhiều entry, mỗi entry mang số riêng._
 
-#### {❌/⚠️} [{ID} ({tên ngắn của ID})] {Tên tiêu chí}
-- **Vấn đề:** {câu ngắn — vấn đề cụ thể là gì}
-- **Hệ quả:** {nếu không fix, sẽ xảy ra điều gì}
-- **Vị trí:** `{file:line}`, `{file:line}`
-- **Gợi ý fix:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-- **Lịch sử re-review:** _(để trống ở lần review đầu)_
-  - Lần 2 (YYYY-MM-DD HH:mm): {kết quả}
-  - Lần 3 (YYYY-MM-DD HH:mm): {kết quả}
+> Dev hoặc agent thực hiện fix phải ghi rõ **Action**; reviewer chỉ chuyển `[ ]` → `[x]` sau khi verify.
+
+- [ ] #{n} {❌/⚠️}: {Tên tiêu chí}
+- **Hiện trạng:** {mô tả sự thật quan sát được — chỉ fact}
+- **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference}
+- **Vị trí:** [`path/to/file.go:line`](path/to/file.go#Lline), [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
+- **Feedback:** _(Dev điền phản hồi hoặc ghi chú)_
+- **Action:** _(Dev hoặc agent điền hành động khi fix)_
 
 ---
 
@@ -54,7 +55,7 @@ _{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. KHÔNG in ra tiêu 
 - [ ] Phạm vi ảnh hưởng AI phân tích ở Step 1 là chính xác và đầy đủ
   - **Đính chính:** _{để trống nếu đồng ý}_
 
-_{AI sinh checklist bên dưới dựa trên dev-review-guide.md, lọc theo scope thực tế}_
+_{AI sinh checklist bên dưới dựa trên dev-review-guide.md, lọc theo scope thực tế. Mỗi mục dùng cùng format với entry AI Review — số thứ tự tiếp nối, AI điền sẵn Hiện trạng/Vị trí/Đề xuất, dev tự điền Feedback/Action._
 
 {checklist}
 
