@@ -52,10 +52,8 @@ Với mỗi file source cần sync, cập nhật target theo đúng mapping:
 
 ### Bước 4: Quy tắc chuyển đổi
 
-#### Giữ nguyên ngôn ngữ target
-- Đọc file target hiện có để xác định ngôn ngữ (tiếng Việt hoặc tiếng Anh)
-- Sync nội dung nhưng giữ nguyên ngôn ngữ đã thiết lập
-- Ngoại lệ: templates của skill `aidlc-checklist` — giữ nguyên không dịch
+#### Ngôn ngữ target
+- Ngỗn ngữ target sử dụng là tiếng Anh.
 
 #### Chuyển đổi file type
 - **Claude rules** → `.md` với YAML front-matter (`description`, `alwaysApply`)

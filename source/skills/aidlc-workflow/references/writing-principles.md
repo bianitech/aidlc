@@ -16,7 +16,6 @@
 * **Nhất quán terminology:** Một concept chỉ dùng một cách gọi xuyên suốt.
 * **Nhất quán abstraction level:** Không nhảy đột ngột giữa business, architecture và implementation detail.
 * **Ưu tiên cấu trúc:** Dùng heading, bullet, table và code block khi chúng giúp thông tin dễ đọc hơn.
-* **Heading phải có ý nghĩa:** Heading phải phản ánh nội dung, không dùng các tiêu đề chung chung như “Vấn đề”, “Giải pháp”, “Lưu ý” nếu có thể cụ thể hơn.
 * **Code tối thiểu nhưng đủ dùng:** Chỉ đưa code cần thiết để minh họa hoặc giải quyết vấn đề.
 * **Nêu trade-off khi cần:** Không trình bày một solution như lựa chọn tuyệt đối nếu tồn tại các trade-off quan trọng.
 * **Action phải rõ ràng:** Nếu người dùng cần thực hiện, nêu rõ cần làm gì và bước tiếp theo là gì.

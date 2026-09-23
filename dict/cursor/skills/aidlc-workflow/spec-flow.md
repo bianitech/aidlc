@@ -1,6 +1,6 @@
 # Spec Flow (drafting → implementation)
 
-> **Paths:** `{specs_dir}` and `{steering_dir}` are read from `aidlc.config.yml` (see SKILL.md § Path Configuration).
+> **Paths:** `{specs_dir}` and `{steering_dir}` are read from `aidlc.config.yml` (see SKILL.md § Path Configuration). Default: `context/specs` and `context/steering`.
 
 ## Scope
 
@@ -30,11 +30,10 @@ Only proceed when the user **explicitly confirms** the current artifact. Only us
 | Step | Agent Action | User Action |
 |------|-------------|-------------|
 | 1 | From high-level requirements, create or update `requirements.md`. | Review; answer open questions. **Confirm before proceeding to design.** |
-| 1.Q | **Quality gate:** Run self-review checklist (see `references/spec-quality-checklist.md`). Cross-model review recommended for medium, mandatory for large (see SKILL.md § Cross-model quality gate). Note resolved issues. | — |
 | 2 | From confirmed `requirements.md`, create or update `design.md`. | Review; answer open questions. **Confirm before proceeding to tasks.** |
-| 2.Q | **Quality gate:** Run self-review checklist (see `references/spec-quality-checklist.md`). Cross-model review recommended for medium, mandatory for large. Note resolved issues. | — |
 | 3 | From confirmed `design.md`, create or update `tasks.md`. | Review. **Confirm when ready to implement.** |
-| 3.Q | **Quality gate:** Run self-review checklist (see `references/spec-quality-checklist.md`). Cross-model review mandatory for large. Note resolved issues. | — |
+
+> **Quality gate (after each step):** Run self-review per `references/cross-model-review.md`, passing `references/spec-quality-checklist.md` as the checklist. Mandatory for large complexity; recommended for medium for `requirements.md` and `design.md`. Note resolved issues before presenting to the user.
 
 If the user skips a step (e.g., requests `tasks.md` without a design), warn briefly and ask whether to continue or complete the missing step.
 
@@ -74,7 +73,7 @@ If the user skips a step (e.g., requests `tasks.md` without a design), warn brie
 
 **Purpose:** Ordered work checklist tied to requirements/design.
 
-**Template:** `templates/tasks.md` — sole source of truth for section structure and per-section instructions. See `references/task-sequencing.md` to choose the appropriate Task group ordering for the project type.
+**Template:** `templates/tasks.md` — sole source of truth for section structure and per-section instructions. See `references/task-sequencing.md` to choose the appropriate task group ordering for the project type.
 
 **Input:** Approved `requirements.md` + approved `design.md`.
 
@@ -125,6 +124,6 @@ Use this phase when the goal is to **execute** the checklist, not draft a spec.
 
 ## After completing the workflow — Suggest a review
 
-When all of Phase A and Phase B are done (steering in place, spec approved, code implemented):
+When all of Phase A and Phase B are done (code implemented):
 
 **If the `aidlc-review` skill is available in the project** → suggest the user run a review using this skill. Important: it's best to **open a fresh session** to avoid bias — reviewing in the same session where the code was written makes it harder to catch issues objectively.

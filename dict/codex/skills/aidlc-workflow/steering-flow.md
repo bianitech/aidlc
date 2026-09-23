@@ -1,6 +1,6 @@
 # Steering Flow (bootstrap → maintenance)
 
-> **Paths:** `{steering_dir}` and `{specs_dir}` are read from `aidlc.config.yml` (see SKILL.md § Path Configuration).
+> **Paths:** `{steering_dir}` and `{specs_dir}` are read from `aidlc.config.yml` (see SKILL.md § Path Configuration). Default: `context/steering` and `context/specs`.
 
 ## Scope
 
@@ -39,11 +39,10 @@ If existing steering contradicts current code or documentation, **do not pick a 
 | Step | Agent Action | User Action |
 |------|-------------|-------------|
 | 1 | Create/update `product.md`. | Review, answer open questions. **Confirm before proceeding to tech.md.** |
-| 1.Q | **Quality gate:** Run self-review checklist (see `references/steering-quality-checklist.md`). Cross-model review mandatory for large complexity (see SKILL.md § Cross-model quality gate). Note resolved issues. | — |
 | 2 | Create/update `tech.md` from confirmed `product.md`. | Review, answer open questions. **Confirm before proceeding to structure.md.** |
-| 2.Q | **Quality gate:** Run self-review checklist (see `references/steering-quality-checklist.md`). Cross-model review mandatory for large complexity (see SKILL.md § Cross-model quality gate). Note resolved issues. | — |
 | 3 | Create/update `structure.md` from confirmed `tech.md`. | Review. **Confirm when ready.** |
-| 3.Q | **Quality gate:** Run self-review checklist (see `references/steering-quality-checklist.md`). Cross-model review mandatory for large complexity (see SKILL.md § Cross-model quality gate). Note resolved issues. | — |
+
+> **Quality gate (after each step):** Run self-review per `references/cross-model-review.md`, passing `references/steering-quality-checklist.md` as the checklist. Mandatory for large complexity, recommended for medium. Note resolved issues before presenting to the user.
 
 If the user skips a gate, warn briefly and ask whether to proceed or complete the missing gate.
 
@@ -87,4 +86,4 @@ Use this phase when steering already exists and needs updates due to refactoring
 2. Only update relevant sections; preserve the existing dialect.
 3. Ask before deleting steering content.
 4. Check consistency across `product.md`, `tech.md`, and `structure.md`.
-5. For large changes, apply the quality gate (see `SKILL.md § Cross-model quality gate`) after updating.
+5. For large changes, run self-review per `references/cross-model-review.md` (passing `references/steering-quality-checklist.md` as the checklist) after updating.

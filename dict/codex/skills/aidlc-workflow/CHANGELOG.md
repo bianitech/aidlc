@@ -2,6 +2,48 @@
 
 Records notable changes to the `aidlc-workflow` skill, starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [3.7.0]
+
+### Added
+
+- **Quick Flow** — merged skill `aidlc-plan` into `aidlc-workflow` as a third flow: a single plan file for small tasks with 3 sub-flows `fixbug` / `cr` / `plan`. Added `quick-flow.md` (Steps 1–4: Draft plan → Approval gate → Implement → Final check), 3 templates (`templates/fixbug.md`, `cr.md`, `plan.md`), and `references/plan-quality-checklist.md`. Sub-flow selection (`fixbug`/`cr`/`plan`) and the escalation decision are both handled in SKILL.md § Flow Routing (after Prerequisite Steps); the flow file starts when the flow is already determined — no re-routing/clarifying/exploring.
+- **Vibe code** — branch for light changes: edit directly, no documentation files. `SKILL.md` § Flow Routing adds "Light Change Criteria" (change nature + impact scope).
+- **Decision tree** in `SKILL.md` § Flow Routing: Steering → Vibe code → Quick Flow → Spec Flow, with "New Feature Classification Criteria" (9 conditions for escalating to Spec Flow, migrated from `aidlc-plan`).
+- **`references/writing-principles.md`** — content expression principles referenced from SKILL.md § Principles.
+
+### Changed
+
+- **Description** — expanded: two flows → three flows, added triggers `fix bug`, `small CR`, `add small feature`.
+- **`SKILL.md` § Templates & References** — added Quick Flow template group, flow files list, and `references/plan-quality-checklist.md`.
+- **`SKILL.md` § Prerequisite Steps** — renamed "Spec Flow" to "Spec Flow & Quick Flow", applies Clarify requirements + Explore context steps to both Quick Flow and Vibe code. Clarified these are prerequisites for confirming routing: actual scope must be estimated before evaluating Light change / new feature classification criteria. Decision tree adds note that initial route is provisional. Added "Tool order tip" (`find/ls → grep → Read`, offset+limit), migrated from old quick-flow.
+
+### Removed
+
+- **Skill `aidlc-plan`** — all content merged into `aidlc-workflow` (Quick Flow). No behavior lost.
+
+## [3.6.0]
+
+### Changed
+
+- **`SKILL.md` — restructured by action category:** Purpose / Setup / Flow Routing / Prerequisite Steps / Principles / Templates & References. Each principle now has a clear "When to apply:" label so the AI knows when to use it: Scale (when receiving a request), Boundary (when uncertain where content belongs), Gating (at each gate), Conventions (when drafting + before review), Quality gate (after each artifact).
+
+## [3.5.0]
+
+### Changed
+
+- **`SKILL.md` — full restructure** following the flow Problem → Solution → Configuration → Routing → Prerequisites → Boundary → Scale → Gating → Conventions → Quality → Templates. Added a "Purpose" section explaining why the pipeline is needed; merged "Cross-model quality gate" with checklist links into one section; added a complete references list at the end.
+
+## [3.4.0]
+
+### Added
+
+- **"Prerequisite Steps — Spec Flow" section** in `SKILL.md` — two mandatory steps before starting any Spec Flow phase (A or B): (1) **Clarify requirements** — ask at most 3–5 questions when the brief lacks context; (2) **Explore code** — read related files/modules, understand actual interfaces/patterns, stop and ask if contradictions are found. Exploration depth increases progressively: overview before requirements → detailed before design → comprehensive before implementation.
+
+### Changed
+
+- **`spec-flow.md` Phase A** — removed Step 0 "Clarify requirements" from the table (moved to `SKILL.md` as a prerequisite step).
+- **`spec-flow.md` Phase B** — removed Step 3 "Explore code" (moved to `SKILL.md`); renumbered to 1–5.
+
 ## [3.3.0]
 
 ### Added

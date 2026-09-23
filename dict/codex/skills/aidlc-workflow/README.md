@@ -1,6 +1,6 @@
 # aidlc-workflow
 
-A unified skill for creating **steering** (project-level AI guidance) and **spec** (feature-level design). The AI automatically identifies your intent and runs the appropriate flow.
+A unified skill for creating **steering** (project-level AI guidance), **spec** (feature-level design), **Quick Flow** (single plan file for small tasks), and **Vibe code** (direct edits for light changes). The AI automatically identifies your intent and runs the appropriate flow.
 
 ---
 
@@ -11,6 +11,8 @@ A unified skill for creating **steering** (project-level AI guidance) and **spec
 | Create/update steering (product, tech, structure) | Project description, stack, architecture — or an existing repo for the AI to analyze |
 | Create/update spec for a feature | Description of the feature to build |
 | Implement code from spec | Feature-slug name (spec directory already exists) |
+| Fix bug / small CR / small feature (Quick Flow) | Describe the bug/CR/feature — AI drafts a single plan file for your approval |
+| Extremely small change (Vibe code) | Describe the change — AI edits directly, no documentation files |
 
 ---
 
@@ -36,7 +38,7 @@ context/specs/<feature-slug>/
 
 ### Implementation
 
-Code is written following `tasks.md`, with checkboxes ticked `[x]` as each task is completed. After coding, the AI automatically runs a **Quality Gate** per `references/code-checklist.md` — fixing code until the checklist passes before reporting completion.
+Code is written following `tasks.md`, with checkboxes ticked `[x]` as each task is completed. After coding, the AI runs a **Quality Gate** per `references/code-criteria.md` before reporting completion.
 
 ---
 
@@ -51,7 +53,7 @@ Code is written following `tasks.md`, with checkboxes ticked `[x]` as each task 
 Create steering for this project. Stack: NestJS, PostgreSQL, React.
 ```
 
-**Method 2:** Prompt directly — if the content contains trigger keywords (like "create steering", "create spec", "implement"), the rule `aidlc-workflow-trigger` will automatically detect and invoke the skill. The AI identifies the appropriate flow.
+**Method 2:** Prompt directly — if the content contains trigger keywords (like "create steering", "create spec", "implement", "fix bug"), the rule `aidlc-workflow-trigger` will automatically detect and invoke the skill. The AI identifies the appropriate flow.
 
 ### Steering Flow
 
@@ -96,6 +98,20 @@ Implement tasks for feature user-auth.
 
 The AI reads steering + spec then codes following `tasks.md` top-to-bottom.
 
+### Quick Flow (small tasks)
+
+For bugs, small change requests, or small new features without an existing spec. The AI drafts a **single plan file** (`fixbug-{bug}.md` / `cr-{cr}.md` / `plan.md`) in the spec directory, then pauses for your approval before coding.
+
+```text
+Fix bug: the "Save" button on the profile screen doesn't work when email is empty.
+```
+
+If the actual scope is larger than expected (touching schema, multiple modules, new business flows...), the AI will suggest escalating to Spec Flow.
+
+### Vibe code (light changes)
+
+For extremely small, low-risk changes (copy/label edits, single config, rename, add log, small isolated helper) with scope ≤ 2 files and ≤ ~20 lines, no DB/API/business flow impact. The AI edits directly, no documentation files created.
+
 ### General Process
 
 1. Send a prompt with sufficient context (description or attached document)
@@ -109,6 +125,6 @@ The AI reads steering + spec then codes following `tasks.md` top-to-bottom.
 ## Usage Tips
 
 - Steering should be done before Spec — steering is the "contract" that keeps AI consistent across the project
-- Minor changes (copy/config/validation) don't need a spec — the AI will ask you to confirm
+- Extremely small changes (copy/config/rename) → Vibe code, AI edits directly; small tasks (bug/CR/small feature) → Quick Flow with a single plan file
 - You can request the AI to create all 3 steering files at once (one-shot draft) and review later
 - Templates are available in `templates/` — the AI uses them automatically, you don't need to worry about them
