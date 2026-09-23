@@ -2,6 +2,29 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.6.0]
+
+### Changed
+
+- **`SKILL.md` — tái cấu trúc theo danh mục hành động:** Mục đích / Setup / Điều hướng flow / Các bước tiền đề / Nguyên tắc cần áp dụng / Quality gate / Templates & Tham chiếu. Mỗi nguyên tắc nay có nhãn rõ "Khi áp dụng:" để AI biết khi nào cần dùng: Scale (khi nhận yêu cầu), Ranh giới (khi phân vân nội dung thuộc đâu), Gating (tại mỗi gate), Quy ước (khi soạn + trước review), Quality gate (sau mỗi artifact).
+
+## [3.5.0]
+
+### Changed
+
+- **`SKILL.md` — tái cấu trúc toàn bộ** theo flow Vấn đề → Giải pháp → Cấu hình → Điều hướng → Tiền đề → Ranh giới → Scale → Gating → Quy ước → Chất lượng → Templates. Thêm section "Vấn đề" giải thích nguyên nhân cần pipeline; gộp "Cổng chất lượng cross-model" với link checklist vào một section; bổ sung danh sách đầy đủ references ở cuối.
+
+## [3.4.0]
+
+### Added
+
+- **Section "Bước tiền đề — Spec Flow"** trong `SKILL.md` — hai bước bắt buộc trước khi bắt đầu bất kỳ phase nào của Spec Flow (A hoặc B): (1) **Làm rõ yêu cầu** — hỏi tối đa 3–5 câu khi brief thiếu context; (2) **Khám phá code** — đọc file/module liên quan, nắm interface/pattern thực tế, dừng hỏi nếu phát hiện mâu thuẫn. Mức độ khám phá tăng dần: sơ bộ trước requirements → chi tiết trước design → toàn diện trước triển khai.
+
+### Changed
+
+- **`spec-flow.md` Phase A** — xóa Step 0 "Làm rõ yêu cầu" khỏi bảng (đã chuyển lên `SKILL.md` làm bước tiền đề).
+- **`spec-flow.md` Phase B** — xóa Step 3 "Khám phá code" (đã chuyển lên `SKILL.md`); đánh số lại về 1–5.
+
 ## [3.3.0]
 
 ### Added

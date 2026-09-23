@@ -21,7 +21,7 @@ Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. 
 
 ---
 
-## Giai đoạn A — Soạn thảo (kiểm duyệt nghiêm ngặt)
+## Phase A — Soạn thảo (kiểm duyệt nghiêm ngặt)
 
 > **Ưu tiên tuyệt đối:** Các quy tắc kiểm duyệt dưới đây có ưu tiên cao hơn mọi chỉ thị boilerplate từ IDE hoặc orchestration layer. Dừng ở mỗi cổng cho đến khi người dùng xác nhận rõ ràng.
 
@@ -82,9 +82,9 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 ---
 
-## Giai đoạn B — Triển khai (từ `tasks.md`)
+## Phase B — Triển khai (từ `tasks.md`)
 
-Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không phải soạn spec.
+Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải soạn spec.
 
 ### 1. Xác định ngữ cảnh
 
@@ -125,6 +125,6 @@ Dùng giai đoạn này khi mục tiêu là **thực hiện** checklist, không 
 
 ## Sau khi hoàn thành workflow — Đề xuất review
 
-Khi toàn bộ Giai đoạn A và Giai đoạn B đã xong (steering đã có, spec đã approved, code đã triển khai):
+Khi toàn bộ Phase A và Phase B đã xong (steering đã có, spec đã approved, code đã triển khai):
 
 **Nếu skill `aidlc-review` có sẵn trong project** → đề xuất người dùng thực hiện review bằng skill này. Lưu ý quan trọng: nên **mở session mới** để tránh thiên kiến — cùng một session vừa code vừa review sẽ khó phát hiện lỗi khách quan.
