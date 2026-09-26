@@ -55,6 +55,12 @@ Với mỗi file source cần sync, cập nhật target theo đúng mapping:
 #### Ngôn ngữ target
 - Ngỗn ngữ target sử dụng là tiếng Anh.
 
+#### Ngoại lệ khi dịch: ví dụ minh họa trong tài liệu hướng dẫn diễn đạt/trình bày
+- Áp dụng cho các file hướng dẫn **cách viết, cách diễn đạt, cách trình bày nội dung** (ví dụ: writing-principles, style guide, hướng dẫn viết report/finding).
+- Chỉ dịch phần hướng dẫn (tiêu đề, câu giải thích nguyên tắc, mô tả quy tắc).
+- **Không dịch các câu/đoạn ví dụ minh họa bằng một ngôn ngữ cụ thể** (các block "Không nên" / "Nên", câu mẫu, đoạn văn mẫu) — vì đây là **mẫu (sample/template)** minh họa cách diễn đạt đúng/sai trong ngôn ngữ gốc, không phải nội dung cần truyền đạt nghĩa. Dịch sẽ làm mất giá trị minh họa (ví dụ: câu mẫu minh họa lỗi diễn đạt tiếng Việt sẽ không còn thể hiện đúng lỗi đó khi dịch sang tiếng Anh).
+- Giữ nguyên các ví dụ này ở ngôn ngữ gốc, kể cả khi phần còn lại của file đã được dịch sang ngôn ngữ target.
+
 #### Chuyển đổi file type
 - **Claude rules** → `.md` với YAML front-matter (`description`, `alwaysApply`)
 - **Cursor rules** → `.mdc` với YAML front-matter (`description`, `alwaysApply`)
