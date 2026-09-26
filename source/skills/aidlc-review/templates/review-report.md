@@ -33,12 +33,12 @@ _{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. KHÔNG in ra tiêu 
 > Dev hoặc agent thực hiện fix phải ghi rõ **Action**; reviewer chỉ chuyển `[ ]` → `[x]` sau khi verify.
 
 - [ ] #{n} {❌/⚠️}: {Tên tiêu chí}
-- **Hiện trạng:** {mô tả sự thật quan sát được — chỉ fact}
-- **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference}
-- **Vị trí:** [`path/to/file.go:line`](path/to/file.go#Lline), [`path/to/file.go:line`](path/to/file.go#Lline)
-- **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-- **Feedback:** _(Dev điền phản hồi hoặc ghi chú)_
-- **Action:** _(Dev hoặc agent điền hành động khi fix)_
+  - **Hiện trạng:** {mô tả sự thật quan sát được — chỉ fact}
+  - **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference}
+  - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline), [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
+  - **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
+  - **Feedback:** _(Dev điền phản hồi hoặc ghi chú)_
+  - **Action:** _(Dev hoặc agent điền hành động khi fix)_
 
 ---
 

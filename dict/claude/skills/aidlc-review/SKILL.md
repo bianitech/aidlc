@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.5.0
+version: 1.5.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -147,7 +147,7 @@ Each issue is an independent entry, numbered sequentially `#1`, `#2`, … from t
 - [ ] #{n} {❌/⚠️}: {Criterion name}
 - **Current state:** {observable fact from the code — fact only, no inference}
 - **Issue / Risk:** {consequence or risk — inference only, no fact}
-- **Location:** [`path/to/file.go:42`](path/to/file.go#L42), [`path/to/file.go:18`](path/to/file.go#L18)
+- **Location:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
 - **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
 - **Feedback:** _(Dev fills in response or notes for this issue)_
 - **Action:** _(Dev or agent fills in the action taken when fixing)_
@@ -157,7 +157,7 @@ The **History** field is omitted on the first review — added only when re-revi
 
 > **Important rule:** The dev or agent performing the fix must fill in **Action**; the reviewer only ticks `[ ]` → `[x]` after verifying.
 
-**Current state** records only pure fact: what is observable in the code. **Issue / Risk** records only inference: what may happen as a consequence. Never mix fact and inference in the same field. **Location** must be a full path from the project root as a markdown link with a line number. Do not use nested parentheticals. If you are unsure how to fix, write `(dev to review — {reason})` in Suggestion instead of leaving it blank.
+**Current state** records only pure fact: what is observable in the code. **Issue / Risk** records only inference: what may happen as a consequence. Never mix fact and inference in the same field. **Location** must be a full path from the project root as a markdown link with a line number, using the relative-path prefix (see "Relative path prefix for markdown links" in Output writing rules). Do not use nested parentheticals. If you are unsure how to fix, write `(dev to review — {reason})` in Suggestion instead of leaving it blank.
 
 ---
 
@@ -202,7 +202,7 @@ Applies to both AI fixes and dev fixes.
 - [x] #{n} ✅: {Criterion name}
 - **Current state:** {keep the original content}
 - **Issue / Risk:** {keep the original content}
-- **Location:** [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
 - **Suggestion:** {keep or supplement}
 - **Feedback:** {dev's response}
 - **Action:** {action taken}
@@ -240,7 +240,7 @@ Read `references/dev-review-guide.md` for the full static criteria.
 - [ ] #{n}: {checklist item description}
 - **Current state:** {what the AI observed related to this criterion — fact}
 - **Issue / Risk:** {risk if the criterion is not satisfied — inference}
-- **Location:** [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
 - **Suggestion:** {concrete guidance for the dev to self-verify}
 - **Feedback:** _(Dev fills in response)_
 - **Action:** _(Dev fills in the action taken)_
@@ -282,12 +282,33 @@ Applies to all content in the report — AI Review entries, Dev Self-Review chec
 To find the line of an ID in the spec: grep `BR-014` in `{specs_dir}/{spec-name}/requirements.md` and `design.md`. For technical criteria: grep the ID in `references/ai-review-criteria.md` and `references/dev-review-guide.md`.
 
 **File references in the report:** Every mention of a file name anywhere in the report MUST use the full path from the project root as a markdown link with a line number:
-- Correct: [`src/services/order_service.go:42`](src/services/order_service.go#L42)
-- Wrong: `` `order_service.go:42` `` (missing full path), `src/services/order_service.go:42` (missing markdown link)
+
+```
+✅ [`src/services/order_service.go:42`](../../../src/services/order_service.go#L42)
+❌ `order_service.go:42`                    — missing full path
+❌ src/services/order_service.go:42         — missing markdown link
+```
 
 **Method/function references in the report:** Every mention of a method name anywhere in the report MUST include the full `file:method` path from the project root as a markdown link pointing to the definition line:
-- Correct: [`src/services/order_service.go:OrderService.Create`](src/services/order_service.go#L15)
-- Wrong: `` `Create()` `` (no file path), `` `OrderService.Create` `` (missing file path and link)
+
+```
+✅ [`src/services/order_service.go:OrderService.Create`](../../../src/services/order_service.go#L15)
+❌ `Create()`           — no file path
+❌ `OrderService.Create` — missing file path and link
+```
+
+**Relative path prefix for markdown links:** The report file is located at `{reviews_dir}/{scope-name}/`, not at the project root. All markdown link URLs must be relative to the report file's location — not relative to the project root.
+
+How to compute the prefix — count path segments in `{reviews_dir}/{scope-name}`:
+- `context/reviews/{scope}/` → 3 segments → prefix = `../../..`
+- `reviews/{scope}/` → 2 segments → prefix = `../..`
+
+Apply: keep the display text as the root-relative path; prefix the URL accordingly:
+
+```
+✅ [`src/services/order.go:42`](../../../src/services/order.go#L42)   — report at context/reviews/{scope}/
+❌ [`src/services/order.go:42`](src/services/order.go#L42)            — broken link, missing prefix
+```
 
 **❌/⚠️ entry structure:** The fields **Current state**, **Issue / Risk**, **Suggestion** must be three separate lines — do not pack all three into one sentence, do not use nested parentheticals like `[assertion] — [concept] ([reference code])`. **Current state** records only fact; **Issue / Risk** records only inference.
 

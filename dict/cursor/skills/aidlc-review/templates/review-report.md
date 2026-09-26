@@ -35,7 +35,7 @@ _{Only list criteria that were ❌ or ⚠️. NEVER print ✅ Pass criteria. Eac
 - [ ] #{n} {❌/⚠️}: {Criterion name}
 - **Current state:** {observable fact from the code — fact only}
 - **Issue / Risk:** {consequence or risk — inference only}
-- **Location:** [`path/to/file.go:line`](path/to/file.go#Lline), [`path/to/file.go:line`](path/to/file.go#Lline)
+- **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline), [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
 - **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
 - **Feedback:** _(Dev fills in response or notes)_
 - **Action:** _(Dev or agent fills in the action taken when fixing)_

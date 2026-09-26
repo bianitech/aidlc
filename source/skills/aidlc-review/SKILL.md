@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.5.0
+version: 1.5.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -151,19 +151,19 @@ Mỗi vấn đề là một entry độc lập, đánh số thứ tự liên ti�
 
 ```
 - [ ] #{n} {❌/⚠️}: {Tên tiêu chí}
-- **Hiện trạng:** {mô tả sự thật quan sát được từ code — chỉ fact, không inference}
-- **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference, không fact}
-- **Vị trí:** [`path/to/file.go:42`](path/to/file.go#L42), [`path/to/file.go:18`](path/to/file.go#L18)
-- **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-- **Feedback:** _(Dev điền phản hồi hoặc ghi chú cho issue này)_
-- **Action:** _(Dev hoặc agent điền hành động thực hiện khi fix)_
+  - **Hiện trạng:** {mô tả sự thật quan sát được từ code — chỉ fact, không inference}
+  - **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference, không fact}
+  - **Vị trí:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
+  - **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
+  - **Feedback:** _(Dev điền phản hồi hoặc ghi chú cho issue này)_
+  - **Action:** _(Dev hoặc agent điền hành động thực hiện khi fix)_
 ```
 
 Field **History** không xuất hiện ở lần review đầu — chỉ thêm vào khi có re-review.
 
 > **Quy tắc quan trọng:** Dev hoặc agent thực hiện fix phải ghi rõ **Action**; reviewer chỉ chuyển `[ ]` → `[x]` sau khi verify.
 
-**Hiện trạng** chỉ ghi fact thuần túy: điều quan sát được trong code. **Vấn đề / Rủi ro** chỉ ghi inference: hệ quả có thể xảy ra. Không trộn fact và inference vào cùng một trường. **Vị trí** phải là đường dẫn đầy đủ từ project root, dạng markdown link có số dòng. Không dùng parenthetical lồng nhau. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Đề xuất.
+**Hiện trạng** chỉ ghi fact thuần túy: điều quan sát được trong code. **Vấn đề / Rủi ro** chỉ ghi inference: hệ quả có thể xảy ra. Không trộn fact và inference vào cùng một trường. **Vị trí** phải là đường dẫn đầy đủ từ project root, dạng markdown link có số dòng, dùng prefix tương đối (xem mục "Đường dẫn tương đối trong markdown link" trong Quy tắc viết output). Không dùng parenthetical lồng nhau. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Đề xuất.
 
 ---
 
@@ -206,15 +206,15 @@ Nếu project có `design.md` hoặc tài liệu thiết kế tương đương: 
 
 ```
 - [x] #{n} ✅: {Tên tiêu chí}
-- **Hiện trạng:** {giữ nguyên nội dung gốc}
-- **Vấn đề / Rủi ro:** {giữ nguyên nội dung gốc}
-- **Vị trí:** [`path/to/file.go:line`](path/to/file.go#Lline)
-- **Đề xuất:** {giữ nguyên hoặc bổ sung}
-- **Feedback:** {phản hồi của dev}
-- **Action:** {hành động đã thực hiện}
-- **History:**
-  - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
-  - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}  ← append, không xóa dòng trên
+  - **Hiện trạng:** {giữ nguyên nội dung gốc}
+  - **Vấn đề / Rủi ro:** {giữ nguyên nội dung gốc}
+  - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
+  - **Đề xuất:** {giữ nguyên hoặc bổ sung}
+  - **Feedback:** {phản hồi của dev}
+  - **Action:** {hành động đã thực hiện}
+  - **History:**
+    - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
+    - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}  ← append, không xóa dòng trên
 ```
 
 Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 (với số thứ tự tiếp theo).
@@ -244,12 +244,12 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 (vớ
 
 ```
 - [ ] #{n}: {nội dung tiêu chí}
-- **Hiện trạng:** {điều AI quan sát được liên quan đến tiêu chí này — fact}
-- **Vấn đề / Rủi ro:** {rủi ro nếu tiêu chí không được thỏa mãn — inference}
-- **Vị trí:** [`path/to/file.go:line`](path/to/file.go#Lline)
-- **Đề xuất:** {gợi ý cụ thể để dev tự verify}
-- **Feedback:** _(Dev điền phản hồi)_
-- **Action:** _(Dev điền hành động đã thực hiện)_
+  - **Hiện trạng:** {điều AI quan sát được liên quan đến tiêu chí này — fact}
+  - **Vấn đề / Rủi ro:** {rủi ro nếu tiêu chí không được thỏa mãn — inference}
+  - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
+  - **Đề xuất:** {gợi ý cụ thể để dev tự verify}
+  - **Feedback:** _(Dev điền phản hồi)_
+  - **Action:** _(Dev điền hành động đã thực hiện)_
 ```
 
 Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). Dev sẽ tick `[x]` trong file report sau khi verify từng mục.
@@ -288,12 +288,33 @@ Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). 
 Để tìm dòng của ID trong spec: grep `BR-014` trong `{specs_dir}/{spec-name}/requirements.md` và `design.md`. Để tìm tiêu chí kỹ thuật: grep ID trong `references/ai-review-criteria.md` và `references/dev-review-guide.md`.
 
 **Tham chiếu file trong report:** Mọi đề cập đến file name ở bất kỳ chỗ nào trong report PHẢI dùng đường dẫn đầy đủ từ project root, dạng markdown link có số dòng:
-- Đúng: [`src/services/order_service.go:42`](src/services/order_service.go#L42)
-- Sai: `` `order_service.go:42` `` (thiếu full path), `src/services/order_service.go:42` (thiếu markdown link)
+
+```
+✅ [`src/services/order_service.go:42`](../../../src/services/order_service.go#L42)
+❌ `order_service.go:42`                    — thiếu full path
+❌ src/services/order_service.go:42         — thiếu markdown link
+```
 
 **Tham chiếu method/function trong report:** Mọi đề cập đến method name ở bất kỳ chỗ nào trong report PHẢI kèm đường dẫn đầy đủ file:method từ project root, dạng markdown link đến dòng định nghĩa:
-- Đúng: [`src/services/order_service.go:OrderService.Create`](src/services/order_service.go#L15)
-- Sai: `` `Create()` `` (không rõ file), `` `OrderService.Create` `` (thiếu file path và link)
+
+```
+✅ [`src/services/order_service.go:OrderService.Create`](../../../src/services/order_service.go#L15)
+❌ `Create()`          — không rõ file
+❌ `OrderService.Create` — thiếu file path và link
+```
+
+**Đường dẫn tương đối trong markdown link:** File report nằm tại `{reviews_dir}/{scope-name}/`, không phải tại project root. Markdown link phải dùng đường dẫn tương đối so với vị trí file report — không phải từ project root.
+
+Cách tính prefix — đếm số path segment trong `{reviews_dir}/{scope-name}`:
+- `context/reviews/{scope}/` → 3 segment → prefix = `../../..`
+- `reviews/{scope}/` → 2 segment → prefix = `../..`
+
+Áp dụng: display text giữ nguyên đường dẫn từ root; URL dùng prefix đã tính:
+
+```
+✅ [`src/services/order.go:42`](../../../src/services/order.go#L42)   — report tại context/reviews/{scope}/
+❌ [`src/services/order.go:42`](src/services/order.go#L42)            — link không hoạt động vì thiếu prefix
+```
 
 **Cấu trúc entry ❌/⚠️:** Các trường **Hiện trạng**, **Vấn đề / Rủi ro**, **Đề xuất** phải là ba dòng riêng biệt — không nhồi cả ba vào một câu, không dùng parenthetical lồng nhau kiểu `[khẳng định] — [khái niệm] ([mã tham chiếu])`. **Hiện trạng** chỉ ghi fact; **Vấn đề / Rủi ro** chỉ ghi inference.
 
@@ -325,5 +346,6 @@ Sau khi tạo xong file report, thông báo ngắn:
 1. Path đầy đủ của file report.
 2. Tóm tắt Step 1: `X ✅ / Y ❌ / Z ⚠️`.
 3. Nếu có ❌ Fail: liệt kê ngắn các item cần fix (`#{n}` + mô tả một dòng).
-4. Nếu có ⚠️ Warning: liệt kê ngắn các item warning (`#{n}` + mô tả một dòng) và đề xuất user đánh giá lại từng issue để quyết định có fix không trước khi merge.
-5. Nhắc dev tiếp tục tick Step 2 và forward gợi ý Step 3 cho tech lead khi mở MR.
+4. Nếu có ⚠️ Warning: liệt kê ngắn các item warning (`#{n}` + mô tả một dòng) và **đề xuất user đánh giá lại từng issue để quyết định có fix không trước khi merge**.
+5. Nhắc dev review lại checklist ở mục `## Dev Self-Review`, Tick [x] các mục sau khi verify, điền field `feedback` nếu có feedback hoặc nhập nội dung field `action` nếu có hoạt động fix.
+6. Nhắc dev phải check xong hết checklist `## Dev Self-Review` mới được tạo MR.
