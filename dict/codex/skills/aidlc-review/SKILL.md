@@ -145,12 +145,12 @@ Each issue is an independent entry, numbered sequentially `#1`, `#2`, … from t
 
 ```
 - [ ] #{n} {❌/⚠️}: {Criterion name}
-- **Current state:** {observable fact from the code — fact only, no inference}
-- **Issue / Risk:** {consequence or risk — inference only, no fact}
-- **Location:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
-- **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
-- **Feedback:** _(Dev fills in response or notes for this issue)_
-- **Action:** _(Dev or agent fills in the action taken when fixing)_
+  - **Current state:** {observable fact from the code — fact only, no inference}
+  - **Issue / Risk:** {consequence or risk — inference only, no fact}
+  - **Location:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
+  - **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
+  - **Feedback:** _(Dev fills in response or notes for this issue)_
+  - **Action:** _(Dev or agent fills in the action taken when fixing)_
 ```
 
 The **History** field is omitted on the first review — added only when re-reviewing.
@@ -200,15 +200,15 @@ Applies to both AI fixes and dev fixes.
 
 ```
 - [x] #{n} ✅: {Criterion name}
-- **Current state:** {keep the original content}
-- **Issue / Risk:** {keep the original content}
-- **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
-- **Suggestion:** {keep or supplement}
-- **Feedback:** {dev's response}
-- **Action:** {action taken}
-- **History:**
-  - Round 2 (YYYY-MM-DD HH:mm): {short result}
-  - Round 3 (YYYY-MM-DD HH:mm): {short result}  ← append, do not delete the line above
+  - **Current state:** {keep the original content}
+  - **Issue / Risk:** {keep the original content}
+  - **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
+  - **Suggestion:** {keep or supplement}
+  - **Feedback:** {dev's response}
+  - **Action:** {action taken}
+  - **History:**
+    - Round 2 (YYYY-MM-DD HH:mm): {short result}
+    - Round 3 (YYYY-MM-DD HH:mm): {short result}  ← append, do not delete the line above
 ```
 
 If a fix introduces a new issue, create a new entry following the Step 1 format (with the next sequential number).
@@ -238,12 +238,12 @@ Read `references/dev-review-guide.md` for the full static criteria.
 
 ```
 - [ ] #{n}: {checklist item description}
-- **Current state:** {what the AI observed related to this criterion — fact}
-- **Issue / Risk:** {risk if the criterion is not satisfied — inference}
-- **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
-- **Suggestion:** {concrete guidance for the dev to self-verify}
-- **Feedback:** _(Dev fills in response)_
-- **Action:** _(Dev fills in the action taken)_
+  - **Current state:** {what the AI observed related to this criterion — fact}
+  - **Issue / Risk:** {risk if the criterion is not satisfied — inference}
+  - **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
+  - **Suggestion:** {concrete guidance for the dev to self-verify}
+  - **Feedback:** _(Dev fills in response)_
+  - **Action:** _(Dev fills in the action taken)_
 ```
 
 Use sequential numbers continuing from the AI Review section (do not reset to #1). The dev ticks `[x]` in the report file after verifying each item.
