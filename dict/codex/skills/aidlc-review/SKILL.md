@@ -149,8 +149,7 @@ Each issue is an independent entry, numbered sequentially `#1`, `#2`, … from t
   - **Issue / Risk:** {consequence or risk — inference only, no fact}
   - **Location:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
   - **Suggestion:** {concrete fix suggestion | "Dev to confirm" | leave blank if none}
-  - **Feedback:** _(Dev fills in response or notes for this issue)_
-  - **Action:** _(Dev or agent fills in the action taken when fixing)_
+  - **Action:** _(Write: **action** — **reason**. Example: "Added null check at line 42 — prevents panic on empty input")_
 ```
 
 The **History** field is omitted on the first review — added only when re-reviewing.
@@ -204,8 +203,7 @@ Applies to both AI fixes and dev fixes.
   - **Issue / Risk:** {keep the original content}
   - **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
   - **Suggestion:** {keep or supplement}
-  - **Feedback:** {dev's response}
-  - **Action:** {action taken}
+  - **Action:** {action taken — reason}
   - **History:**
     - Round 2 (YYYY-MM-DD HH:mm): {short result}
     - Round 3 (YYYY-MM-DD HH:mm): {short result}  ← append, do not delete the line above
@@ -234,7 +232,7 @@ Read `references/dev-review-guide.md` for the full static criteria.
 
 **Dynamic criteria:** Add only when there is budget left (total < 10). Prioritize concrete risks observed in Step 1 — do not add generic criteria already covered by the static groups.
 
-**Output format:** Each item uses the full format — same structure as an AI Review entry. The AI pre-fills the fields that can be determined from the code (Current state, Location, Suggestion); leave Feedback and Action blank for the dev to fill in:
+**Output format:** Each item uses the full format — same structure as an AI Review entry. The AI pre-fills the fields that can be determined from the code (Current state, Location, Suggestion); leave Action blank for the dev to fill in:
 
 ```
 - [ ] #{n}: {checklist item description}
@@ -242,8 +240,7 @@ Read `references/dev-review-guide.md` for the full static criteria.
   - **Issue / Risk:** {risk if the criterion is not satisfied — inference}
   - **Location:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
   - **Suggestion:** {concrete guidance for the dev to self-verify}
-  - **Feedback:** _(Dev fills in response)_
-  - **Action:** _(Dev fills in the action taken)_
+  - **Action:** _(Write: **action** — **reason**. Example: "Added null check at line 42 — prevents panic on empty input")_
 ```
 
 Use sequential numbers continuing from the AI Review section (do not reset to #1). The dev ticks `[x]` in the report file after verifying each item.

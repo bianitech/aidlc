@@ -37,8 +37,7 @@ _{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. KHÔNG in ra tiêu 
   - **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference}
   - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline), [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
   - **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-  - **Feedback:** _(Dev điền phản hồi hoặc ghi chú)_
-  - **Action:** _(Dev hoặc agent điền hành động khi fix)_
+  - **Action:** _(Ghi: **hành động** — **lý do**. Ví dụ: "Thêm null check ở line 42 — tránh panic khi value rỗng")_
 
 ---
 
@@ -55,7 +54,7 @@ _{Chỉ liệt kê tiêu chí đã từng ❌ hoặc ⚠️. KHÔNG in ra tiêu 
 - [ ] Phạm vi ảnh hưởng AI phân tích ở Step 1 là chính xác và đầy đủ
   - **Đính chính:** _{để trống nếu đồng ý}_
 
-_{AI sinh checklist bên dưới dựa trên dev-review-guide.md, lọc theo scope thực tế. Mỗi mục dùng cùng format với entry AI Review — số thứ tự tiếp nối, AI điền sẵn Hiện trạng/Vị trí/Đề xuất, dev tự điền Feedback/Action._
+_{AI sinh checklist bên dưới dựa trên dev-review-guide.md, lọc theo scope thực tế. Mỗi mục dùng cùng format với entry AI Review — số thứ tự tiếp nối, AI điền sẵn Hiện trạng/Vị trí/Đề xuất, dev tự điền Action._
 
 {checklist}
 

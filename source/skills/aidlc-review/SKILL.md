@@ -1,6 +1,6 @@
 ---
 name: aidlc-review
-version: 1.5.1
+version: 1.5.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -155,8 +155,7 @@ Mỗi vấn đề là một entry độc lập, đánh số thứ tự liên ti�
   - **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference, không fact}
   - **Vị trí:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
   - **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-  - **Feedback:** _(Dev điền phản hồi hoặc ghi chú cho issue này)_
-  - **Action:** _(Dev hoặc agent điền hành động thực hiện khi fix)_
+  - **Action:** _(Ghi: **hành động** — **lý do**. Ví dụ: "Thêm null check ở line 42 — tránh panic khi value rỗng")_
 ```
 
 Field **History** không xuất hiện ở lần review đầu — chỉ thêm vào khi có re-review.
@@ -210,8 +209,7 @@ Nếu project có `design.md` hoặc tài liệu thiết kế tương đương: 
   - **Vấn đề / Rủi ro:** {giữ nguyên nội dung gốc}
   - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
   - **Đề xuất:** {giữ nguyên hoặc bổ sung}
-  - **Feedback:** {phản hồi của dev}
-  - **Action:** {hành động đã thực hiện}
+  - **Action:** {hành động — lý do}
   - **History:**
     - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
     - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}  ← append, không xóa dòng trên
@@ -248,8 +246,7 @@ Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 (vớ
   - **Vấn đề / Rủi ro:** {rủi ro nếu tiêu chí không được thỏa mãn — inference}
   - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
   - **Đề xuất:** {gợi ý cụ thể để dev tự verify}
-  - **Feedback:** _(Dev điền phản hồi)_
-  - **Action:** _(Dev điền hành động đã thực hiện)_
+  - **Action:** _(Ghi: **hành động** — **lý do**. Ví dụ: "Thêm null check ở line 42 — tránh panic khi value rỗng")_
 ```
 
 Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). Dev sẽ tick `[x]` trong file report sau khi verify từng mục.
@@ -347,5 +344,5 @@ Sau khi tạo xong file report, thông báo ngắn:
 2. Tóm tắt Step 1: `X ✅ / Y ❌ / Z ⚠️`.
 3. Nếu có ❌ Fail: liệt kê ngắn các item cần fix (`#{n}` + mô tả một dòng).
 4. Nếu có ⚠️ Warning: liệt kê ngắn các item warning (`#{n}` + mô tả một dòng) và **đề xuất user đánh giá lại từng issue để quyết định có fix không trước khi merge**.
-5. Nhắc dev review lại checklist ở mục `## Dev Self-Review`, Tick [x] các mục sau khi verify, điền field `feedback` nếu có feedback hoặc nhập nội dung field `action` nếu có hoạt động fix.
+5. Nhắc dev review lại checklist ở mục `## Dev Self-Review`, tick [x] và điền field `action` (hành động đã thực hiện và lý do) cho từng mục trước khi mark done.
 6. Nhắc dev phải check xong hết checklist `## Dev Self-Review` mới được tạo MR.
