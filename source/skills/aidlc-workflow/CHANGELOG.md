@@ -2,6 +2,14 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [3.7.1]
+
+### Fixed
+
+- **`references/writing-principles.md`** — sửa 2 nguyên tắc diễn đạt sai:
+  - "Đầy đủ nhưng không dư thừa": trước đây diễn đạt như đánh đổi giữa rõ ràng và đầy đủ ("ưu tiên hiểu đúng hơn là cung cấp nhiều thông tin"); sửa lại đúng ý: tài liệu phải đủ với mục đích/phạm vi của nó, chỉ loại bỏ phần dư thừa/trùng lặp/không liên quan — không cắt nội dung cần thiết để lấy ngắn gọn.
+  - "Đi thẳng vào trọng tâm" → đổi thành "Dẫn dắt để đi đến trọng tâm, không đi vòng": nguyên tắc cũ xung đột với "Theo flow logic" vì bỏ qua bước dẫn dắt/context khi nội dung cần nó. Sửa lại: chỉ bỏ dẫn dắt khi người đọc đã có đủ context; nếu nội dung phụ thuộc bối cảnh/vấn đề/mục tiêu thì phải dẫn dắt trước.
+
 ## [3.7.0]
 
 ### Added

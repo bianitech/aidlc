@@ -2,6 +2,14 @@
 
 Records notable changes to the `aidlc-workflow` skill, starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [3.7.1]
+
+### Fixed
+
+- **`references/writing-principles.md`** — fixed 2 incorrect expression principles:
+  - "Clarity before completeness" → renamed "Complete but not redundant": previously framed as a trade-off between clarity and completeness ("prioritize understanding over providing more information"); corrected to: the document must be complete for its purpose/scope, only removing redundant/duplicate/irrelevant parts — not cutting necessary content to be brief.
+  - "Get to the point" → renamed "Lead into the point, don't go around it": the old principle conflicted with "Follow logical flow" by skipping lead-in/context the content actually needs. Corrected to: skip the lead-in only when the reader already has enough context; if the content depends on background/problem/goal, lead into it first.
+
 ## [3.7.0]
 
 ### Added

@@ -1,8 +1,8 @@
 ## Content Expression Principles
 
-* **Clarity before completeness:** Prioritize helping the reader understand correctly over providing more information.
-* **Get to the point:** Do not start with filler, background, or restating the request unless necessary.
-* **Follow logical flow:** When presenting an issue, default to `Overview → Detail` and `Symptom → Problem → Cause → Solution`.
+* **Complete but not redundant:** The document must contain enough information for the reader to understand, decide, or act within its purpose and scope; remove parts that are irrelevant, duplicate, or redundant. Do not cut necessary content just to make the document shorter — the goal is "sufficient and clear," not "as short as possible."
+* **Lead into the point, don't go around it:** If the reader already has enough context, go straight to the main content. If the content depends on background, current state, the problem, or the goal, provide that information first — do not drop the lead-in just to shorten the text if omitting it would make the reader misunderstand or struggle to follow. Do not open with filler, long background, or irrelevant information.
+* **Follow logical flow:** When presenting an issue, default to `Overview → Detail` and `Symptom → Problem → [Cause / Goal] → Solution`.
 * **Explain before implementing:** Do not present code/configuration before the reader understands the concept and purpose.
 * **One idea per unit:** Each paragraph/section focuses on one main point.
 * **No information dumps:** Only include information that serves understanding, decision-making, or action.
