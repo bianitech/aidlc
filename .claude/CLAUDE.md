@@ -31,6 +31,8 @@ ai-skills/
 │           ├── references/   # Tùy chọn: tài liệu tham chiếu
 │           ├── templates/    # Tùy chọn: template đầu ra
 │           └── scripts/      # Tùy chọn: script tiện ích
+│   └── plugins/              # Plugin Claude Code (gom nhiều skill)
+│       └── <plugin-name>/    # .claude-plugin/plugin.json + skills/<skill-name>/
 │
 ├── dict/                      # Bản phân phối theo platform
 │   ├── claude/               # Claude Code / Claude Projects

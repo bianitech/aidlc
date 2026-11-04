@@ -1,4 +1,4 @@
-# aidlc-testcase
+# aidlc:testcase
 
 Skill sinh test case chuyên nghiệp từ tài liệu yêu cầu (requirements/specs), áp dụng 4 phương pháp thiết kế (EP/BVA/ST/EG) theo flow 8 nhóm có cấu trúc.
 
@@ -55,7 +55,7 @@ Ngoài ra, có thể xuất **Excel (.xlsx)** khi yêu cầu — xem [Xuất Exc
 **Cách 1 — Gọi trực tiếp:**
 
 ```text
-/aidlc-testcase
+/aidlc:testcase
 Viết test case cho feature đăng nhập, requirement ở: context/specs/login/requirements.md
 ```
 

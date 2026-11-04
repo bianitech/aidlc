@@ -1,4 +1,4 @@
-# aidlc-workflow
+# aidlc:workflow
 
 Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự án), **spec** (thiết kế cấp tính năng), **Quick Flow** (một file plan cho task nhỏ) và **Vibe code** (sửa thẳng cho light change). AI tự nhận diện ý định của bạn và chạy đúng flow.
 
@@ -46,10 +46,10 @@ Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn th�
 
 ### Kích hoạt
 
-**Cách 1 (chính):** Gõ `/aidlc-workflow` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
+**Cách 1 (chính):** Gõ `/aidlc:workflow` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
 
 ```text
-/aidlc-workflow
+/aidlc:workflow
 Tạo steering cho dự án này. Stack: NestJS, PostgreSQL, React.
 ```
 

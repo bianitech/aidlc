@@ -25,5 +25,5 @@ TestResults.xml
 **/.DS_Store
 __pycache__
 tmp
-source/skills/aidlc-testcase-workspace
+source/plugins/aidlc/skills/testcase-workspace
 

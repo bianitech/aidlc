@@ -1,4 +1,4 @@
-# aidlc-spec
+# aidlc:spec
 
 Skill tạo tài liệu đặc tả kỹ thuật (SRS và BD) cho từng màn hình hoặc chức năng cụ thể.
 
@@ -13,7 +13,7 @@ Skill tạo tài liệu đặc tả kỹ thuật (SRS và BD) cho từng màn h�
 ## Cấu trúc
 
 ```
-aidlc-spec/
+spec/
 ├── SKILL.md                          # Orchestrator: routing SRS vs BD, shared conventions
 ├── srs-flow.md                        # SRS workflow (STEP 0–3), quality gates, rules
 ├── bd-flow.md                         # BD workflow (STEP 0–3), quality gates, rules

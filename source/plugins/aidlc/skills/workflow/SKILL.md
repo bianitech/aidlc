@@ -1,5 +1,5 @@
 ---
-name: aidlc-workflow
+name: workflow
 version: 3.7.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>

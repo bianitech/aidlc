@@ -1,5 +1,5 @@
 ---
-name: aidlc-review
+name: review
 version: 1.5.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
@@ -7,7 +7,7 @@ description: >-
   Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file review-report-YYMMDD-HHmm.md trong {reviews_dir}/{scope-name}/ (mặc định: context/reviews/{scope-name}/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review".
 ---
 
-# aidlc-review
+# aidlc:review
 
 ## Cấu hình đường dẫn
 

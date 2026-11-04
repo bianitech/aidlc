@@ -126,4 +126,4 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 Khi toàn bộ Phase A và Phase B đã xong (code đã triển khai):
 
-**Nếu skill `aidlc-review` có sẵn trong project** → đề xuất người dùng thực hiện review bằng skill này. Lưu ý quan trọng: nên **mở session mới** để tránh thiên kiến — cùng một session vừa code vừa review sẽ khó phát hiện lỗi khách quan.
+**Nếu skill `aidlc:review` có sẵn trong project** → đề xuất người dùng thực hiện review bằng skill này. Lưu ý quan trọng: nên **mở session mới** để tránh thiên kiến — cùng một session vừa code vừa review sẽ khó phát hiện lỗi khách quan.

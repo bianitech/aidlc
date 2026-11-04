@@ -36,7 +36,7 @@ Nếu `.sync.log` chưa tồn tại, coi như tất cả file đều cần sync.
 
 ### Bước 2: Xác định file cần sync
 
-Quét `source/rules/*.md` và `source/skills/*/` để tìm:
+Quét `source/rules/*.md`, `source/skills/*/` và `source/plugins/*/skills/*/` để tìm:
 - File có version mới hơn so với `.sync.log`
 - File source mới chưa có trong log
 - File source đã bị xóa (có trong log nhưng không còn trong source)
@@ -49,6 +49,9 @@ Với mỗi file source cần sync, cập nhật target theo đúng mapping:
 |--------|--------|--------|-------|------|
 | `source/rules/*.md` | `dict/claude/rules/*.md` | `dict/cursor/rules/*.mdc` | Merge vào `dict/codex/AGENTS.md` | `dict/kiro/steering/*.md` |
 | `source/skills/<name>/` | `dict/claude/skills/<name>/` | `dict/cursor/skills/<name>/` | `dict/codex/skills/<name>/` | `dict/kiro/skills/<name>/` |
+| `source/plugins/<plugin>/skills/<name>/` | `dict/claude/skills/<plugin>-<name>/` | `dict/cursor/skills/<plugin>-<name>/` | `dict/codex/skills/<plugin>-<name>/` | `dict/kiro/skills/<plugin>-<name>/` |
+
+> Skill trong plugin khi sync sang `dict/` đổi tên thành `<plugin>-<name>` (vd. `source/plugins/aidlc/skills/review/` → `dict/*/skills/aidlc-review/`), đồng thời đổi `name:` trong SKILL.md và lệnh `/<plugin>:<name>` thành `/<plugin>-<name>`.
 
 ### Bước 4: Quy tắc chuyển đổi
 

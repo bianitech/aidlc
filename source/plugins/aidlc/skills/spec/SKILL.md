@@ -1,5 +1,5 @@
 ---
-name: aidlc-spec
+name: spec
 version: 4.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
@@ -12,7 +12,7 @@ description: >-
   cho mọi domain và loại ứng dụng.
 ---
 
-# aidlc-spec (SRS + BD cho từng màn hình / chức năng)
+# aidlc:spec (SRS + BD cho từng màn hình / chức năng)
 
 ## Mục đích
 
@@ -74,7 +74,7 @@ python3 <skill-dir>/scripts/export_doc.py {specs_dir}/{spec-name}/SRS.md [output
 python3 <skill-dir>/scripts/export_doc.py  {specs_dir}/{spec-name}/BD.md  [output.docx]
 ```
 
-- `<skill-dir>` = đường dẫn đến thư mục skill `aidlc-spec` (chứa file SKILL.md này).
+- `<skill-dir>` = đường dẫn đến thư mục skill `spec` (chứa file SKILL.md này).
 - Nếu không chỉ định `output.docx`, file docx sẽ được tạo cùng thư mục với file `.md`.
 - Script yêu cầu package `python-docx`. Nếu chưa có → chạy `pip install python-docx` trước.
 
