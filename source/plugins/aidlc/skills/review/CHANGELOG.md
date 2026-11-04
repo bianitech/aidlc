@@ -2,6 +2,27 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [2.0.0]
+
+### Changed
+
+- **BREAKING — Chuyển vào plugin `aidlc`:** skill đổi tên `aidlc-review` → `review`, nằm tại `source/plugins/aidlc/skills/review/`, gọi bằng `/aidlc:review`.
+- **BREAKING — Vị trí report:** `{reviews_dir}/{scope-name}/review-report-YYMMDD-HHmm.md` → `{detail_dir}/review/report-{task}-YYMMDD-HHmm.md` (mặc định `docs/specs/{spec}/details/{detail}/review/`). Report luôn gắn với một spec và một detail; không có spec phù hợp thì tạo mới.
+- **BREAKING — Đặt tên report:** bỏ `scope-name` (lấy từ tên spec / PR / branch), thay bằng `{task}`: tên chức năng, `full`, `plan`, `cr-{cr}` hoặc `fixbug-{bug}`.
+- **Đọc config:** dùng file chung `../../shared/config.md` thay cho phần đọc `aidlc.config.yml` viết riêng trong skill. Key config phẳng: `specs_dir`, `steering_dir`, `perspective_dir` (bỏ prefix `aidlc-` và section theo skill).
+- **Giá trị mặc định:** `steering_dir` đổi từ `context/steering` → `docs/steering`.
+- **Markdown link trong report:** prefix ra project root tính theo `{specs_dir}/{spec}/details/{detail}/review` (6 cấp với mặc định); link ID trỏ tương đối tới `../requirements.md` hoặc `../../../SRS.md`.
+- **Đầu vào review:** đọc thêm `{spec_dir}/SRS.md`, `{spec_dir}/BD.md` ngoài `requirements.md`, `design.md` của detail; lấy danh sách file từ `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md`.
+- **`templates/review-report.md`:** tiêu đề đổi thành `Review Report — {spec} / {detail} — {task}`.
+
+### Added
+
+- **Perspective:** bước 6 trong "Trước khi bắt đầu" — đọc `{perspective_dir}/review.md` (nếu có) trước AI Review; checklist trong perspective bổ sung vào checklist AI Review.
+
+### Removed
+
+- **Key `reviews_dir`** — report luôn nằm trong thư mục detail của spec.
+
 ## [1.5.0]
 
 ### Changed

@@ -2,6 +2,28 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.0.0]
+
+### Changed
+
+- **BREAKING — Chuyển vào plugin `aidlc`:** skill đổi tên `aidlc-workflow` → `workflow`, nằm tại `source/plugins/aidlc/skills/workflow/`, gọi bằng `/aidlc:workflow`.
+- **BREAKING — Vị trí spec và quick flow:** `{specs_dir}/<slug>/` → `{detail_dir}/` = `{specs_dir}/{spec}/details/{platform}[_{subspec}]/`. Một spec có thể có nhiều detail (theo platform, hoặc một platform chia nhiều bộ để triển khai dần); SRS/BD nằm ở tầng spec, dùng chung cho mọi detail.
+- **BREAKING — Tên file quick flow:** `fixbug-{bug}.md` → `fixbug_{bug}.md`, `cr-{cr}.md` → `cr_{cr}.md`.
+- **BREAKING — Key config và mặc định:** `aidlc-workflow.steering_dir` / `aidlc-workflow.specs_dir` → `steering_dir` / `specs_dir` (key phẳng); mặc định đổi từ `context/steering`, `context/specs` → `docs/steering`, `docs/specs`.
+- **Đọc config:** dùng file chung `../../shared/config.md`; cách xác định `{spec}` và `{detail}` theo § Xác định `{spec}` / § Xác định `{detail}`.
+- **Spec flow — đầu vào `requirements.md`:** trích BR/FR từ `{spec_dir}/SRS.md` / `BD.md` (giữ trace ID) cho phạm vi detail; được thêm yêu cầu kỹ thuật riêng của platform nhưng phải đánh dấu và ghi Open Questions để báo team cập nhật SRS. Không có SRS/BD → soạn trực tiếp từ yêu cầu user.
+- **Template `requirements.md`, `design.md`, `tasks.md`:** frontmatter `name` đổi `{feature-slug}` → `{spec}-{detail}` để không trùng khi một spec có nhiều detail.
+- **`README.md`, `templates/product.md`, `templates/structure.md`, `references/steering-quality-checklist.md`:** cập nhật đường dẫn theo cấu trúc mới.
+
+### Added
+
+- **Perspective:** đọc file perspective ngay trước khi soạn từng artifact — `{perspective_dir}/steering.md` (steering flow), `spec/requirements.md`, `spec/design.md`, `spec/task.md` (spec flow), `spec/plan.md`, `spec/cr.md`, `spec/fixbug.md` (quick flow).
+
+### Fixed
+
+- **`spec-flow.md`, `steering-flow.md`:** tham chiếu mục `SKILL.md § Đọc config` không tồn tại → trỏ đúng mục cấu hình đường dẫn.
+- **`spec-flow.md`:** đường dẫn SRS cũ `docs/srs/<feature-slug>/srs.md` và tên skill `aidlc-srs` (không còn tồn tại) → `{spec_dir}/SRS.md`, skill `aidlc:spec`.
+
 ## [3.7.1]
 
 ### Fixed

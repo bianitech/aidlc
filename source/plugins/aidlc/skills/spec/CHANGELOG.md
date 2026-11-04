@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.0.0] — Chuyển vào plugin `aidlc`, cấu trúc thư mục spec dùng chung
+
+### Changed
+
+- **BREAKING — Chuyển vào plugin `aidlc`:** skill đổi tên `aidlc-spec` → `spec`, nằm tại `source/plugins/aidlc/skills/spec/`, gọi bằng `/aidlc:spec`.
+- **BREAKING — Key config:** `aidlc-spec.specs_dir` → `specs_dir` (key phẳng, dùng chung cho mọi skill trong plugin). Mặc định giữ nguyên `docs/specs`.
+- **Đọc config:** dùng file chung `../../shared/config.md` thay cho phần đọc `aidlc.config.yml` viết riêng trong skill.
+- **Biến đường dẫn:** `{specs_dir}/{spec-name}/` → `{spec_dir}/`; `{spec-name}` → `{spec}` trong toàn bộ SKILL.md, flow file, reference và template.
+- **Phạm vi ghi:** SRS, BD, `wireframes/` là tài liệu dùng chung cho mọi team ở tầng spec; skill không ghi vào `testcases/` và `details/` (thuộc skill testcase và workflow).
+- **`README.md`:** cây output dùng `{specs_dir}/{spec}/`, thêm `wireframes/`; sửa tên template `srs.md`/`bd.md` → `SRS.md`/`BD.md` cho đúng file thật.
+
+### Added
+
+- **Perspective:** đọc `{perspective_dir}/SRS.md` cuối STEP 0 của SRS flow và `{perspective_dir}/BD.md` ở STEP 0 của BD flow (nếu có); không lấy perspective làm nguồn BR/FR.
+
+---
+
 ## [4.0.0] — SRS flow Requirement-Centric: Customer Request, Scope/Impact, BR Grouping, Single Source of Truth
 
 ### Changed

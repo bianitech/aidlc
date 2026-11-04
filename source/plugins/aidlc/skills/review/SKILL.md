@@ -1,6 +1,6 @@
 ---
 name: review
-version: 1.5.3
+version: 2.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
