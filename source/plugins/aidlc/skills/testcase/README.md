@@ -23,7 +23,7 @@ Skill sinh test case chuyên nghiệp từ tài liệu yêu cầu (requirements/
 
 ## Output (Đầu ra)
 
-File markdown tại: `docs/test/cases/{spec}/{spec}-{version}.md`
+File markdown tại: `{specs_dir}/{spec}/testcases/{name}-{version}.md` (mặc định `specs_dir` = `docs/specs`)
 
 | Section | Mô tả | Khi nào có |
 |---------|--------|-----------|
@@ -56,7 +56,7 @@ Ngoài ra, có thể xuất **Excel (.xlsx)** khi yêu cầu — xem [Xuất Exc
 
 ```text
 /aidlc:testcase
-Viết test case cho feature đăng nhập, requirement ở: context/specs/login/requirements.md
+Viết test case cho feature đăng nhập, requirement ở: docs/specs/login/details/web/requirements.md
 ```
 
 **Cách 2 — Trigger tự động** qua rule `aidlc-testcase-trigger` khi prompt chứa từ khoá:
@@ -88,14 +88,14 @@ Chuẩn bị → Phase 1 (Sinh TC) → Phase 2 (Priority) → Phase 3 (Dedup) �
 ```bash
 # Layout mặc định
 python scripts/export_xls.py \
-    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
-    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+    --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
+    --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 
 # Theo template tuỳ chỉnh
 python scripts/export_xls_with_template.py \
-    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+    --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
     --template "docs/test/template.xlsx" \
-    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+    --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 ```
 
 Xem hướng dẫn tạo template tại `docs/excel-template-guide.md`.

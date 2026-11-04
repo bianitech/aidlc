@@ -485,7 +485,7 @@ Production:   [CloudWatch | Datadog | ELK | Firebase Crashlytics | Sentry]
 <!--
 Sau khi điền Section 0 (Project Type), uncomment đúng checklist bên dưới và xóa các loại không dùng.
 Checklist này chỉ mô tả scaffolding/pattern đặt file theo project type.
-Nó KHÔNG thay thế implementation plan; thứ tự task, file list cụ thể, API/data design, test cases và acceptance criteria thuộc `context/specs/<feature-slug>/tasks.md` + `design.md`.
+Nó KHÔNG thay thế implementation plan; thứ tự task, file list cụ thể, API/data design, test cases và acceptance criteria thuộc `{specs_dir}/{spec}/details/{detail}/tasks.md` + `design.md`.
 Checklist phải ở dạng plain text, không comment.
 -->
 

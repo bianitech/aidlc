@@ -1,6 +1,6 @@
 # Steering Flow (khởi tạo → bảo trì)
 
-> **Paths:** `{steering_dir}` và `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Cấu hình đường dẫn). Mặc định: `context/steering` và `context/specs`.
+> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/config.md` § Cấu trúc thư mục spec.
 
 ## Phạm vi
 
@@ -19,7 +19,7 @@ Steering files ghi lại kiến thức toàn dự án giúp định hướng hà
 
 ## Phase 0 — Discovery
 
-Trước khi tạo hoặc cập nhật steering, xác định **workspace root** chứa `context/` hoặc root repo hiện tại, rồi đọc tối thiểu:
+Trước khi tạo hoặc cập nhật steering, xác định **workspace root** (root repo hiện tại), rồi đọc tối thiểu:
 
 - `README*`, docs tổng quan, package/config files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, v.v.)
 - Cấu trúc thư mục cấp cao (`src/`, `lib/`, `app/`, `server/`, `test/`, `docs/`, v.v.)

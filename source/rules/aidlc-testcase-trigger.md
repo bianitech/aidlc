@@ -1,21 +1,21 @@
 ---
-version: 1.2.0
+version: 1.3.0
 description: Trigger aidlc-testcase skill to generate test cases after spec completion, fix bug, code generation, or user request
 alwaysApply: true
 ---
 
 # aidlc Test Case — Trigger
 
-> **Paths:** Đọc `aidlc.config.yml` ở project root. `workflow.specs_dir` (mặc định: `context/specs`), `testcase.cases_dir` (mặc định: `docs/test/cases`), `testcase.test_dir` (mặc định: `docs/test`) là các biến `{workflow_specs_dir}`, `{cases_dir}`, `{test_dir}` dùng trong rule này.
+> **Paths:** Đọc `aidlc.config.yml` ở project root. `specs_dir` (mặc định: `docs/specs`), `test_dir` (mặc định: `docs/test`). Thư mục spec: `{spec_dir}` = `{specs_dir}/<spec>`; detail: `{detail_dir}` = `{spec_dir}/details/<platform>[_<subspec>]`; test case: `{spec_dir}/testcases/`.
 
 ## Khi nào kích hoạt
 
 ### 1. Hoàn thành tasks.md trong spec workflow
 
-Khi vừa tạo xong `tasks.md` trong `{workflow_specs_dir}/<slug>/` (bước cuối của Giai đoạn A — skill `aidlc-workflow`, spec flow):
+Khi vừa tạo xong `tasks.md` trong `{detail_dir}/` (bước cuối của Giai đoạn A — skill `aidlc-workflow`, spec flow):
 
-- Kiểm tra thư mục `{cases_dir}/<slug>/` đã có file test case chưa
-- Nếu **chưa có** → hỏi: _"Spec đã hoàn thành. Bạn có muốn tạo test case cho `<slug>` không?"_
+- Kiểm tra `{spec_dir}/testcases/` đã có test case cho phạm vi này chưa
+- Nếu **chưa có** → hỏi: _"Spec đã hoàn thành. Bạn có muốn tạo test case cho `<spec>` không?"_
 - Nếu **đã có** → không hỏi (test case đã tồn tại)
 
 ### 2. Fix bug
@@ -29,8 +29,8 @@ Khi user yêu cầu fix bug (nhận diện qua keyword: `fix`, `bug`, `hotfix`, 
 
 Khi agent vừa implement code xong (thực thi tasks trong `tasks.md`, đánh dấu checkbox hoàn thành):
 
-- Kiểm tra thư mục `{cases_dir}/<slug>/` đã có file test case chưa
-- Nếu **chưa có** → hỏi: _"Code đã implement xong. Bạn có muốn tạo test case cho `<slug>` không?"_
+- Kiểm tra `{spec_dir}/testcases/` đã có test case cho phạm vi này chưa
+- Nếu **chưa có** → hỏi: _"Code đã implement xong. Bạn có muốn tạo test case cho `<spec>` không?"_
 - Nếu **đã có** → không hỏi
 
 ### 4. User yêu cầu trực tiếp
@@ -44,7 +44,7 @@ Khi user yêu cầu tạo test case (nhận diện qua keyword: `test case`, `t�
 
 Khi user yêu cầu tạo file Excel cho test case (nhận diện qua keyword: `excel`, `export excel`, `xuất excel`, `tạo excel`, `xlsx`):
 
-- Xác định file test case nguồn trong `{cases_dir}/{spec}/{spec}-{version}.md`
+- Xác định file test case nguồn trong `{spec_dir}/testcases/<name>-<version>.md`
 - Nếu file `.md` tồn tại:
   - Nếu `{test_dir}/template.xlsx` tồn tại → chạy `scripts/export_xls_with_template.py`
   - Nếu không có template → chạy `scripts/export_xls.py`
@@ -62,5 +62,5 @@ Khi user yêu cầu tạo file Excel cho test case (nhận diện qua keyword: `
 ## Áp dụng cho mọi IDE/agent
 
 Rule này áp dụng bất kể quy trình spec/code được thực hiện qua skill riêng hay tích hợp sẵn trong IDE:
-- Các IDE dùng skill (Claude, Cursor, Codex): `{workflow_specs_dir}/`, `{cases_dir}/{spec}/`
-- Kiro (tích hợp sẵn): `.kiro/specs/`, `{cases_dir}/{spec}/`
+- Các IDE dùng skill (Claude, Cursor, Codex): `{detail_dir}/`, `{spec_dir}/testcases/`
+- Kiro (tích hợp sẵn): `.kiro/specs/`, `{spec_dir}/testcases/`

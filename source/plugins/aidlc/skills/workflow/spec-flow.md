@@ -1,13 +1,13 @@
 # Spec Flow (soạn thảo → triển khai)
 
-> **Paths:** `{specs_dir}` và `{steering_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Cấu hình đường dẫn). Mặc định: `context/specs` và `context/steering`.
+> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/config.md` § Cấu trúc thư mục spec.
 
 ## Phạm vi
 
-Mỗi tính năng nằm trong:
+Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 ```
-{specs_dir}/<feature-slug>/
+{spec_dir}/details/{detail}/      ← {detail_dir}
 ├── requirements.md
 ├── design.md
 └── tasks.md
@@ -15,9 +15,11 @@ Mỗi tính năng nằm trong:
 
 **Ngôn ngữ của repo:** Nếu `{specs_dir}/` đã có sẵn spec, hãy theo **ngôn ngữ**, **tiêu đề**, **đánh số**, và **truy vết** từ các thư mục cùng cấp. Không giả định stack — điều chỉnh độ sâu theo từng công việc.
 
-### Feature slug
+### Tên spec và detail
 
-Chữ thường nối gạch ngang: `user-auth`, `dynamic-response-templating`. Khớp với tên trong `{specs_dir}/` hiện có.
+- `{spec}`: chữ thường nối gạch ngang (`user-auth`, `article-management`), khớp với tên trong `{specs_dir}/` hiện có.
+- `{detail}`: `{platform}` hoặc `{platform}_{subspec}` (`web`, `android`, `api_comment`).
+- Cách xác định: `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
 ---
 
@@ -47,7 +49,7 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Template:** `templates/requirements.md` — nguồn sự thật duy nhất cho cấu trúc section, thứ tự field, và hướng dẫn từng mục.
 
-**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/<feature-slug>/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec; `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Introduction).
+**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`) đã approved. SRS/BD dùng chung cho mọi detail; `requirements.md` chỉ lấy phần/case thuộc detail này (giữ trace ID) — khai báo scope slice ở Section 1 (Introduction). Được thêm yêu cầu kỹ thuật riêng của platform chưa có trong SRS: đánh dấu rõ và ghi vào Open Questions để dev báo team cập nhật SRS. Không có SRS/BD → soạn trực tiếp từ yêu cầu của user.
 
 **Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 
@@ -95,7 +97,7 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 1. Xác định workspace root.
 2. Đọc **tất cả** `{steering_dir}/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
-3. Mở `{specs_dir}/<slug>/`; hỏi `slug` nếu thiếu.
+3. Mở `{detail_dir}/`; xác định `{spec}` / `{detail}` theo `shared/config.md` nếu thiếu.
 4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
 
 ### 2. Đọc spec (theo thứ tự)

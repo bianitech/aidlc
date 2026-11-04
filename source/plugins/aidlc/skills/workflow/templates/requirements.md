@@ -1,5 +1,5 @@
 ---
-name: requirements-{feature-slug}
+name: requirements-{spec}-{detail}
 version: 1.0.0
 description: {Tóm tắt 1 câu feature này làm gì — không lặp lại nội dung Introduction}
 based-on: {Đường dẫn tài liệu / URL}
@@ -48,7 +48,7 @@ Từ đây, mỗi requirement dùng dòng `**Rules:**` trỏ tới ID tài liệ
 không rewrite lại logic/case đã có ở đó.
 -->
 
-- **Tài liệu:** [SRS / Basic Design] — [đường dẫn file, VD: `docs/srs/{spec-name}/srs.md`]
+- **Tài liệu:** [SRS / Basic Design] — [đường dẫn file, VD: `docs/specs/{spec}/SRS.md`]
 - **Phạm vi lấy (scope slice):** [spec này implement phần nào của tài liệu gốc — VD: chỉ role Admin, chỉ FR-03/FR-05, không bao gồm mobile]
 
 ---

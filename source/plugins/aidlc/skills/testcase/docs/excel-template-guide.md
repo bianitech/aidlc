@@ -84,7 +84,7 @@ Script tự động tạo sheet Overview với layout mặc định gồm: docum
 | `{doc_title}` | Tiêu đề document đầy đủ | `Test Cases: Payment Checkout` |
 | `{spec_name}` | Tên spec/feature | `Payment Checkout` |
 | `{version}` | Version từ frontmatter | `1.2.0` |
-| `{based_on}` | Đường dẫn tài liệu nguồn | `context/specs/payment/requirements.md` |
+| `{based_on}` | Đường dẫn tài liệu nguồn | `docs/specs/payment/details/web/requirements.md` |
 | `{author}` | Tên tác giả | `TuyenNV` |
 | `{created_at}` | Ngày tạo file test case | `2026-09-19` |
 | `{reviewer}` | Tên reviewer | _(trống)_ |
@@ -122,9 +122,9 @@ Chèn toàn bộ nội dung một section từ file markdown. Tương ứng vớ
 
 ```bash
 python3 scripts/export_xls_with_template.py \
-    --input "docs/test/cases/{spec}/{spec}-{version}.md" \
+    --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
     --template "docs/test/template.xlsx" \
-    --output "docs/test/cases/{spec}/{spec}-{version}.xlsx"
+    --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 ```
 
 ### Tham số

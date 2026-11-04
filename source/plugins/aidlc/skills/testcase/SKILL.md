@@ -19,27 +19,19 @@ description: >-
 
 ## Đọc config
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
-
-| Biến | Key |
-|------|-----|
-| `{cases_dir}` | `testcase.cases_dir` |
-| `{test_dir}` | `testcase.test_dir` |
-| `{workflow_specs_dir}` | `workflow.specs_dir` |
-| `{spec_specs_dir}` | `spec.specs_dir` |
-| `{perspective_dir}` | `improvement.perspective_dir` |
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{test_dir}` và `{perspective_dir}`.
 
 ---
 
 ## Phạm vi
 
-Sinh test case cho từng spec/feature, output tại:
+Test case luôn gắn với một spec (xác định theo `shared/config.md` § Xác định `{spec}`), output tại:
 
 ```
-{cases_dir}/{spec}/{spec}-{version}.md
+{spec_dir}/testcases/{name}-{version}.md
 ```
 
-- `{spec}` — tên feature, kebab-case (VD: `payment-checkout`)
+- `{name}` — tên file kebab-case, tester/agent tự quyết theo yêu cầu: cả spec (mặc định `{spec}`), theo detail (VD: `android`, `web_comment`), hoặc theo nhóm nghiệp vụ (VD: `article-publish`). Thông báo cách chia đã chọn cho user.
 - `{version}` — semver kế thừa từ template khi tạo mới (VD: `1.0.0`), tăng khi cập nhật
 
 **Khi cập nhật:** file mới được tạo với version mới; file cũ **không tự động xóa** — mặc định để user tự quản lý. Nếu user muốn thay thế file cũ → hỏi xác nhận trước khi xóa.
@@ -51,7 +43,7 @@ Sinh test case cho từng spec/feature, output tại:
 - Tên spec/feature — suy ra từ tên file, nội dung requirement, hoặc context user cung cấp. **Chỉ hỏi lại nếu không thể xác định.**
 - Nguồn requirement (ít nhất 1 trong các dạng sau):
   - SRS, Basic Design, BRD, user story, acceptance criteria, high-level requirement, hoặc bất kỳ input nào chứa requirement
-  - Nếu user chỉ nhập tên spec → ưu tiên tìm trong `{spec_specs_dir}/{spec}/` và `{workflow_specs_dir}/{spec}/`
+  - Nếu user chỉ nhập tên spec → tìm trong `{spec_dir}/` (SRS, BD) và `{spec_dir}/details/*/requirements.md`
 
 ### Tuỳ chọn
 
@@ -250,7 +242,7 @@ Thực hiện trước khi sinh bất kỳ test case nào:
 
 1. Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp)
 2. Đọc requirement theo thứ tự ưu tiên:
-   `{workflow_specs_dir}/{spec}/requirements.md` → `{spec_specs_dir}/{spec}/SRS.md` → `{spec_specs_dir}/{spec}/BD.md` → input trực tiếp từ user
+   `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` (test cho detail cụ thể, hoặc spec không có SRS/BD) → input trực tiếp từ user
 3. Nếu `{perspective_dir}/testcase.md` tồn tại → đọc ngay trước Phase 1 và áp dụng theo `shared/config.md` § Perspective (quan điểm test của dự án: nhóm case ưu tiên, mức chi tiết step, quy ước dữ liệu test)
 4. Nếu có mockup URL / screenshot / wireframe → xem qua để hiểu UI flow và trạng thái màn hình
 5. Áp dụng Gap Policy: phân loại gap nhỏ (ghi Open Questions, tiếp tục) vs gap lớn (dừng, hỏi user)
@@ -426,28 +418,28 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 
 ### Output
 
-1. Lưu file `{cases_dir}/{spec}/{spec}-{version}.md` theo Output Structure
+1. Lưu file `{spec_dir}/testcases/{name}-{version}.md` theo Output Structure
 2. Hiển thị summary cho user
 3. **Nếu có Open Questions** → thông báo cho user; khi user trả lời → bổ sung test case tương ứng
 
 ### Excel Export (khi user yêu cầu)
 
-1. Xác định file markdown nguồn: `{cases_dir}/{spec}/{spec}-{version}.md`
+1. Xác định file markdown nguồn: `{spec_dir}/testcases/{name}-{version}.md`
 2. **Kiểm tra template**: `{test_dir}/template.xlsx` có tồn tại không
 
    **Trường hợp A — CÓ template**:
    ```bash
    python3 scripts/export_xls_with_template.py \
-     --input "{cases_dir}/{spec}/{spec}-{version}.md" \
+     --input "{spec_dir}/testcases/{name}-{version}.md" \
      --template "{test_dir}/template.xlsx" \
-     --output "{cases_dir}/{spec}/{spec}-{version}.xlsx"
+     --output "{spec_dir}/testcases/{name}-{version}.xlsx"
    ```
 
    **Trường hợp B — KHÔNG có template**:
    ```bash
    python3 scripts/export_xls.py \
-     --input "{cases_dir}/{spec}/{spec}-{version}.md" \
-     --output "{cases_dir}/{spec}/{spec}-{version}.xlsx"
+     --input "{spec_dir}/testcases/{name}-{version}.md" \
+     --output "{spec_dir}/testcases/{name}-{version}.xlsx"
    ```
 
 3. File Excel gồm **2 sheets**:

@@ -6,9 +6,9 @@ author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Quy trình AIDLC hợp nhất gồm ba flow: (1) Steering Flow tạo/cập nhật
   {steering_dir}/ (product.md, tech.md, structure.md — kiến thức toàn dự án
-  định hướng AI, mặc định: context/steering/); (2) Spec Flow soạn thảo
-  {specs_dir}/<slug>/ (requirements.md, design.md, tasks.md, mặc định:
-  context/specs/<slug>/) rồi triển khai từ tasks.md; (3) Quick Flow tạo một
+  định hướng AI, mặc định: docs/steering/); (2) Spec Flow soạn thảo
+  {spec_dir}/details/{detail}/ (requirements.md, design.md, tasks.md, mặc định:
+  docs/specs/{spec}/details/{detail}/) rồi triển khai từ tasks.md; (3) Quick Flow tạo một
   file plan duy nhất (fixbug / cr / plan) cho task nhỏ. Task cực nhỏ
   (light change) thì Vibe code — sửa thẳng, không cần file tài liệu. Luôn dùng
   skill này khi người dùng đề cập bất kỳ bước nào trong AIDLC: viết requirement
@@ -37,10 +37,11 @@ steering → requirements → design → tasks → triển khai
 ├── tech.md                    # Tech stack & coding standards
 └── structure.md               # Kiến trúc & cấu trúc thư mục
 
-{specs_dir}/<feature-slug>/    # Quyết định cấp feature
-├── requirements.md            # Cái gì & tại sao
-├── design.md                  # Làm thế nào
-└── tasks.md                   # Theo thứ tự nào
+{spec_dir}/                    # Một feature (SRS/BD dùng chung — skill spec)
+└── details/{detail}/          # = {detail_dir}: một bộ triển khai (theo platform / giai đoạn)
+    ├── requirements.md        # Cái gì & tại sao
+    ├── design.md              # Làm thế nào (tương đương TDD / Detailed Design)
+    └── tasks.md               # Theo thứ tự nào
 ```
 
 ---
@@ -49,13 +50,7 @@ steering → requirements → design → tasks → triển khai
 
 ### Cấu hình đường dẫn
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
-
-| Biến | Key |
-|------|-----|
-| `{steering_dir}` | `workflow.steering_dir` |
-| `{specs_dir}` | `workflow.specs_dir` |
-| `{perspective_dir}` | `improvement.perspective_dir` |
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
 Trước khi tạo/cập nhật steering, `requirements.md`, `design.md`, `tasks.md`, plan, CR hoặc fix bug, đọc file perspective tương ứng theo `shared/config.md` § Perspective.
 
@@ -193,7 +188,7 @@ Khi brief thiếu context tối thiểu — persona/actor chính, stack/componen
 
 > **Khi áp dụng:** Mỗi khi phân vân "nội dung này thuộc steering hay spec?" — kiểm tra trong suốt quá trình soạn thảo. Câu hỏi nhanh: *nội dung này áp dụng cho nhiều feature hay chỉ một?* Nếu chỉ một feature → thuộc spec.
 
-| Nội dung | Steering (`{steering_dir}/`) | Spec (`{specs_dir}/<slug>/`) |
+| Nội dung | Steering (`{steering_dir}/`) | Spec (`{detail_dir}/`) |
 | --- | --- | --- |
 | Domain terms | Canonical glossary toàn dự án | Term phụ của feature nếu cần; không đổi canonical term |
 | Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature → acceptance criteria (EARS) trong `requirements.md` |
@@ -249,14 +244,14 @@ Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 - `structure.md` → `{steering_dir}/structure.md`
 
 **Spec** (trong `templates/`):
-- `requirements.md` → `{specs_dir}/<slug>/requirements.md`
-- `design.md` → `{specs_dir}/<slug>/design.md`
-- `tasks.md` → `{specs_dir}/<slug>/tasks.md`
+- `requirements.md` → `{detail_dir}/requirements.md`
+- `design.md` → `{detail_dir}/design.md`
+- `tasks.md` → `{detail_dir}/tasks.md`
 
 **Quick Flow** (trong `templates/`):
-- `fixbug.md` → `{specs_dir}/<slug>/fixbug-{bug}.md`
-- `cr.md` → `{specs_dir}/<slug>/cr-{cr}.md`
-- `plan.md` → `{specs_dir}/<slug>/plan.md`
+- `fixbug.md` → `{detail_dir}/fixbug_{bug}.md`
+- `cr.md` → `{detail_dir}/cr_{cr}.md`
+- `plan.md` → `{detail_dir}/plan.md`
 
 **Flow files:**
 - `steering-flow.md` — quy trình Steering Flow

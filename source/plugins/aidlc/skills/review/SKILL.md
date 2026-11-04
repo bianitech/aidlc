@@ -4,21 +4,14 @@ version: 1.5.3
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file review-report-YYMMDD-HHmm.md trong {reviews_dir}/{scope-name}/ (mặc định: context/reviews/{scope-name}/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review".
+  Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file report-{task}-YYMMDD-HHmm.md trong {detail_dir}/review/ (mặc định: docs/specs/{spec}/details/{detail}/review/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review".
 ---
 
 # aidlc:review
 
 ## Biến đường dẫn
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
-
-| Biến | Key |
-|------|-----|
-| `{reviews_dir}` | `review.reviews_dir` |
-| `{specs_dir}` | `workflow.specs_dir` |
-| `{steering_dir}` | `workflow.steering_dir` |
-| `{perspective_dir}` | `improvement.perspective_dir` |
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}`. Report luôn nằm trong `{detail_dir}/review/`.
 
 ---
 
@@ -30,7 +23,7 @@ Skill thực hiện 3 lượt review liên tiếp và gộp tất cả vào mộ
 [Code bất kỳ] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Peer Review on MR]
 ```
 
-Không yêu cầu quy trình AIDLC — hoạt động với bất kỳ codebase nào. Khi dùng trong quy trình AIDLC, tận dụng thêm `tasks.md`, `requirements.md`, `design.md` để review có ngữ cảnh hơn.
+Review được code bất kỳ, nhưng report luôn gắn với một spec và một detail (tìm spec phù hợp, không có thì tạo mới — xem `shared/config.md`). Tận dụng `tasks.md`, `requirements.md`, `design.md`, SRS/BD nếu có để review có ngữ cảnh hơn.
 
 **Ai làm gì:**
 
@@ -48,19 +41,17 @@ Không yêu cầu quy trình AIDLC — hoạt động với bất kỳ codebase 
 
 Xác định những thông tin sau — hỏi người dùng nếu không có đủ:
 
-1. **Scope review**: File/module/PR/feature cần review. Nếu người dùng không chỉ định cụ thể, hỏi một câu ngắn. Nếu là AIDLC workflow, đọc `{specs_dir}/{spec-name}/tasks.md` để lấy danh sách file.
+1. **Scope review**: File/module/PR/feature cần review. Nếu người dùng không chỉ định cụ thể, hỏi một câu ngắn. Nếu detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng, đọc để lấy danh sách file.
 
-2. **Scope name** (dùng đặt tên thư mục output): Ưu tiên theo thứ tự:
-   - Tên feature/spec trong `{specs_dir}/`
-   - Tên PR / ticket (ví dụ: `feat-user-auth`, `pr-123`)
-   - Tên do người dùng cung cấp
-   - Nếu không suy ra được từ các nguồn trên: hỏi người dùng một câu ngắn trước khi tạo file (thống nhất với section "Tạo file report").
+2. **Spec và detail** (quyết định nơi lưu report): xác định `{spec}` và `{detail}` theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
-3. **Steering** (nếu có): Đọc `{steering_dir}/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
+3. **`{task}`** (dùng trong tên file report) — xem section "Tạo file report".
 
-4. **Tài liệu spec** (nếu có — AIDLC workflow): Đọc `requirements.md` và `design.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
+4. **Steering** (nếu có): Đọc `{steering_dir}/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
 
-5. **Perspective** (nếu có): Đọc `{perspective_dir}/review.md` sau các bước trên, trước AI Review — để biết dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/config.md` § Perspective; checklist trong perspective bổ sung vào checklist AI Review.
+5. **Tài liệu spec** (nếu có): Đọc `{detail_dir}/requirements.md`, `{detail_dir}/design.md` và `{spec_dir}/SRS.md`, `{spec_dir}/BD.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
+
+6. **Perspective** (nếu có): Đọc `{perspective_dir}/review.md` sau các bước trên, trước AI Review — để biết dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/config.md` § Perspective; checklist trong perspective bổ sung vào checklist AI Review.
 
 ---
 
@@ -271,16 +262,16 @@ Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). 
 **Khi trích dẫn ID:** Mỗi ID phải kèm hai thứ — (1) tóm tắt nội dung 1 câu ngắn để người đọc hiểu ngay không cần tra cứu, và (2) link đến file nguồn nếu xác định được dòng.
 
 - **Nếu biết file nguồn và dòng:** dùng markdown link `[ID](đường-dẫn-file#Lxx)`, tiếp theo là dấu gạch ngang và tóm tắt nội dung.
-  - Ví dụ: `[BR-014](context/specs/order/requirements.md#L45) — số lượng tối đa 99 sản phẩm mỗi đơn hàng`
+  - Ví dụ (report tại `{detail_dir}/review/`): `[BR-014](../requirements.md#L45) — số lượng tối đa 99 sản phẩm mỗi đơn hàng`, `[BR-014](../../../SRS.md#L45)` nếu ID nằm trong SRS
 - **Nếu không xác định được file:line (fallback):** viết ID kèm tóm tắt trong ngoặc đơn — `BR-014 (số lượng tối đa 99 sản phẩm mỗi đơn hàng)`.
 - **Không viết ID đơn độc** trong bất kỳ trường hợp nào.
 
-Để tìm dòng của ID trong spec: grep `BR-014` trong `{specs_dir}/{spec-name}/requirements.md` và `design.md`. Để tìm tiêu chí kỹ thuật: grep ID trong `references/ai-review-criteria.md` và `references/dev-review-guide.md`.
+Để tìm dòng của ID trong spec: grep `BR-014` trong `{detail_dir}/requirements.md`, `{detail_dir}/design.md` và `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`. Để tìm tiêu chí kỹ thuật: grep ID trong `references/ai-review-criteria.md` và `references/dev-review-guide.md`.
 
 **Tham chiếu file trong report:** Mọi đề cập đến file name ở bất kỳ chỗ nào trong report PHẢI dùng đường dẫn đầy đủ từ project root, dạng markdown link có số dòng:
 
 ```
-✅ [`src/services/order_service.go:42`](../../../src/services/order_service.go#L42)
+✅ [`src/services/order_service.go:42`](../../../../../../src/services/order_service.go#L42)
 ❌ `order_service.go:42`                    — thiếu full path
 ❌ src/services/order_service.go:42         — thiếu markdown link
 ```
@@ -288,21 +279,21 @@ Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). 
 **Tham chiếu method/function trong report:** Mọi đề cập đến method name ở bất kỳ chỗ nào trong report PHẢI kèm đường dẫn đầy đủ file:method từ project root, dạng markdown link đến dòng định nghĩa:
 
 ```
-✅ [`src/services/order_service.go:OrderService.Create`](../../../src/services/order_service.go#L15)
+✅ [`src/services/order_service.go:OrderService.Create`](../../../../../../src/services/order_service.go#L15)
 ❌ `Create()`          — không rõ file
 ❌ `OrderService.Create` — thiếu file path và link
 ```
 
-**Đường dẫn tương đối trong markdown link:** File report nằm tại `{reviews_dir}/{scope-name}/`, không phải tại project root. Markdown link phải dùng đường dẫn tương đối so với vị trí file report — không phải từ project root.
+**Đường dẫn tương đối trong markdown link:** File report nằm tại `{detail_dir}/review/`, không phải tại project root. Markdown link phải dùng đường dẫn tương đối so với vị trí file report — không phải từ project root.
 
-Cách tính prefix — đếm số path segment trong `{reviews_dir}/{scope-name}`:
-- `context/reviews/{scope}/` → 3 segment → prefix = `../../..`
-- `reviews/{scope}/` → 2 segment → prefix = `../..`
+Cách tính prefix ra project root — đếm số path segment trong `{specs_dir}/{spec}/details/{detail}/review`:
+- `docs/specs/{spec}/details/{detail}/review/` (mặc định) → 6 segment → prefix = `../../../../../..`
+- `specs/{spec}/details/{detail}/review/` → 5 segment → prefix = `../../../../..`
 
 Áp dụng: display text giữ nguyên đường dẫn từ root; URL dùng prefix đã tính:
 
 ```
-✅ [`src/services/order.go:42`](../../../src/services/order.go#L42)   — report tại context/reviews/{scope}/
+✅ [`src/services/order.go:42`](../../../../../../src/services/order.go#L42)   — report tại docs/specs/{spec}/details/{detail}/review/
 ❌ [`src/services/order.go:42`](src/services/order.go#L42)            — link không hoạt động vì thiếu prefix
 ```
 
@@ -314,18 +305,21 @@ Cách tính prefix — đếm số path segment trong `{reviews_dir}/{scope-name
 
 **Đọc template:** `templates/review-report.md`
 
-**Tên file:** `review-report-YYMMDD-HHmm.md`
-- Ví dụ: `review-report-260920-1435.md`
+**Vị trí:** `{detail_dir}/review/report-{task}-YYMMDD-HHmm.md`
 
-**Vị trí:** `{reviews_dir}/{scope-name}/review-report-YYMMDD-HHmm.md`
+**Xác định `{task}`** (kebab-case):
 
-**Xác định scope-name** — ưu tiên theo thứ tự:
-1. Tên feature/spec (AIDLC: tên thư mục trong specs dir đã cấu hình)
-2. Tên PR hoặc branch (ví dụ: `feat-user-auth`, `pr-123`)
-3. Tên do người dùng cung cấp
-4. Không rõ → hỏi một câu ngắn trước khi tạo file
+| Phạm vi review | `{task}` | Ví dụ tên file |
+|----------------|----------|----------------|
+| Một chức năng cụ thể | Tên chức năng | `report-comment-moderation-260920-1435.md` |
+| Toàn bộ detail | `full` | `report-full-260920-1435.md` |
+| Code theo `plan.md` | `plan` | `report-plan-260920-1435.md` |
+| Code theo `cr_{cr}.md` | `cr-{cr}` | `report-cr-add-tag-filter-260920-1435.md` |
+| Code theo `fixbug_{bug}.md` | `fixbug-{bug}` | `report-fixbug-login-timeout-260920-1435.md` |
 
-Tạo thư mục `{reviews_dir}/{scope-name}/` nếu chưa tồn tại. Điền nội dung đầy đủ theo template — không để trống bất kỳ section nào.
+Không rõ phạm vi → hỏi một câu ngắn trước khi tạo file.
+
+Tạo thư mục `{detail_dir}/review/` nếu chưa tồn tại. Điền nội dung đầy đủ theo template — không để trống bất kỳ section nào.
 
 ---
 

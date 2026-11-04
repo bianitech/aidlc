@@ -19,8 +19,8 @@ spec/
 ├── bd-flow.md                         # BD workflow (STEP 0–3), quality gates, rules
 ├── README.md                         # Mô tả skill (file này)
 ├── templates/
-│   ├── srs.md                        # Template SRS output
-│   └── bd.md                         # Template BD output
+│   ├── SRS.md                        # Template SRS output
+│   └── BD.md                         # Template BD output
 └── references/
     ├── srs-examples.md               # Ví dụ Good/Bad cho BR, FR, UI, NFR
     ├── domains/                      # Domain knowledge files
@@ -45,11 +45,12 @@ spec/
 ## Output
 
 ```
-docs/specs/{spec-name}/
+{specs_dir}/{spec}/      (mặc định specs_dir = docs/specs)
 ├── SRS.md        ← SRS
 ├── SRS.docx      ← DOCX export
 ├── BD.md         ← BD (cùng thư mục với SRS)
-└── BD.docx       ← DOCX export
+├── BD.docx       ← DOCX export
+└── wireframes/
 ```
 
 ## Workflow tóm tắt

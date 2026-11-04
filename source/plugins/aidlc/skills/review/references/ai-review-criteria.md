@@ -1,7 +1,7 @@
 # Tiêu chí AI Review
 
 > AI sử dụng danh sách này ở Step 1 để tự review code đã triển khai. Nếu dự án
-> có `context/steering/`, ưu tiên quy ước trong steering hơn best practice mặc định.
+> có `{steering_dir}/`, ưu tiên quy ước trong steering hơn best practice mặc định.
 >
 > Các tiêu chí được ký hiệu `[NHÓM-NN]` để traceable trong report. Một số tiêu
 > chí có nhãn `(áp dụng nếu phù hợp)` — đánh N/A kèm lý do nếu không áp dụng.

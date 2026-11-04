@@ -2,7 +2,7 @@
 name: bd-{tên màn hình / chức năng, kebab-case}
 version: 1.0.0
 description: "{Tóm tắt 1 câu về phạm vi và mục đích BD này}"
-srs-ref: docs/specs/{spec-name}/SRS.md
+srs-ref: {spec_dir}/SRS.md
 author: "{username}"
 created-at: "{YYYY-MM-DD}"
 updated-at: "{YYYY-MM-DD}"

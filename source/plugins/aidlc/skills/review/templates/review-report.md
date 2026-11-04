@@ -1,4 +1,4 @@
-# Review Report — {scope-name}
+# Review Report — {spec} / {detail} — {task}
 
 **Scope:** {mô tả ngắn — tên feature, PR, ticket}
 **Ngày review:** {YYYY-MM-DD HH:MM}

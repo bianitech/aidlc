@@ -1,6 +1,6 @@
 # Quick Flow (một file plan → triển khai)
 
-> **Paths:** `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Cấu hình đường dẫn). Mặc định: `context/specs`.
+> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/config.md` § Cấu trúc thư mục spec.
 
 ## Phạm vi
 
@@ -8,9 +8,9 @@ Quick Flow thay thế luồng đầy đủ `requirements.md` + `design.md` + `ta
 
 | Luồng | Khi nào | File output | Template |
 | --- | --- | --- | --- |
-| **fixbug** | Bug/lỗi/crash trong chức năng hiện có | `{specs_dir}/{spec}/fixbug-{bug}.md` | `templates/fixbug.md` |
-| **cr** | Change request nhỏ (≤ ~30% logic chức năng đã có) | `{specs_dir}/{spec}/cr-{cr}.md` | `templates/cr.md` |
-| **plan** | Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ | `{specs_dir}/{spec}/plan.md` | `templates/plan.md` |
+| **fixbug** | Bug/lỗi/crash trong chức năng hiện có | `{detail_dir}/fixbug_{bug}.md` | `templates/fixbug.md` |
+| **cr** | Change request nhỏ (≤ ~30% logic chức năng đã có) | `{detail_dir}/cr_{cr}.md` | `templates/cr.md` |
+| **plan** | Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ | `{detail_dir}/plan.md` | `templates/plan.md` |
 
 AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước khi code (approval gate ở Bước 2).
 
@@ -89,7 +89,7 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 - Trace từ triệu chứng → tìm root cause trong code
 - Xác định file cần sửa và dòng code cụ thể
 
-**File output:** `{specs_dir}/{spec}/fixbug-{bug}.md`
+**File output:** `{detail_dir}/fixbug_{bug}.md`
 **Template:** `templates/fixbug.md`
 
 ---
@@ -107,7 +107,7 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 - Đọc chức năng hiện có để hiểu cấu trúc
 - Xác nhận lại phạm vi thay đổi so với tổng logic hiện có (nếu vượt ~30% → dừng, đề xuất escalate Spec Flow)
 
-**File output:** `{specs_dir}/{spec}/cr-{cr}.md`
+**File output:** `{detail_dir}/cr_{cr}.md`
 **Template:** `templates/cr.md`
 
 ---
@@ -126,5 +126,5 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 - Xác định chỗ cần thêm code mới
 - Xác nhận lại không chạm 9 tiêu chí phân loại tính năng mới (nếu chạm → dừng, đề xuất escalate Spec Flow)
 
-**File output:** `{specs_dir}/{spec}/plan.md`
+**File output:** `{detail_dir}/plan.md`
 **Template:** `templates/plan.md`

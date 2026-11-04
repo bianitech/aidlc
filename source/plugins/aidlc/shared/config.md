@@ -5,20 +5,68 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 ## Quy tắc
 
 1. Tìm `aidlc.config.yml` ở project root.
-2. Không có file hoặc thiếu key → dùng giá trị mặc định ở bảng dưới. Không tự tạo file config.3. Mọi đường dẫn tính từ project root.
-4. Mỗi skill tự gán key sang biến `{...}` của mình (xem mục "Biến đường dẫn" trong SKILL.md), rồi dùng biến đó cho toàn bộ skill và các flow file đi kèm.
+2. Không có file hoặc thiếu key → dùng giá trị mặc định ở bảng dưới. Không tự tạo file config.
+3. Mọi đường dẫn tính từ project root.
+4. Mỗi key là một biến cùng tên (vd. `specs_dir` → `{specs_dir}`), dùng chung cho mọi skill và flow file.
 
 ## Key và giá trị mặc định
 
-| Key | Mặc định | Ý nghĩa |
-|-----|----------|---------|
-| `workflow.steering_dir` | `context/steering` | Steering cấp dự án (`product.md`, `tech.md`, `structure.md`) |
-| `workflow.specs_dir` | `context/specs` | Spec theo feature (`requirements.md`, `design.md`, `tasks.md`) |
-| `spec.specs_dir` | `docs/specs` | SRS và BD |
-| `testcase.cases_dir` | `docs/test/cases` | File test case output |
-| `testcase.test_dir` | `docs/test` | `template.xlsx` |
-| `review.reviews_dir` | `context/reviews` | Review report output |
-| `improvement.perspective_dir` | `docs/perspectives` | File quan điểm (perspective) của dự án, dùng chung cho mọi skill → biến `{perspective_dir}` |
+| Key / biến | Mặc định | Ý nghĩa |
+|------------|----------|---------|
+| `specs_dir` | `docs/specs` | Gốc chứa toàn bộ spec (xem § Cấu trúc thư mục spec) |
+| `steering_dir` | `docs/steering` | Steering cấp dự án (`product.md`, `tech.md`, `structure.md`) |
+| `test_dir` | `docs/test` | `template.xlsx` cho export test case |
+| `perspective_dir` | `docs/perspectives` | File quan điểm (perspective) của dự án |
+
+## Cấu trúc thư mục spec
+
+```
+{specs_dir}/
+└── {spec}/                              ← {spec_dir}
+    ├── SRS.md                           # dùng chung cho mọi team (skill spec)
+    ├── BD.md                            # dùng chung cho mọi team (skill spec)
+    ├── wireframes/
+    ├── testcases/                       # skill testcase
+    └── details/
+        └── {platform}[_{subspec}]/      ← {detail_dir}
+            ├── requirements.md          # skill workflow — spec flow
+            ├── design.md                # tương đương TDD / Detailed Design
+            ├── tasks.md
+            ├── plan.md                  # skill workflow — quick flow plan
+            ├── fixbug_{bug}.md          # skill workflow — quick flow fixbug
+            ├── cr_{cr}.md               # skill workflow — quick flow cr
+            └── review/
+                └── report-{task}-YYMMDD-HHmm.md   # skill review
+```
+
+### Biến dẫn xuất
+
+| Biến | Giá trị |
+|------|---------|
+| `{spec}` | Tên thư mục spec (kebab-case, vd. `article-management`) |
+| `{spec_dir}` | `{specs_dir}/{spec}` |
+| `{detail}` | Tên detail: `{platform}` hoặc `{platform}_{subspec}` (vd. `web`, `android`, `api_comment`) |
+| `{detail_dir}` | `{spec_dir}/details/{detail}` |
+
+### Xác định `{spec}`
+
+Mọi artifact (kể cả review, test case, fix bug, CR) luôn gắn với một spec:
+1. User nêu tên spec → dùng.
+2. Không nêu → tìm trong `{specs_dir}/` spec phù hợp với yêu cầu (theo tên thư mục, SRS/requirements, code liên quan). Tìm thấy → thông báo spec đã chọn.
+3. Không có spec phù hợp → tạo thư mục spec mới, thông báo tên cho user.
+
+### Xác định `{detail}`
+
+Chỉ áp dụng cho artifact nằm trong `details/` (requirements, design, tasks, plan, fixbug, CR, review):
+1. User nêu tên detail → dùng.
+2. Không nêu → liệt kê các thư mục trong `{spec_dir}/details/`. Chỉ có một và phù hợp → dùng; nhiều → hỏi user chọn.
+3. Chưa có detail phù hợp → đề xuất tên mới theo `{platform}[_{subspec}]` và hỏi user xác nhận. Chỉ thêm `_{subspec}` khi platform đó được chia thành nhiều bộ detail.
+
+### Quan hệ SRS/BD ↔ detail
+
+- SRS, BD là tài liệu chung cho mọi team. Một spec có thể có nhiều detail: chia theo platform, hoặc một platform chia thành nhiều bộ để triển khai dần.
+- Có SRS/BD → `requirements.md` của detail trích BR/FR từ SRS (giữ trace ID) cho phạm vi detail đó. Được thêm yêu cầu kỹ thuật riêng của platform; khi đó đánh dấu rõ là yêu cầu chưa có trong SRS và nhắc dev báo team cập nhật SRS.
+- Không có SRS/BD (không phải dự án nào cũng làm) → tạo thẳng `requirements.md` trong detail.
 
 ## Perspective (quan điểm dự án)
 
@@ -72,8 +120,6 @@ Perspective chỉ ghi đè mục 5. Khi bỏ qua một điểm trong perspective
 File mẫu đầy đủ: `aidlc.config.yml` (cùng thư mục với file này). Chỉ cần khai báo key muốn đổi:
 
 ```yaml
-workflow:
-  specs_dir: docs/features
-review:
-  reviews_dir: docs/reviews
+specs_dir: specs
+steering_dir: docs/steering
 ```

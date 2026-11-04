@@ -1,5 +1,5 @@
 ---
-name: tasks-{feature-slug}
+name: tasks-{spec}-{detail}
 version: 1.0.0
 description: {Tóm tắt 1 câu phạm vi implementation plan — không lặp lại nội dung Overview}
 based-on: {Đường dẫn tài liệu / URL}

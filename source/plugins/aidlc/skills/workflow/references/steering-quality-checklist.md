@@ -3,7 +3,7 @@
 ## 1. Soạn thảo Steering (thao tác chung)
 
 - [ ] Đã discovery repo trước khi soạn hoặc cập nhật.
-- [ ] `context/steering/` chứa `product.md`, `tech.md`, `structure.md`.
+- [ ] `{steering_dir}/` chứa `product.md`, `tech.md`, `structure.md`.
 - [ ] Các section required đã điền; section optional không áp dụng đã bỏ.
 - [ ] Boundary đúng; global rules dùng `GBR-XXX`.
 - [ ] Không chứa endpoint/DTO/schema/acceptance criteria EARS hoặc rule chỉ của feature.

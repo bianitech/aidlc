@@ -1,9 +1,9 @@
 ---
-version: 1.0.0
+version: 1.1.0
 description: >-
   Trigger aidlc-workflow cho cả steering cấp dự án và spec cấp tính năng.
   Route nội bộ đến steering-flow hoặc spec-flow dựa trên ý định người dùng.
-  Treat context/steering files as project rules; Your rules take priority on conflicts.
+  Treat steering files ({steering_dir}) as project rules; Your rules take priority on conflicts.
 alwaysApply: true
 ---
 
@@ -16,7 +16,7 @@ alwaysApply: true
 
 Khi user yêu cầu một trong các việc sau, hãy **đọc và làm theo** skill `aidlc-workflow`:
 
-> **Paths:** Đọc `aidlc.config.yml` ở project root. `workflow.steering_dir` (mặc định: `context/steering`) và `workflow.specs_dir` (mặc định: `context/specs`) là các biến `{steering_dir}` và `{specs_dir}` dùng trong rule này.
+> **Paths:** Đọc `aidlc.config.yml` ở project root. `steering_dir` (mặc định: `docs/steering`), `specs_dir` (mặc định: `docs/specs`). Detail của spec: `{detail_dir}` = `{specs_dir}/<spec>/details/<platform>[_<subspec>]`.
 
 **Steering flow** (cấp dự án):
 
@@ -28,7 +28,7 @@ Khi user yêu cầu một trong các việc sau, hãy **đọc và làm theo** s
 
 **Spec flow** (cấp tính năng):
 
-- Tạo/cập nhật feature spec trong `{specs_dir}/<feature-slug>/`.
+- Tạo/cập nhật feature spec trong `{detail_dir}/`.
 - Tạo/cập nhật `requirements.md`, `design.md`, hoặc `tasks.md` cho một feature cụ thể.
 - Tiếp tục pipeline spec requirements → design → tasks.
 - Chạy/triển khai/hoàn thành checklist trong `tasks.md`.

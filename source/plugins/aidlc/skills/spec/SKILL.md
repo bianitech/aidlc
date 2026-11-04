@@ -25,12 +25,7 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 
 ## Đọc config
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
-
-| Biến | Key |
-|------|-----|
-| `{specs_dir}` | `spec.specs_dir` |
-| `{perspective_dir}` | `improvement.perspective_dir` |
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (tầng spec — SRS, BD, wireframes dùng chung cho mọi team), không ghi vào `details/`.
 
 Trước khi tạo/cập nhật SRS hoặc BD, đọc file perspective tương ứng theo `shared/config.md` § Perspective.
 
@@ -41,7 +36,7 @@ Trước khi tạo/cập nhật SRS hoặc BD, đọc file perspective tương �
 Khi skill được kích hoạt, **tự động** xác định loại tài liệu:
 
 1. User yêu cầu rõ ràng "viết BD" / "basic design" / "thiết kế" → **BD mode** → đọc `./bd-flow.md`
-2. Có sẵn `{specs_dir}/{spec-name}/SRS.md` và user yêu cầu "viết BD cho {spec-name}" → **BD mode**
+2. Có sẵn `{spec_dir}/SRS.md` và user yêu cầu "viết BD cho {spec}" → **BD mode**
 3. Tất cả trường hợp còn lại (SRS, spec, đặc tả, wireframe...) → **SRS mode** → đọc `./srs-flow.md`
 
 **KHÔNG HỎI user** "bạn muốn SRS hay BD". Tự detect. Nếu user chỉ rõ → ưu tiên theo yêu cầu.
@@ -51,7 +46,7 @@ Khi skill được kích hoạt, **tự động** xác định loại tài liệ
 ## Vị trí lưu output
 
 ```
-{specs_dir}/{spec-name}/
+{spec_dir}/
 ├── SRS.md           ← SRS
 ├── SRS.docx         ← DOCX export (khi yêu cầu)
 ├── BD.md            ← BD (cùng thư mục với SRS)
@@ -60,8 +55,9 @@ Khi skill được kích hoạt, **tự động** xác định loại tài liệ
     └── {name}_marked.html
 ```
 
-- Thư mục `{specs_dir}/{spec-name}/` nằm ở **workspace root**. Tạo nếu chưa tồn tại.
-- `{spec-name}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`).
+- `{spec_dir}` = `{specs_dir}/{spec}`, tính từ **workspace root**. Tạo nếu chưa tồn tại.
+- `{spec}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`). Xác định theo `shared/config.md` § Xác định `{spec}`.
+- Thư mục `testcases/` và `details/` trong `{spec_dir}` thuộc skill testcase và workflow — skill này không ghi vào đó.
 
 ---
 
@@ -73,8 +69,8 @@ Khi user yêu cầu output định dạng `.doc` hoặc `.docx`:
 2. Chạy script export:
 
 ```bash
-python3 <skill-dir>/scripts/export_doc.py {specs_dir}/{spec-name}/SRS.md [output.docx]
-python3 <skill-dir>/scripts/export_doc.py  {specs_dir}/{spec-name}/BD.md  [output.docx]
+python3 <skill-dir>/scripts/export_doc.py {spec_dir}/SRS.md [output.docx]
+python3 <skill-dir>/scripts/export_doc.py  {spec_dir}/BD.md  [output.docx]
 ```
 
 - `<skill-dir>` = đường dẫn đến thư mục skill `spec` (chứa file SKILL.md này).
@@ -111,7 +107,7 @@ python3 <skill-dir>/scripts/export_doc.py  {specs_dir}/{spec-name}/BD.md  [outpu
 | Open Issue | `BD-OI-NN` | BD-OI-01, BD-OI-02 |
 
 - BD **tham chiếu đến SRS** → dùng nguyên ID SRS (FR-NN, BR-NNN, SEC-NN...).
-- BD **tham chiếu đến BD khác** → ghi `[CROSS-REF: {spec-name}/BD.md]`.
+- BD **tham chiếu đến BD khác** → ghi `[CROSS-REF: {spec}/BD.md]`.
 
 ---
 

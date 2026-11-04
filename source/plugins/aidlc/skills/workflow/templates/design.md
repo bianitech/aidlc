@@ -1,5 +1,5 @@
 ---
-name: design-{feature-slug}
+name: design-{spec}-{detail}
 version: 1.0.0
 description: {Tóm tắt 1 câu approach kỹ thuật của feature — không lặp lại nội dung Section 1 Design Overview}
 based-on: {Đường dẫn tài liệu / URL}

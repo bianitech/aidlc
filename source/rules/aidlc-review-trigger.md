@@ -1,5 +1,5 @@
 ---
-version: 1.3.0
+version: 1.4.0
 description: >-
   Trigger skill aidlc-review khi user yêu cầu review code trực tiếp, hoặc đề xuất sau khi có code mới —
   bất kể nguồn gốc: implement theo tasks.md, dev tự viết, vibe coding, AI-generated, hay bất kỳ thay đổi code nào.
@@ -27,7 +27,7 @@ Kiểm tra xem skill `aidlc-review` có tồn tại trong project không:
 
 Đề xuất review **bất cứ khi nào có code mới hoặc code vừa thay đổi đáng kể**, bao gồm:
 
-- Hoàn thành implement code theo `tasks.md` trong specs dir (Phase B của aidlc-workflow — path cấu hình qua `workflow.specs_dir` trong `aidlc.config.yml`, mặc định: `context/specs/<slug>/tasks.md`)
+- Hoàn thành implement code theo `tasks.md` trong specs dir (Phase B của aidlc-workflow — `{specs_dir}/<spec>/details/<detail>/tasks.md`, `specs_dir` cấu hình trong `aidlc.config.yml`, mặc định `docs/specs`)
 - Developer tự viết code và hỏi ý kiến hoặc muốn merge/ship
 - Vibe coding — AI sinh code nhanh không qua spec
 - Refactor, fix bug, thêm feature theo yêu cầu trực tiếp

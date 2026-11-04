@@ -139,7 +139,7 @@ Dùng ký hiệu ERD ngắn gọn hoặc bảng.
 <!--
 Chỉ ghi ở đây các rule áp dụng XUYÊN SUỐT nhiều feature — rule mà AI cần nhớ ở MỌI context.
 Mỗi rule phải có ID ổn định `GBR-XXX`.
-Feature specs trong context/specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và reference `GBR-XXX` khi cần.
+Feature specs trong `{specs_dir}/{spec}/details/{detail}/` diễn đạt rule riêng của feature thành acceptance criteria (EARS) và reference `GBR-XXX` khi cần.
 
 Ví dụ đúng: "Mọi entity đều phải có createdBy và updatedBy", "Soft delete áp dụng toàn hệ thống"
 Ví dụ sai: "Email phải unique khi đăng ký" (thuộc auth spec), "Order không thể hủy sau khi SHIPPED" (thuộc order spec)

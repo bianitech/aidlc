@@ -3,8 +3,8 @@ Export test case markdown to Excel.
 
 Usage:
     python export_xls.py \
-        --input docs/test/cases/{spec}/{spec}-{version}.md \
-        --output docs/test/cases/{spec}/{spec}-{version}.xlsx
+        --input docs/specs/{spec}/testcases/{name}-{version}.md \
+        --output docs/specs/{spec}/testcases/{name}-{version}.xlsx
 
 Requirements:
     pip install openpyxl

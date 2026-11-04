@@ -28,11 +28,11 @@
 ```bash
 # HTML / Excalidraw
 cp {original-path}/{wireframe}.{ext} \
-   "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.{ext}"
+   "{spec_dir}/wireframes/[{WF_ID}]_{wireframe}_marked.{ext}"
 
 # Image, PDF, và các định dạng khác
 cp {original-path}/{filename}.{ext} \
-   "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{filename}.{ext}"
+   "{spec_dir}/wireframes/[{WF_ID}]_{filename}.{ext}"
 ```
 
 **`Reference / Image`** trong mục Wireframe luôn trỏ tới file đã copy:
@@ -65,8 +65,8 @@ Duyệt bản copy theo document order, gán `UI-NN` tuần tự liên tục **t
 
 ```bash
 python3 <skill-dir>/scripts/mark_html.py \
-  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.html" \
-  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.html"
+  "{spec_dir}/wireframes/[{WF_ID}]_{wireframe}_marked.html" \
+  "{spec_dir}/wireframes/[{WF_ID}]_{wireframe}_marked.html"
 ```
 
 Yêu cầu: `pip install beautifulsoup4`
@@ -94,8 +94,8 @@ Sắp xếp element theo `y` rồi `x`, gán `UI-NN` tuần tự liên tục **t
 
 ```bash
 python3 <skill-dir>/scripts/mark_excalidraw.py \
-  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw" \
-  "{specs_dir}/{spec-name}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw"
+  "{spec_dir}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw" \
+  "{spec_dir}/wireframes/[{WF_ID}]_{wireframe}_marked.excalidraw"
 ```
 
 ---

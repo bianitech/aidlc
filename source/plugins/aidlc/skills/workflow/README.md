@@ -10,7 +10,7 @@ Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự �
 |---|---|
 | Tạo/cập nhật steering (product, tech, structure) | Mô tả dự án, stack, kiến trúc — hoặc repo có sẵn code để AI tự phân tích |
 | Tạo/cập nhật spec cho feature | Mô tả tính năng cần xây dựng |
-| Triển khai code từ spec | Tên feature-slug (thư mục spec đã có sẵn) |
+| Triển khai code từ spec | Tên spec + detail (vd. `article-management` / `web`) đã có `tasks.md` |
 | Fix bug / CR nhỏ / tính năng nhỏ (Quick Flow) | Mô tả bug/CR/tính năng — AI soạn một file plan để bạn duyệt |
 | Thay đổi cực nhỏ (Vibe code) | Mô tả thay đổi — AI sửa thẳng, không tạo file tài liệu |
 
@@ -21,7 +21,7 @@ Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự �
 ### Steering (cấp dự án)
 
 ```
-context/steering/
+docs/steering/                 (= steering_dir)
 ├── product.md      # Domain, entity, business rules, thuật ngữ
 ├── tech.md         # Stack, coding standards, forbidden patterns
 └── structure.md    # Kiến trúc, thư mục, dependency rules
@@ -30,7 +30,7 @@ context/steering/
 ### Spec (cấp tính năng)
 
 ```
-context/specs/<feature-slug>/
+docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {platform}[_{subspec}])
 ├── requirements.md   # Cái gì & tại sao
 ├── design.md         # Làm thế nào
 └── tasks.md          # Thứ tự triển khai
@@ -90,7 +90,7 @@ Hoặc attach file requirement/brief có sẵn, kèm câu: "Tạo spec dựa tr�
 
 ### Triển khai từ spec có sẵn
 
-**Input tối thiểu:** Tên feature-slug đã có spec.
+**Input tối thiểu:** Tên spec (và detail nếu spec có nhiều detail) đã có `tasks.md`.
 
 ```text
 Triển khai tasks của feature user-auth.
@@ -100,7 +100,7 @@ AI đọc steering + spec rồi code theo `tasks.md` từ trên xuống.
 
 ### Quick Flow (task nhỏ)
 
-Cho bug, change request nhỏ, hoặc tính năng mới nhỏ chưa có spec. AI soạn **một file plan duy nhất** (`fixbug-{bug}.md` / `cr-{cr}.md` / `plan.md`) trong thư mục spec, dừng chờ bạn duyệt rồi mới code.
+Cho bug, change request nhỏ, hoặc tính năng mới nhỏ chưa có spec. AI soạn **một file plan duy nhất** (`fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md`) trong thư mục detail của spec, dừng chờ bạn duyệt rồi mới code.
 
 ```text
 Fix bug: nút "Lưu" ở màn hình profile không hoạt động khi email rỗng.
