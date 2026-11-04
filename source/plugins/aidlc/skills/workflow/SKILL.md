@@ -16,7 +16,8 @@ description: >-
   khởi tạo dự án mới với AI context, triển khai feature từ spec, cập nhật kiến
   trúc, fix bug, change request nhỏ, thêm tính năng nhỏ — kể cả khi người dùng
   chỉ nói ngắn như "tạo spec cho X", "viết requirement", "update steering",
-  "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ".
+  "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash",
+  "hotfix", "tạo steering", "cập nhật product.md/tech.md/structure.md", "triển khai".
 ---
 
 # aidlc workflow (steering + spec)

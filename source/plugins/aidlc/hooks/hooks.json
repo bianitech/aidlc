@@ -1,0 +1,27 @@
+{
+  "description": "AIDLC: nạp quy tắc workflow khi mở phiên, nhắc test case khi tạo tasks.md, đề xuất review/test case sau khi sửa code",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" session-start", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" post-tool-use", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" stop", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

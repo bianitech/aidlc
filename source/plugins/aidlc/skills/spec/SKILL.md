@@ -9,7 +9,10 @@ description: >-
   document màn hình, viết functional requirements, viết basic design, viết spec kỹ thuật,
   update/sửa SRS hoặc BD đã có. Cũng kích hoạt khi user cung cấp wireframe, mockup,
   Figma và muốn đặc tả thành SRS có cấu trúc. Output theo template chuẩn hóa, áp dụng
-  cho mọi domain và loại ứng dụng.
+  cho mọi domain và loại ứng dụng. Từ khoá kích hoạt: "SRS", "tạo/viết SRS", "BD",
+  "tạo/viết BD", "basic design", "software requirements", "requirements specification",
+  "functional spec", "screen spec", "spec màn hình", "đặc tả màn hình", "thiết kế kỹ thuật",
+  "technical design", "system design", "sửa/cập nhật SRS/BD", "xuất word", "export docx".
 ---
 
 # aidlc:spec (SRS + BD cho từng màn hình / chức năng)

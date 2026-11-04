@@ -12,7 +12,9 @@ description: >-
   viết test case, tạo test, sinh test scenario, kiểm thử tính năng, QA cho
   spec/feature, tạo test plan, export test case ra Excel — kể cả khi người
   dùng chỉ nói ngắn như "tạo test cho X", "gen test case", "viết test", hay
-  "kiểm thử".
+  "kiểm thử". Cũng kích hoạt khi: "test case", "sinh test case", "test plan", "QA",
+  "export excel", "xuất excel", "tạo excel", "xlsx" cho test case; sau khi fix bug
+  (tạo test case cho bug vừa sửa).
 ---
 
 # aidlc test case
