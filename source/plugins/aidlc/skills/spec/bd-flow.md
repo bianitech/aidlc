@@ -156,7 +156,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** BD không thể tạo mà không có SRS.
 
-1. **Đọc SRS** tại `{specs_dir}/{spec-name}/SRS.md`. Load toàn bộ nội dung.
+1. **Đọc SRS** tại `{specs_dir}/{spec-name}/SRS.md`. Load toàn bộ nội dung. Sau đó đọc `{perspective_dir}/BD.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/config.md` § Perspective.
 2. **Trích xuất từ SRS:**
    - FR list → xác định các công việc cần thực hiện và flow cần thiết kế
    - BR list → xác định business constraint ảnh hưởng đến giải pháp

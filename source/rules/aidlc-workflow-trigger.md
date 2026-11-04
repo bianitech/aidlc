@@ -16,7 +16,7 @@ alwaysApply: true
 
 Khi user yêu cầu một trong các việc sau, hãy **đọc và làm theo** skill `aidlc-workflow`:
 
-> **Paths:** Đọc `aidlc.config.yml` ở project root. `aidlc-workflow.steering_dir` (mặc định: `context/steering`) và `aidlc-workflow.specs_dir` (mặc định: `context/specs`) là các biến `{steering_dir}` và `{specs_dir}` dùng trong rule này.
+> **Paths:** Đọc `aidlc.config.yml` ở project root. `workflow.steering_dir` (mặc định: `context/steering`) và `workflow.specs_dir` (mặc định: `context/specs`) là các biến `{steering_dir}` và `{specs_dir}` dùng trong rule này.
 
 **Steering flow** (cấp dự án):
 

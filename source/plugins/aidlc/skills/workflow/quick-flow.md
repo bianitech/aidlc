@@ -32,6 +32,8 @@ AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước k
 
 ### Bước 1 — Soạn file plan
 
+Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): `{perspective_dir}/spec/fixbug.md`, `{perspective_dir}/spec/cr.md` hoặc `{perspective_dir}/spec/plan.md` — áp dụng theo `shared/config.md` § Perspective.
+
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
 
 Trước khi trình cho người dùng, chạy self-review theo `references/cross-model-review.md`, truyền `references/plan-quality-checklist.md` làm checklist. Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.

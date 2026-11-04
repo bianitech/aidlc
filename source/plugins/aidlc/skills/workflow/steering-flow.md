@@ -36,6 +36,8 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 
 **Ngoại lệ one-shot draft:** Nếu người dùng yêu cầu rõ ràng tạo cả ba file trong một lượt hoặc chấp nhận "draft trước, review sau", có thể tạo `product.md`, `tech.md`, và `structure.md` cùng lúc. Khi đó phải đánh dấu giả định trong `Open Questions` và không coi bộ steering là approved cho đến khi người dùng xác nhận.
 
+**Perspective:** Trước bước 1, đọc `{perspective_dir}/steering.md` (nếu có) và áp dụng cho cả 3 file theo `shared/config.md` § Perspective.
+
 | Bước | Hành động của Agent | Hành động của Người dùng |
 |------|---------------------|--------------------------|
 | 1 | Tạo/cập nhật `product.md`. | Review, trả lời câu hỏi mở. **Xác nhận trước khi sang tech.md.** |

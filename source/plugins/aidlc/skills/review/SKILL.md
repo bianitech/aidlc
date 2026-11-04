@@ -15,9 +15,10 @@ description: >-
 
 | Biến | Key |
 |------|-----|
-| `{reviews_dir}` | `aidlc-review.reviews_dir` |
-| `{specs_dir}` | `aidlc-workflow.specs_dir` |
-| `{steering_dir}` | `aidlc-workflow.steering_dir` |
+| `{reviews_dir}` | `review.reviews_dir` |
+| `{specs_dir}` | `workflow.specs_dir` |
+| `{steering_dir}` | `workflow.steering_dir` |
+| `{perspective_dir}` | `improvement.perspective_dir` |
 
 ---
 
@@ -58,6 +59,8 @@ Xác định những thông tin sau — hỏi người dùng nếu không có đ
 3. **Steering** (nếu có): Đọc `{steering_dir}/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
 
 4. **Tài liệu spec** (nếu có — AIDLC workflow): Đọc `requirements.md` và `design.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
+
+5. **Perspective** (nếu có): Đọc `{perspective_dir}/review.md` sau các bước trên, trước AI Review — để biết dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/config.md` § Perspective; checklist trong perspective bổ sung vào checklist AI Review.
 
 ---
 

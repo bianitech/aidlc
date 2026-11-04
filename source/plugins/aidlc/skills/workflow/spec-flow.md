@@ -43,6 +43,8 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Mục đích:** Ý định có thể thực thi — đủ rõ để suy ra test và truy vết triển khai.
 
+**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/requirements.md` (nếu có) — áp dụng theo `shared/config.md` § Perspective.
+
 **Template:** `templates/requirements.md` — nguồn sự thật duy nhất cho cấu trúc section, thứ tự field, và hướng dẫn từng mục.
 
 **Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — tài liệu SRS (`docs/srs/<feature-slug>/srs.md`, skill `aidlc-srs`) / Basic Design đã approved. SRS/BD có thể bao hàm phạm vi rộng hơn 1 spec; `requirements.md` chỉ lấy phần/case thuộc feature này — khai báo scope slice ở Section 1 (Introduction).
@@ -61,6 +63,8 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 
 **Mục đích:** Bản thiết kế có thể truy vết đến requirements đã approved và steering.
 
+**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/design.md` (nếu có) — áp dụng theo `shared/config.md` § Perspective.
+
 **Template:** `templates/design.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
 **Đầu vào:** `requirements.md` đã approved + steering files. Thứ tự đọc steering chi tiết xem blockquote đầu `templates/design.md`.
@@ -72,6 +76,8 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 ### tasks.md — *theo thứ tự nào*
 
 **Mục đích:** Checklist sắp thứ tự công việc gắn với requirements/design.
+
+**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/task.md` (nếu có) — áp dụng theo `shared/config.md` § Perspective.
 
 **Template:** `templates/tasks.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục. Xem `references/task-sequencing.md` để chọn thứ tự task group phù hợp loại dự án.
 

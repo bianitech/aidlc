@@ -23,10 +23,11 @@ description: >-
 
 | Biến | Key |
 |------|-----|
-| `{cases_dir}` | `aidlc-testcase.cases_dir` |
-| `{test_dir}` | `aidlc-testcase.test_dir` |
-| `{workflow_specs_dir}` | `aidlc-workflow.specs_dir` |
-| `{spec_specs_dir}` | `aidlc-spec.specs_dir` |
+| `{cases_dir}` | `testcase.cases_dir` |
+| `{test_dir}` | `testcase.test_dir` |
+| `{workflow_specs_dir}` | `workflow.specs_dir` |
+| `{spec_specs_dir}` | `spec.specs_dir` |
+| `{perspective_dir}` | `improvement.perspective_dir` |
 
 ---
 
@@ -54,7 +55,7 @@ Sinh test case cho từng spec/feature, output tại:
 
 ### Tuỳ chọn
 
-- `{test_dir}/perspective.md` — quan điểm test chung của dự án; áp dụng bổ sung nhưng **cá nhân hoá cho spec hiện tại** (không copy nguyên xi; nếu conflict với requirement → requirement thắng)
+- `{perspective_dir}/testcase.md` — quan điểm test chung của dự án; áp dụng bổ sung nhưng **cá nhân hoá cho spec hiện tại** (không copy nguyên xi; nếu conflict với requirement → requirement thắng)
 - Live mockup/prototype URL, screenshot, wireframe, UI mockup (ảnh)
 
 ## Nguyên tắc cốt lõi
@@ -250,7 +251,7 @@ Thực hiện trước khi sinh bất kỳ test case nào:
 1. Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp)
 2. Đọc requirement theo thứ tự ưu tiên:
    `{workflow_specs_dir}/{spec}/requirements.md` → `{spec_specs_dir}/{spec}/SRS.md` → `{spec_specs_dir}/{spec}/BD.md` → input trực tiếp từ user
-3. Nếu `{test_dir}/perspective.md` tồn tại → đọc và ghi nhớ để áp dụng bổ sung
+3. Nếu `{perspective_dir}/testcase.md` tồn tại → đọc ngay trước Phase 1 và áp dụng theo `shared/config.md` § Perspective (quan điểm test của dự án: nhóm case ưu tiên, mức chi tiết step, quy ước dữ liệu test)
 4. Nếu có mockup URL / screenshot / wireframe → xem qua để hiểu UI flow và trạng thái màn hình
 5. Áp dụng Gap Policy: phân loại gap nhỏ (ghi Open Questions, tiếp tục) vs gap lớn (dừng, hỏi user)
 

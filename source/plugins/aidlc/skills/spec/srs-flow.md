@@ -225,6 +225,7 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 - **Requirement Candidates:** Tạo danh sách sơ bộ các yêu cầu chính từ input. **Chưa phân loại BR/FR** ở bước này — chỉ liệt kê những gì được yêu cầu.
 - **Xung đột nguồn:** Khi source code, wireframe, design và tài liệu mâu thuẫn → xác định source of truth theo context project. Chưa xác định được → ưu tiên behavior có bằng chứng từ nhiều nguồn, đánh dấu `[PROVISIONAL]`, đưa vào OQ. Không tự động ưu tiên source code chỉ vì đang reverse-engineering.
 - **Context Ledger:** Khởi tạo bảng trace theo elicit-flow Phase 1.2. Feed vào field `Source` của BR/FR.
+- **Perspective:** Sau khi đọc input, đọc `{perspective_dir}/SRS.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/config.md` § Perspective. Không lấy perspective làm nguồn BR/FR.
 
 **GATE 0:** Tên MH xác định. Domain = detect hoặc `general`. Customer Request rõ. Requirement Candidates có. Scope = suy luận. Ledger khởi tạo.
 

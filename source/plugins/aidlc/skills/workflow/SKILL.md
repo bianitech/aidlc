@@ -53,8 +53,11 @@ steering → requirements → design → tasks → triển khai
 
 | Biến | Key |
 |------|-----|
-| `{steering_dir}` | `aidlc-workflow.steering_dir` |
-| `{specs_dir}` | `aidlc-workflow.specs_dir` |
+| `{steering_dir}` | `workflow.steering_dir` |
+| `{specs_dir}` | `workflow.specs_dir` |
+| `{perspective_dir}` | `improvement.perspective_dir` |
+
+Trước khi tạo/cập nhật steering, `requirements.md`, `design.md`, `tasks.md`, plan, CR hoặc fix bug, đọc file perspective tương ứng theo `shared/config.md` § Perspective.
 
 ---
 

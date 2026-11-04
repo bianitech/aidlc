@@ -6,7 +6,7 @@ alwaysApply: true
 
 # aidlc Test Case — Trigger
 
-> **Paths:** Đọc `aidlc.config.yml` ở project root. `aidlc-workflow.specs_dir` (mặc định: `context/specs`), `aidlc-testcase.cases_dir` (mặc định: `docs/test/cases`), `aidlc-testcase.test_dir` (mặc định: `docs/test`) là các biến `{workflow_specs_dir}`, `{cases_dir}`, `{test_dir}` dùng trong rule này.
+> **Paths:** Đọc `aidlc.config.yml` ở project root. `workflow.specs_dir` (mặc định: `context/specs`), `testcase.cases_dir` (mặc định: `docs/test/cases`), `testcase.test_dir` (mặc định: `docs/test`) là các biến `{workflow_specs_dir}`, `{cases_dir}`, `{test_dir}` dùng trong rule này.
 
 ## Khi nào kích hoạt
 

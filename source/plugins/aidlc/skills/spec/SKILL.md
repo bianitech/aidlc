@@ -29,7 +29,10 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 
 | Biến | Key |
 |------|-----|
-| `{specs_dir}` | `aidlc-spec.specs_dir` |
+| `{specs_dir}` | `spec.specs_dir` |
+| `{perspective_dir}` | `improvement.perspective_dir` |
+
+Trước khi tạo/cập nhật SRS hoặc BD, đọc file perspective tương ứng theo `shared/config.md` § Perspective.
 
 ---
 

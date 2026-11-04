@@ -15,7 +15,7 @@ Skill sinh test case chuyên nghiệp từ tài liệu yêu cầu (requirements/
 
 ### Tuỳ chọn
 
-- `context/specs/{spec}/perspective.md` — góc nhìn test chung của dự án
+- `{perspective_dir}/testcase.md` (mặc định `docs/perspectives/testcase.md`) — góc nhìn test chung của dự án
 - Ảnh chụp màn hình, wireframe, mockup
 - URL prototype
 

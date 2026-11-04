@@ -6,7 +6,7 @@ alwaysApply: true
 
 # aidlc Spec — Trigger
 
-> **Paths:** Đọc `aidlc.config.yml` ở project root. `aidlc-spec.specs_dir` (mặc định: `docs/specs`) là biến `{specs_dir}` dùng trong rule này.
+> **Paths:** Đọc `aidlc.config.yml` ở project root. `spec.specs_dir` (mặc định: `docs/specs`) là biến `{specs_dir}` dùng trong rule này.
 
 ## Khi nào kích hoạt
 
