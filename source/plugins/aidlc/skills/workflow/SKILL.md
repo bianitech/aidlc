@@ -1,6 +1,6 @@
 ---
 name: workflow
-version: 3.7.1
+version: 3.7.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -49,16 +49,12 @@ steering → requirements → design → tasks → triển khai
 
 ### Cấu hình đường dẫn
 
-Đọc `aidlc.config.yml` ở project root (nếu tồn tại):
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
 
-```yaml
-aidlc-workflow:
-  steering_dir: context/steering  # thư mục steering cấp dự án
-  specs_dir: context/specs        # thư mục chứa spec theo feature
-```
-
-Mặc định: `steering_dir = context/steering`, `specs_dir = context/specs`.
-Dùng `{steering_dir}` và `{specs_dir}` cho toàn bộ đường dẫn trong skill này và các flow files.
+| Biến | Key |
+|------|-----|
+| `{steering_dir}` | `aidlc-workflow.steering_dir` |
+| `{specs_dir}` | `aidlc-workflow.specs_dir` |
 
 ---
 

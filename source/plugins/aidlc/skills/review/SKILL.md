@@ -1,6 +1,6 @@
 ---
 name: review
-version: 1.5.2
+version: 1.5.3
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -9,22 +9,15 @@ description: >-
 
 # aidlc:review
 
-## Cấu hình đường dẫn
+## Biến đường dẫn
 
-Đọc `aidlc.config.yml` ở project root (nếu tồn tại):
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
 
-```yaml
-aidlc-review:
-  reviews_dir: context/reviews   # thư mục gốc chứa output review (output)
-
-# Đọc thêm nếu dùng trong AIDLC workflow (input):
-aidlc-workflow:
-  specs_dir: context/specs       # tìm tasks.md, requirements.md, design.md
-  steering_dir: context/steering # đọc coding convention và kiến trúc
-```
-
-Mặc định nếu thiếu key: `reviews_dir = context/reviews`, `specs_dir = context/specs`, `steering_dir = context/steering`.
-Dùng `{reviews_dir}`, `{specs_dir}`, `{steering_dir}` cho toàn bộ đường dẫn trong skill này.
+| Biến | Key |
+|------|-----|
+| `{reviews_dir}` | `aidlc-review.reviews_dir` |
+| `{specs_dir}` | `aidlc-workflow.specs_dir` |
+| `{steering_dir}` | `aidlc-workflow.steering_dir` |
 
 ---
 
@@ -50,10 +43,7 @@ Không yêu cầu quy trình AIDLC — hoạt động với bất kỳ codebase 
 
 ## Trước khi bắt đầu
 
-**0. Đọc config:** Kiểm tra `aidlc.config.yml` ở project root. Lấy:
-- `aidlc-review.reviews_dir` → `{reviews_dir}` (mặc định: `context/reviews`)
-- `aidlc-workflow.steering_dir` → `{steering_dir}` (mặc định: `context/steering`)
-- `aidlc-workflow.specs_dir` → `{specs_dir}` (mặc định: `context/specs`)
+**0. Đọc config:** Theo mục "Biến đường dẫn" ở trên.
 
 Xác định những thông tin sau — hỏi người dùng nếu không có đủ:
 

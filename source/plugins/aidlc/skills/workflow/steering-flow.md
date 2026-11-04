@@ -1,6 +1,6 @@
 # Steering Flow (khởi tạo → bảo trì)
 
-> **Paths:** `{steering_dir}` và `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Đọc config). Mặc định: `context/steering` và `context/specs`.
+> **Paths:** `{steering_dir}` và `{specs_dir}` được đọc từ `aidlc.config.yml` (xem SKILL.md § Cấu hình đường dẫn). Mặc định: `context/steering` và `context/specs`.
 
 ## Phạm vi
 

@@ -1,6 +1,6 @@
 ---
 name: testcase
-version: 3.1.0
+version: 3.1.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -19,16 +19,14 @@ description: >-
 
 ## Đọc config
 
-Trước khi bắt đầu, kiểm tra `aidlc.config.yml` ở project root:
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
 
-| Key | Mặc định | Dùng cho |
-|-----|---------|---------|
-| `aidlc-testcase.cases_dir` | `docs/test/cases` | Thư mục lưu file test case output |
-| `aidlc-testcase.test_dir` | `docs/test` | Thư mục chứa `perspective.md` và `template.xlsx` |
-| `aidlc-workflow.specs_dir` | `context/specs` | Thư mục đọc `requirements.md` (aidlc-workflow output) |
-| `aidlc-spec.specs_dir` | `docs/specs` | Thư mục đọc `SRS.md`, `BD.md` (aidlc-spec output) |
-
-Dùng các biến `{cases_dir}`, `{test_dir}`, `{workflow_specs_dir}`, `{spec_specs_dir}` thay thế cho toàn bộ đường dẫn trong skill.
+| Biến | Key |
+|------|-----|
+| `{cases_dir}` | `aidlc-testcase.cases_dir` |
+| `{test_dir}` | `aidlc-testcase.test_dir` |
+| `{workflow_specs_dir}` | `aidlc-workflow.specs_dir` |
+| `{spec_specs_dir}` | `aidlc-spec.specs_dir` |
 
 ---
 

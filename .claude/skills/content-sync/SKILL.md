@@ -50,8 +50,11 @@ Với mỗi file source cần sync, cập nhật target theo đúng mapping:
 | `source/rules/*.md` | `dict/claude/rules/*.md` | `dict/cursor/rules/*.mdc` | Merge vào `dict/codex/AGENTS.md` | `dict/kiro/steering/*.md` |
 | `source/skills/<name>/` | `dict/claude/skills/<name>/` | `dict/cursor/skills/<name>/` | `dict/codex/skills/<name>/` | `dict/kiro/skills/<name>/` |
 | `source/plugins/<plugin>/skills/<name>/` | `dict/claude/skills/<plugin>-<name>/` | `dict/cursor/skills/<plugin>-<name>/` | `dict/codex/skills/<plugin>-<name>/` | `dict/kiro/skills/<plugin>-<name>/` |
+| `source/plugins/<plugin>/shared/aidlc.config.yml` | `dict/claude/aidlc.config.yml` | `dict/cursor/aidlc.config.yml` | `dict/codex/aidlc.config.yml` | `dict/kiro/aidlc.config.yml` |
 
 > Skill trong plugin khi sync sang `dict/` đổi tên thành `<plugin>-<name>` (vd. `source/plugins/aidlc/skills/review/` → `dict/*/skills/aidlc-review/`), đồng thời đổi `name:` trong SKILL.md và lệnh `/<plugin>:<name>` thành `/<plugin>-<name>`.
+>
+> `source/plugins/<plugin>/shared/*.md` không có thư mục tương ứng trong `dict/`: khi sync, thay dòng "Đọc `../../shared/<file>.md` ..." trong SKILL.md bằng nội dung file đó (bỏ heading H1), giữ nguyên bảng biến bên dưới.
 
 ### Bước 4: Quy tắc chuyển đổi
 

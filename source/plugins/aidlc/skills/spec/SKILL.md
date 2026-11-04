@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 4.0.0
+version: 4.0.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -25,11 +25,11 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 
 ## Đọc config
 
-Trước khi tạo output, kiểm tra `aidlc.config.yml` ở project root:
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước, rồi gán:
 
-- `aidlc-spec.specs_dir` → thư mục lưu SRS/BD (mặc định: `docs/specs`)
-
-Dùng giá trị này thay thế cho `{specs_dir}` trong toàn bộ skill.
+| Biến | Key |
+|------|-----|
+| `{specs_dir}` | `aidlc-spec.specs_dir` |
 
 ---
 
