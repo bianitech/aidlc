@@ -15,7 +15,7 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 |------------|----------|---------|
 | `specs_dir` | `docs/specs` | Gốc chứa toàn bộ spec (xem § Cấu trúc thư mục spec) |
 | `steering_dir` | `docs/steering` | Steering cấp dự án (`product.md`, `tech.md`, `structure.md`) |
-| `test_dir` | `docs/test` | `template.xlsx` cho export test case |
+| `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm (perspective) của dự án |
 
 ## Cấu trúc thư mục spec

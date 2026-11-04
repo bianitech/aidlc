@@ -11,7 +11,8 @@ Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đ
 - **Tên file:** `{name}` do tester/agent tự quyết theo yêu cầu — cả spec (mặc định `{spec}`), theo detail, hoặc theo nhóm nghiệp vụ.
 - **BREAKING — Perspective:** `{test_dir}/perspective.md` → `{perspective_dir}/testcase.md` (mặc định `docs/perspectives/testcase.md`); đọc ngay trước Phase 1, áp dụng theo `shared/config.md` § Perspective.
 - **Thứ tự đọc requirement:** `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` → input trực tiếp từ user.
-- **Đọc config:** dùng file chung `../../shared/config.md`. Key config phẳng: `specs_dir`, `test_dir`, `perspective_dir`. `test_dir` chỉ còn chứa `template.xlsx`.
+- **Đọc config:** dùng file chung `../../shared/config.md`. Key config phẳng: `specs_dir`, `template_dir`, `perspective_dir`.
+- **BREAKING — Template:** `{test_dir}/template.xlsx` → `{template_dir}/testcase.xlsx` (mặc định `docs/templates/`). Thêm `{template_dir}/testcase.md` (tuỳ chọn) để override cấu trúc file test case.
 - **`README.md`, `docs/excel-template-guide.md`, docstring 2 script export:** cập nhật đường dẫn ví dụ theo cấu trúc mới; sửa đường dẫn perspective sai trong README.
 
 ### Removed

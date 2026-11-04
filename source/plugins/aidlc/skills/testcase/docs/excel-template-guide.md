@@ -2,7 +2,7 @@
 
 ## Tổng quan
 
-File template Excel (`docs/test/template.xlsx`) cho phép tuỳ chỉnh format output khi export test case sang Excel. Script đọc template, tìm các shortcode, và thay thế bằng dữ liệu thực từ file markdown test case.
+File template Excel (`docs/templates/testcase.xlsx`) cho phép tuỳ chỉnh format output khi export test case sang Excel. Script đọc template, tìm các shortcode, và thay thế bằng dữ liệu thực từ file markdown test case.
 
 ## Cấu trúc Template
 
@@ -123,7 +123,7 @@ Chèn toàn bộ nội dung một section từ file markdown. Tương ứng vớ
 ```bash
 python3 scripts/export_xls_with_template.py \
     --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
-    --template "docs/test/template.xlsx" \
+    --template "docs/templates/testcase.xlsx" \
     --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 ```
 

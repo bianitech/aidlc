@@ -4,5 +4,5 @@
 
 specs_dir: docs/specs               # Gốc chứa toàn bộ spec: {spec}/SRS.md, BD.md, wireframes/, testcases/, details/
 steering_dir: docs/steering         # Steering cấp dự án (product.md, tech.md, structure.md)
-test_dir: docs/test                 # Thư mục chứa template.xlsx cho export test case
+template_dir: docs/templates        # Template của dự án: testcase.xlsx (export Excel), testcase.md (cấu trúc file test case)
 perspective_dir: docs/perspectives  # File quan điểm cho từng skill: review.md, testcase.md, steering.md, SRS.md, BD.md, spec/*.md

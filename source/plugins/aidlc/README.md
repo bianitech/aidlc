@@ -1,0 +1,219 @@
+# aidlc — AI Development Lifecycle cho Claude Code
+
+Plugin giúp Claude làm việc theo quy trình có tài liệu: hiểu dự án (steering) → đặc tả (SRS/BD) → thiết kế và chia task cho từng team → code → test case → review. Mọi tài liệu của một tính năng nằm chung một thư mục, nên BA, dev, tester và tech lead cùng đọc một nguồn.
+
+| Skill | Lệnh | Dùng khi |
+|-------|------|----------|
+| `workflow` | `/aidlc:workflow` | Tạo steering; viết requirements → design → tasks rồi code; fix bug, change request, tính năng nhỏ |
+| `spec` | `/aidlc:spec` | Viết SRS, BD cho màn hình/chức năng; xuất DOCX |
+| `testcase` | `/aidlc:testcase` | Sinh test case từ SRS/BD/requirements; xuất Excel |
+| `review` | `/aidlc:review` | Review code, sinh report có checklist cho dev và tech lead |
+
+Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình đăng nhập", "review code vừa sửa") thì Claude tự chọn skill phù hợp.
+
+---
+
+## 1. Cài đặt
+
+**Yêu cầu**
+
+- Claude Code (đã có sẵn Node.js — hook của plugin chạy bằng Node).
+- Python 3 — chỉ cần khi xuất file:
+  - DOCX (SRS/BD): `pip install python-docx`
+  - Excel (test case): `pip install openpyxl`
+  - Đánh dấu wireframe HTML: `pip install beautifulsoup4`
+
+**Chạy thử plugin từ thư mục local**
+
+```bash
+claude --plugin-dir path/to/ai-skills/source/plugins/aidlc
+```
+
+Gõ `/aidlc:` để thấy 4 lệnh. Gõ `/hooks` để xác nhận hook của plugin đã được nạp.
+
+**Cài cho team:** khi plugin đã được thêm vào marketplace của team, cài bằng `/plugin install aidlc@<tên-marketplace>`.
+
+---
+
+## 2. Bắt đầu nhanh
+
+1. **(Tuỳ chọn) Tạo config.** Copy [`shared/aidlc.config.yml`](shared/aidlc.config.yml) vào project root, chỉ giữ key cần đổi. Không có file → dùng mặc định.
+2. **Tạo steering cho dự án** (một lần, cập nhật khi dự án thay đổi):
+   ```text
+   /aidlc:workflow tạo steering cho dự án này
+   ```
+   Claude phân tích code/README, soạn lần lượt `product.md` → `tech.md` → `structure.md`, dừng chờ bạn duyệt từng file.
+3. **Làm tính năng đầu tiên** — xem [mục 5](#5-quy-trình-điển-hình).
+
+---
+
+## 3. Cấu hình — `aidlc.config.yml`
+
+Đặt ở project root. Mọi đường dẫn tính từ project root.
+
+| Key | Mặc định | Ý nghĩa |
+|-----|----------|---------|
+| `specs_dir` | `docs/specs` | Gốc chứa toàn bộ spec |
+| `steering_dir` | `docs/steering` | Steering cấp dự án: `product.md`, `tech.md`, `structure.md` |
+| `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
+| `perspective_dir` | `docs/perspectives` | File quan điểm của dự án (xem [mục 6](#6-perspective--quan-điểm-của-dự-án)) |
+
+Ví dụ chỉ đổi thư mục spec:
+
+```yaml
+specs_dir: specs
+```
+
+---
+
+## 4. Cấu trúc thư mục spec
+
+Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chung ở tầng spec; thiết kế và triển khai tách theo **detail**.
+
+```
+{specs_dir}/
+└── article-management/                  # một spec = một tính năng
+    ├── SRS.md                           # dùng chung cho mọi team   (aidlc:spec)
+    ├── BD.md                            # dùng chung cho mọi team   (aidlc:spec)
+    ├── wireframes/
+    ├── testcases/                       #                            (aidlc:testcase)
+    └── details/
+        ├── web/                         # một detail = một bộ triển khai
+        │   ├── requirements.md          #                            (aidlc:workflow)
+        │   ├── design.md                # tương đương TDD / Detailed Design
+        │   ├── tasks.md
+        │   ├── plan.md                  # quick flow: tính năng nhỏ
+        │   ├── fixbug_{bug}.md          # quick flow: fix bug
+        │   ├── cr_{cr}.md               # quick flow: change request
+        │   └── review/
+        │       └── report-{task}-YYMMDD-HHmm.md   #                  (aidlc:review)
+        ├── android/
+        └── api_comment/
+```
+
+**Đặt tên detail:** `{platform}` hoặc `{platform}_{subspec}`.
+
+- Một team làm cả tính năng → `web`, `android`, `api`.
+- Một team chia tính năng thành nhiều đợt → thêm `_{subspec}`: `api_post`, `api_comment`.
+
+**Quy tắc chung**
+
+- Mọi tài liệu (kể cả test case, review, fix bug) luôn thuộc một spec. Bạn không nêu tên thì Claude tìm spec phù hợp, không có thì tạo spec mới và báo tên.
+- Chưa nêu detail: spec chỉ có một detail thì dùng luôn; có nhiều thì Claude hỏi; chưa có thì Claude đề xuất tên để bạn xác nhận.
+- Dự án không làm SRS/BD vẫn dùng được: `requirements.md` được viết thẳng trong detail.
+- Có SRS: `requirements.md` của từng detail trích BR/FR từ SRS (giữ ID để truy vết). Detail được thêm yêu cầu kỹ thuật riêng của platform; Claude đánh dấu các mục này để dev báo team cập nhật SRS.
+
+---
+
+## 5. Quy trình điển hình
+
+### 5.1. Tính năng mới, nhiều team
+
+```text
+/aidlc:spec viết SRS cho chức năng quản lý bài viết, wireframe ở designs/article/
+/aidlc:spec viết BD cho article-management
+```
+
+Sau khi SRS/BD được duyệt, mỗi team chạy cho detail của mình:
+
+```text
+/aidlc:workflow tạo spec cho article-management, detail android
+```
+
+Claude soạn `requirements.md` → `design.md` → `tasks.md`, **dừng ở mỗi bước chờ bạn xác nhận**. Sau đó:
+
+```text
+/aidlc:workflow triển khai tasks của article-management/android
+```
+
+### 5.2. Fix bug, change request, tính năng nhỏ (Quick Flow)
+
+```text
+fix bug: không lưu được bài viết khi tiêu đề có emoji
+```
+
+Claude soạn một file duy nhất (`fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`) trong detail tương ứng, chờ bạn duyệt rồi mới code. Nếu phạm vi thực tế lớn hơn dự kiến, Claude đề xuất chuyển sang luồng spec đầy đủ.
+
+Thay đổi rất nhỏ (đổi text, sửa một điều kiện rõ ràng) → Claude sửa thẳng, không tạo file.
+
+### 5.3. Test case
+
+```text
+/aidlc:testcase viết test case cho article-management
+/aidlc:testcase xuất excel test case article-management
+```
+
+Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.md`, ghi vào `{spec}/testcases/{name}-{version}.md`. Cách chia file (cả spec, theo detail, theo nhóm nghiệp vụ) do Claude chọn theo yêu cầu và báo lại. Có `{template_dir}/testcase.xlsx` thì Excel xuất theo mẫu đó.
+
+### 5.4. Review
+
+```text
+/aidlc:review review code vừa làm cho article-management/web
+```
+
+Report gồm 3 phần: lỗi AI tìm thấy, checklist cho dev tự kiểm, gợi ý cho tech lead khi review MR. Tên file theo phạm vi review:
+
+| Phạm vi | Tên file |
+|---------|----------|
+| Một chức năng | `report-{tên-chức-năng}-YYMMDD-HHmm.md` |
+| Toàn bộ detail | `report-full-...` |
+| Theo `plan.md` | `report-plan-...` |
+| Theo CR / fix bug | `report-cr-{cr}-...` / `report-fixbug-{bug}-...` |
+
+Nên review trong **một phiên mới**: phiên vừa viết code thường khó thấy lỗi của chính nó.
+
+---
+
+## 6. Perspective — quan điểm của dự án
+
+Perspective là ghi chú của team về **cách làm** từng loại tài liệu: tập trung vào đâu, mức chi tiết, thuật ngữ, lỗi hay gặp. Claude đọc file tương ứng ngay trước khi soạn tài liệu đó. Không có file → bỏ qua.
+
+| File trong `{perspective_dir}/` | Áp dụng cho |
+|---------------------------------|-------------|
+| `steering.md` | `product.md`, `tech.md`, `structure.md` |
+| `SRS.md`, `BD.md` | SRS, BD |
+| `spec/requirements.md`, `spec/design.md`, `spec/task.md` | requirements, design, tasks |
+| `spec/plan.md`, `spec/cr.md`, `spec/fixbug.md` | Quick Flow |
+| `testcase.md` | Test case |
+| `review.md` | Review report |
+
+**Thứ tự ưu tiên khi mâu thuẫn:** yêu cầu của bạn trong phiên → quy tắc bắt buộc của skill (format, template, gate) → SRS/BD/requirements/steering → perspective → hướng dẫn mặc định của skill.
+
+Perspective không phải nguồn yêu cầu nghiệp vụ: Claude không thêm/bớt requirement dựa trên perspective.
+
+Ví dụ `docs/perspectives/review.md`:
+
+```markdown
+- Ưu tiên kiểm tra phân quyền ở mọi API thay đổi dữ liệu.
+- Query trong vòng lặp luôn đánh mức ❌.
+- Checklist bổ sung:
+  - [ ] Log không chứa số điện thoại, email người dùng.
+```
+
+---
+
+## 7. Hành vi tự động (hook)
+
+Plugin cài 3 hook, chạy trong mọi phiên Claude Code có bật plugin:
+
+| Khi | Plugin làm gì |
+|-----|---------------|
+| Mở phiên | Nạp quy tắc: ưu tiên quy trình AIDLC, coi file steering là project rule (CLAUDE.md và rule của dự án vẫn thắng khi mâu thuẫn) |
+| Claude vừa tạo `details/*/tasks.md` | Nhắc Claude hỏi bạn một lần: có muốn tạo test case không |
+| Cuối lượt có sửa file code | Nếu thay đổi đáng kể, Claude đề xuất review và test case; thay đổi nhỏ thì bỏ qua |
+
+Mỗi đề xuất chỉ hỏi một lần — từ chối thì Claude không nhắc lại. Hook cuối lượt tốn thêm một lượt xử lý ngắn của Claude mỗi khi có sửa code.
+
+Muốn tắt toàn bộ hành vi tự động: tắt plugin bằng `/plugin`.
+
+---
+
+## 8. Câu hỏi thường gặp
+
+**Claude không gọi đúng skill?** Gõ lệnh trực tiếp (`/aidlc:spec`, ...) hoặc nêu rõ "dùng skill aidlc:spec".
+
+**Muốn dừng ở bản nháp, chưa muốn code?** Luồng spec và Quick Flow luôn dừng chờ bạn duyệt. Chỉ cần không xác nhận bước tiếp theo.
+
+**Đã có tài liệu cũ ở cấu trúc khác?** Plugin chỉ đọc/ghi theo cấu trúc ở [mục 4](#4-cấu-trúc-thư-mục-spec). Di chuyển tài liệu cũ vào `{specs_dir}/{spec}/...` trước khi dùng.
+
+**Steering mâu thuẫn với CLAUDE.md?** CLAUDE.md và rule của dự án thắng; phần steering không mâu thuẫn vẫn áp dụng.

@@ -21,7 +21,7 @@ description: >-
 
 ## Đọc config
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{test_dir}` và `{perspective_dir}`.
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{template_dir}` và `{perspective_dir}`.
 
 ---
 
@@ -224,7 +224,7 @@ Xem `references/output-conventions.md` để biết đầy đủ quy tắc viế
 
 ## Output Structure
 
-Xem template đầy đủ tại `templates/test.md`.
+Xem template đầy đủ tại `templates/test.md`. Nếu dự án có `{template_dir}/testcase.md` → dùng file đó thay cho `templates/test.md` (cấu trúc, heading, Conventions); các rule trong `SKILL.md` (Test Case Contract, traceability, metadata) vẫn áp dụng.
 
 Mọi file test case sinh ra theo đúng thứ tự:
 
@@ -427,13 +427,13 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 ### Excel Export (khi user yêu cầu)
 
 1. Xác định file markdown nguồn: `{spec_dir}/testcases/{name}-{version}.md`
-2. **Kiểm tra template**: `{test_dir}/template.xlsx` có tồn tại không
+2. **Kiểm tra template**: `{template_dir}/testcase.xlsx` có tồn tại không
 
    **Trường hợp A — CÓ template**:
    ```bash
    python3 scripts/export_xls_with_template.py \
      --input "{spec_dir}/testcases/{name}-{version}.md" \
-     --template "{test_dir}/template.xlsx" \
+     --template "{template_dir}/testcase.xlsx" \
      --output "{spec_dir}/testcases/{name}-{version}.xlsx"
    ```
 

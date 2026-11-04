@@ -4,7 +4,7 @@ Export test case markdown to Excel using a template.
 Usage:
     python export_xls_with_template.py \
         --input docs/specs/{spec}/testcases/{name}-{version}.md \
-        --template docs/test/template.xlsx \
+        --template docs/templates/testcase.xlsx \
         --output docs/specs/{spec}/testcases/{name}-{version}.xlsx
 
 Template Requirements:
