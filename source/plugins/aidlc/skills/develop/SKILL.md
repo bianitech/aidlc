@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 5.0.0
+version: 5.0.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -51,9 +51,9 @@ steering → requirements → design → tasks → triển khai
 
 ### Cấu hình đường dẫn
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
-File perspective được đọc tại bước ghi trong từng flow file (theo `shared/config.md` § Perspective).
+File perspective được đọc tại bước ghi trong từng flow file (theo `shared/conventions.md` § Perspective).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: review
-version: 4.0.1
+version: 4.0.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -11,7 +11,7 @@ description: >-
 
 ## Biến đường dẫn
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` và `{review_impact_analysis}`. Report luôn nằm trong `{detail_dir}/review/`.
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` và `{review_impact_analysis}`. Report luôn nằm trong `{detail_dir}/review/`.
 
 ---
 
@@ -25,7 +25,7 @@ Report gồm 3 phần. AI sinh cả 3 phần trong một lượt chạy; con ng�
 | **Dev Self-Review** | Sinh checklist những điểm chỉ người xác nhận được | Dev tick `[x]` và ghi **Action** — điều kiện để tạo MR |
 | **Tech Review** | Gợi ý 2–4 câu hỏi cho tech lead | Tech lead review MR, comment trực tiếp trên MR (không tick file) |
 
-Review được code bất kỳ, nhưng report luôn gắn với một spec và một detail (tìm spec phù hợp, không có thì tạo mới — xem `shared/config.md`).
+Review được code bất kỳ, nhưng report luôn gắn với một spec và một detail (tìm spec phù hợp, không có thì tạo mới — xem `shared/conventions.md`).
 
 ---
 
@@ -64,11 +64,11 @@ Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trư�
 Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định được. Mục đã xác định ở bước 0 (spec, detail, `{task}`) → dùng lại, không xác định lại.
 
 1. **Scope review:** file/module/PR/feature cần review. Detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng → đọc để lấy danh sách file. Ghi lại commit HEAD hiện tại (dòng **Commit** trong report — dùng khi re-review).
-2. **Spec và detail** (quyết định nơi lưu report): theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
+2. **Spec và detail** (quyết định nơi lưu report): theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
 3. **`{task}`:** theo § Tạo file report.
 4. **Steering** (nếu có): đọc `{steering_dir}/` để nắm convention, kiến trúc, lệnh test/lint. Không có → áp dụng best practice của tech stack.
 5. **Tài liệu spec** (nếu có): `{detail_dir}/requirements.md`, `{detail_dir}/design.md`, `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`.
-6. **Perspective** (nếu có): `{perspective_dir}/review.md` — dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/config.md` § Perspective; checklist trong perspective bổ sung vào câu hỏi ở bước "Soi code".
+6. **Perspective** (nếu có): `{perspective_dir}/review.md` — dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/conventions.md` § Perspective; checklist trong perspective bổ sung vào câu hỏi ở bước "Soi code".
 7. **Hiểu ý định:** từ các nguồn trên cùng PR description, commit message — thay đổi nhằm làm gì, theo spec/task nào, hành vi mong đợi là gì.
 
 ---

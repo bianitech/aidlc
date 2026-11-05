@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.2.1]
+
+### Changed
+
+- **Đổi tên file dùng chung `shared/config.md` → `shared/conventions.md`** (file chứa cả config, cấu trúc thư mục spec và quy tắc perspective, không chỉ config). Nội dung không đổi.
+
 ## [5.2.0]
 
 ### Changed

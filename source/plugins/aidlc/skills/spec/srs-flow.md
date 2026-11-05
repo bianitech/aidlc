@@ -1,7 +1,7 @@
 # SRS Flow — Workflow tạo và cập nhật SRS
 
 > File này chứa toàn bộ quy trình SRS. Được đọc bởi `SKILL.md` khi routing vào SRS mode.
-> **Paths:** `{spec_dir}` = `{specs_dir}/{spec}` — xem `shared/config.md` § Cấu trúc thư mục spec.
+> **Paths:** `{spec_dir}` = `{specs_dir}/{spec}` — xem `shared/conventions.md` § Cấu trúc thư mục spec.
 
 ## Tự động xác định mode — KHÔNG HỎI user
 
@@ -51,7 +51,7 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 - **Requirement Candidates:** Tạo danh sách sơ bộ các yêu cầu chính từ input. **Chưa phân loại BR/FR** ở bước này — chỉ liệt kê những gì được yêu cầu.
 - **Xung đột nguồn:** Khi source code, wireframe, design và tài liệu mâu thuẫn → xác định source of truth theo context project. Chưa xác định được → ưu tiên behavior có bằng chứng từ nhiều nguồn, đánh dấu `[PROVISIONAL]`, đưa vào OQ. Không tự động ưu tiên source code chỉ vì đang reverse-engineering. SRS mô tả behavior hiện tại → phản ánh behavior thực tế; SRS mô tả requirement mục tiêu → phản ánh mục tiêu (ghi rõ trong 1.2 Scope).
 - **Context Ledger:** Khởi tạo bảng trace theo elicit-flow Phase 1.2. Feed vào field `Source` của BR/FR.
-- **Perspective:** Sau khi đọc input, đọc `{perspective_dir}/SRS.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/config.md` § Perspective. Không lấy perspective làm nguồn BR/FR.
+- **Perspective:** Sau khi đọc input, đọc `{perspective_dir}/SRS.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/conventions.md` § Perspective. Không lấy perspective làm nguồn BR/FR.
 
 **GATE 0:** Tên MH xác định. Domain = detect hoặc `general`. Customer Request rõ. Requirement Candidates có. Scope = suy luận. Ledger khởi tạo.
 
@@ -607,7 +607,7 @@ Khi skill detect `{spec_dir}/SRS.md` đã tồn tại, hoặc user yêu cầu s�
 
 ### Quy trình Edit
 
-1. **Đọc context** — `{spec_dir}/SRS.md`, `{perspective_dir}/SRS.md` (nếu có — áp dụng theo `shared/config.md` § Perspective), `./references/br-fr-guidelines.md`.
+1. **Đọc context** — `{spec_dir}/SRS.md`, `{perspective_dir}/SRS.md` (nếu có — áp dụng theo `shared/conventions.md` § Perspective), `./references/br-fr-guidelines.md`.
 2. **Xác định thay đổi** — so yêu cầu user / input mới với SRS hiện tại. Phân loại từng điểm: sửa item có sẵn · thêm requirement mới · xoá item. Điểm chưa rõ → xử lý theo STEP 1A (Uncertainty), không hỏi user từng điểm.
 3. **Phân tích impact** — từ mỗi thay đổi, lập danh sách item bị ảnh hưởng:
    - Sửa BR → mọi FR/Validation tham chiếu BR-ID đó

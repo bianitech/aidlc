@@ -1,7 +1,7 @@
 # BD Flow — Workflow tạo và cập nhật Basic Design
 
 > File này chứa toàn bộ quy trình BD. Được đọc bởi `SKILL.md` khi routing vào BD mode.
-> **Paths:** `{spec_dir}` = `{specs_dir}/{spec}` — xem `shared/config.md` § Cấu trúc thư mục spec.
+> **Paths:** `{spec_dir}` = `{specs_dir}/{spec}` — xem `shared/conventions.md` § Cấu trúc thư mục spec.
 
 ## Mục đích BD
 
@@ -127,7 +127,7 @@ GATE 0     GATE 1     GATE 2     GATE 3
 
 > **BẮT BUỘC.** BD không thể tạo mà không có SRS.
 
-1. **Đọc SRS** tại `{spec_dir}/SRS.md`. Load toàn bộ nội dung. Sau đó đọc `{perspective_dir}/BD.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/config.md` § Perspective.
+1. **Đọc SRS** tại `{spec_dir}/SRS.md`. Load toàn bộ nội dung. Sau đó đọc `{perspective_dir}/BD.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/conventions.md` § Perspective.
 2. **Trích xuất từ SRS:**
    - FR list → xác định các công việc cần thực hiện và flow cần thiết kế
    - BR list → xác định business constraint ảnh hưởng đến giải pháp
@@ -390,7 +390,7 @@ Khi skill detect `{spec_dir}/BD.md` đã tồn tại, hoặc user yêu cầu s�
 
 ### Quy trình Edit
 
-1. **Đọc context** — `{spec_dir}/BD.md`, `{spec_dir}/SRS.md`, `{perspective_dir}/BD.md` (nếu có — áp dụng theo `shared/config.md` § Perspective).
+1. **Đọc context** — `{spec_dir}/BD.md`, `{spec_dir}/SRS.md`, `{perspective_dir}/BD.md` (nếu có — áp dụng theo `shared/conventions.md` § Perspective).
 2. **Xác định thay đổi** — từ yêu cầu user, hoặc từ phần SRS đã thay đổi so với lúc viết BD (đối chiếu FR/BR/SEC/NFR mà BD tham chiếu với SRS hiện tại). Phân loại từng điểm: sửa phần có sẵn · thêm mới · xoá.
 3. **Phân tích impact** — từ mỗi thay đổi, lập danh sách section bị ảnh hưởng:
    - SRS thêm/sửa FR → thêm/sửa flow trong II.4 và bảng II.1.3

@@ -1,6 +1,6 @@
 # Spec Flow (soạn thảo → triển khai)
 
-> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/config.md` § Cấu trúc thư mục spec.
+> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/conventions.md` § Cấu trúc thư mục spec.
 
 ## Phạm vi
 
@@ -19,7 +19,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 - `{spec}`: chữ thường nối gạch ngang (`user-auth`, `article-management`), khớp với tên trong `{specs_dir}/` hiện có.
 - `{detail}`: `{platform}` hoặc `{platform}_{subspec}` (`web`, `android`, `api_comment`).
-- Cách xác định: `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
+- Cách xác định: `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
 ---
 
@@ -43,7 +43,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Mục đích:** Ý định có thể thực thi — đủ rõ để suy ra test và truy vết triển khai.
 
-**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/requirements.md` (nếu có) — áp dụng theo `shared/config.md` § Perspective.
+**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/requirements.md` (nếu có) — áp dụng theo `shared/conventions.md` § Perspective.
 
 **Template:** `templates/requirements.md` — nguồn sự thật duy nhất cho cấu trúc section, thứ tự field, và hướng dẫn từng mục.
 
@@ -63,7 +63,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Mục đích:** Bản thiết kế có thể truy vết đến requirements đã approved và steering.
 
-**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/design.md` (nếu có) — áp dụng theo `shared/config.md` § Perspective.
+**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/design.md` (nếu có) — áp dụng theo `shared/conventions.md` § Perspective.
 
 **Template:** `templates/design.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
@@ -77,7 +77,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Mục đích:** Checklist sắp thứ tự công việc gắn với requirements/design.
 
-**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/task.md` (nếu có) — áp dụng theo `shared/config.md` § Perspective.
+**Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/task.md` (nếu có) — áp dụng theo `shared/conventions.md` § Perspective.
 
 **Template:** `templates/tasks.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục. Xem `references/task-sequencing.md` để chọn thứ tự task group phù hợp loại dự án.
 
@@ -95,7 +95,7 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 1. Xác định workspace root.
 2. Đọc **tất cả** `{steering_dir}/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
-3. Mở `{detail_dir}/`; xác định `{spec}` / `{detail}` theo `shared/config.md` nếu thiếu.
+3. Mở `{detail_dir}/`; xác định `{spec}` / `{detail}` theo `shared/conventions.md` nếu thiếu.
 4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
 
 ### B2. Đọc spec (theo thứ tự)

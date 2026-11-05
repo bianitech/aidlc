@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.4.1]
+
+### Changed
+
+- **Đổi tên file dùng chung `shared/config.md` → `shared/conventions.md`** (file chứa cả config, cấu trúc thư mục spec và quy tắc perspective, không chỉ config). Nội dung không đổi.
+
 ## [5.4.0] — SRS đặc tả theo màn hình
 
 ### Changed

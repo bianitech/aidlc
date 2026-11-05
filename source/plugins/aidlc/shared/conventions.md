@@ -1,4 +1,4 @@
-# AIDLC — Đọc config dùng chung
+# AIDLC — Quy ước dùng chung (config, cấu trúc spec, perspective)
 
 Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 

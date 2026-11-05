@@ -1,6 +1,6 @@
 # Steering Flow (khởi tạo → bảo trì)
 
-> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/config.md` § Cấu trúc thư mục spec.
+> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/conventions.md` § Cấu trúc thư mục spec.
 
 ## Phạm vi
 
@@ -46,7 +46,7 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 
 **Ngoại lệ one-shot draft:** Nếu người dùng yêu cầu rõ ràng tạo cả ba file trong một lượt hoặc chấp nhận "draft trước, review sau", có thể tạo `product.md`, `tech.md`, và `structure.md` cùng lúc. Khi đó phải đánh dấu giả định trong `Open Questions` và không coi bộ steering là approved cho đến khi người dùng xác nhận.
 
-**Perspective:** Trước bước 1, đọc `{perspective_dir}/steering.md` (nếu có) và áp dụng cho cả 3 file theo `shared/config.md` § Perspective.
+**Perspective:** Trước bước 1, đọc `{perspective_dir}/steering.md` (nếu có) và áp dụng cho cả 3 file theo `shared/conventions.md` § Perspective.
 
 | Bước | Hành động của Agent | Hành động của Người dùng |
 |------|---------------------|--------------------------|

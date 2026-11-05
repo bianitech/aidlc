@@ -1,6 +1,6 @@
 # Quick Flow (một file plan → triển khai)
 
-> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/config.md` § Cấu trúc thư mục spec.
+> **Paths:** `{steering_dir}`, `{spec_dir}`, `{detail_dir}` — xem `shared/conventions.md` § Cấu trúc thư mục spec.
 
 ## Phạm vi
 
@@ -33,7 +33,7 @@ AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước k
 
 ### Q1 — Soạn file plan
 
-Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): `{perspective_dir}/spec/fixbug.md`, `{perspective_dir}/spec/cr.md` hoặc `{perspective_dir}/spec/plan.md` — áp dụng theo `shared/config.md` § Perspective.
+Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): `{perspective_dir}/spec/fixbug.md`, `{perspective_dir}/spec/cr.md` hoặc `{perspective_dir}/spec/plan.md` — áp dụng theo `shared/conventions.md` § Perspective.
 
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
 

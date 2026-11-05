@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 5.4.0
+version: 5.4.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -28,7 +28,7 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 
 ## Đọc config
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (tầng spec — SRS, BD, wireframes dùng chung cho mọi team), không ghi vào `details/`.
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (tầng spec — SRS, BD, wireframes dùng chung cho mọi team), không ghi vào `details/`.
 
 File perspective (`{perspective_dir}/SRS.md`, `{perspective_dir}/BD.md`) được đọc tại bước ghi trong từng flow file — cả khi tạo mới lẫn Mode Edit.
 
@@ -113,7 +113,7 @@ Sau GATE duyệt cuối cùng của lượt chạy (và bước 3 nếu có), th
 ```
 
 - `{spec_dir}` = `{specs_dir}/{spec}`, tính từ **workspace root**. Tạo nếu chưa tồn tại.
-- `{spec}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`). Xác định theo `shared/config.md` § Xác định `{spec}`.
+- `{spec}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`). Xác định theo `shared/conventions.md` § Xác định `{spec}`.
 - Thư mục `testcases/` và `details/` trong `{spec_dir}` thuộc skill testcase và develop — skill này không ghi vào đó.
 
 ---
