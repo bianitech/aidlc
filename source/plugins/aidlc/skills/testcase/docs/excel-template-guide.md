@@ -122,7 +122,7 @@ Chèn toàn bộ nội dung một section từ file markdown. Tương ứng vớ
 
 ```bash
 python3 scripts/export_xls_with_template.py \
-    --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
+    --input "docs/specs/{spec}/testcases/{name}.md" \
     --template "docs/templates/testcase.xlsx" \
     --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 ```

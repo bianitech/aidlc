@@ -143,7 +143,7 @@ Thay đổi rất nhỏ (đổi text, sửa một điều kiện rõ ràng) → 
 /aidlc:testcase xuất excel test case article-management
 ```
 
-Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.md`, ghi vào `{spec}/testcases/{name}-{version}.md`. Cách chia file (cả spec, theo detail, theo nhóm nghiệp vụ) do Claude chọn theo yêu cầu và báo lại. Có `{template_dir}/testcase.xlsx` thì Excel xuất theo mẫu đó.
+Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.md`, ghi vào `{spec}/testcases/{name}.md` (sửa trực tiếp khi cập nhật; file Excel xuất ra là `{name}-{version}.xlsx`). Cách chia file (cả spec, theo detail, theo nhóm nghiệp vụ) do Claude chọn theo yêu cầu và báo lại. Có `{template_dir}/testcase.xlsx` thì Excel xuất theo mẫu đó.
 
 ### 5.4. Review
 

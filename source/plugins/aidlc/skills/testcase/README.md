@@ -23,7 +23,7 @@ Skill sinh test case chuyên nghiệp từ tài liệu yêu cầu (requirements/
 
 ## Output (Đầu ra)
 
-File markdown tại: `{specs_dir}/{spec}/testcases/{name}-{version}.md` (mặc định `specs_dir` = `docs/specs`)
+File markdown tại: `{specs_dir}/{spec}/testcases/{name}.md` (mặc định `specs_dir` = `docs/specs`)
 
 | Section | Mô tả | Khi nào có |
 |---------|--------|-----------|
@@ -88,12 +88,12 @@ Chuẩn bị → Phase 1 (Sinh TC) → Phase 2 (Priority) → Phase 3 (Dedup) �
 ```bash
 # Layout mặc định
 python scripts/export_xls.py \
-    --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
+    --input "docs/specs/{spec}/testcases/{name}.md" \
     --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 
 # Theo template tuỳ chỉnh
 python scripts/export_xls_with_template.py \
-    --input "docs/specs/{spec}/testcases/{name}-{version}.md" \
+    --input "docs/specs/{spec}/testcases/{name}.md" \
     --template "docs/templates/testcase.xlsx" \
     --output "docs/specs/{spec}/testcases/{name}-{version}.xlsx"
 ```
@@ -106,4 +106,4 @@ Xem hướng dẫn tạo template tại `docs/excel-template-guide.md`.
 
 - Gửi kèm **ảnh mockup** để AI phát hiện thêm case từ UI thực tế
 - Nếu có gap lớn trong requirement → AI sẽ dừng và hỏi trước khi tiếp tục
-- Version file theo semver — file cũ không bị tự xóa khi tạo version mới
+- Mỗi phạm vi chỉ có một file markdown, sửa trực tiếp khi cập nhật (version ghi trong frontmatter, lịch sử xem qua git). File Excel xuất ra mang version trong tên để phân biệt bản đã gửi tester

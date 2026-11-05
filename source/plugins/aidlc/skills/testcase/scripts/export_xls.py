@@ -3,7 +3,7 @@ Export test case markdown to Excel.
 
 Usage:
     python export_xls.py \
-        --input docs/specs/{spec}/testcases/{name}-{version}.md \
+        --input docs/specs/{spec}/testcases/{name}.md \
         --output docs/specs/{spec}/testcases/{name}-{version}.xlsx
 
 Requirements:

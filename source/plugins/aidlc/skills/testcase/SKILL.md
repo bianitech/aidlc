@@ -1,6 +1,6 @@
 ---
 name: testcase
-version: 4.0.0
+version: 5.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -30,13 +30,16 @@ description: >-
 Test case luôn gắn với một spec (xác định theo `shared/config.md` § Xác định `{spec}`), output tại:
 
 ```
-{spec_dir}/testcases/{name}-{version}.md
+{spec_dir}/testcases/{name}.md               ← nguồn sự thật duy nhất, sửa trực tiếp khi cập nhật
+{spec_dir}/testcases/{name}-{version}.xlsx    ← bản chụp gửi tester (khi export)
 ```
 
 - `{name}` — tên file kebab-case, tester/agent tự quyết theo yêu cầu: cả spec (mặc định `{spec}`), theo detail (VD: `android`, `web_comment`), hoặc theo nhóm nghiệp vụ (VD: `article-publish`). Thông báo cách chia đã chọn cho user.
-- `{version}` — semver kế thừa từ template khi tạo mới (VD: `1.0.0`), tăng khi cập nhật
+- `{version}` — `version` trong frontmatter của file markdown: kế thừa từ template khi tạo mới (VD: `1.0.0`), tăng khi cập nhật. Tên file markdown **không** chứa version — mỗi phạm vi chỉ có một file, để AI và người đọc không mở nhầm bản lạc hậu. Lịch sử thay đổi xem qua git và Notes `Added/Updated/Removed in v{version}` của từng TC.
 
-**Khi cập nhật:** file mới được tạo với version mới; file cũ **không tự động xóa** — mặc định để user tự quản lý. Nếu user muốn thay thế file cũ → hỏi xác nhận trước khi xóa.
+**Khi cập nhật:** làm theo § Cập nhật test case đã có (trong Workflow) — sửa trực tiếp `{name}.md`, không tạo file mới.
+
+**File kiểu cũ `{name}-{version}.md`** (từ skill < 5.0.0): chọn bản mới nhất bằng cách so semver theo từng phần số (`1.10.0` > `1.9.0`; không so chuỗi), đổi tên thành `{name}.md` rồi cập nhật trên đó. Các bản cũ còn lại: báo user, chỉ xoá khi user xác nhận.
 
 ## Đầu vào
 
@@ -242,7 +245,7 @@ Mọi file test case sinh ra theo đúng thứ tự:
 
 Thực hiện trước khi sinh bất kỳ test case nào:
 
-1. Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp)
+1. Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp). Nếu `{spec_dir}/testcases/{name}.md` (hoặc file kiểu cũ `{name}-{version}.md`) đã tồn tại → chuyển sang § Cập nhật test case đã có, trừ khi user yêu cầu rõ "tạo lại từ đầu"
 2. Đọc requirement theo thứ tự ưu tiên:
    `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` (test cho detail cụ thể, hoặc spec không có SRS/BD) → input trực tiếp từ user
 3. Nếu `{perspective_dir}/testcase.md` tồn tại → đọc ngay trước Phase 1 và áp dụng theo `shared/config.md` § Perspective (quan điểm test của dự án: nhóm case ưu tiên, mức chi tiết step, quy ước dữ liệu test)
@@ -420,19 +423,50 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 
 ### Output
 
-1. Lưu file `{spec_dir}/testcases/{name}-{version}.md` theo Output Structure
+1. Lưu file `{spec_dir}/testcases/{name}.md` theo Output Structure
 2. Hiển thị summary cho user
-3. **Nếu có Open Questions** → thông báo cho user; khi user trả lời → bổ sung test case tương ứng
+3. **Nếu có Open Questions** → thông báo cho user; khi user trả lời → bổ sung test case tương ứng (theo § Cập nhật test case đã có)
+
+### Cập nhật test case đã có
+
+Áp dụng khi file test case đã tồn tại và user yêu cầu cập nhật/bổ sung, requirement nguồn đã thay đổi, hoặc user trả lời Open Questions.
+
+**Mục tiêu:** giữ ổn định TC ID và kết quả test đã chạy. Tester đối chiếu giữa các version bằng TC ID — đánh số lại hoặc sinh lại toàn bộ làm kết quả cũ mất nghĩa.
+
+1. **Đọc bản hiện tại** — `{name}.md` (file kiểu cũ → xử lý theo § Phạm vi trước). File không nằm trong git (`git ls-files` không trả về) → hỏi user trước khi ghi đè, vì sửa trực tiếp sẽ mất bản cũ; đề nghị commit trước. Không tạo file sao lưu trong `testcases/` (lại thành bản lạc hậu dễ đọc nhầm). Lấy: danh sách TC (ID, Requirement, Category), số thứ tự lớn nhất của mỗi `{MODULE}` (tính cả TC đã bỏ), Open Questions còn mở, `based-on`.
+2. **So sánh requirement** — đối chiếu requirement hiện tại với nguồn đã dùng cho bản cũ (`based-on`; nếu file nguồn nằm trong git, dùng lịch sử git để thấy thay đổi). Phân loại từng requirement: thêm mới / sửa / xoá / không đổi. Open Question cũ đã có câu trả lời → coi là requirement thêm mới. Không xác định được thay đổi (nguồn không còn, không có lịch sử) → đối chiếu từng TC với requirement hiện tại.
+3. **Chỉ xử lý TC bị ảnh hưởng** — chạy Phase 1 (chỉ các nhóm liên quan) cho requirement thêm mới/sửa:
+
+   | Requirement | Xử lý TC |
+   |-------------|----------|
+   | Thêm mới | Sinh TC mới |
+   | Sửa | Sửa TC liên quan tại chỗ; sinh thêm nếu thay đổi tạo ra case mới; đánh dấu bỏ TC không còn đúng |
+   | Xoá / ra khỏi scope | Đánh dấu bỏ TC liên quan |
+   | Không đổi | Giữ nguyên toàn bộ, kể cả execution fields |
+
+4. **Giữ ID** — TC cũ giữ nguyên ID kể cả khi sửa nội dung, priority hay Category. TC mới đánh số tiếp từ số lớn nhất của module ở bước 1. Không lấp số trống, không tái dùng ID của TC đã bỏ.
+5. **Execution fields và Notes:**
+   - TC không đổi: giữ `Status`, `Actual Result`, `Tester`.
+   - TC sửa: reset `Status: Not Run`, xoá `Actual Result` và `Tester` (kết quả cũ không còn đúng với case mới); thêm vào Notes `Updated in v{version mới} — {thay đổi gì}`.
+   - TC mới: giá trị mặc định; thêm vào Notes `Added in v{version mới}`.
+6. **Đánh dấu bỏ** (không xoá khỏi file) — thêm `[REMOVED]` vào đầu title, đặt `Status: Skipped`, thêm vào Notes `Removed in v{version mới} — {lý do + requirement liên quan}`. Giữ nguyên vị trí. TC đã bỏ ở version trước giữ nguyên, không tính vào coverage.
+7. **Phase 2–4 trên phạm vi thay đổi:**
+   - Phase 2: chỉ gán priority cho TC mới/sửa. Phân bổ lệch → báo user, không đổi priority TC cũ để cân bằng.
+   - Phase 3: dedup TC mới/sửa với TC cũ cùng Category.
+   - Phase 4: chạy cho toàn file.
+8. **Cập nhật phần chung** — Requirement Summary, Open Questions, Test Coverage Strategy khớp với requirement hiện tại.
+9. **Version và lưu file** — tăng `version` theo `references/output-conventions.md` §2 (thêm/sửa/bỏ TC → Minor; chỉ sửa câu chữ → Patch); cập nhật `based-on` nếu nguồn đổi. Ghi đè trực tiếp `{spec_dir}/testcases/{name}.md`.
+10. **Báo cáo user** — TC thêm (ID), TC sửa (ID + tóm tắt thay đổi), TC đánh dấu bỏ (ID + lý do), Open Questions mới hoặc đã đóng.
 
 ### Excel Export (khi user yêu cầu)
 
-1. Xác định file markdown nguồn: `{spec_dir}/testcases/{name}-{version}.md`
+1. Xác định file markdown nguồn: `{spec_dir}/testcases/{name}.md`. `{version}` trong tên file xlsx lấy từ frontmatter của file này — file xlsx là bản chụp gửi tester, nên giữ version trong tên để phân biệt bản đã gửi
 2. **Kiểm tra template**: `{template_dir}/testcase.xlsx` có tồn tại không
 
    **Trường hợp A — CÓ template**:
    ```bash
    python3 scripts/export_xls_with_template.py \
-     --input "{spec_dir}/testcases/{name}-{version}.md" \
+     --input "{spec_dir}/testcases/{name}.md" \
      --template "{template_dir}/testcase.xlsx" \
      --output "{spec_dir}/testcases/{name}-{version}.xlsx"
    ```
@@ -440,7 +474,7 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
    **Trường hợp B — KHÔNG có template**:
    ```bash
    python3 scripts/export_xls.py \
-     --input "{spec_dir}/testcases/{name}-{version}.md" \
+     --input "{spec_dir}/testcases/{name}.md" \
      --output "{spec_dir}/testcases/{name}-{version}.xlsx"
    ```
 

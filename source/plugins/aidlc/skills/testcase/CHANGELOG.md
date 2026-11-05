@@ -2,6 +2,20 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.0.0]
+
+### Added
+
+- **§ Cập nhật test case đã có** (trong Workflow) — luồng cập nhật file test case đã tồn tại: đọc bản hiện tại → so sánh requirement → chỉ sinh/sửa/đánh dấu bỏ TC bị ảnh hưởng → giữ TC ID cũ, đánh số tiếp cho TC mới → tăng version theo `references/output-conventions.md`. Giữ execution fields của TC không đổi; reset TC đã sửa về `Not Run`; TC bị bỏ đánh dấu `[REMOVED]` + `Status: Skipped` thay vì xoá; ghi `Added/Updated/Removed in v{version}` vào Notes. File không nằm trong git → hỏi user trước khi ghi đè.
+
+### Changed
+
+- **BREAKING — Output path:** `{spec_dir}/testcases/{name}-{version}.md` → `{spec_dir}/testcases/{name}.md`, sửa trực tiếp khi cập nhật (version chỉ ghi trong frontmatter). Tránh AI/người đọc mở nhầm bản lạc hậu. File Excel giữ tên `{name}-{version}.xlsx` vì là bản chụp gửi tester.
+- **File kiểu cũ `{name}-{version}.md`:** chọn bản mới nhất theo semver (so từng phần số, không so chuỗi), đổi tên thành `{name}.md`; bản cũ còn lại chỉ xoá khi user xác nhận.
+- **README, `docs/excel-template-guide.md`, docstring 2 script export, `README.md` plugin, rule `aidlc-testcase-trigger`:** cập nhật đường dẫn file markdown.
+- **Chuẩn bị bước 1:** file test case đã tồn tại → chuyển sang luồng cập nhật, trừ khi user yêu cầu "tạo lại từ đầu".
+- **Output bước 3:** bổ sung test case sau khi user trả lời Open Questions đi theo luồng cập nhật.
+
 ## [4.0.0]
 
 ### Changed

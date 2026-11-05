@@ -1,5 +1,5 @@
 ---
-version: 1.3.0
+version: 1.3.1
 description: Trigger aidlc-testcase skill to generate test cases after spec completion, fix bug, code generation, or user request
 alwaysApply: true
 ---
@@ -44,7 +44,7 @@ Khi user yêu cầu tạo test case (nhận diện qua keyword: `test case`, `t�
 
 Khi user yêu cầu tạo file Excel cho test case (nhận diện qua keyword: `excel`, `export excel`, `xuất excel`, `tạo excel`, `xlsx`):
 
-- Xác định file test case nguồn trong `{spec_dir}/testcases/<name>-<version>.md`
+- Xác định file test case nguồn trong `{spec_dir}/testcases/<name>.md`
 - Nếu file `.md` tồn tại:
   - Nếu `{test_dir}/template.xlsx` tồn tại → chạy `scripts/export_xls_with_template.py`
   - Nếu không có template → chạy `scripts/export_xls.py`
