@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.1.1]
+
+### Fixed
+
+- **Bước 1.1 — đọc requirement:** làm rõ "theo thứ tự ưu tiên" là đọc mọi nguồn có sẵn, nguồn đứng trước thắng khi mâu thuẫn và ghi vào Open Questions. Trước đây đọc được thành "chỉ đọc nguồn đầu tiên tìm thấy".
+
 ## [5.1.0]
 
 ### Added

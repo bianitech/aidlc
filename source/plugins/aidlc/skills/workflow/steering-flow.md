@@ -20,8 +20,8 @@ Steering files ghi lại kiến thức toàn dự án giúp định hướng hà
 | Tình huống | Phase |
 |------------|-------|
 | `{steering_dir}/` chưa có file, hoặc user yêu cầu tạo lại cả bộ | **Phase A** — soạn từng file, có gate |
-| Đã có steering, cần cập nhật (thuật ngữ, rule, lệnh, kiến trúc) | **Phase B** — chỉ sửa section liên quan |
-| Đã có nhưng thiếu một trong ba file | **Phase A** cho file còn thiếu, Phase B cho file cần đối chiếu theo |
+| Đã có steering, cần cập nhật (thuật ngữ, rule, lệnh, kiến trúc) | **Mode Cập nhật** — chỉ sửa section liên quan |
+| Đã có nhưng thiếu một trong ba file | **Phase A** cho file còn thiếu, Mode Cập nhật cho file cần đối chiếu theo |
 
 Kết thúc mọi phase bằng § Thông báo kết quả.
 
@@ -88,22 +88,24 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 
 ---
 
-## Phase B — Bảo trì
+## Mode Cập nhật — sửa steering đã có
 
-Dùng khi steering đã tồn tại và cần cập nhật do refactor, tính năng mới, hoặc quyết định team.
+Dùng khi steering đã tồn tại và cần cập nhật do refactor, tính năng mới, hoặc quyết định team. Sửa tại chỗ, không sinh lại cả file — steering được nạp như project rule cho mọi phiên sau, và spec trỏ vào thuật ngữ / `GBR-XXX` hiện có.
 
-1. Xác định phạm vi: **nhỏ** (thêm thuật ngữ/rule/command) hay **lớn** (kiến trúc mới/tái cấu trúc lớn).
-2. Chỉ cập nhật sections liên quan; giữ nguyên dialect hiện có.
-3. Hỏi trước khi xóa nội dung steering.
-4. Kiểm tra tính nhất quán giữa `product.md`, `tech.md`, và `structure.md`.
-5. Cho thay đổi lớn, chạy self-review theo `references/cross-model-review.md` (truyền `references/steering-quality-checklist.md` làm checklist) sau khi cập nhật.
+1. **Đọc hiện trạng** — cả ba file, `version` và `status` của từng file.
+2. **Xác định thay đổi** — phạm vi **nhỏ** (thêm thuật ngữ/rule/command) hay **lớn** (kiến trúc mới/tái cấu trúc lớn). Phân loại từng điểm: sửa item có sẵn · thêm mới · bỏ. Điểm chưa rõ → hỏi một lượt, hoặc ghi Open Questions.
+3. **Sửa tại chỗ** — chỉ section liên quan, giữ nguyên dialect hiện có. Hỏi trước khi xoá nội dung steering.
+   - Giữ nguyên số `GBR-XXX`; item mới đánh số nối tiếp; item bỏ giữ số, ghi `[REMOVED] — {lý do}`, không đánh số lại item phía sau.
+   - Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
+4. **Lan thay đổi** — kiểm tra tính nhất quán giữa `product.md`, `tech.md`, và `structure.md`. Đổi/bỏ thuật ngữ canonical hoặc `GBR-XXX` → grep trong `{specs_dir}/`, liệt kê spec bị ảnh hưởng (không tự sửa spec — sửa spec theo `spec-flow.md` § Mode Cập nhật khi user yêu cầu).
+5. **Gate** — trình phần thay đổi và danh sách spec bị ảnh hưởng; dừng theo SKILL.md § Nguyên tắc gating. Thay đổi lớn: chạy self-review theo `references/cross-model-review.md` (truyền `references/steering-quality-checklist.md` làm checklist) trước khi trình.
 
 ---
 
 ## Thông báo kết quả
 
-Thông báo ngắn sau gate cuối (Phase A) hoặc sau khi cập nhật xong (Phase B):
+Thông báo ngắn sau gate cuối (Phase A hoặc Mode Cập nhật):
 
-1. File đã tạo/sửa và section thay đổi chính.
+1. File đã tạo/sửa và section thay đổi chính. Mode Cập nhật: version mới, spec bị ảnh hưởng cần cập nhật theo.
 2. Open Questions còn mở; mismatch steering ↔ code đã ghi nhận ở Phase 0 mà chưa được user chốt.
 3. Gợi ý bước tiếp nếu user đang chuẩn bị làm feature: Spec Flow hoặc Quick Flow (`SKILL.md` § Quy trình).

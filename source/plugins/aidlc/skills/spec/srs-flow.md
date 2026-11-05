@@ -64,7 +64,7 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 #### 1A — Phân tích có cấu trúc
 
 - **Actors** (Phase 2.1): Phân loại Primary / Secondary / External system / Timer + source traceability.
-- **Entities & Data** (Phase 2.2): CRUD behavior cho mỗi entity. Nếu ≥ 3 entities có state machine → kích hoạt `./references/srs-extended-flows/data-model-flow.md`.
+- **Entities & Data** (Phase 2.2): CRUD behavior cho mỗi entity. Nếu ≥ 3 entities có state machine, hoặc user yêu cầu → kích hoạt `./references/srs-extended-flows/data-model-flow.md`.
 - **Uncertainty** (Phase 2.3): Phân loại `assumption` / `provisional` / `missing`. Đánh dấu `[ASSUMPTION]`/`[PROVISIONAL]`. `missing` → placeholder `Missing - OI-###` + OQ bắt buộc.
 - **Glossary** (Phase 2.4): Feed trực tiếp vào mục 1.5 Definitions. Viết thuật ngữ theo ngôn ngữ của SRS đang tạo; giữ nguyên text thực tế hiển thị trên UI dù khác ngôn ngữ SRS. Không dịch máy móc nếu khiến thuật ngữ khó hiểu hơn. Một khái niệm nghiệp vụ chỉ dùng một tên duy nhất xuyên suốt tài liệu.
 - **Pre-generation Checklist** (Phase 3): Verify đủ điều kiện → bổ sung bằng suy luận nếu thiếu.
@@ -338,7 +338,7 @@ Skill này có các file hỗ trợ chuyên sâu, **đọc khi cần**:
 |------|----------|---------------|
 | `./references/br-fr-guidelines.md` | Định nghĩa, quy tắc viết và checklist BR/FR — nguồn duy nhất về BR/FR | **Luôn đọc** — trước STEP 1B và STEP 3 |
 | `./references/srs-extended-flows/elicit-flow.md` | Kỹ thuật elicitation + context ledger cho STEP 0-1 | **Luôn đọc** — enrich STEP 0 và STEP 1 |
-| `./references/srs-extended-flows/data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | MH có ≥ 3 entities phức tạp, có state machine, hoặc user yêu cầu |
+| `./references/srs-extended-flows/data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | Theo điều kiện ở STEP 1A (Entities & Data) |
 | `./references/srs-extended-flows/nfr-flow.md` | Viết NFR chi tiết với metric | Domain yêu cầu compliance, MH critical path, hoặc user yêu cầu |
 | `./references/srs-extended-flows/wireframe-marking-flow.md` | Quy trình inject `data-component-id` và đánh dấu UI Component ID vào wireframe | User cung cấp file wireframe HTML, ảnh, Figma hoặc PDF — chạy ở STEP 3, Mục 3 |
 
@@ -540,7 +540,7 @@ Không sử dụng các cụm từ sau trong SRS output:
 Khi domain được detect ở STEP 0:
 
 1. Đọc file `./references/domains/{domain}.md`
-2. Inject các NFR/BR mặc định vào output với tag `[DOMAIN-DEFAULT]`
+2. Inject BR mặc định liên quan vào Mục 2 với tag `[DOMAIN-DEFAULT]`. NFR mặc định chỉ inject khi SRS có Mục 5 (STEP 3, Mục 5 — có yêu cầu NFR hoặc domain bắt buộc)
 3. User review → keep / remove / edit các mục `[DOMAIN-DEFAULT]`
 
 | Domain | File | Nội dung |
@@ -576,9 +576,9 @@ Khi domain được detect ở STEP 0:
 | "User muốn nhanh, skip bước verify" | Skip verify = lỗi phát hiện muộn = sửa tốn gấp đôi. KHÔNG skip STEP 4. |
 | "NFR không cần metric vì chưa có benchmark" | Ghi con số estimate + đưa vào Open Questions để user confirm. Không bỏ trống. |
 | "Chỉ 1 field thay đổi, không cần check cross-ref" | 1 field thay đổi có thể ảnh hưởng VAL, FR, ERR. LUÔN check cross-ref. |
-| "Template quá chi tiết cho feature này" | Template = CONTRACT. Output PHẢI khớp cấu trúc. Mục không áp dụng thì ghi N/A. |
+| "Template quá chi tiết cho feature này" | Template = CONTRACT. Mục bắt buộc phải có; chỉ mục optional (STEP 3 ghi rõ điều kiện bỏ) mới được bỏ khi không áp dụng. |
 | "Tôi tự suy luận được, không cần hỏi user" | Suy luận = assumption. PHẢI đánh dấu `[ASSUMPTION]` + đưa vào Open Questions. |
-| "Domain chung nên không cần NFR" | General domain vẫn có defaults (logging, availability, security). Đọc `general.md`. |
+| "Không có yêu cầu NFR nhưng thêm defaults của domain cho đầy đủ" | NFR chỉ viết khi có yêu cầu cụ thể hoặc domain bắt buộc (STEP 3, Mục 5). Không có → bỏ Mục 5, không inject NFR từ file domain để lấp chỗ trống. |
 | "Ghi tên API endpoint cụ thể trong FR cho rõ" | FR mô tả WHAT (hành vi), không HOW (implementation). API path để trong Note hoặc tech spec riêng. |
 | "Requirement này ai cũng biết, không cần ghi source" | Không có source = không audit được. LUÔN ghi nguồn gốc. |
 | "Tôi chỉ copy tên biến từ code vào Value cho tiện" | Value phải mô tả ý nghĩa dữ liệu bằng ngôn ngữ người dùng hiểu. Tên field kỹ thuật thuộc Source hoặc Technical Appendix. |

@@ -2,6 +2,13 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.4.0]
+
+### Changed
+
+- **`steering-flow.md` — Phase B — Bảo trì → § Mode Cập nhật**, cùng khuôn với `spec-flow.md` / `quick-flow.md`: đọc hiện trạng → xác định thay đổi → sửa tại chỗ (giữ số `GBR-XXX`, item bỏ ghi `[REMOVED]`, tăng `version`, `status` về `draft`) → lan thay đổi (grep `{specs_dir}/` khi đổi/bỏ thuật ngữ canonical hoặc `GBR-XXX`, liệt kê spec bị ảnh hưởng) → gate. Trước đây cập nhật steering không có gate và không đổi `status` — steering được hook nạp như project rule, nên bản chưa duyệt ảnh hưởng mọi phiên sau.
+- **Tên "Phase B"** giờ chỉ dùng cho Spec Flow (triển khai); SKILL.md bước 0 trỏ tới `steering-flow.md` § Mode Cập nhật.
+
 ## [4.3.0]
 
 ### Added

@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.2]
+
+### Fixed
+
+- **`srs-flow.md` — NFR:** Anti-rationalization từng yêu cầu inject `general.md` dù không có yêu cầu NFR, mâu thuẫn STEP 3 Mục 5 ("chỉ viết khi có yêu cầu cụ thể hoặc domain bắt buộc"). Giữ STEP 3; Anti-rationalization và § Domain Knowledge chỉ inject NFR mặc định khi SRS có Mục 5 (`references/domains/INDEX.md` cập nhật theo).
+- **`srs-flow.md` — mục không áp dụng:** Anti-rationalization từng yêu cầu ghi N/A, mâu thuẫn STEP 3 (1.4, Mục 6 được bỏ). Giờ: mục bắt buộc phải có, mục optional được bỏ.
+- **`srs-flow.md` — điều kiện kích hoạt `data-model-flow.md`:** hai nơi ghi hai điều kiện khác nhau; chỉ giữ ở STEP 1A, bảng Flow Files bổ trợ trỏ về đó.
+
 ## [5.3.1]
 
 ### Fixed

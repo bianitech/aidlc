@@ -6,7 +6,7 @@ Mỗi domain file cung cấp NFR mặc định, business rules phổ biến, sec
 
 1. AI detect domain từ input/context ở STEP 0
 2. Đọc file domain tương ứng
-3. Inject relevant items vào mục 2 (BR) và mục 5 (NFR) với tag `[DOMAIN-DEFAULT]`
+3. Inject relevant items vào mục 2 (BR) với tag `[DOMAIN-DEFAULT]`; mục 5 (NFR) chỉ khi SRS có Mục 5 (có yêu cầu NFR hoặc domain bắt buộc — xem `srs-flow.md` STEP 3)
 4. User review → keep / remove / edit
 
 ## Available Domains
