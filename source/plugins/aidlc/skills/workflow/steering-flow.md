@@ -15,6 +15,16 @@ Steering files ghi lại kiến thức toàn dự án giúp định hướng hà
 
 **Dialect của repo:** Nếu `{steering_dir}/` đã có file, hãy bắt chước **ngôn ngữ**, **độ sâu section**, **cách đặt tên**, và **cấu trúc** từ các file hiện có. Thích nghi với độ phức tạp thực tế của dự án; **không** áp đặt template một cách cứng nhắc.
 
+**Chọn phase** (sau Phase 0 — Discovery):
+
+| Tình huống | Phase |
+|------------|-------|
+| `{steering_dir}/` chưa có file, hoặc user yêu cầu tạo lại cả bộ | **Phase A** — soạn từng file, có gate |
+| Đã có steering, cần cập nhật (thuật ngữ, rule, lệnh, kiến trúc) | **Phase B** — chỉ sửa section liên quan |
+| Đã có nhưng thiếu một trong ba file | **Phase A** cho file còn thiếu, Phase B cho file cần đối chiếu theo |
+
+Kết thúc mọi phase bằng § Thông báo kết quả.
+
 ---
 
 ## Phase 0 — Discovery
@@ -87,3 +97,13 @@ Dùng khi steering đã tồn tại và cần cập nhật do refactor, tính n�
 3. Hỏi trước khi xóa nội dung steering.
 4. Kiểm tra tính nhất quán giữa `product.md`, `tech.md`, và `structure.md`.
 5. Cho thay đổi lớn, chạy self-review theo `references/cross-model-review.md` (truyền `references/steering-quality-checklist.md` làm checklist) sau khi cập nhật.
+
+---
+
+## Thông báo kết quả
+
+Thông báo ngắn sau gate cuối (Phase A) hoặc sau khi cập nhật xong (Phase B):
+
+1. File đã tạo/sửa và section thay đổi chính.
+2. Open Questions còn mở; mismatch steering ↔ code đã ghi nhận ở Phase 0 mà chưa được user chốt.
+3. Gợi ý bước tiếp nếu user đang chuẩn bị làm feature: Spec Flow hoặc Quick Flow (`SKILL.md` § Điều hướng flow).

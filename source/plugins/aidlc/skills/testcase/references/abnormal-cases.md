@@ -1,6 +1,6 @@
 # Abnormal Cases — Suggestion File
 
-Dùng để sinh **Logic > Case error** (Phase 4.6).
+Dùng để sinh **Logic > Case error** (bước 2.5).
 
 Mỗi item đã được gán loại: **ST** (exception flow — có thứ tự bước) hoặc **EG** (trigger đơn lẻ).
 

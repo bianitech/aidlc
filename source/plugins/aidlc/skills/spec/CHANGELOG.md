@@ -1,5 +1,23 @@
 # Changelog
 
+## [5.3.0] — Quy trình tổng ở SKILL.md, luồng SRS → BD, neo wireframe marking
+
+### Added
+
+- **`SKILL.md` — § Quy trình (bước 0–4)**, cùng khuôn với skill `review`: Routing → chạy flow tới GATE duyệt → SRS → BD → xuất DOCX → thông báo.
+- **Luồng SRS → BD:** yêu cầu cả SRS và BD, hoặc BD khi chưa có `SRS.md` → viết SRS trước, user duyệt (GATE 4) mới chạy `bd-flow.md`. Trước đây routing đưa thẳng vào BD rồi `bd-flow.md` dừng vì thiếu SRS.
+- **Luồng chỉ xuất DOCX:** file `.md` đã có → xuất luôn, không chạy lại flow.
+- **Bước 4 — Thông báo kết quả:** path file, OQ/Open Issue còn mở, gợi ý bước tiếp (BD, `aidlc:testcase`, `aidlc:workflow`).
+
+### Changed
+
+- **`SKILL.md` — Routing:** thay danh sách 3 quy tắc (quy tắc 1 và 2 trùng nhau) bằng bảng 4 dòng, dừng ở dòng khớp đầu tiên.
+- **`SKILL.md` — Xuất DOCX → bước 3:** chỉ xuất sau khi `.md` đã được duyệt; sửa `.md` sau khi xuất → xuất lại.
+- **`srs-flow.md`:** § Workflow đặt ngay sau xác định mode và Phạm vi; các section nguyên tắc chuyển xuống dưới. Bỏ heading `## Quy tắc viết BR và FR` nằm chen giữa STEP 2 và STEP 3 (làm STEP 3–4 rơi ra ngoài § Workflow) — câu trỏ tới `br-fr-guidelines.md` chuyển vào đầu STEP 3.
+- **`srs-flow.md` — wireframe marking:** gắn vào STEP 3, Mục 3: chạy `wireframe-marking-flow.md` ngay sau khi gán WF-ID, trước khi lập bảng UI Components. Trước đây chỉ có điều kiện kích hoạt, không gắn vào bước nào.
+- **`bd-flow.md`:** § Workflow đặt ngay sau xác định mode (Red Flags chuyển xuống sau). Thiếu `SRS.md` → quay về Routing (luồng SRS → BD) thay vì chỉ dừng.
+- **README:** cập nhật Workflow tóm tắt (SRS 5 bước, quy trình tổng).
+
 ## [5.2.0] — Mode Edit đầy đủ, gộp checklist trùng lặp, bỏ `srs-perspectives.md`
 
 ### Changed

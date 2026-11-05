@@ -1,6 +1,6 @@
 # Security Cases — Suggestion File
 
-Dùng để sinh **nhóm Security** (Phase 4.8).
+Dùng để sinh **nhóm Security** (bước 2.7).
 
 Chỉ áp dụng khi feature xử lý dữ liệu nhạy cảm, user-generated content, hoặc có access control. Không áp dụng cơ học — chọn case phù hợp với attack surface thực tế của spec.
 

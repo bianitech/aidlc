@@ -2,6 +2,13 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.2.0]
+
+### Added
+
+- **`steering-flow.md` — Chọn phase:** bảng chọn Phase A (chưa có steering / tạo lại cả bộ / file còn thiếu) hay Phase B (cập nhật steering đã có). Trước đây Phase A ghi "tạo/cập nhật" nên trùng với Phase B, dễ chạy đủ 3 gate chỉ để thêm một thuật ngữ.
+- **`steering-flow.md` — § Thông báo kết quả:** file/section đã đổi, Open Questions và mismatch chưa chốt, gợi ý bước tiếp.
+
 ## [4.1.0]
 
 ### Added

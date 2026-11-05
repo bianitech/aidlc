@@ -1,6 +1,6 @@
 # Boundary Cases — Suggestion File
 
-Dùng để **tra cứu giá trị biên cụ thể** cho từng loại field trong Phase 4.5 Bước 3 (BVA).
+Dùng để **tra cứu giá trị biên cụ thể** cho từng loại field ở bước 2.5 — Case invalid, mục c (BVA).
 
 **Cách dùng**: Xác định loại field và boundary từ requirement → Tra bảng → Lấy 4 điểm biên: `min-1`, `min`, `max`, `max+1`.
 
@@ -132,5 +132,5 @@ Dùng để **tra cứu giá trị biên cụ thể** cho từng loại field tr
 1. Xác định field có range/length/size constraint từ requirement
 2. Tra bảng phù hợp → lấy 4 giá trị biên
 3. Tạo test case invalid cho `min-1` và `max+1`
-4. Tạo test case happy case cho `min` và `max` (nằm trong Phase 4.7)
+4. Tạo test case happy case cho `min` và `max` (nằm trong bước 2.5 — Happy case)
 5. Gán tag `BVA` cho Design Method của các case này

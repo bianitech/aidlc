@@ -18,189 +18,11 @@ Các section còn lại (nguyên tắc, Red Flags, phân vùng nội dung, check
 
 ---
 
-## Nguyên tắc cốt lõi — SRS là đặc tả sản phẩm có luồng đọc
-
-**Invariant xuyên suốt toàn bộ SRS:**
-
-> SRS mô tả WHAT sản phẩm cung cấp cho người dùng và HOW người dùng trải nghiệm nó.
-> Source / Technical Appendix mới mô tả WHERE/WHY trong code để phục vụ traceability.
-
-**SRS không phải tập hợp các bảng độc lập.** SRS là một đặc tả sản phẩm có luồng giải thích từ nhu cầu kinh doanh đến trải nghiệm người dùng và hành vi hệ thống. Người đọc phải có thể theo dõi một yêu cầu từ Customer Request → Scope → Product Function → BR → UI → FR mà không cần quay lại nhiều section.
-
-### Luồng đọc chuẩn
-
-SRS tổ chức theo mạch từ tổng quan đến chi tiết, cho phép người đọc trả lời câu hỏi theo thứ tự tự nhiên:
-
-```
-Customer Request        ← Khách hàng muốn gì?
-      ↓
-Scope / Impact          ← Ảnh hưởng đến đâu?
-      ↓
-Main Product Functions  ← Chức năng chính là gì?
-      ↓
-Supporting Information  ← Cách truy cập và điều kiện nền?
-(Navigation, Auth, Definitions...)
-      ↓
-Business Rules          ← Quy tắc nghiệp vụ nào chi phối?
-      ↓
-UI Specification        ← UI thể hiện ra sao?
-      ↓
-Functional Requirements ← Hệ thống xử lý thế nào?
-      ↓
-Additional Notes / NFR / Open Questions
-```
-
-### Phân vùng nội dung bắt buộc
-
-**User-facing sections** — Rule / Main Flow / Behavior / Value / Desc / Note / Expected Result / Acceptance Criteria / Definitions
-→ Chỉ mô tả product behavior, business meaning và thông tin người dùng cần hiểu.
-
-**Traceability sections** — Source / Code Reference / Technical Appendix / Message Catalog / Resource Mapping
-→ Có thể chứa code reference, resource key, API name, implementation detail phục vụ developer.
-
-**Quy tắc bắt buộc:** Tham chiếu code chỉ được xuất hiện trong field `Source` và phụ lục kỹ thuật. Mọi field user-facing khác phải sạch khỏi implementation detail.
-
-### Quy tắc chuyển đổi khi reverse-engineering
-
-Khi lấy thông tin từ source code, quy trình nội bộ bắt buộc:
-
-```
-implementation → behavior → user-facing requirement
-```
-
-Không được copy trực tiếp:
-
-| Implementation detail | Chuyển thành |
-|----------------------|--------------|
-| Tên class / method / biến / constant | Behavior hoặc kết quả người dùng quan sát |
-| Enum / state nội bộ (`ON_AIR`, `ACTIVE`...) | Nhãn/trạng thái hiển thị thực tế trên UI |
-| Tên field dữ liệu (`userId`, `roomName`...) | Ý nghĩa dữ liệu (Mã người dùng, Tên phòng) |
-| Thuật ngữ kỹ thuật (`debounce`, `FIFO`, `optimistic update`, `pagination`...) | Hành vi quan sát được ("chỉ xử lý sau khi dừng thao tác", "khi vượt giới hạn, mục cũ nhất bị loại bỏ trước", "thay đổi hiển thị ngay sau khi thao tác", "người dùng có thể tải thêm dữ liệu") |
-| Giá trị cấu hình (`afterglowBuffer`, timeout...) | Giá trị thực tế nếu ảnh hưởng behavior ("10 phút"; business/admin chỉnh được → "10 phút (có thể điều chỉnh)") |
-| Tên analytics event / API endpoint / config key | Mục đích nghiệp vụ, hoặc bỏ qua |
-
-Chỉ giữ thuật ngữ kỹ thuật khi business thực sự cần biết, khi đó là thuật ngữ phổ biến không thể thay mà vẫn đủ ý, hoặc khi đã định nghĩa trong 1.5 Definitions — không giữ chỉ vì code dùng nó.
-
-**8 bước khi viết requirement từ source code:**
-
-1. Đọc implementation → xác định behavior thực tế (không giả định)
-2. Xác định điều kiện kích hoạt behavior đó
-3. Xác định kết quả người dùng quan sát được
-4. Loại bỏ toàn bộ implementation detail
-5. Viết requirement bằng ngôn ngữ user-facing
-6. Đưa class/method reference vào field `Source` — chỉ tên class/method/module/file đủ để truy vết, không chép signature hay đoạn code
-7. Kiểm tra lại: mọi field ngoài `Source` không còn code terminology
-8. Nếu behavior không xác định được từ code → đánh dấu `[PROVISIONAL]` + OQ, không tự bịa
-
-### Kiểm tra "người dùng có hiểu không?"
-
-Trước khi đưa thông tin vào user-facing field, tự hỏi:
-
-> "Một người dùng bình thường có hiểu câu này không?"
-> "Người dùng có nhìn thấy, biết đến hoặc có thể suy ra khái niệm này từ sản phẩm không?"
-
-Nếu không → chuyển thành behavior/kết quả người dùng quan sát, hoặc loại bỏ nếu không cần thiết.
-
----
-
 ## Phạm vi
 
 - **Đầu vào:** URD, mockup/wireframe, user story, ticket, hoặc mô tả nghiệp vụ từ user.
 - **Đầu ra:** File `{spec_dir}/SRS.md` cho 1 màn hình/chức năng.
 - **Đơn vị:** Mỗi lần chạy = 1 file SRS cho 1 màn hình/chức năng.
-
-## Flow Files bổ trợ
-
-Skill này có các file hỗ trợ chuyên sâu, **đọc khi cần**:
-
-| File | Mục đích | Kích hoạt khi |
-|------|----------|---------------|
-| `./references/br-fr-guidelines.md` | Định nghĩa, quy tắc viết và checklist BR/FR — nguồn duy nhất về BR/FR | **Luôn đọc** — trước STEP 1B và STEP 3 |
-| `./references/srs-extended-flows/elicit-flow.md` | Kỹ thuật elicitation + context ledger cho STEP 0-1 | **Luôn đọc** — enrich STEP 0 và STEP 1 |
-| `./references/srs-extended-flows/data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | MH có ≥ 3 entities phức tạp, có state machine, hoặc user yêu cầu |
-| `./references/srs-extended-flows/nfr-flow.md` | Viết NFR chi tiết với metric | Domain yêu cầu compliance, MH critical path, hoặc user yêu cầu |
-| `./references/srs-extended-flows/wireframe-marking-flow.md` | Quy trình inject `data-component-id` và đánh dấu UI Component ID vào wireframe | User cung cấp file wireframe HTML, ảnh, Figma hoặc PDF |
-
-**Quy tắc sử dụng:**
-- `br-fr-guidelines.md` và `elicit-flow.md` luôn áp dụng
-- `elicit-flow.md` là phần mở rộng bắt buộc của STEP 0 + STEP 1
-- `data-model-flow.md`, `nfr-flow.md` và `wireframe-marking-flow.md` là tùy chọn — chỉ kích hoạt khi đáp ứng điều kiện trigger
-
----
-
-## Template
-
-Sử dụng template tại `./templates/SRS.md` (đường dẫn tương đối từ SKILL.md) trong thư mục skill này.
-
-### Frontmatter
-
-Khi tạo file output, thay thế các placeholder trong frontmatter theo quy ước tại `./references/output-conventions.md`.
-- `name`: `srs-{spec}` (kebab-case)
-
----
-
-## Red Flags — DỪNG NGAY nếu vi phạm
-
-Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay lại bước đã bỏ.**
-
-**A — Quy trình:**
-- Hỏi user "tạo mới hay sửa SRS" — phải tự detect bằng cách kiểm tra file system
-- Viết SRS content mà chưa qua STEP 0 + STEP 1
-- Hỏi user về domain hoặc scope — tự xác định bằng detect/default/assumption
-- Hỏi user từng điểm chưa rõ ở STEP 1 thay vì đưa vào Open Questions
-- Bỏ qua brainstorm vì "input đã đủ rõ"
-- Tạo BR trước khi thực hiện Requirement Consolidation (STEP 1B)
-- Bỏ qua STEP 2 — SRS Flow Design — và viết SRS trực tiếp từ STEP 1
-
-**B — Nội dung:**
-- Tự điền thông tin user chưa cung cấp mà không đánh dấu `[ASSUMPTION]`
-- Viết FR chỉ có 1 dòng mô tả, không có Main Flow numbered steps
-- Viết BR/NFR mơ hồ không có điều kiện cụ thể hoặc metric
-- Bỏ qua error/alternative path cho FR
-- UI Component không có Behavior trỏ về FR-ID
-- Validation không có Error Message ID
-- Output không khớp cấu trúc 8 mục của template
-- Dùng banned phrases (anti-slop) mà không thay thế bằng mô tả cụ thể
-- Gộp nhiều màn hình/chức năng vào 1 file SRS
-- Bỏ qua mục 7 (Open Questions) khi còn điểm chưa rõ
-- Ghi đè file SRS cũ mà không thông báo user
-- Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
-- UI field có range/limit nhưng không có validation tương ứng trong mục Validations
-- Gộp nhiều sub-element (VD: thumbnail, title, date) vào Value của 1 UI-NN thay vì tạo UI-NN riêng cho từng element có Desc/Format/Behavior riêng
-- Field Format chứa CSS/visual style (màu sắc, padding, border-radius...) — Format chỉ dùng cho data format
-- BR hoặc FR không có Source
-- User-facing field (Rule, Behavior, Desc, Value, Note, Main Flow) chứa tên class/method/biến/constant/enum/state nội bộ, tên API/service, config key, hoặc implementation mechanism
-- Value mô tả bằng tên field kỹ thuật (`userId`, `roomName`, `artistName`...) thay vì ý nghĩa nghiệp vụ (Mã người dùng, Tên phòng, Tên nghệ sĩ)
-- Enum/state nội bộ được dùng như business term trong requirement (VD: state = `ON_AIR`) thay vì nhãn/trạng thái người dùng thực sự thấy (VD: "đang phát sóng")
-- Giá trị timeout/threshold/limit ảnh hưởng đến behavior người dùng nhưng mô tả bằng tên biến thay vì giá trị thực tế
-- NFR chứa metric nội bộ người dùng không cảm nhận được (VD: "timer chạy mỗi 200ms", "audience count cập nhật mỗi 60 giây")
-- Platform difference mô tả cách implementation khác nhau thay vì trải nghiệm người dùng khác nhau
-- Code reference xuất hiện trong field ngoài Source (trong Main Flow, Rule, Behavior, Desc, Value...)
-- Mô tả kèm theo ID (ERR-NNN, MSG-xxx...) dùng tên internal enum/constant thay vì ngôn ngữ user-facing (VD: `NOT_PREMIUM_USER` thay vì "Tài khoản không đáp ứng yêu cầu Premium")
-- Text hiển thị trên UI bị thay bằng tên resource key (VD: `STATUS_ON_AIR` thay vì "NOW ON AIR")
-- Security/logging/analytics mô tả bằng implementation mechanism thay vì mục đích nghiệp vụ
-- Phần tử có trong wireframe nhưng chưa implement được giải thích bằng implementation gap ("code bị comment-out") thay vì trạng thái thực tế ("không hiển thị ở phase này")
-- Biến implementation detail thành requirement mà không có bằng chứng behavior thực tế
-- **BR mô tả hệ thống/UI/API làm gì (hiển thị, popup, click, lưu…) hoặc mô tả capability, thay vì chính sách/ràng buộc nghiệp vụ**
-- BR liệt kê toàn bộ case chi tiết, chứa trigger/event cụ thể của FR, hoặc tạo ra chỉ để có mã reference
-- **BR tách thành nhiều BR chỉ vì có nhiều option, trạng thái hoặc case của cùng một rule**
-- **FR chép lại ngưỡng/điều kiện/công thức của BR thay vì tham chiếu BR-ID**
-- **Lặp lại một requirement ở nhiều section thay vì đặt vào đúng section và tham chiếu**
-- **Đặt thông tin hỗ trợ (navigation, auth, definitions) vào BR hoặc FR**
-- **Đặt FR chi tiết vào mục Product Functions thay vì chỉ liệt kê chức năng cấp cao**
-- FR chỉ ghi "xử lý theo BR-xxx" mà không mô tả case và hành vi cụ thể
-- Definitions chứa business logic, FR, điều kiện xử lý hoặc validation rule thay vì định nghĩa thuật ngữ
-- Definitions tự ý thay thế, dịch hoặc đổi tên keyword từ input không có cơ sở rõ ràng
-- Screen Flow mô tả UI interaction bên trong màn hình (click button, chọn dropdown, nhập dữ liệu) thay vì navigation giữa screens/pages
-- Screen Flow duplicate nội dung thuộc UI > Behavior
-
-**C — File & ID:**
-- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `{spec_dir}/wireframes/`
-- Wireframe HTML/Excalidraw được cung cấp nhưng AI không copy vào output dir, không inject component ID và không chạy marking script
-- File gốc bị chỉnh sửa trực tiếp thay vì inject vào bản copy trong `{spec_dir}/wireframes/`
-- File wireframe được copy vào output dir nhưng không có prefix `[{WF_ID}]_` trong tên file
-- UI Component ID không liên tục — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất
-- Xóa requirement/item có ID mà không cập nhật cross-reference trỏ tới ID đó — không để lại ID "mồ côi"
 
 ---
 
@@ -304,15 +126,11 @@ Kiểm tra outline trước khi chuyển sang STEP 3:
 
 ---
 
-## Quy tắc viết BR và FR
-
-> Toàn bộ định nghĩa, quy tắc grouping, ví dụ và checklist BR/FR nằm ở `./references/br-fr-guidelines.md`. Đọc file này trước khi viết BR/FR. Không lặp lại nội dung đó trong SRS flow.
-
----
-
 ### STEP 3: Generate SRS
 
 > **BẮT BUỘC.** Output PHẢI khớp cấu trúc template. Template = CONTRACT.
+
+> Toàn bộ định nghĩa, quy tắc grouping, ví dụ và checklist BR/FR nằm ở `./references/br-fr-guidelines.md`. Đọc file này trước khi viết BR/FR. Không lặp lại nội dung đó trong SRS flow.
 
 Đọc template `./templates/SRS.md` → generate nội dung theo đúng cấu trúc 8 mục:
 
@@ -368,6 +186,7 @@ Render dưới dạng **markdown table**: `ID | Rule | Source | Note`
 #### Mục 3 — UI Specification
 
 - **Wireframe:** `ID | Desc | Version | Format | Reference / Image | Note`
+  - User cung cấp file wireframe (HTML, Excalidraw, ảnh, Figma, PDF) → chạy `./references/srs-extended-flows/wireframe-marking-flow.md` ngay sau khi gán WF-ID, **trước khi** lập bảng UI Components — UI-NN trong bảng phải khớp thứ tự đã gán trên wireframe.
 - **UI Components:** `ID | Desc | Label | Value | Control type | Format | Behavior | Note`
   - Granularity: Sub-element có Desc/Format/Behavior riêng → phải là hàng UI-NN riêng.
   - Format: Chỉ mô tả format **dữ liệu**. Không ghi CSS/visual style.
@@ -423,6 +242,186 @@ Chạy toàn bộ § Checklist chất lượng (Nội dung + Output) cho SRS v�
 Nếu có issues → fix → chạy lại check. Nếu PASS → trình output cho user.
 
 **GATE 4:** User approved.
+
+---
+
+## Nguyên tắc cốt lõi — SRS là đặc tả sản phẩm có luồng đọc
+
+**Invariant xuyên suốt toàn bộ SRS:**
+
+> SRS mô tả WHAT sản phẩm cung cấp cho người dùng và HOW người dùng trải nghiệm nó.
+> Source / Technical Appendix mới mô tả WHERE/WHY trong code để phục vụ traceability.
+
+**SRS không phải tập hợp các bảng độc lập.** SRS là một đặc tả sản phẩm có luồng giải thích từ nhu cầu kinh doanh đến trải nghiệm người dùng và hành vi hệ thống. Người đọc phải có thể theo dõi một yêu cầu từ Customer Request → Scope → Product Function → BR → UI → FR mà không cần quay lại nhiều section.
+
+### Luồng đọc chuẩn
+
+SRS tổ chức theo mạch từ tổng quan đến chi tiết, cho phép người đọc trả lời câu hỏi theo thứ tự tự nhiên:
+
+```
+Customer Request        ← Khách hàng muốn gì?
+      ↓
+Scope / Impact          ← Ảnh hưởng đến đâu?
+      ↓
+Main Product Functions  ← Chức năng chính là gì?
+      ↓
+Supporting Information  ← Cách truy cập và điều kiện nền?
+(Navigation, Auth, Definitions...)
+      ↓
+Business Rules          ← Quy tắc nghiệp vụ nào chi phối?
+      ↓
+UI Specification        ← UI thể hiện ra sao?
+      ↓
+Functional Requirements ← Hệ thống xử lý thế nào?
+      ↓
+Additional Notes / NFR / Open Questions
+```
+
+### Phân vùng nội dung bắt buộc
+
+**User-facing sections** — Rule / Main Flow / Behavior / Value / Desc / Note / Expected Result / Acceptance Criteria / Definitions
+→ Chỉ mô tả product behavior, business meaning và thông tin người dùng cần hiểu.
+
+**Traceability sections** — Source / Code Reference / Technical Appendix / Message Catalog / Resource Mapping
+→ Có thể chứa code reference, resource key, API name, implementation detail phục vụ developer.
+
+**Quy tắc bắt buộc:** Tham chiếu code chỉ được xuất hiện trong field `Source` và phụ lục kỹ thuật. Mọi field user-facing khác phải sạch khỏi implementation detail.
+
+### Quy tắc chuyển đổi khi reverse-engineering
+
+Khi lấy thông tin từ source code, quy trình nội bộ bắt buộc:
+
+```
+implementation → behavior → user-facing requirement
+```
+
+Không được copy trực tiếp:
+
+| Implementation detail | Chuyển thành |
+|----------------------|--------------|
+| Tên class / method / biến / constant | Behavior hoặc kết quả người dùng quan sát |
+| Enum / state nội bộ (`ON_AIR`, `ACTIVE`...) | Nhãn/trạng thái hiển thị thực tế trên UI |
+| Tên field dữ liệu (`userId`, `roomName`...) | Ý nghĩa dữ liệu (Mã người dùng, Tên phòng) |
+| Thuật ngữ kỹ thuật (`debounce`, `FIFO`, `optimistic update`, `pagination`...) | Hành vi quan sát được ("chỉ xử lý sau khi dừng thao tác", "khi vượt giới hạn, mục cũ nhất bị loại bỏ trước", "thay đổi hiển thị ngay sau khi thao tác", "người dùng có thể tải thêm dữ liệu") |
+| Giá trị cấu hình (`afterglowBuffer`, timeout...) | Giá trị thực tế nếu ảnh hưởng behavior ("10 phút"; business/admin chỉnh được → "10 phút (có thể điều chỉnh)") |
+| Tên analytics event / API endpoint / config key | Mục đích nghiệp vụ, hoặc bỏ qua |
+
+Chỉ giữ thuật ngữ kỹ thuật khi business thực sự cần biết, khi đó là thuật ngữ phổ biến không thể thay mà vẫn đủ ý, hoặc khi đã định nghĩa trong 1.5 Definitions — không giữ chỉ vì code dùng nó.
+
+**8 bước khi viết requirement từ source code:**
+
+1. Đọc implementation → xác định behavior thực tế (không giả định)
+2. Xác định điều kiện kích hoạt behavior đó
+3. Xác định kết quả người dùng quan sát được
+4. Loại bỏ toàn bộ implementation detail
+5. Viết requirement bằng ngôn ngữ user-facing
+6. Đưa class/method reference vào field `Source` — chỉ tên class/method/module/file đủ để truy vết, không chép signature hay đoạn code
+7. Kiểm tra lại: mọi field ngoài `Source` không còn code terminology
+8. Nếu behavior không xác định được từ code → đánh dấu `[PROVISIONAL]` + OQ, không tự bịa
+
+### Kiểm tra "người dùng có hiểu không?"
+
+Trước khi đưa thông tin vào user-facing field, tự hỏi:
+
+> "Một người dùng bình thường có hiểu câu này không?"
+> "Người dùng có nhìn thấy, biết đến hoặc có thể suy ra khái niệm này từ sản phẩm không?"
+
+Nếu không → chuyển thành behavior/kết quả người dùng quan sát, hoặc loại bỏ nếu không cần thiết.
+
+---
+
+## Flow Files bổ trợ
+
+Skill này có các file hỗ trợ chuyên sâu, **đọc khi cần**:
+
+| File | Mục đích | Kích hoạt khi |
+|------|----------|---------------|
+| `./references/br-fr-guidelines.md` | Định nghĩa, quy tắc viết và checklist BR/FR — nguồn duy nhất về BR/FR | **Luôn đọc** — trước STEP 1B và STEP 3 |
+| `./references/srs-extended-flows/elicit-flow.md` | Kỹ thuật elicitation + context ledger cho STEP 0-1 | **Luôn đọc** — enrich STEP 0 và STEP 1 |
+| `./references/srs-extended-flows/data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | MH có ≥ 3 entities phức tạp, có state machine, hoặc user yêu cầu |
+| `./references/srs-extended-flows/nfr-flow.md` | Viết NFR chi tiết với metric | Domain yêu cầu compliance, MH critical path, hoặc user yêu cầu |
+| `./references/srs-extended-flows/wireframe-marking-flow.md` | Quy trình inject `data-component-id` và đánh dấu UI Component ID vào wireframe | User cung cấp file wireframe HTML, ảnh, Figma hoặc PDF — chạy ở STEP 3, Mục 3 |
+
+**Quy tắc sử dụng:**
+- `br-fr-guidelines.md` và `elicit-flow.md` luôn áp dụng
+- `elicit-flow.md` là phần mở rộng bắt buộc của STEP 0 + STEP 1
+- `data-model-flow.md`, `nfr-flow.md` và `wireframe-marking-flow.md` là tùy chọn — chỉ kích hoạt khi đáp ứng điều kiện trigger
+
+---
+
+## Template
+
+Sử dụng template tại `./templates/SRS.md` (đường dẫn tương đối từ SKILL.md) trong thư mục skill này.
+
+### Frontmatter
+
+Khi tạo file output, thay thế các placeholder trong frontmatter theo quy ước tại `./references/output-conventions.md`.
+- `name`: `srs-{spec}` (kebab-case)
+
+---
+
+## Red Flags — DỪNG NGAY nếu vi phạm
+
+Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay lại bước đã bỏ.**
+
+**A — Quy trình:**
+- Hỏi user "tạo mới hay sửa SRS" — phải tự detect bằng cách kiểm tra file system
+- Viết SRS content mà chưa qua STEP 0 + STEP 1
+- Hỏi user về domain hoặc scope — tự xác định bằng detect/default/assumption
+- Hỏi user từng điểm chưa rõ ở STEP 1 thay vì đưa vào Open Questions
+- Bỏ qua brainstorm vì "input đã đủ rõ"
+- Tạo BR trước khi thực hiện Requirement Consolidation (STEP 1B)
+- Bỏ qua STEP 2 — SRS Flow Design — và viết SRS trực tiếp từ STEP 1
+
+**B — Nội dung:**
+- Tự điền thông tin user chưa cung cấp mà không đánh dấu `[ASSUMPTION]`
+- Viết FR chỉ có 1 dòng mô tả, không có Main Flow numbered steps
+- Viết BR/NFR mơ hồ không có điều kiện cụ thể hoặc metric
+- Bỏ qua error/alternative path cho FR
+- UI Component không có Behavior trỏ về FR-ID
+- Validation không có Error Message ID
+- Output không khớp cấu trúc 8 mục của template
+- Dùng banned phrases (anti-slop) mà không thay thế bằng mô tả cụ thể
+- Gộp nhiều màn hình/chức năng vào 1 file SRS
+- Bỏ qua mục 7 (Open Questions) khi còn điểm chưa rõ
+- Ghi đè file SRS cũ mà không thông báo user
+- Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
+- UI field có range/limit nhưng không có validation tương ứng trong mục Validations
+- Gộp nhiều sub-element (VD: thumbnail, title, date) vào Value của 1 UI-NN thay vì tạo UI-NN riêng cho từng element có Desc/Format/Behavior riêng
+- Field Format chứa CSS/visual style (màu sắc, padding, border-radius...) — Format chỉ dùng cho data format
+- BR hoặc FR không có Source
+- User-facing field (Rule, Behavior, Desc, Value, Note, Main Flow) chứa tên class/method/biến/constant/enum/state nội bộ, tên API/service, config key, hoặc implementation mechanism
+- Value mô tả bằng tên field kỹ thuật (`userId`, `roomName`, `artistName`...) thay vì ý nghĩa nghiệp vụ (Mã người dùng, Tên phòng, Tên nghệ sĩ)
+- Enum/state nội bộ được dùng như business term trong requirement (VD: state = `ON_AIR`) thay vì nhãn/trạng thái người dùng thực sự thấy (VD: "đang phát sóng")
+- Giá trị timeout/threshold/limit ảnh hưởng đến behavior người dùng nhưng mô tả bằng tên biến thay vì giá trị thực tế
+- NFR chứa metric nội bộ người dùng không cảm nhận được (VD: "timer chạy mỗi 200ms", "audience count cập nhật mỗi 60 giây")
+- Platform difference mô tả cách implementation khác nhau thay vì trải nghiệm người dùng khác nhau
+- Code reference xuất hiện trong field ngoài Source (trong Main Flow, Rule, Behavior, Desc, Value...)
+- Mô tả kèm theo ID (ERR-NNN, MSG-xxx...) dùng tên internal enum/constant thay vì ngôn ngữ user-facing (VD: `NOT_PREMIUM_USER` thay vì "Tài khoản không đáp ứng yêu cầu Premium")
+- Text hiển thị trên UI bị thay bằng tên resource key (VD: `STATUS_ON_AIR` thay vì "NOW ON AIR")
+- Security/logging/analytics mô tả bằng implementation mechanism thay vì mục đích nghiệp vụ
+- Phần tử có trong wireframe nhưng chưa implement được giải thích bằng implementation gap ("code bị comment-out") thay vì trạng thái thực tế ("không hiển thị ở phase này")
+- Biến implementation detail thành requirement mà không có bằng chứng behavior thực tế
+- **BR mô tả hệ thống/UI/API làm gì (hiển thị, popup, click, lưu…) hoặc mô tả capability, thay vì chính sách/ràng buộc nghiệp vụ**
+- BR liệt kê toàn bộ case chi tiết, chứa trigger/event cụ thể của FR, hoặc tạo ra chỉ để có mã reference
+- **BR tách thành nhiều BR chỉ vì có nhiều option, trạng thái hoặc case của cùng một rule**
+- **FR chép lại ngưỡng/điều kiện/công thức của BR thay vì tham chiếu BR-ID**
+- **Lặp lại một requirement ở nhiều section thay vì đặt vào đúng section và tham chiếu**
+- **Đặt thông tin hỗ trợ (navigation, auth, definitions) vào BR hoặc FR**
+- **Đặt FR chi tiết vào mục Product Functions thay vì chỉ liệt kê chức năng cấp cao**
+- FR chỉ ghi "xử lý theo BR-xxx" mà không mô tả case và hành vi cụ thể
+- Definitions chứa business logic, FR, điều kiện xử lý hoặc validation rule thay vì định nghĩa thuật ngữ
+- Definitions tự ý thay thế, dịch hoặc đổi tên keyword từ input không có cơ sở rõ ràng
+- Screen Flow mô tả UI interaction bên trong màn hình (click button, chọn dropdown, nhập dữ liệu) thay vì navigation giữa screens/pages
+- Screen Flow duplicate nội dung thuộc UI > Behavior
+
+**C — File & ID:**
+- `Reference / Image` của Wireframe không phải markdown link/image trỏ tới file đã copy trong `{spec_dir}/wireframes/`
+- Wireframe HTML/Excalidraw được cung cấp nhưng AI không copy vào output dir, không inject component ID và không chạy marking script
+- File gốc bị chỉnh sửa trực tiếp thay vì inject vào bản copy trong `{spec_dir}/wireframes/`
+- File wireframe được copy vào output dir nhưng không có prefix `[{WF_ID}]_` trong tên file
+- UI Component ID không liên tục — phải gán tuần tự từ trên xuống dưới, 1 lượt duy nhất
+- Xóa requirement/item có ID mà không cập nhật cross-reference trỏ tới ID đó — không để lại ID "mồ côi"
 
 ---
 

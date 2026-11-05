@@ -1,6 +1,6 @@
 # Impact Cases — Suggestion File
 
-Dùng để sinh **nhóm Impact** (Phase 4.8) — ảnh hưởng đến module/feature khác khi thay đổi.
+Dùng để sinh **nhóm Impact** (bước 2.8) — ảnh hưởng đến module/feature khác khi thay đổi.
 
 Chỉ áp dụng khi feature có dependency với module khác. Bỏ qua nếu feature hoàn toàn isolated.
 

@@ -1,6 +1,6 @@
 # Writing Principles — Nguyên tắc viết test case
 
-Đọc 1 lần trước khi bắt đầu Phase 4. Áp dụng xuyên suốt toàn bộ quá trình sinh test case.
+Đọc 1 lần trước khi bắt đầu bước 2 (Sinh test case). Áp dụng xuyên suốt toàn bộ quá trình sinh test case.
 
 ---
 

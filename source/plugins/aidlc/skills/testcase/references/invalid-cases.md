@@ -1,6 +1,6 @@
 # Invalid Cases — Suggestion File
 
-Dùng để **completeness check sau EP** (Phase 4.5 Bước 2) và **tham khảo EG exception** (Phase 4.5 Bước 4).
+Dùng để **completeness check sau EP** (bước 2.5 — Case invalid, mục b) và **tham khảo EG exception** (bước 2.5 — Case invalid, mục d).
 
 Không copy toàn bộ — chỉ lấy các case **phù hợp với spec hiện tại** và chưa được EP nhận ra.
 

@@ -56,19 +56,27 @@ spec/
 
 ## Workflow tóm tắt
 
-### SRS mode
+```
+0. Routing (SRS / BD / SRS → BD / chỉ xuất DOCX) → 1. Chạy flow tới GATE duyệt → 2. SRS → BD (nếu cần)
+→ 3. Xuất DOCX (nếu yêu cầu, sau khi duyệt) → 4. Thông báo + gợi ý bước tiếp
+```
+
+Mỗi flow tự chọn Tạo mới hoặc Mode Edit theo file đã có.
+
+### SRS mode (`srs-flow.md`)
 
 1. **STEP 0:** Nhận input, xác định context (tên MH, domain, scope, context ledger) — theo `srs-extended-flows/elicit-flow.md` Phase 1
-2. **STEP 1:** Structured analysis (actors, entities, uncertainty, glossary) — theo `srs-extended-flows/elicit-flow.md` Phase 2-3
-3. **STEP 2:** Generate SRS theo template (7 mục: Overview → BR → UI → FR → NFR → Appendix → Open Questions)
-4. **STEP 3:** Verify quality gates & trình user review
+2. **STEP 1:** Brainstorm, clarify, gom requirement thành group — theo `srs-extended-flows/elicit-flow.md` Phase 2
+3. **STEP 2:** Dựng outline SRS và traceability Customer Request → Product Function → FR
+4. **STEP 3:** Generate SRS theo template (đánh dấu wireframe ở Mục 3 nếu có file wireframe)
+5. **STEP 4:** Verify theo checklist chất lượng & trình user duyệt
 
-### BD mode
+### BD mode (`bd-flow.md`)
 
 1. **STEP 0:** Đọc SRS, xác định trigger cho từng section có điều kiện
 2. **STEP 1:** Brainstorm & lập kế hoạch BD (kiến trúc, flow mapping, entity model)
-3. **STEP 2:** Generate BD theo template (10 sections)
-4. **STEP 3:** Verify quality gates & trình user review
+3. **STEP 2:** Generate BD theo template
+4. **STEP 3:** Verify theo checklist & trình user duyệt
 
 ## Wireframe support
 
@@ -88,4 +96,4 @@ Chi tiết quy trình: `references/srs-extended-flows/wireframe-marking-flow.md`
 
 **SRS mode:** Khi user yêu cầu viết SRS, đặc tả chức năng, spec, mô tả màn hình, functional requirements, hoặc cung cấp wireframe/mockup.
 
-**BD mode:** Khi user yêu cầu viết BD, basic design, thiết kế kỹ thuật tổng quan cho một feature đã có SRS.
+**BD mode:** Khi user yêu cầu viết BD, basic design, thiết kế kỹ thuật tổng quan cho một feature đã có SRS. Chưa có SRS, hoặc yêu cầu cả SRS và BD → viết SRS trước, user duyệt xong mới làm BD.

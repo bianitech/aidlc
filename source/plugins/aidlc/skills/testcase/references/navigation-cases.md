@@ -1,6 +1,6 @@
 # Navigation Cases — Suggestion File
 
-Dùng để sinh **nhóm Navigation** (Phase 4.1).
+Dùng để sinh **nhóm Navigation** (bước 2.1).
 
 Lấy các case phù hợp với navigation structure của spec. Không áp dụng tất cả — bỏ qua những case không liên quan.
 

@@ -1,6 +1,6 @@
 # Quality Gate Checklist
 
-Chạy toàn bộ checklist sau Phase 6 (Deduplication). Nếu phát hiện vấn đề → **sửa trước khi output**, không ghi kết quả vào file output.
+Chạy toàn bộ checklist ở bước 5 của Workflow (sau bước 4 — Loại trùng). Nếu phát hiện vấn đề → **sửa trước khi output**, không ghi kết quả vào file output.
 
 ---
 

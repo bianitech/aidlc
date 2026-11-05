@@ -103,40 +103,10 @@ Error Case
 Khi BD mode được kích hoạt:
 
 1. Xác định `{spec}` từ yêu cầu user.
-2. Kiểm tra `{spec_dir}/SRS.md` — phải tồn tại. Nếu không → thông báo và dừng.
+2. Kiểm tra `{spec_dir}/SRS.md` — phải tồn tại. Nếu không → dừng BD, quay về `SKILL.md` § 0. Routing (luồng SRS → BD).
 3. Kiểm tra `{spec_dir}/BD.md`:
    - Nếu **chưa có** → Mode **Tạo mới** → § Workflow — 4 bước (STEP 0 → STEP 3)
    - Nếu **đã có** → Mode **Edit** → chuyển sang Mode Edit BD (xem cuối file)
-
----
-
-## Red Flags — DỪNG NGAY nếu vi phạm
-
-**A — Quy trình:**
-- Viết BD mà chưa đọc SRS tương ứng
-- Hỏi user về kiến trúc tổng thể thay vì đề xuất giải pháp
-- Bỏ qua STEP 1 (xác định công việc, vấn đề, giải pháp tổng quan)
-
-**B — Cấu trúc:**
-- Trình bày Technical Design (phần III) trước khi có Solution Overview (phần II)
-- Transaction, Concurrency, Error Case của một flow bị tách thành chapter độc lập thay vì nằm trong flow đó (II.4.x)
-- Tạo heading section khi không có nội dung thực chất (không để section với nội dung N/A)
-
-**C — Nội dung:**
-- BD mô tả lại requirement từ SRS thay vì đề xuất giải pháp
-- Nhảy thẳng từ requirement sang technology mà không giải thích vấn đề ở phần I.2
-- Đưa giải pháp vào phần I.2 (Các khó khăn / vấn đề) — giải pháp chỉ thuộc phần II
-- Dùng `${CONFIG}`, `[TODO]`, `[TBD]` cho giá trị đã biết
-- Dùng placeholder thay vì giá trị thực tế (VD: `TTL = ${CACHE_TTL}` thay vì `cache 5 phút`)
-- Giá trị chưa quyết định không được đưa vào Open Issues
-- Thuật ngữ nghiệp vụ không nhất quán với SRS
-- Lặp lại cùng một thông tin ở nhiều section
-
-**D — Level:**
-- DB Design xuống level physical (schema vật lý, index, partition) — đó là Detailed Design
-- API Design liệt kê full JSON schema / OpenAPI spec — đó là Detailed Design
-- Đưa class, method, variable name vào diagram hoặc mô tả BD
-- BD-RISK, BD-OI không có ID
 
 ---
 
@@ -381,6 +351,36 @@ Chạy checklist dưới đây — nguồn duy nhất về tiêu chí chất lư
 Nếu có issues → fix → chạy lại. Nếu PASS → trình output cho user.
 
 **GATE 3:** User approved.
+
+---
+
+## Red Flags — DỪNG NGAY nếu vi phạm
+
+**A — Quy trình:**
+- Viết BD mà chưa đọc SRS tương ứng
+- Hỏi user về kiến trúc tổng thể thay vì đề xuất giải pháp
+- Bỏ qua STEP 1 (xác định công việc, vấn đề, giải pháp tổng quan)
+
+**B — Cấu trúc:**
+- Trình bày Technical Design (phần III) trước khi có Solution Overview (phần II)
+- Transaction, Concurrency, Error Case của một flow bị tách thành chapter độc lập thay vì nằm trong flow đó (II.4.x)
+- Tạo heading section khi không có nội dung thực chất (không để section với nội dung N/A)
+
+**C — Nội dung:**
+- BD mô tả lại requirement từ SRS thay vì đề xuất giải pháp
+- Nhảy thẳng từ requirement sang technology mà không giải thích vấn đề ở phần I.2
+- Đưa giải pháp vào phần I.2 (Các khó khăn / vấn đề) — giải pháp chỉ thuộc phần II
+- Dùng `${CONFIG}`, `[TODO]`, `[TBD]` cho giá trị đã biết
+- Dùng placeholder thay vì giá trị thực tế (VD: `TTL = ${CACHE_TTL}` thay vì `cache 5 phút`)
+- Giá trị chưa quyết định không được đưa vào Open Issues
+- Thuật ngữ nghiệp vụ không nhất quán với SRS
+- Lặp lại cùng một thông tin ở nhiều section
+
+**D — Level:**
+- DB Design xuống level physical (schema vật lý, index, partition) — đó là Detailed Design
+- API Design liệt kê full JSON schema / OpenAPI spec — đó là Detailed Design
+- Đưa class, method, variable name vào diagram hoặc mô tả BD
+- BD-RISK, BD-OI không có ID
 
 ---
 

@@ -72,14 +72,17 @@ Tạo test case cho spec user-management
 ## Workflow tổng quan
 
 ```
-Chuẩn bị → Phase 1 (Sinh TC) → Phase 2 (Priority) → Phase 3 (Dedup) → Phase 4 (Quality Gate) → Output
+0. Xác định mode → 1. Chuẩn bị → 2. Sinh TC → 3. Priority → 4. Loại trùng → 5. Quality Gate → 6. Ghi file → 7. Xuất Excel (nếu yêu cầu) → 8. Thông báo
+U. Cập nhật file đã có → 5 → 6 → 7 → 8
 ```
 
-1. **Chuẩn bị** — Đọc requirement theo thứ tự ưu tiên, xem mockup, áp dụng Gap Policy
-2. **Phase 1** — Sinh TC theo 8 nhóm với 4 design method (EP/BVA/ST/EG)
-3. **Phase 2** — Gán priority P0–P3 theo impact và frequency
-4. **Phase 3** — Loại trùng, kiểm tra 5 câu hỏi chất lượng
-5. **Phase 4** — Quality gate checklist trước khi xuất file
+0. **Xác định mode** — Tạo mới, Cập nhật (file đã có, requirement đổi, trả lời Open Questions, thêm TC cho bug vừa fix), hoặc chỉ xuất Excel
+1. **Chuẩn bị** — Đọc requirement theo thứ tự ưu tiên (kèm `fixbug_*.md` / `cr_*.md` / `plan.md` khi test cho Quick Flow), xem mockup, áp dụng Gap Policy
+2. **Sinh TC** — 8 nhóm với 4 design method (EP/BVA/ST/EG)
+3. **Priority** — Gán P0–P3 theo impact và frequency
+4. **Loại trùng** — Kiểm tra 5 câu hỏi chất lượng
+5. **Quality Gate** — Checklist trước khi ghi file
+6. **Ghi file** → 7. **Xuất Excel** (chỉ khi yêu cầu) → 8. **Thông báo kết quả**
 
 ---
 

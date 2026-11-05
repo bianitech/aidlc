@@ -1,6 +1,6 @@
 ---
 name: workflow
-version: 4.1.0
+version: 4.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-

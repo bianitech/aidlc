@@ -2,6 +2,21 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.1.0]
+
+### Added
+
+- **§ Workflow — khối Quy trình** ở đầu Workflow, cùng khuôn với skill `review`: bước 0 → 8 và bước U, ghi rõ điểm dừng.
+- **Bước 0 — Xác định mode:** bảng chọn Tạo mới / Cập nhật / Chỉ xuất Excel (trước đây rải ở § Phạm vi, Chuẩn bị bước 1 và Excel Export). Chỉ xuất Excel → không đọc lại requirement, không sinh lại test case.
+- **Bước 1.2 — Test cho bug vừa fix / CR / plan:** đọc `{detail_dir}/fixbug_*.md`, `cr_*.md`, `plan.md`; lấy hành vi mong đợi (không lấy từ code); sinh TC regression + TC phạm vi ảnh hưởng. Trước đây description kích hoạt cho trường hợp này nhưng Workflow không có nguồn input tương ứng.
+- **Bước 8 — Thông báo kết quả:** gộp thông báo của mode Tạo mới và Cập nhật.
+
+### Changed
+
+- **Đánh số:** Chuẩn bị → bước 1; Phase 1–4 → bước 2–5; nhóm 1–8 → 2.1–2.8; "Bước" trong Logic → a/b/c/d; Output → bước 6; Excel Export → bước 7; Cập nhật → bước U (U.5 trỏ về bước 5–8 thay vì tự báo cáo).
+- **Thứ tự section:** § Workflow đặt ngay sau Nguyên tắc cốt lõi / 4 phương pháp; Test Case Contract, Traceability, Metadata Header, Output Structure gom vào § Quy tắc tham chiếu.
+- **references/*.md, README:** sửa tham chiếu "Phase 4.x" cũ (không còn khớp) sang số bước mới.
+
 ## [5.0.0]
 
 ### Added

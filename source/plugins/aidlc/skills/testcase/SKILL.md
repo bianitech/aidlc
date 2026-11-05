@@ -1,6 +1,6 @@
 ---
 name: testcase
-version: 5.0.0
+version: 5.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -21,7 +21,7 @@ description: >-
 
 ## Đọc config
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{template_dir}` và `{perspective_dir}`.
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{detail_dir}` (đọc file Quick Flow: `fixbug_*.md`, `cr_*.md`, `plan.md`), `{template_dir}` và `{perspective_dir}`.
 
 ---
 
@@ -37,7 +37,7 @@ Test case luôn gắn với một spec (xác định theo `shared/config.md` § 
 - `{name}` — tên file kebab-case, tester/agent tự quyết theo yêu cầu: cả spec (mặc định `{spec}`), theo detail (VD: `android`, `web_comment`), hoặc theo nhóm nghiệp vụ (VD: `article-publish`). Thông báo cách chia đã chọn cho user.
 - `{version}` — `version` trong frontmatter của file markdown: kế thừa từ template khi tạo mới (VD: `1.0.0`), tăng khi cập nhật. Tên file markdown **không** chứa version — mỗi phạm vi chỉ có một file, để AI và người đọc không mở nhầm bản lạc hậu. Lịch sử thay đổi xem qua git và Notes `Added/Updated/Removed in v{version}` của từng TC.
 
-**Khi cập nhật:** làm theo § Cập nhật test case đã có (trong Workflow) — sửa trực tiếp `{name}.md`, không tạo file mới.
+**Khi cập nhật:** làm theo § Workflow bước U — sửa trực tiếp `{name}.md`, không tạo file mới.
 
 **File kiểu cũ `{name}-{version}.md`** (từ skill < 5.0.0): chọn bản mới nhất bằng cách so semver theo từng phần số (`1.10.0` > `1.9.0`; không so chuỗi), đổi tên thành `{name}.md` rồi cập nhật trên đó. Các bản cũ còn lại: báo user, chỉ xoá khi user xác nhận.
 
@@ -95,170 +95,55 @@ Sau khi user trả lời → tiếp tục, ghi các item còn mở vào `## Open
 - EP và ST là cặp: EP đếm số lớp valid → ST viết scenario cho từng lớp
 - EG **không thay thế** EP/BVA/ST — chỉ bổ sung sau khi 3 method kia đã chạy
 
-## Test Case Contract
-
-Mỗi test case phải tuân theo format:
-
-```markdown
-### [P{0-3}] TC-{MODULE}-{NNN}: {Title}
-
-- **Platform:** {Tuỳ chọn — bỏ qua nếu spec không có yêu cầu multi-platform}
-- **Category:** {Phân loại test case — xem quy tắc Category bên dưới}
-- **Test Type:** {1 trong 12 loại}
-- **Design Method:** {EP|BVA|ST|EG hoặc kết hợp}
-- **Requirement:** {Tham chiếu requirement nguồn — xem quy tắc Requirement ID}
-- **Precondition:** {điều kiện tiên quyết, hoặc "None"}
-- **Test Steps:**
-  1. {Bước 1}
-  2. {Bước 2}
-  ...
-- **Test Data:** {dữ liệu cụ thể, không placeholder}
-- **Expected Results:**
-  1. {Kết quả tương ứng bước 1}
-  2. {Kết quả tương ứng bước 2}
-  ...
-- **Notes:** {Source tag, assumption, dependency}
-- **Status:** Not Run
-- **Actual Result:**
-- **Tester:**
-```
-
-### Test Type (12 loại)
-
-Functional · Negative · Boundary · Validation · UI · Permission · Workflow · Security · Performance · Compatibility · Usability · Data Persistence
-
-### Category (Phân loại test case)
-
-Category dùng để nhóm các test case liên quan cùng chức năng/khu vực, giúp review và thực hiện test dễ dàng hơn.
-
-**Cấu trúc:** `{Level 1} > {Level 2} > {Level 3}` (phân cách bằng `>`)
-- Level 1 (bắt buộc): Nhóm chức năng chính (VD: Login Form, Shopping Cart)
-- Level 2 (tuỳ chọn): Nhóm con chi tiết hơn (VD: Email Field, Save Button)
-- Level 3 (tuỳ chọn): Chỉ dùng khi nhóm cấp 2 có >10 case và cần chia nhỏ hơn để dễ review
-
-**Quy tắc gán:**
-1. Nhóm theo chức năng/UI component mà test case kiểm tra
-2. Nhất quán trong cùng spec — cùng component phải dùng chung Category
-3. Tên dùng **tiếng Anh**, ngắn gọn, Title Case
-4. Mỗi test case có **đúng 1 Category**
-5. Category phải nhóm được **≥2 test case** — nếu chỉ 1 case → gộp lên level cha
-6. Không lặp lại nội dung test case title — Category là nhóm, title là mô tả cụ thể
-7. **Level 1 không được trùng tên nhóm test** (Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact) — đây là tên nhóm kỹ thuật, không phải tên chức năng
-
-**Cross-category** (test case liên quan nhiều component): gán theo **mục đích chính (action under test)**.
-- VD: "Nhập email invalid + password ngắn + click Save → 3 lỗi" → `Login Form > Form Submission`
-- VD: "Nhập email sai format" → `Login Form > Email Field`
-
-**Thứ tự trong output:**
-1. Cùng Category đặt liền kề nhau
-2. Trong cùng Category: case chính → case thay đổi → theo độ phổ biến → theo luồng tự nhiên
-3. Category con đặt ngay sau Category cha
-4. Thứ tự giữa các Category Level 1 theo luồng sử dụng tự nhiên
-
-### Quy tắc viết
-
-- **Title**: Hành vi cụ thể. Cấm từ mơ hồ: "đúng", "bình thường", "hợp lệ" không kèm chi tiết
-- **Test Steps**: Mỗi bước chỉ 1 action. Cấm gộp ("nhập username và click login" → tách 2 bước). Bước chỉ chứa thao tác, không chứa "verify/kiểm tra"
-- **Expected Results**: Phải observable + verifiable. Cấm "hệ thống xử lý đúng", "hiển thị bình thường"
-- **Test Data**: Dữ liệu cụ thể (VD: `email: test@example.com`). Cấm `{email}`, `{username}`. Với dữ liệu phụ thuộc vào nguồn tạo khác (VD: account để đăng nhập) → ghi rõ loại dữ liệu cần chuẩn bị (VD: account admin role)
-- **Numbering**: Steps và Expected Results đánh số từ 1, liên tiếp, số lượng bằng nhau
-
-### Execution Fields
-
-| Field | Mặc định khi gen | Tester điền |
-|-------|-------------------|-------------|
-| **Status** | `Not Run` | Cập nhật theo kết quả thực tế |
-| **Actual Result** | _(trống)_ | Ghi kết quả thực tế quan sát được |
-| **Tester** | _(trống)_ | Tên/ID người thực hiện test |
-
-**Status values:**
-
-| Status | Ý nghĩa | Khi nào dùng |
-|--------|----------|--------------|
-| `Not Run` | Chưa thực hiện | Mặc định khi gen test case |
-| `Passed` | Đạt | Actual result đúng expected |
-| `Failed` | Không đạt | Actual result khác expected |
-| `Blocked` | Bị chặn | Không thể execute (dependency/environment chưa sẵn sàng) |
-| `Skipped` | Bỏ qua | Không cần test lần này (out of scope, deprioritized) |
-| `In Progress` | Đang thực hiện | Tester đang test, chưa kết luận |
-
-## Requirement ↔ Test Case Traceability
-
-### Truy xuất 2 chiều
-
-- **Requirement → Test Cases**: mỗi requirement ID mapping đến list test case IDs
-- **Test Case → Requirement**: mỗi test case ghi rõ cover requirement nào
-
-### Requirement ID
-
-| Trường hợp | Format | Ví dụ |
-|------------|--------|-------|
-| Tài liệu có mã rõ ràng | Dùng trực tiếp | `FR-001`, `BR-001` |
-| Tài liệu không có mã | `"Tên tài liệu" > "Danh mục"` | `"Payment Spec" > "Checkout Rules"` |
-| Danh mục quá lớn | Thêm chỉ dẫn dòng | `"Payment Spec" > "Checkout Rules" > Line 45` |
-| User nhập trực tiếp trong prompt | `[Prompt] > "Tóm tắt yêu cầu"` | `[Prompt] > "Giỏ hàng tối đa 99 items"` |
-| High-level requirement | `[High-level] > "Feature" > "Sub-req"` | `[High-level] > "Checkout" > "Validate payment"` |
-
-Sub-requirement từ high-level chưa được user confirm → đưa vào **Open Questions**.
-
-**Coverage target: ≥ 95%** — Requirement không được cover → đưa vào Open Questions.
-
-## Metadata Header
-
-Mỗi file test case phải có YAML frontmatter ngay đầu file theo quy ước tại `references/output-conventions.md`.
-
-```markdown
----
-name: test-cases-{tên spec, kebab-case}
-version: {version từ template}
-description: {Tóm tắt 1 câu spec/feature nào đang được test}
-based-on: {Đường dẫn tài liệu / URL}
-author: {username}
-created-at: {YYYY-MM-DD}
-reviewer:
-reviewed-at:
-status: draft
----
-
-# Test Cases: {Spec Name}
-```
-
-Xem `references/output-conventions.md` để biết đầy đủ quy tắc viết từng trường và quy tắc tăng version (semver).
-
-## Output Structure
-
-Xem template đầy đủ tại `templates/test.md`. Nếu dự án có `{template_dir}/testcase.md` → dùng file đó thay cho `templates/test.md` (cấu trúc, heading, Conventions); các rule trong `SKILL.md` (Test Case Contract, traceability, metadata) vẫn áp dụng.
-
-Mọi file test case sinh ra theo đúng thứ tự:
-
-1. YAML frontmatter
-2. `# Test Cases: {Spec Name}`
-3. `## Requirement Summary`
-4. `## Open Questions` — **chỉ khi có** requirement chưa rõ, thiếu thông tin, hoặc sub-requirement chưa được user confirm. Mỗi item ghi rõ: câu hỏi + requirement liên quan + tại sao không thể viết test case. Không viết test case cho requirement còn trong Open Questions.
-5. `## Conventions & Terminology` — bắt buộc cho file mới; lấy cấu trúc từ `templates/test.md`, **dịch sang cùng ngôn ngữ với test case**. Đặt trước Test Cases để người đọc nắm quy ước trước khi xem test.
-6. `## Test Coverage Strategy`
-7. `## Test Cases` (subsection theo coverage area + category)
-
 ## Workflow
 
-### Chuẩn bị — Đọc input và context
+Mỗi bước dưới đây có section chi tiết cùng số.
+
+```
+0. Xác định mode → Tạo mới (bước 1) · Cập nhật (bước U) · Chỉ xuất Excel (bước 7)
+1. Chuẩn bị — đọc input, áp dụng Gap Policy
+   - Gap lớn → hỏi user → DỪNG cho đến khi được làm rõ
+2. Sinh test case theo 8 nhóm
+3. Gán priority
+4. Loại trùng
+5. Quality Gate
+6. Ghi file
+7. Xuất Excel                  (chỉ khi user yêu cầu)
+8. Thông báo kết quả           (một lần, cuối lượt chạy)
+
+U. Cập nhật test case đã có (đọc input theo bước 1) → bước 5 → 6 → 7 (nếu yêu cầu) → 8
+```
+
+### 0. Xác định mode
+
+Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp) và `{name}` theo § Phạm vi. Sau đó:
+
+| Tình huống | Mode |
+|------------|------|
+| `{spec_dir}/testcases/{name}.md` chưa có, hoặc user yêu cầu rõ "tạo lại từ đầu" | **Tạo mới** → bước 1 |
+| File đã có + user yêu cầu cập nhật/bổ sung, requirement nguồn đã đổi, user trả lời Open Questions, hoặc cần thêm TC cho bug vừa fix | **Cập nhật** → bước U |
+| File đã có + user chỉ yêu cầu xuất Excel | **Chỉ xuất Excel** → bước 7 → 8. Không đọc lại requirement, không sinh lại test case |
+
+Còn file kiểu cũ `{name}-{version}.md` → xử lý theo § Phạm vi (đổi tên thành `{name}.md`) trước, rồi chọn mode như bảng trên.
+
+User yêu cầu cả sinh/cập nhật lẫn xuất Excel trong cùng lượt → chạy mode tương ứng, bước 7 nằm trong lượt đó.
+
+### 1. Chuẩn bị — Đọc input và context
 
 Thực hiện trước khi sinh bất kỳ test case nào:
 
-1. Xác định `{spec}` từ context (tên file, nội dung, hoặc user cung cấp). Nếu `{spec_dir}/testcases/{name}.md` (hoặc file kiểu cũ `{name}-{version}.md`) đã tồn tại → chuyển sang § Cập nhật test case đã có, trừ khi user yêu cầu rõ "tạo lại từ đầu"
-2. Đọc requirement theo thứ tự ưu tiên:
+1. Đọc requirement theo thứ tự ưu tiên:
    `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` (test cho detail cụ thể, hoặc spec không có SRS/BD) → input trực tiếp từ user
-3. Nếu `{perspective_dir}/testcase.md` tồn tại → đọc ngay trước Phase 1 và áp dụng theo `shared/config.md` § Perspective (quan điểm test của dự án: nhóm case ưu tiên, mức chi tiết step, quy ước dữ liệu test)
+2. **Test cho bug vừa fix / CR / plan nhỏ** (skill `workflow` — Quick Flow): đọc thêm `{detail_dir}/fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`. Lấy **hành vi mong đợi**, cách tái hiện và phạm vi ảnh hưởng ghi trong file (fixbug: § Triệu chứng, § Kiểm tra sau fix; cr: § Yêu cầu thay đổi, § Phân tích ảnh hưởng) — không lấy từ code đã sửa (§ Độc lập với code). Requirement ID theo dạng tài liệu không có mã, VD: `"fixbug_login-timeout.md" > "Triệu chứng"`. Sinh TC tái hiện bug (regression) + TC cho phạm vi ảnh hưởng; ghi vào file test case của phạm vi chứa chức năng đó (thường là bước U).
+3. Nếu `{perspective_dir}/testcase.md` tồn tại → đọc ngay trước bước 2 và áp dụng theo `shared/config.md` § Perspective (quan điểm test của dự án: nhóm case ưu tiên, mức chi tiết step, quy ước dữ liệu test)
 4. Nếu có mockup URL / screenshot / wireframe → xem qua để hiểu UI flow và trạng thái màn hình
 5. Áp dụng Gap Policy: phân loại gap nhỏ (ghi Open Questions, tiếp tục) vs gap lớn (dừng, hỏi user)
 
 ---
 
-### Phase 1 — Sinh test case (theo thứ tự 8 nhóm)
+### 2. Sinh test case (theo thứ tự 8 nhóm)
 
-**Bước 0 — Đọc `references/writing-principles.md` (1 lần trước khi viết bất kỳ case nào)**
-
-Áp dụng xuyên suốt toàn bộ Phase 1.
+Trước khi viết case đầu tiên: đọc `references/writing-principles.md` (1 lần), áp dụng xuyên suốt bước này.
 
 Test case được sinh và tổ chức theo thứ tự:
 
@@ -280,19 +165,19 @@ Mỗi nhóm chỉ áp dụng khi spec có liên quan — ghi rõ lý do nếu b�
 
 ---
 
-#### 1. Navigation
+#### 2.1 Navigation
 
 Tham khảo `references/navigation-cases.md` — lấy các case phù hợp với navigation structure của spec (menu, tab, breadcrumb, deep link, routing).
 
 ---
 
-#### 2. Permission
+#### 2.2 Permission
 
 Tham khảo `references/permission-cases.md` — lấy case theo role/workflow của spec (authentication, role-based access, workflow stage permission, resource-level permission).
 
 ---
 
-#### 3. UI
+#### 2.3 UI
 
 **1 test case / (element × state)** — mỗi state hoặc biến thể khác nhau của 1 element là 1 test case riêng.
 
@@ -301,7 +186,7 @@ Tham khảo `references/permission-cases.md` — lấy case theo role/workflow c
 
 ---
 
-#### 4. State / Flow
+#### 2.4 State / Flow
 
 Đọc requirement/mockup, xác định:
 - Trạng thái trước/sau mỗi thao tác (VD: chọn radio "Có" → input bổ sung hiện; "Không" → ẩn)
@@ -312,11 +197,11 @@ Không có suggestion file — phụ thuộc hoàn toàn vào business flow củ
 
 ---
 
-#### 5. Logic
+#### 2.5 Logic
 
 ##### Case invalid
 
-**Bước 1 — EP: xác định invalid classes (requirement-specific)**
+**a. EP: xác định invalid classes (requirement-specific)**
 
 Với mỗi input field, phân lớp:
 - Rỗng / thiếu (nếu required)
@@ -327,17 +212,17 @@ Với mỗi input field, phân lớp:
 
 Mỗi lớp invalid → 1 test case riêng (isolate nguyên nhân).
 
-**Bước 2 — Suggestion file làm completeness check**
+**b. Suggestion file làm completeness check**
 
 Sau EP, đối chiếu với `references/invalid-cases.md`: "Có loại invalid nào phổ biến mà EP chưa nhận ra không?" → Bổ sung nếu thiếu, bỏ qua nếu đã có.
 
-**Bước 3 — BVA: case biên cho mỗi lớp có range**
+**c. BVA: case biên cho mỗi lớp có range**
 
 Lấy giá trị biên từ `references/boundary-cases.md` theo loại field → 4 điểm: min-1, min, max, max+1:
 - min-1 và max+1 → Case biên invalid
 - min và max → Happy case (valid)
 
-**Bước 4 — EG: case exception**
+**d. EG: case exception**
 
 Bổ sung sau EP+BVA, chỉ những case kinh nghiệm biết dễ vỡ: injection (SQL, XSS), unicode/emoji, chuỗi cực dài, precision lỗi, overflow. Tham khảo phần "Case exception" trong `references/invalid-cases.md`.
 
@@ -354,7 +239,7 @@ Tham khảo `references/abnormal-cases.md`. Phân loại case:
 
 ##### Happy case
 
-**Bước 1 — EP: xác định valid classes theo từng flow**
+**a. EP: xác định valid classes theo từng flow**
 
 Xác định flow — mỗi flow là 1 tập input khác nhau:
 - Flow 1 (basic): tập input chuẩn
@@ -364,7 +249,7 @@ Với mỗi flow, với mỗi input, xác định các lớp valid: lớp tiêu 
 
 Kết quả EP: danh sách tổ hợp (valid class₁ × valid class₂ × ...). Mỗi tổ hợp = 1 happy case.
 
-**Bước 2 — ST: viết scenario cho từng happy case**
+**b. ST: viết scenario cho từng happy case**
 
 Mỗi happy case là scenario hoàn chỉnh:
 - Precondition: trạng thái ban đầu
@@ -375,25 +260,25 @@ Nếu nhiều happy case chỉ thay đổi value của 1 field → chỉ ghi đi
 
 ---
 
-#### 6. Performance
+#### 2.6 Performance
 
 Tham khảo `references/performance-cases.md` — load time, response time, concurrent users, large dataset.
 
 ---
 
-#### 7. Security
+#### 2.7 Security
 
 Tham khảo `references/security-cases.md` — authentication, injection, XSS, CSRF, IDOR, data exposure.
 
 ---
 
-#### 8. Impact
+#### 2.8 Impact
 
 Tham khảo `references/impact-cases.md` — data propagation, permission propagation, config & cache, side effects.
 
 ---
 
-### Phase 2 — Priority Assignment
+### 3. Gán priority
 
 Load `references/test-priority.md` (1 lần sau khi tất cả case đã sinh xong), gán P0/P1/P2/P3 cho toàn bộ case trong 1 pass.
 
@@ -407,7 +292,7 @@ Priority mặc định theo method:
 
 Kiểm tra phân bổ: P0 10–15%, P1 30–40%, P2 30–40%, P3 10–15%.
 
-### Phase 3 — Deduplication
+### 4. Loại trùng
 
 Không quét toàn bộ — chỉ kiểm tra tại **3 vùng giao đã biết trước**:
 
@@ -417,45 +302,18 @@ Không quét toàn bộ — chỉ kiểm tra tại **3 vùng giao đã biết tr
 
 Sau khi xử lý 3 vùng, áp dụng Quality Check 5 câu hỏi cho toàn bộ case còn lại (xem `references/deduplication-rules.md`).
 
-### Phase 4 — Quality Gate (nội bộ — không ghi vào output)
+### 5. Quality Gate (nội bộ — không ghi vào output)
 
 Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hiện vấn đề → sửa trước khi output.
 
-### Output
+### 6. Ghi file
 
-1. Lưu file `{spec_dir}/testcases/{name}.md` theo Output Structure
-2. Hiển thị summary cho user
-3. **Nếu có Open Questions** → thông báo cho user; khi user trả lời → bổ sung test case tương ứng (theo § Cập nhật test case đã có)
+Lưu `{spec_dir}/testcases/{name}.md` theo § Output Structure. Mode Cập nhật: sửa trực tiếp trên file đó, không tạo file mới.
 
-### Cập nhật test case đã có
+### 7. Xuất Excel (chỉ khi user yêu cầu)
 
-Áp dụng khi file test case đã tồn tại và user yêu cầu cập nhật/bổ sung, requirement nguồn đã thay đổi, hoặc user trả lời Open Questions.
+Không yêu cầu → bỏ qua bước này.
 
-**Mục tiêu:** giữ ổn định TC ID và kết quả test đã chạy. Tester đối chiếu giữa các version bằng TC ID — đánh số lại hoặc sinh lại toàn bộ làm kết quả cũ mất nghĩa.
-
-1. **Đọc bản hiện tại** — `{name}.md` (file kiểu cũ → xử lý theo § Phạm vi trước). File không nằm trong git (`git ls-files` không trả về) → hỏi user trước khi sửa, vì sửa trực tiếp sẽ mất bản cũ; đề nghị commit trước. Không tạo file sao lưu trong `testcases/` (lại thành bản lạc hậu dễ đọc nhầm). Lấy: danh sách TC (ID, Requirement, Category), số thứ tự lớn nhất của mỗi `{MODULE}` (tính cả TC đã bỏ), Open Questions còn mở, `based-on`.
-2. **So sánh requirement** — đối chiếu requirement hiện tại với nguồn đã dùng cho bản cũ (`based-on`; nếu file nguồn nằm trong git, dùng lịch sử git để thấy thay đổi). Phân loại từng requirement: thêm mới / sửa / xoá / không đổi. Open Question cũ đã có câu trả lời → coi là requirement thêm mới. Không xác định được thay đổi (nguồn không còn, không có lịch sử) → đối chiếu từng TC với requirement hiện tại. Từ kết quả phân loại, xác định version mới theo `references/output-conventions.md` §2 (thêm/sửa/bỏ TC → Minor; chỉ sửa câu chữ → Patch).
-3. **Sửa TC bị ảnh hưởng** — sửa trực tiếp trên `{name}.md`. Chạy Phase 1 (chỉ các nhóm liên quan), Phase 2 và Phase 3 cho requirement thêm mới/sửa:
-
-   | Requirement | Xử lý TC |
-   |-------------|----------|
-   | Thêm mới | Sinh TC mới |
-   | Sửa | Sửa TC liên quan tại chỗ; sinh thêm nếu thay đổi tạo ra case mới; đánh dấu bỏ TC không còn đúng |
-   | Xoá / ra khỏi scope | Đánh dấu bỏ TC liên quan |
-   | Không đổi | Giữ nguyên toàn bộ, kể cả execution fields |
-
-   Quy tắc áp dụng khi sửa:
-   - **ID:** TC cũ giữ nguyên ID kể cả khi sửa nội dung, priority hay Category. TC mới đánh số tiếp từ số lớn nhất của module ở bước 1. Không lấp số trống, không tái dùng ID của TC đã bỏ.
-   - **TC sửa:** reset `Status: Not Run`, xoá `Actual Result` và `Tester` (kết quả cũ không còn đúng với case mới); thêm vào Notes `Updated in v{version mới} — {thay đổi gì}`.
-   - **TC mới:** execution fields mặc định; thêm vào Notes `Added in v{version mới}`.
-   - **TC bỏ** (không xoá khỏi file): thêm `[REMOVED]` vào đầu title, đặt `Status: Skipped`, thêm vào Notes `Removed in v{version mới} — {lý do + requirement liên quan}`. Giữ nguyên vị trí. TC đã bỏ ở version trước giữ nguyên, không tính vào coverage.
-   - **Phase 2:** chỉ gán priority cho TC mới/sửa. Phân bổ lệch → báo user, không đổi priority TC cũ để cân bằng.
-   - **Phase 3:** dedup TC mới/sửa với TC cũ cùng Category.
-4. **Cập nhật phần chung** — Requirement Summary, Open Questions, Test Coverage Strategy khớp với requirement hiện tại; frontmatter: `version` mới (bước 2), `based-on` nếu nguồn đổi.
-5. **Kiểm tra** — chạy Phase 4 (Quality Gate) cho toàn file. Có vấn đề → quay lại bước 3 hoặc 4.
-6. **Báo cáo user** — TC thêm (ID), TC sửa (ID + tóm tắt thay đổi), TC đánh dấu bỏ (ID + lý do), Open Questions mới hoặc đã đóng.
-
-### Excel Export (khi user yêu cầu)
 
 1. Xác định file markdown nguồn: `{spec_dir}/testcases/{name}.md`. `{version}` trong tên file xlsx lấy từ frontmatter của file này — file xlsx là bản chụp gửi tester, nên giữ version trong tên để phân biệt bản đã gửi
 2. **Kiểm tra template**: `{template_dir}/testcase.xlsx` có tồn tại không
@@ -487,27 +345,216 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 
 Xem chi tiết tại `docs/excel-template-guide.md`.
 
+
+### 8. Thông báo kết quả
+
+Thông báo ngắn, một lần cuối lượt chạy:
+
+1. Path file markdown (và file xlsx nếu đã xuất). Báo cách chia `{name}` đã chọn (§ Phạm vi).
+2. Mode Tạo mới: số TC theo nhóm và theo priority; requirement chưa được cover (nếu có).
+3. Mode Cập nhật: TC thêm (ID), TC sửa (ID + tóm tắt thay đổi), TC đánh dấu bỏ (ID + lý do), version mới.
+4. Open Questions mới hoặc đã đóng. Còn Open Questions → nhắc user trả lời; khi user trả lời → bổ sung TC theo bước U.
+
+### U. Cập nhật test case đã có
+
+Áp dụng khi bước 0 chọn mode Cập nhật. Đọc input theo bước 1 (requirement, file Quick Flow, perspective, Gap Policy) trước U.2.
+
+**Mục tiêu:** giữ ổn định TC ID và kết quả test đã chạy. Tester đối chiếu giữa các version bằng TC ID — đánh số lại hoặc sinh lại toàn bộ làm kết quả cũ mất nghĩa.
+
+1. **Đọc bản hiện tại** — `{name}.md` (file kiểu cũ → xử lý theo § Phạm vi trước). File không nằm trong git (`git ls-files` không trả về) → hỏi user trước khi sửa, vì sửa trực tiếp sẽ mất bản cũ; đề nghị commit trước. Không tạo file sao lưu trong `testcases/` (lại thành bản lạc hậu dễ đọc nhầm). Lấy: danh sách TC (ID, Requirement, Category), số thứ tự lớn nhất của mỗi `{MODULE}` (tính cả TC đã bỏ), Open Questions còn mở, `based-on`.
+2. **So sánh requirement** — đối chiếu requirement hiện tại với nguồn đã dùng cho bản cũ (`based-on`; nếu file nguồn nằm trong git, dùng lịch sử git để thấy thay đổi). Phân loại từng requirement: thêm mới / sửa / xoá / không đổi. Open Question cũ đã có câu trả lời → coi là requirement thêm mới. Không xác định được thay đổi (nguồn không còn, không có lịch sử) → đối chiếu từng TC với requirement hiện tại. Từ kết quả phân loại, xác định version mới theo `references/output-conventions.md` §2 (thêm/sửa/bỏ TC → Minor; chỉ sửa câu chữ → Patch).
+3. **Sửa TC bị ảnh hưởng** — sửa trực tiếp trên `{name}.md`. Chạy bước 2 (chỉ các nhóm liên quan), bước 3 và bước 4 cho requirement thêm mới/sửa:
+
+   | Requirement | Xử lý TC |
+   |-------------|----------|
+   | Thêm mới | Sinh TC mới |
+   | Sửa | Sửa TC liên quan tại chỗ; sinh thêm nếu thay đổi tạo ra case mới; đánh dấu bỏ TC không còn đúng |
+   | Xoá / ra khỏi scope | Đánh dấu bỏ TC liên quan |
+   | Không đổi | Giữ nguyên toàn bộ, kể cả execution fields |
+
+   Quy tắc áp dụng khi sửa:
+   - **ID:** TC cũ giữ nguyên ID kể cả khi sửa nội dung, priority hay Category. TC mới đánh số tiếp từ số lớn nhất của module ở U.1. Không lấp số trống, không tái dùng ID của TC đã bỏ.
+   - **TC sửa:** reset `Status: Not Run`, xoá `Actual Result` và `Tester` (kết quả cũ không còn đúng với case mới); thêm vào Notes `Updated in v{version mới} — {thay đổi gì}`.
+   - **TC mới:** execution fields mặc định; thêm vào Notes `Added in v{version mới}`.
+   - **TC bỏ** (không xoá khỏi file): thêm `[REMOVED]` vào đầu title, đặt `Status: Skipped`, thêm vào Notes `Removed in v{version mới} — {lý do + requirement liên quan}`. Giữ nguyên vị trí. TC đã bỏ ở version trước giữ nguyên, không tính vào coverage.
+   - **Bước 3:** chỉ gán priority cho TC mới/sửa. Phân bổ lệch → báo user, không đổi priority TC cũ để cân bằng.
+   - **Bước 4:** dedup TC mới/sửa với TC cũ cùng Category.
+4. **Cập nhật phần chung** — Requirement Summary, Open Questions, Test Coverage Strategy khớp với requirement hiện tại; frontmatter: `version` mới (U.2), `based-on` nếu nguồn đổi.
+5. **Kiểm tra và kết thúc** — chạy bước 5 (Quality Gate) cho toàn file; có vấn đề → quay lại U.3 hoặc U.4. Sau đó bước 6 → 7 (nếu yêu cầu) → 8.
+
+---
+
+## Quy tắc tham chiếu
+
+Format, traceability, metadata và cấu trúc file mà các bước 2–6 của § Workflow trỏ tới.
+
+### Test Case Contract
+
+Mỗi test case phải tuân theo format:
+
+```markdown
+### [P{0-3}] TC-{MODULE}-{NNN}: {Title}
+
+- **Platform:** {Tuỳ chọn — bỏ qua nếu spec không có yêu cầu multi-platform}
+- **Category:** {Phân loại test case — xem quy tắc Category bên dưới}
+- **Test Type:** {1 trong 12 loại}
+- **Design Method:** {EP|BVA|ST|EG hoặc kết hợp}
+- **Requirement:** {Tham chiếu requirement nguồn — xem quy tắc Requirement ID}
+- **Precondition:** {điều kiện tiên quyết, hoặc "None"}
+- **Test Steps:**
+  1. {Bước 1}
+  2. {Bước 2}
+  ...
+- **Test Data:** {dữ liệu cụ thể, không placeholder}
+- **Expected Results:**
+  1. {Kết quả tương ứng bước 1}
+  2. {Kết quả tương ứng bước 2}
+  ...
+- **Notes:** {Source tag, assumption, dependency}
+- **Status:** Not Run
+- **Actual Result:**
+- **Tester:**
+```
+
+#### Test Type (12 loại)
+
+Functional · Negative · Boundary · Validation · UI · Permission · Workflow · Security · Performance · Compatibility · Usability · Data Persistence
+
+#### Category (Phân loại test case)
+
+Category dùng để nhóm các test case liên quan cùng chức năng/khu vực, giúp review và thực hiện test dễ dàng hơn.
+
+**Cấu trúc:** `{Level 1} > {Level 2} > {Level 3}` (phân cách bằng `>`)
+- Level 1 (bắt buộc): Nhóm chức năng chính (VD: Login Form, Shopping Cart)
+- Level 2 (tuỳ chọn): Nhóm con chi tiết hơn (VD: Email Field, Save Button)
+- Level 3 (tuỳ chọn): Chỉ dùng khi nhóm cấp 2 có >10 case và cần chia nhỏ hơn để dễ review
+
+**Quy tắc gán:**
+1. Nhóm theo chức năng/UI component mà test case kiểm tra
+2. Nhất quán trong cùng spec — cùng component phải dùng chung Category
+3. Tên dùng **tiếng Anh**, ngắn gọn, Title Case
+4. Mỗi test case có **đúng 1 Category**
+5. Category phải nhóm được **≥2 test case** — nếu chỉ 1 case → gộp lên level cha
+6. Không lặp lại nội dung test case title — Category là nhóm, title là mô tả cụ thể
+7. **Level 1 không được trùng tên nhóm test** (Navigation, Permission, UI, State/Flow, Logic, Performance, Security, Impact) — đây là tên nhóm kỹ thuật, không phải tên chức năng
+
+**Cross-category** (test case liên quan nhiều component): gán theo **mục đích chính (action under test)**.
+- VD: "Nhập email invalid + password ngắn + click Save → 3 lỗi" → `Login Form > Form Submission`
+- VD: "Nhập email sai format" → `Login Form > Email Field`
+
+**Thứ tự trong output:**
+1. Cùng Category đặt liền kề nhau
+2. Trong cùng Category: case chính → case thay đổi → theo độ phổ biến → theo luồng tự nhiên
+3. Category con đặt ngay sau Category cha
+4. Thứ tự giữa các Category Level 1 theo luồng sử dụng tự nhiên
+
+#### Quy tắc viết
+
+- **Title**: Hành vi cụ thể. Cấm từ mơ hồ: "đúng", "bình thường", "hợp lệ" không kèm chi tiết
+- **Test Steps**: Mỗi bước chỉ 1 action. Cấm gộp ("nhập username và click login" → tách 2 bước). Bước chỉ chứa thao tác, không chứa "verify/kiểm tra"
+- **Expected Results**: Phải observable + verifiable. Cấm "hệ thống xử lý đúng", "hiển thị bình thường"
+- **Test Data**: Dữ liệu cụ thể (VD: `email: test@example.com`). Cấm `{email}`, `{username}`. Với dữ liệu phụ thuộc vào nguồn tạo khác (VD: account để đăng nhập) → ghi rõ loại dữ liệu cần chuẩn bị (VD: account admin role)
+- **Numbering**: Steps và Expected Results đánh số từ 1, liên tiếp, số lượng bằng nhau
+
+#### Execution Fields
+
+| Field | Mặc định khi gen | Tester điền |
+|-------|-------------------|-------------|
+| **Status** | `Not Run` | Cập nhật theo kết quả thực tế |
+| **Actual Result** | _(trống)_ | Ghi kết quả thực tế quan sát được |
+| **Tester** | _(trống)_ | Tên/ID người thực hiện test |
+
+**Status values:**
+
+| Status | Ý nghĩa | Khi nào dùng |
+|--------|----------|--------------|
+| `Not Run` | Chưa thực hiện | Mặc định khi gen test case |
+| `Passed` | Đạt | Actual result đúng expected |
+| `Failed` | Không đạt | Actual result khác expected |
+| `Blocked` | Bị chặn | Không thể execute (dependency/environment chưa sẵn sàng) |
+| `Skipped` | Bỏ qua | Không cần test lần này (out of scope, deprioritized) |
+| `In Progress` | Đang thực hiện | Tester đang test, chưa kết luận |
+
+### Requirement ↔ Test Case Traceability
+
+#### Truy xuất 2 chiều
+
+- **Requirement → Test Cases**: mỗi requirement ID mapping đến list test case IDs
+- **Test Case → Requirement**: mỗi test case ghi rõ cover requirement nào
+
+#### Requirement ID
+
+| Trường hợp | Format | Ví dụ |
+|------------|--------|-------|
+| Tài liệu có mã rõ ràng | Dùng trực tiếp | `FR-001`, `BR-001` |
+| Tài liệu không có mã | `"Tên tài liệu" > "Danh mục"` | `"Payment Spec" > "Checkout Rules"` |
+| Danh mục quá lớn | Thêm chỉ dẫn dòng | `"Payment Spec" > "Checkout Rules" > Line 45` |
+| User nhập trực tiếp trong prompt | `[Prompt] > "Tóm tắt yêu cầu"` | `[Prompt] > "Giỏ hàng tối đa 99 items"` |
+| High-level requirement | `[High-level] > "Feature" > "Sub-req"` | `[High-level] > "Checkout" > "Validate payment"` |
+
+Sub-requirement từ high-level chưa được user confirm → đưa vào **Open Questions**.
+
+**Coverage target: ≥ 95%** — Requirement không được cover → đưa vào Open Questions.
+
+### Metadata Header
+
+Mỗi file test case phải có YAML frontmatter ngay đầu file theo quy ước tại `references/output-conventions.md`.
+
+```markdown
+---
+name: test-cases-{tên spec, kebab-case}
+version: {version từ template}
+description: {Tóm tắt 1 câu spec/feature nào đang được test}
+based-on: {Đường dẫn tài liệu / URL}
+author: {username}
+created-at: {YYYY-MM-DD}
+reviewer:
+reviewed-at:
+status: draft
+---
+
+# Test Cases: {Spec Name}
+```
+
+Xem `references/output-conventions.md` để biết đầy đủ quy tắc viết từng trường và quy tắc tăng version (semver).
+
+### Output Structure
+
+Xem template đầy đủ tại `templates/test.md`. Nếu dự án có `{template_dir}/testcase.md` → dùng file đó thay cho `templates/test.md` (cấu trúc, heading, Conventions); các rule trong `SKILL.md` (Test Case Contract, traceability, metadata) vẫn áp dụng.
+
+Mọi file test case sinh ra theo đúng thứ tự:
+
+1. YAML frontmatter
+2. `# Test Cases: {Spec Name}`
+3. `## Requirement Summary`
+4. `## Open Questions` — **chỉ khi có** requirement chưa rõ, thiếu thông tin, hoặc sub-requirement chưa được user confirm. Mỗi item ghi rõ: câu hỏi + requirement liên quan + tại sao không thể viết test case. Không viết test case cho requirement còn trong Open Questions.
+5. `## Conventions & Terminology` — bắt buộc cho file mới; lấy cấu trúc từ `templates/test.md`, **dịch sang cùng ngôn ngữ với test case**. Đặt trước Test Cases để người đọc nắm quy ước trước khi xem test.
+6. `## Test Coverage Strategy`
+7. `## Test Cases` (subsection theo coverage area + category)
+
+---
+
 ## Tài liệu tham khảo
 
-> **Không đọc theo mặc định** — chỉ đọc theo hướng dẫn trong từng phase của Workflow.
+> **Không đọc theo mặc định** — chỉ đọc theo hướng dẫn trong từng bước của Workflow.
 
-| File | Dùng ở phase | Mục đích |
+| File | Dùng ở bước | Mục đích |
 |------|-------------|---------|
-| `references/writing-principles.md` | **Đầu Phase 1 — 1 lần** | Nguyên tắc viết test case, áp dụng xuyên suốt |
-| `references/test-design-methods.md` | Phase 1 khi cần | Định nghĩa + ví dụ chi tiết 4 methods |
-| `references/navigation-cases.md` | Phase 1 (nhóm 1) | Navigation cases |
-| `references/permission-cases.md` | Phase 1 (nhóm 2) | Permission cases |
-| `references/invalid-cases.md` | Phase 1 (Logic > Case invalid) | Completeness check EP + EG exception |
-| `references/boundary-cases.md` | Phase 1 (Logic > Case invalid) | Value lookup cho BVA theo loại field |
-| `references/abnormal-cases.md` | Phase 1 (Logic > Case error) | Suggestion cases cho Logic > Case error |
-| `references/performance-cases.md` | Phase 1 (nhóm 6) | Performance cases |
-| `references/security-cases.md` | Phase 1 (nhóm 7) | Security cases |
-| `references/impact-cases.md` | Phase 1 (nhóm 8) | Impact cross-module cases |
-| `references/test-priority.md` | Phase 2 | Gán priority P0–P3 |
-| `references/deduplication-rules.md` | Phase 3 | Quy tắc loại trùng + 5-question quality check |
-| `references/quality-gate.md` | Phase 4 | Quality gate checklist |
-| `references/output-conventions.md` | Metadata Header | Quy ước YAML frontmatter và versioning semver |
-| `templates/test.md` | Trước Output | Template output file test case |
-| `scripts/export_xls.py` | Excel Export | Sinh Excel layout mặc định |
-| `scripts/export_xls_with_template.py` | Excel Export | Sinh Excel theo template tuỳ chỉnh |
-| `docs/excel-template-guide.md` | Excel Export | Hướng dẫn tạo Excel template |
+| `references/writing-principles.md` | **Đầu bước 2 — 1 lần** | Nguyên tắc viết test case, áp dụng xuyên suốt |
+| `references/test-design-methods.md` | Bước 2 khi cần | Định nghĩa + ví dụ chi tiết 4 methods |
+| `references/navigation-cases.md` | 2.1 Navigation | Navigation cases |
+| `references/permission-cases.md` | 2.2 Permission | Permission cases |
+| `references/invalid-cases.md` | 2.5 Logic > Case invalid | Completeness check EP + EG exception |
+| `references/boundary-cases.md` | 2.5 Logic > Case invalid | Value lookup cho BVA theo loại field |
+| `references/abnormal-cases.md` | 2.5 Logic > Case error | Suggestion cases cho Logic > Case error |
+| `references/performance-cases.md` | 2.6 Performance | Performance cases |
+| `references/security-cases.md` | 2.7 Security | Security cases |
+| `references/impact-cases.md` | 2.8 Impact | Impact cross-module cases |
+| `references/test-priority.md` | 3 | Gán priority P0–P3 |
+| `references/deduplication-rules.md` | 4 | Quy tắc loại trùng + 5-question quality check |
+| `references/quality-gate.md` | 5 | Quality gate checklist |
+| `references/output-conventions.md` | § Metadata Header | Quy ước YAML frontmatter và versioning semver |
+| `templates/test.md` | 6 | Template output file test case |
+| `scripts/export_xls.py` | 7 | Sinh Excel layout mặc định |
+| `scripts/export_xls_with_template.py` | 7 | Sinh Excel theo template tuỳ chỉnh |
+| `docs/excel-template-guide.md` | 7 | Hướng dẫn tạo Excel template |

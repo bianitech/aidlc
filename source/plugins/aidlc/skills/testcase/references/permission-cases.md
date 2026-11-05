@@ -1,6 +1,6 @@
 # Permission Cases — Suggestion File
 
-Dùng để sinh **nhóm Permission** (Phase 4.2).
+Dùng để sinh **nhóm Permission** (bước 2.2).
 
 Lấy các case theo role/workflow của spec hiện tại. Bỏ qua các category không áp dụng.
 

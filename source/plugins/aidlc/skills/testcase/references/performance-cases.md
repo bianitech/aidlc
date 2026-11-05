@@ -1,6 +1,6 @@
 # Performance Cases — Suggestion File
 
-Dùng để sinh **nhóm Performance** (Phase 4.8).
+Dùng để sinh **nhóm Performance** (bước 2.6).
 
 Chỉ áp dụng khi feature có yêu cầu performance rõ ràng, high traffic, hoặc xử lý dữ liệu lớn. Bỏ qua nếu spec không đề cập đến performance.
 
