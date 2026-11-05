@@ -14,7 +14,7 @@ status: draft
 
 > **Cách dùng file này:**
 > 
-> - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved).
+> - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved). Scale Small đã bỏ design (người dùng xác nhận) → chỉ `requirements.md`; dòng `Design:` trong Meta ghi `bỏ qua — người dùng xác nhận (Scale Small)`.
 > - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không tự thêm task ngoài scope. Xem `references/task-sequencing.md` để chọn thứ tự Task group phù hợp loại dự án.
 > - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
 > - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
@@ -28,7 +28,7 @@ status: draft
 ```
 Feature name:   [Phải match requirements.md và design.md]
 Requirements:   [Path đến requirements.md]
-Design:         [Path đến design.md]
+Design:         [Path đến design.md, hoặc "bỏ qua — người dùng xác nhận (Scale Small)"]
 Created:        [YYYY-MM-DD]
 Status:         [ ] Draft  [ ] In Progress  [ ] Done
 Estimated:      [X tasks / Y subtasks]

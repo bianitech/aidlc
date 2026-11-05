@@ -38,7 +38,7 @@ docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {platform}[_{subsp
 
 ### Triển khai
 
-Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn thành từng task. Sau khi coding, AI tự chạy **Quality Gate** theo `references/code-checklist.md` — sửa code đến khi checklist pass rồi mới báo hoàn thành.
+Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn thành từng task. Sau khi coding, AI tự chạy **Quality Gate** theo `references/code-criteria.md` — sửa code đến khi checklist pass rồi mới báo hoàn thành.
 
 ---
 
@@ -119,6 +119,9 @@ Cho thay đổi cực nhỏ, thấp rủi ro (sửa copy/label, config đơn l�
 3. Xác nhận hoặc yêu cầu chỉnh sửa
 4. AI tiến sang bước tiếp theo (cổng kiểm duyệt mỗi bước)
 5. Lặp lại cho đến khi hoàn thành
+6. AI báo kết quả và gợi ý bước tiếp (review ở phiên mới, sinh test case)
+
+**Sửa spec / file plan đã có:** AI sửa tại chỗ, giữ nguyên số requirement; file phía sau bị ảnh hưởng (design, tasks) chuyển về `draft` để bạn duyệt lại, task đã tick bị ảnh hưởng được bỏ tick.
 
 ---
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.3.1]
+
+### Fixed
+
+- **`srs-flow.md`:** "8 mục" → "7 mục" (sơ đồ Workflow, STEP 3, GATE 3, Red Flags, checklist #19) cho khớp `templates/SRS.md` (7 mục cấp `##`; con số 8 là số tiểu mục của § 1 Overview).
+
 ## [5.3.0] — Quy trình tổng ở SKILL.md, luồng SRS → BD, neo wireframe marking
 
 ### Added

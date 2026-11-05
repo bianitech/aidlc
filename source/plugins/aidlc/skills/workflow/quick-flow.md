@@ -14,18 +14,19 @@ Quick Flow thay thế luồng đầy đủ `requirements.md` + `design.md` + `ta
 
 AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước khi code (approval gate ở Bước 2).
 
-> **Điều kiện vào:** sub-flow đã chốt ở SKILL.md § Điều hướng flow. File này lo soạn plan → duyệt → triển khai. Phần "Làm rõ" và "Trọng tâm khám phá" của từng luồng (bên dưới) dùng ở SKILL.md § Các bước tiền đề, trước khi chốt flow.
+> **Điều kiện vào:** sub-flow đã chốt ở SKILL.md bước 3 (làm rõ + khám phá theo sub-flow: SKILL.md § Quick Flow theo sub-flow). File này lo soạn plan → duyệt → triển khai → thông báo. File plan đã có → § Mode Cập nhật.
 
 ---
 
 ## Quy trình chung (áp dụng cho cả 3 luồng)
 
 ```
-[SKILL.md § Điều hướng flow: chốt sub-flow + chạy Các bước tiền đề]
+[SKILL.md bước 2–3: Các bước tiền đề + chốt sub-flow]
   → Bước 1 — Soạn file plan theo template tương ứng
   → Bước 2 — Approval gate
   → Bước 3 — Triển khai sau khi được approve
   → Bước 4 — Kiểm tra cuối
+  → Bước 5 — Thông báo kết quả
 ```
 
 ---
@@ -76,54 +77,23 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 ---
 
-## Luồng 1 — fixbug
+### Bước 5 — Thông báo kết quả
 
-**Kích hoạt:** Người dùng báo có bug, lỗi, crash, behavior sai.
+Thông báo ngắn, một lần cuối lượt chạy — sau Bước 4, hoặc sau Bước 2 nếu người dùng chưa cho triển khai:
 
-**Làm rõ (bước tiền đề):**
-- Triệu chứng: bug xảy ra như thế nào, khi nào, input/output thực tế
-- Môi trường (nếu cần): browser, OS, version
-- Spec/feature liên quan: để xác định `{spec}` trong đường dẫn
-
-**Trọng tâm khám phá (bước tiền đề):**
-- Trace từ triệu chứng → tìm root cause trong code
-- Xác định file cần sửa và dòng code cụ thể
-
-**File output:** `{detail_dir}/fixbug_{bug}.md`
-**Template:** `templates/fixbug.md`
+1. File plan và các file code đã sửa.
+2. Kết quả verify ở Bước 4 (lint, test, build); điểm lệch khỏi plan đã approved (nếu có).
+3. Gợi ý bước tiếp (nếu skill có trong project), chỉ nêu bước chưa làm:
+   - Review bằng `aidlc:review` ở **phiên mới** để có lượt kiểm độc lập.
+   - Sinh test case bằng `aidlc:testcase` từ file plan — fixbug/cr: test tái hiện bug (regression) và phạm vi ảnh hưởng; plan: test cho tính năng mới.
 
 ---
 
-## Luồng 2 — cr (Change Request)
+## Mode Cập nhật — sửa file plan đã có
 
-**Kích hoạt:** Người dùng yêu cầu thay đổi chức năng đã có (CR, change request).
+Dùng khi `fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md` đã tồn tại và người dùng muốn sửa plan, đổi yêu cầu, hoặc báo fix chưa đạt. Sửa tại chỗ — không tạo file plan mới cho cùng bug/CR, để lịch sử quyết định nằm ở một chỗ.
 
-**Làm rõ (bước tiền đề):**
-- Yêu cầu thay đổi cụ thể là gì
-- Chức năng / component nào bị ảnh hưởng
-- Có breaking change với phần khác không
-
-**Trọng tâm khám phá (bước tiền đề):**
-- Đọc chức năng hiện có để hiểu cấu trúc
-- Ước lượng tỷ lệ logic bị thay đổi so với chức năng hiện có (dùng cho ngưỡng ~30% ở § Cây quyết định)
-
-**File output:** `{detail_dir}/cr_{cr}.md`
-**Template:** `templates/cr.md`
-
----
-
-## Luồng 3 — plan
-
-**Kích hoạt:** Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ.
-
-**Làm rõ (bước tiền đề):**
-- Tính năng làm gì, cho ai
-- Constraint hoặc yêu cầu kỹ thuật đặc biệt
-- Tích hợp với phần nào trong hệ thống hiện có
-
-**Trọng tâm khám phá (bước tiền đề):**
-- Tìm module liên quan, hiểu pattern hiện có
-- Xác định chỗ cần thêm code mới
-
-**File output:** `{detail_dir}/plan.md`
-**Template:** `templates/plan.md`
+1. **Đọc file plan hiện tại** — các bước đã `[x]`, `Ghi chú`, `status`.
+2. **Kiểm tra ngưỡng** — thay đổi chạm § Tiêu chí phân loại tính năng mới (SKILL.md), hoặc CR vượt ~30% logic chức năng hiện có → dừng, hỏi có chuyển sang Spec Flow không.
+3. **Sửa plan** — bước đã `[x]` bị ảnh hưởng → bỏ tick, ghi lý do vào `Ghi chú`. Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
+4. **Tiếp tục quy trình chung** — self-review như Bước 1 → Bước 2 (approval gate) → Bước 3 từ bước chưa tick đầu tiên → Bước 4 → Bước 5.

@@ -33,7 +33,7 @@ STEP 0 ──→ STEP 1 ──────────────→ STEP 2 ─
   │           │                      │           │           │
 GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 (context + (brainstorm +          (outline   (SRS đủ    (checklist
- customer    req.consol.)          ready)     8 mục)     pass +
+ customer    req.consol.)          ready)     7 mục)     pass +
  req.)                                                    user duyệt)
 ```
 
@@ -132,7 +132,7 @@ Kiểm tra outline trước khi chuyển sang STEP 3:
 
 > Toàn bộ định nghĩa, quy tắc grouping, ví dụ và checklist BR/FR nằm ở `./references/br-fr-guidelines.md`. Đọc file này trước khi viết BR/FR. Không lặp lại nội dung đó trong SRS flow.
 
-Đọc template `./templates/SRS.md` → generate nội dung theo đúng cấu trúc 8 mục:
+Đọc template `./templates/SRS.md` → generate nội dung theo đúng cấu trúc 7 mục:
 
 #### Mục 1 — Overview
 
@@ -220,7 +220,7 @@ Render dưới dạng **markdown table**: `ID | Trigger | Main Flow | Alternativ
 - Mỗi item: `ID | Question / Proposal | Related to | Answer`
 - SRS **không được coi là hoàn chỉnh** khi còn Open Questions chưa giải đáp.
 
-**GATE 3:** SRS đã sinh đủ 8 mục theo template. Kiểm tra chất lượng thực hiện ở STEP 4.
+**GATE 3:** SRS đã sinh đủ 7 mục theo template. Kiểm tra chất lượng thực hiện ở STEP 4.
 
 ---
 
@@ -380,7 +380,7 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Bỏ qua error/alternative path cho FR
 - UI Component không có Behavior trỏ về FR-ID
 - Validation không có Error Message ID
-- Output không khớp cấu trúc 8 mục của template
+- Output không khớp cấu trúc 7 mục của template
 - Dùng banned phrases (anti-slop) mà không thay thế bằng mô tả cụ thể
 - Gộp nhiều màn hình/chức năng vào 1 file SRS
 - Bỏ qua mục 7 (Open Questions) khi còn điểm chưa rõ
@@ -509,7 +509,7 @@ Dùng ở STEP 4 (toàn bộ SRS) và Mode Edit (phần bị sửa + phần bị
 
 | # | Tiêu chí |
 |---|----------|
-| 19 | **Template match** — Output khớp đúng cấu trúc 8 mục |
+| 19 | **Template match** — Output khớp đúng cấu trúc 7 mục |
 | 20 | **Không còn placeholder** — Không `[TODO]`, `«...»`, `[TBD]` trong output cuối |
 | 21 | **Cross-ref integrity** — Mọi ID tham chiếu đều tồn tại, không ID "mồ côi" |
 | 22 | **Readability** — Bảng không scroll ngang; cột Main Flow dùng `<br>`. Câu không quá 40 từ |

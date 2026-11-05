@@ -35,6 +35,8 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 > **Cổng chất lượng (sau mỗi bước):** Chạy self-review theo `references/cross-model-review.md`, truyền `references/spec-quality-checklist.md` làm checklist. Bắt buộc với large complexity; khuyến nghị với medium cho `requirements.md` và `design.md`. Ghi chú issues đã giải quyết trước khi trình người dùng.
 
+**Sau gate `tasks.md`:** hỏi người dùng có bắt đầu triển khai không. Đồng ý → Phase B trong cùng lượt. Chưa → § Thông báo kết quả.
+
 ---
 
 ### requirements.md — *cái gì* và *tại sao*
@@ -77,7 +79,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Template:** `templates/tasks.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục. Xem `references/task-sequencing.md` để chọn thứ tự task group phù hợp loại dự án.
 
-**Đầu vào:** `requirements.md` đã approved + `design.md` đã approved.
+**Đầu vào:** `requirements.md` đã approved + `design.md` đã approved. Scale Small đã bỏ design (người dùng xác nhận) → chỉ cần `requirements.md` đã approved; ghi vào Meta của `tasks.md`: `Design: bỏ qua — người dùng xác nhận (Scale Small)`.
 
 **Tiêu chuẩn chất lượng:** Điều kiện tiên quyết rõ ràng; leaf task đủ nhỏ; câu lệnh xác minh khi repo có lệnh chuẩn. Mỗi task truy vết về requirement hoặc section design tương ứng.
 
@@ -121,11 +123,34 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 - Sau các chỉnh sửa thực chất, chạy lint/test thông thường theo steering; sửa lỗi từ thay đổi này.
 - Không mở rộng phạm vi ngoài spec trừ khi người dùng yêu cầu.
+- → § Thông báo kết quả.
 
 ---
 
-## Sau khi hoàn thành workflow — Đề xuất review
+## Mode Cập nhật — sửa spec đã có
 
-Khi toàn bộ Phase A và Phase B đã xong (code đã triển khai):
+Dùng khi `requirements.md` / `design.md` / `tasks.md` đã tồn tại và người dùng yêu cầu sửa, bổ sung, hoặc SRS/BD upstream đã đổi. Sửa tại chỗ, không sinh lại cả file — `design.md`, `tasks.md` và test case trỏ vào số `Requirement N` hiện có, đánh số lại sẽ làm vỡ truy vết.
 
-**Nếu skill `aidlc:review` có sẵn trong project** → đề xuất người dùng thực hiện review bằng skill này. Lưu ý quan trọng: nên **mở session mới** để tránh thiên kiến — cùng một session vừa code vừa review sẽ khó phát hiện lỗi khách quan.
+1. **Đọc bộ spec hiện tại** — cả ba file, `status` của từng file, các task đã `[x]` trong `tasks.md`.
+2. **Xác định thay đổi** — tìm file sớm nhất bị chạm theo thứ tự `requirements.md` → `design.md` → `tasks.md`. Phân loại từng điểm: sửa item có sẵn · thêm mới · bỏ. Điểm chưa rõ → hỏi một lượt, hoặc ghi Open Questions.
+3. **Sửa file sớm nhất bị chạm** — perspective và tiêu chuẩn chất lượng như Phase A của file đó.
+   - Giữ nguyên số `Requirement N` / `N.M`, `GBR-XXX`; item mới đánh số nối tiếp; item bỏ giữ số, ghi `[REMOVED] — {lý do}`, không đánh số lại item phía sau.
+   - Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
+4. **Lan sang file phía sau** — phần nào của `design.md` / `tasks.md` trỏ tới item đã đổi → sửa phần đó, file đó cũng tăng version và về `draft`. Task đã `[x]` bị ảnh hưởng → bỏ tick, thêm ghi chú `Cần làm lại — {thay đổi}`. File phía sau không bị chạm → giữ nguyên.
+5. **Gate** — trình lần lượt từng file đã sửa (chỉ nêu phần thay đổi), dừng ở gate như Phase A; chạy cổng chất lượng Phase A cho phần đã sửa.
+6. **Đang ở Phase B** (code dở dang) mà người dùng đổi yêu cầu → dừng code, chạy mode này, qua gate, rồi tiếp Phase B từ task chưa tick đầu tiên.
+
+Kết thúc bằng § Thông báo kết quả.
+
+---
+
+## Thông báo kết quả
+
+Thông báo ngắn, một lần cuối lượt chạy — sau gate cuối của lượt (Phase A, Mode Cập nhật) hoặc sau Phase B bước 5:
+
+1. File đã tạo/sửa kèm `status`. Mode Cập nhật: version mới, file phía sau đã chuyển về `draft`, task bị bỏ tick.
+2. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).
+3. Open Questions còn mở.
+4. Gợi ý bước tiếp, chỉ nêu bước chưa làm:
+   - Xong Phase A → triển khai (Phase B).
+   - Xong Phase B → review bằng `aidlc:review` (nếu có trong project) ở **phiên mới** — cùng một session vừa code vừa review khó phát hiện lỗi khách quan; sinh hoặc cập nhật test case bằng `aidlc:testcase`.

@@ -2,6 +2,22 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.3.0]
+
+### Added
+
+- **SKILL.md — § Quy trình (bước 0–5)**, cùng khuôn với skill `review`, `testcase`, `spec`: Xác định mode → chọn flow tạm → bước tiền đề → chốt flow + scale → chạy flow → thông báo kết quả. Mỗi bước có section cùng số; thay cho § Trình tự chọn flow.
+- **SKILL.md — bước 0 Xác định mode:** Tạo mới · Cập nhật artifact đã có · Triển khai từ artifact đã duyệt. Mode Cập nhật / Triển khai bỏ bước chốt flow (flow đã xác định bởi artifact có sẵn).
+- **`spec-flow.md` — § Mode Cập nhật:** sửa tại chỗ từ file sớm nhất bị chạm, giữ số `Requirement N` / `GBR-XXX`, item bỏ ghi `[REMOVED]`; file phía sau bị ảnh hưởng về `draft`, task đã `[x]` bị ảnh hưởng bỏ tick; đổi yêu cầu giữa Phase B → dừng code, cập nhật spec, qua gate rồi mới tiếp. Trước đây Phase A chỉ ghi "tạo hoặc cập nhật", không có quy trình — sửa requirements xong design/tasks vẫn giữ Approved bản cũ.
+- **`quick-flow.md` — § Mode Cập nhật:** sửa file plan đã có tại chỗ (đổi yêu cầu, fix chưa đạt), kiểm tra ngưỡng escalate, quay lại approval gate.
+- **`spec-flow.md`, `quick-flow.md` — § Thông báo kết quả:** file đã đổi, kết quả lint/test, điểm lệch, gợi ý `aidlc:review` ở phiên mới và `aidlc:testcase`. Thay § Sau khi hoàn thành workflow — Đề xuất review của `spec-flow.md`.
+- **`spec-flow.md` — sau gate `tasks.md`:** hỏi người dùng có bắt đầu triển khai không trước khi vào Phase B.
+
+### Changed
+
+- **Làm rõ / Trọng tâm khám phá theo sub-flow Quick Flow:** chuyển từ `quick-flow.md` (Luồng 1–3) lên SKILL.md § Quick Flow theo sub-flow — nội dung này dùng trước khi chốt flow, nên đặt cùng chỗ với § Các bước tiền đề, bỏ một lần nhảy file.
+- **`tasks.md` khi Scale Small bỏ design:** đầu vào chỉ còn `requirements.md` đã approved, dòng `Design:` trong Meta ghi lý do bỏ qua (`spec-flow.md`, `templates/tasks.md`). Trước đây Scale cho phép bỏ design nhưng `tasks.md` vẫn bắt buộc design đã approved.
+
 ## [4.2.0]
 
 ### Added

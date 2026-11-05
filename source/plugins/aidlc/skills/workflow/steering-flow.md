@@ -106,4 +106,4 @@ Thông báo ngắn sau gate cuối (Phase A) hoặc sau khi cập nhật xong (P
 
 1. File đã tạo/sửa và section thay đổi chính.
 2. Open Questions còn mở; mismatch steering ↔ code đã ghi nhận ở Phase 0 mà chưa được user chốt.
-3. Gợi ý bước tiếp nếu user đang chuẩn bị làm feature: Spec Flow hoặc Quick Flow (`SKILL.md` § Điều hướng flow).
+3. Gợi ý bước tiếp nếu user đang chuẩn bị làm feature: Spec Flow hoặc Quick Flow (`SKILL.md` § Quy trình).
