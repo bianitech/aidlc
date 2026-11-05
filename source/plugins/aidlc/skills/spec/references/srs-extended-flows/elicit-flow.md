@@ -2,7 +2,7 @@
 
 ## Mục đích
 
-Hướng dẫn chi tiết cho STEP 0 + STEP 1 của `aidlc-spec` (SRS mode). File này enrich hai bước đầu bằng kỹ thuật elicitation có cấu trúc, giúp AI agent phân tích input sâu hơn mà **không cần hỏi user nhiều lượt**.
+Hướng dẫn chi tiết cho STEP 0 + STEP 1 của `aidlc:spec` (SRS mode). File này enrich hai bước đầu bằng kỹ thuật elicitation có cấu trúc, giúp AI agent phân tích input sâu hơn mà **không cần hỏi user nhiều lượt**.
 
 > **Nguyên tắc cốt lõi:** Thu thập tối đa thông tin từ input có sẵn → suy luận → đánh dấu uncertainty → trình 1 lần cho user review. Không biến chat thành phỏng vấn.
 

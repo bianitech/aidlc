@@ -27,7 +27,11 @@ Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình đ�
 **Chạy thử plugin từ thư mục local**
 
 ```bash
+# Bản tiếng Việt
 claude --plugin-dir path/to/ai-skills/source/plugins/aidlc
+
+# Bản tiếng Anh
+claude --plugin-dir path/to/ai-skills/dict/claude/plugins/aidlc
 ```
 
 Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của plugin đã được nạp.

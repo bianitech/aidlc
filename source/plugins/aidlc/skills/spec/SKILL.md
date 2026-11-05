@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 5.4.1
+version: 5.4.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-

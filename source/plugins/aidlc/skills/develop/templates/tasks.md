@@ -347,10 +347,10 @@ Dev verify lần cuối trước khi merge.
 
 ### Non-Functional
 
-- [ ] [NFR 1 từ requirements.md Section 6]
+- [ ] [NFR 1 từ requirements.md Section 5]
 - [ ] [NFR 2]
 
-  <!-- Copy từ requirements.md Section 6 — Non-Functional Requirements -->
+  <!-- Copy từ requirements.md Section 5 — Non-Functional Requirements -->
 
 ---
 

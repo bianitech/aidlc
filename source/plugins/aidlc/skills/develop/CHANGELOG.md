@@ -2,6 +2,13 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.0.2]
+
+### Fixed
+
+- **`templates/tasks.md`:** NFR trỏ đúng `requirements.md` Section 5 (trước đó ghi nhầm Section 6 — External Integrations).
+- **`templates/design.md`:** thêm `> ` còn thiếu ở dòng "Dùng PHẢI vs NÊN" — blockquote "Cách dùng file này" không còn bị ngắt.
+
 ## [5.0.1]
 
 ### Changed

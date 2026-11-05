@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.4.2]
+
+### Fixed
+
+- **`references/srs-extended-flows/elicit-flow.md`:** đổi tên skill cũ `aidlc-spec` → `aidlc:spec`.
+
 ## [5.4.1]
 
 ### Changed
