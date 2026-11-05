@@ -15,7 +15,7 @@ status: draft
 > **Cách dùng file này:**
 > 
 > - **Input:** `requirements.md` (đã approved) + `design.md` (đã approved). Scale Small đã bỏ design (người dùng xác nhận) → chỉ `requirements.md`; dòng `Design:` trong Meta ghi `bỏ qua — người dùng xác nhận (Scale Small)`.
-> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không tự thêm task ngoài scope. Xem `references/task-sequencing.md` để chọn thứ tự Task group phù hợp loại dự án.
+> - **AI generating this file:** Đọc kỹ cả `requirements.md`, `design.md`, và steering trước. Mỗi task phải trace về `Requirement N`, `GBR-XXX`, hoặc ID base-on trong scope slice (VD: `SRS:FR-03`). Không tự thêm task ngoài scope. Xem `references/task-sequencing.md` để chọn thứ tự Task group phù hợp loại dự án.
 > - **AI generating this file:** Chỉ tạo task group có bằng chứng từ design.md/tasks cần làm. Feature nhỏ nên có checklist ngắn; không tạo Database/API/Tests/Migration nếu design không yêu cầu.
 > - **AI executing tasks:** Làm từng subtask theo thứ tự. Sau mỗi subtask, tự verify theo tiêu chí đã ghi. Không skip. Không tự sáng tạo implementation khác trừ khi spec không feasible — phải ghi chú rõ.
 > - **AI executing tasks:** Nếu task/design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
@@ -319,6 +319,7 @@ Refs: design.md Section 10
 Khác với Checkpoint (xác nhận CODE đã viết xong): mục này xác nhận HÀNH VI thật của
 feature đúng theo spec khi chạy — thử bằng request/test thật, không phải đọc code.
 Copy từng acceptance criterion (EARS) từ requirements.md Section 4 (Requirements) — mỗi requirement một nhóm criterion.
+Có base-on: mỗi ID trong scope slice một dòng `- [ ] [SRS:FR-03] {tóm tắt 1 dòng} — đúng theo base-on`, không chép criteria từ base-on.
 Agent tự check toàn bộ list này sau khi hoàn thành tất cả tasks.
 Dev verify lần cuối trước khi merge.
 -->

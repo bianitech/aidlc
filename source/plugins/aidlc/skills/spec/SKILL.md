@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 5.3.2
+version: 5.3.3
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -95,8 +95,8 @@ Sau GATE duyệt cuối cùng của lượt chạy (và bước 3 nếu có), th
 1. Path file đã tạo/sửa (`SRS.md`, `BD.md`, `.docx`, wireframe đã đánh dấu).
 2. Số Open Question (SRS) / Open Issue (BD) còn mở.
 3. Gợi ý bước tiếp, chỉ nêu bước chưa làm:
-   - Xong SRS → viết BD (skill này), sinh test case (`aidlc:testcase`), hoặc soạn `requirements.md` cho từng detail (`aidlc:workflow`).
-   - Xong BD → soạn spec triển khai cho từng detail (`aidlc:workflow`).
+   - Xong SRS → viết BD (skill này), sinh test case (`aidlc:testcase`), hoặc soạn `requirements.md` cho từng detail (`aidlc:develop`).
+   - Xong BD → soạn spec triển khai cho từng detail (`aidlc:develop`).
 
 ---
 
@@ -114,7 +114,7 @@ Sau GATE duyệt cuối cùng của lượt chạy (và bước 3 nếu có), th
 
 - `{spec_dir}` = `{specs_dir}/{spec}`, tính từ **workspace root**. Tạo nếu chưa tồn tại.
 - `{spec}` = slug kebab-case của tên màn hình/chức năng (VD: `login-screen`, `payment-transfer`). Xác định theo `shared/config.md` § Xác định `{spec}`.
-- Thư mục `testcases/` và `details/` trong `{spec_dir}` thuộc skill testcase và workflow — skill này không ghi vào đó.
+- Thư mục `testcases/` và `details/` trong `{spec_dir}` thuộc skill testcase và develop — skill này không ghi vào đó.
 
 ---
 

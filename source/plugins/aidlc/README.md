@@ -4,7 +4,7 @@ Plugin giúp Claude làm việc theo quy trình có tài liệu: hiểu dự án
 
 | Skill | Lệnh | Dùng khi |
 |-------|------|----------|
-| `workflow` | `/aidlc:workflow` | Tạo steering; viết requirements → design → tasks rồi code; fix bug, change request, tính năng nhỏ |
+| `develop` | `/aidlc:develop` | Tạo steering; viết requirements → design → tasks rồi code; fix bug, change request, tính năng nhỏ |
 | `spec` | `/aidlc:spec` | Viết SRS, BD cho màn hình/chức năng; xuất DOCX |
 | `testcase` | `/aidlc:testcase` | Sinh test case từ SRS/BD/requirements; xuất Excel |
 | `review` | `/aidlc:review` | Review code, sinh report có checklist cho dev và tech lead |
@@ -40,7 +40,7 @@ Gõ `/aidlc:` để thấy 4 lệnh. Gõ `/hooks` để xác nhận hook của p
 1. **(Tuỳ chọn) Tạo config.** Copy [`shared/aidlc.config.yml`](shared/aidlc.config.yml) vào project root, chỉ giữ key cần đổi. Không có file → dùng mặc định.
 2. **Tạo steering cho dự án** (một lần, cập nhật khi dự án thay đổi):
    ```text
-   /aidlc:workflow tạo steering cho dự án này
+   /aidlc:develop tạo steering cho dự án này
    ```
    Claude phân tích code/README, soạn lần lượt `product.md` → `tech.md` → `structure.md`, dừng chờ bạn duyệt từng file.
 3. **Làm tính năng đầu tiên** — xem [mục 5](#5-quy-trình-điển-hình).
@@ -79,7 +79,7 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
     ├── testcases/                       #                            (aidlc:testcase)
     └── details/
         ├── web/                         # một detail = một bộ triển khai
-        │   ├── requirements.md          #                            (aidlc:workflow)
+        │   ├── requirements.md          #                            (aidlc:develop)
         │   ├── design.md                # tương đương TDD / Detailed Design
         │   ├── tasks.md
         │   ├── plan.md                  # quick flow: tính năng nhỏ
@@ -117,13 +117,13 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
 Sau khi SRS/BD được duyệt, mỗi team chạy cho detail của mình:
 
 ```text
-/aidlc:workflow tạo spec cho article-management, detail android
+/aidlc:develop tạo spec cho article-management, detail android
 ```
 
 Claude soạn `requirements.md` → `design.md` → `tasks.md`, **dừng ở mỗi bước chờ bạn xác nhận**. Sau đó:
 
 ```text
-/aidlc:workflow triển khai tasks của article-management/android
+/aidlc:develop triển khai tasks của article-management/android
 ```
 
 ### 5.2. Fix bug, change request, tính năng nhỏ (Quick Flow)

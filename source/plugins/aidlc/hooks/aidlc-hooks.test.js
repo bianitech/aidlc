@@ -16,7 +16,7 @@ const user = (content) => ({ type: 'user', message: { role: 'user', content } })
 const tool = (name, file_path) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', name, input: { file_path } }] } });
 
 // SessionStart
-assert(JSON.parse(run('session-start', {})).hookSpecificOutput.additionalContext.includes('aidlc:workflow'));
+assert(JSON.parse(run('session-start', {})).hookSpecificOutput.additionalContext.includes('aidlc:develop'));
 
 // PostToolUse
 let o = run('post-tool-use', { tool_input: { file_path: 'D:\\p\\docs\\specs\\article\\details\\web\\tasks.md' } });

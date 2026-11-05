@@ -1,7 +1,7 @@
 {
   "name": "aidlc",
   "version": "0.1.0",
-  "description": "AI Development Lifecycle: steering, spec (SRS/BD), workflow điều phối, sinh test case và review.",
+  "description": "AI Development Lifecycle: spec (SRS/BD), develop (steering → requirements → design → tasks → code, quick flow), sinh test case và review.",
   "author": {
     "name": "TuyenNV",
     "email": "tuyennv.se@gmail.com"

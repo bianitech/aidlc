@@ -14,14 +14,14 @@ status: draft
 
 > **Cách dùng file này:**
 > 
-> - **Input:** `requirements.md` (đã approved) + steering files (`product.md`, `tech.md`, `structure.md`).
+> - **Input:** `requirements.md` (đã approved) + phần base-on trong scope slice của `requirements.md` (nếu có) + steering files (`product.md`, `tech.md`, `structure.md`).
 > - **AI generating this file:** Đọc theo thứ tự sau trước khi viết:
->   1. `requirements.md` — hiểu WHAT cần build
+>   1. `requirements.md` — hiểu WHAT cần build. Có base-on → đọc thêm phần base-on trong scope slice (`requirements.md` chỉ ghi phần bổ sung/khác; requirement `Khác` thắng base-on)
 >   2. `product.md` Section 5 (Entity Map) — đối chiếu tên entity, lifecycle state, relationship trước khi thiết kế schema; attribute chi tiết lấy từ requirements/design của feature
 >   3. `product.md` Section 6 (Global Business Rules) — enforce đúng `GBR-XXX` được requirements reference
 >   4. `structure.md` Section 6 (File Placement Rules) — đặt file đúng vị trí theo project type
 >   5. `tech.md` Section 1 (Tech Stack) — dùng đúng DB, ORM, framework khi viết schema và API
-> - **AI generating this file:** Mọi design decision phải trace về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference (VD: `SRS:FR-03`). Không thêm scope không có trong requirements.
+> - **AI generating this file:** Mọi design decision phải trace về `Requirement N`, `GBR-XXX`, hoặc ID base-on trong scope slice (VD: `SRS:FR-03`). Không thêm scope không có trong requirements.
 > - **AI generating this file:** Nếu design cần phá steering về naming/stack/folder/security/coding standards, dừng lại và hỏi người dùng trước.
 > - **AI generating this file:** Scale theo complexity. Feature nhỏ dùng design tối giản; chỉ giữ sections có bằng chứng từ requirements hoặc steering.
 - **AI generating this file:** Dùng PHẢI (bắt buộc implement) vs NÊN (recommended) rõ ràng khi mô tả behavior. Khi liên quan persistence: ghi thứ tự migration và cách rollback.
@@ -123,7 +123,7 @@ Rollback:  [Mô tả cách rollback nếu migration fail]
 
 <!--
 Technical-level validation — implement trong DTO/schema.
-Business-level validation đã có trong acceptance criteria của requirements.md Section 4 (Requirements).
+Business-level validation đã có trong acceptance criteria của requirements.md Section 4 (Requirements) hoặc trong base-on.
 -->
 
 | Field | Schema rule | Error code | HTTP status |

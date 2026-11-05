@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.3.3]
+
+### Changed
+
+- **Đổi tên tham chiếu skill `aidlc:workflow` → `aidlc:develop`.**
+
 ## [5.3.2]
 
 ### Fixed

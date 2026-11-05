@@ -4,7 +4,7 @@
 
 ## 1. Truy vết về requirements
 
-Mọi quyết định kỹ thuật (chọn component, cấu trúc dữ liệu, luồng xử lý) đều phải trỏ về `Requirement N`, `GBR-XXX`, hoặc ID upstream mà requirement reference. Không được thiết kế tính năng ngoài scope requirements đã approved (YAGNI ở tầng thiết kế: không over-engineer, không thêm abstraction/layer chưa ai cần).
+Mọi quyết định kỹ thuật (chọn component, cấu trúc dữ liệu, luồng xử lý) đều phải trỏ về `Requirement N`, `GBR-XXX`, hoặc ID base-on trong scope slice của requirements. Không được thiết kế tính năng ngoài scope requirements đã approved (YAGNI ở tầng thiết kế: không over-engineer, không thêm abstraction/layer chưa ai cần).
 
 ## 2. Phân chia trách nhiệm rõ ràng (SRP / SoC)
 

@@ -1,6 +1,15 @@
 # Changelog
 
-Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
+Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
+
+## [5.0.0]
+
+### Changed
+
+- **Đổi tên skill `workflow` → `develop`** (`/aidlc:develop`, bản dict `aidlc-develop`). Rule `aidlc-workflow-trigger` → `aidlc-develop-trigger`. Cập nhật tham chiếu ở `hooks/session-context.md`, `shared/config.md`, README plugin, skill `spec`, `testcase` và rule `aidlc-testcase-trigger`, `aidlc-review-trigger`. Breaking: lệnh `/aidlc:workflow` không còn.
+- **`requirements.md` dạng delta khi có tài liệu base-on:** dự án có SRS/BD hoặc tài liệu requirement khác đã hoàn thiện → `requirements.md` chỉ ghi requirement chưa có trong base-on (`Bổ sung`) hoặc khác base-on (`Khác {ID}`); phần base-on giữ nguyên chỉ liệt kê ID ở scope slice. Dòng `**Rules:**` → `**Base-on:**`; Scope, NFR, Integrations cũng chỉ ghi phần delta. Trước đây vẫn viết mỗi requirement kèm user story, chỉ bớt criteria — file dài, khó thấy điểm mới so với SRS.
+- **`design.md`, `tasks.md`, Phase B đọc thêm phần base-on trong scope slice** và trace tới ID base-on; Final Verification Checklist ghi mỗi ID base-on một dòng, không chép criteria.
+- **`references/writing-principles.md` — thêm nguyên tắc "Ngắn để dễ đọc":** ngắn là tiêu chí quan trọng; nội dung đã có ở tài liệu khác thì trỏ tới, không chép lại.
 
 ## [4.4.1]
 

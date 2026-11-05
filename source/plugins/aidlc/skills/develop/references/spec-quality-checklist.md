@@ -13,12 +13,12 @@
 - [ ] Mỗi acceptance criterion viết theo đúng 1 pattern EARS trong `references/ears-patterns.md`, không bọc code block.
 - [ ] Component gọi tên đúng Glossary (Section 2 `requirements.md` hoặc `product.md` Section 3).
 - [ ] Không có requirement mâu thuẫn nhau (rà tay qua toàn bộ Section 4).
-- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: mỗi requirement liên quan có dòng `Rules` trỏ đúng ID tài liệu gốc, không rewrite lại logic/case đã đặc tả đủ ở đó.
+- [ ] Có tài liệu base-on hoàn thiện: chỉ có requirement chưa có trong base-on hoặc khác base-on, mỗi cái có dòng `Base-on` (`Bổ sung` / `Khác {ID}`) trỏ đúng ID; phần base-on giữ nguyên chỉ liệt kê ID ở scope slice.
 - [ ] `requirements.md` không chứa schema/endpoint contract/component tree (thuộc `design.md`).
 
 ## 3. Exit criteria — design.md
 
-- [ ] Mọi quyết định kỹ thuật trace được về `Requirement N` / `GBR-XXX` / ID upstream.
+- [ ] Mọi quyết định kỹ thuật trace được về `Requirement N` / `GBR-XXX` / ID base-on.
 - [ ] Không có scope vượt quá `requirements.md` đã approved.
 - [ ] Error Handling (Section 6) là nguồn duy nhất cho Error Code — Section 3/4 chỉ reference.
 - [ ] Quyết định quan trọng dùng đúng format Bối cảnh/Phương án/Quyết định/Lý do (xem `templates/design.md` Section 1).
@@ -26,14 +26,14 @@
 ## 4. Exit criteria — tasks.md
 
 - [ ] Mỗi task group có Checkpoint; mỗi subtask có Verify — không lặp nội dung giữa 2 tầng.
-- [ ] Final Verification Checklist copy đủ acceptance criteria từ `requirements.md`, không tự diễn giải lại.
+- [ ] Final Verification Checklist copy đủ acceptance criteria từ `requirements.md`, không tự diễn giải lại; ID base-on trong scope slice mỗi ID một dòng, không chép criteria từ base-on.
 - [ ] Task được sắp theo đúng dependency (xem `references/task-sequencing.md`).
 - [ ] Không có task ngoài phạm vi `design.md` đã approved.
 
 ## 5. Soạn thảo Spec — checklist thao tác
 
-- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự User Story → Rules (nếu có upstream) → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
-- [ ] Nếu có Upstream document (SRS/Basic Design) đã approved: dùng `**Rules:**` trỏ ID tài liệu gốc (`SRS:FR-03`, `SRS:BR-002`...), không rewrite lại logic/case đã đặc tả đủ ở đó. Không có upstream thì bỏ hẳn dòng `Rules`.
+- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự User Story → Base-on (nếu có) → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
+- [ ] Có tài liệu base-on hoàn thiện: `requirements.md` chỉ chứa requirement `Bổ sung` / `Khác {ID}`; phần base-on giữ nguyên chỉ có ID ở scope slice, không bị viết lại. Không có base-on thì bỏ hẳn block base-on và dòng `Base-on`.
 - [ ] Design truy vết đến requirements/GBR; tasks sắp thứ tự và truy vết.
 - [ ] Độ sâu phù hợp complexity; không sinh section/task không có bằng chứng.
 - [ ] Không còn placeholder/comment template; output cuối không chứa `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.

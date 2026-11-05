@@ -1,6 +1,6 @@
 ---
-name: workflow
-version: 4.4.1
+name: develop
+version: 5.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -20,7 +20,7 @@ description: >-
   "hotfix", "tạo steering", "cập nhật product.md/tech.md/structure.md", "triển khai".
 ---
 
-# aidlc workflow (steering + spec)
+# aidlc develop (steering + spec)
 
 ## Mục đích
 
@@ -77,7 +77,7 @@ Mỗi bước dưới đây có section chi tiết cùng số.
 | Tình huống | Mode | Đi tới |
 | --- | --- | --- |
 | Artifact của yêu cầu chưa có (steering, spec, file plan) | **Tạo mới** | Bước 1 |
-| Artifact đã có + user yêu cầu sửa/bổ sung, hoặc tài liệu upstream (SRS/BD) đã đổi | **Cập nhật** | Bước 1 → flow chứa artifact đó, mục Cập nhật: `steering-flow.md` § Mode Cập nhật · `spec-flow.md` § Mode Cập nhật · `quick-flow.md` § Mode Cập nhật |
+| Artifact đã có + user yêu cầu sửa/bổ sung, hoặc tài liệu base-on (SRS/BD…) đã đổi | **Cập nhật** | Bước 1 → flow chứa artifact đó, mục Cập nhật: `steering-flow.md` § Mode Cập nhật · `spec-flow.md` § Mode Cập nhật · `quick-flow.md` § Mode Cập nhật |
 | `tasks.md` hoặc file plan đã duyệt + user yêu cầu triển khai | **Triển khai** | `spec-flow.md` Phase B · `quick-flow.md` Q3 |
 
 Mode Cập nhật / Triển khai: flow đã được xác định bởi artifact có sẵn — bước 2 chỉ khám phá phần thay đổi, bỏ bước 3. Ngoại lệ: thay đổi làm file plan vượt ngưỡng Quick Flow (§ Cây quyết định) → hỏi user chuyển sang Spec Flow.
@@ -262,7 +262,7 @@ Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 - Một ngôn ngữ chính cho mỗi folder; theo ngôn ngữ của các file hiện có.
 - Giữ số thứ tự requirement và ID (`GBR-XXX`) ổn định; thêm mới thì nối tiếp, tránh đánh số lại.
 - Truy vết: `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một criterion.
-- **Upstream document (SRS/Basic Design):** Khi input là tài liệu đã approved với ID cố định, dùng `**Rules:**` để reference thay vì rewrite lại logic. Xem hướng dẫn trong blockquote đầu `templates/requirements.md`.
+- **Tài liệu base-on (SRS/BD hoặc tài liệu requirement khác đã hoàn thiện):** `requirements.md` chỉ ghi requirement chưa có trong base-on hoặc khác base-on; phần còn lại chỉ trỏ ID. Xem blockquote đầu `templates/requirements.md`.
 - Mỗi file có section `Open Questions`; ghi `Không có.` khi đã rõ.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
 - Frontmatter và output versioning: xem `references/output-conventions.md`.

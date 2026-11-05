@@ -1,4 +1,4 @@
-# aidlc:workflow
+# aidlc:develop
 
 Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự án), **spec** (thiết kế cấp tính năng), **Quick Flow** (một file plan cho task nhỏ) và **Vibe code** (sửa thẳng cho light change). AI tự nhận diện ý định của bạn và chạy đúng flow.
 
@@ -46,14 +46,14 @@ Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn th�
 
 ### Kích hoạt
 
-**Cách 1 (chính):** Gõ `/aidlc:workflow` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
+**Cách 1 (chính):** Gõ `/aidlc:develop` để kích hoạt skill trực tiếp, sau đó mô tả yêu cầu:
 
 ```text
-/aidlc:workflow
+/aidlc:develop
 Tạo steering cho dự án này. Stack: NestJS, PostgreSQL, React.
 ```
 
-**Cách 2:** Prompt trực tiếp — nếu nội dung chứa từ khoá kích hoạt (như "tạo steering", "tạo spec", "triển khai"), rule `aidlc-workflow-trigger` sẽ tự động nhận diện và gọi skill. AI tự nhận diện flow phù hợp.
+**Cách 2:** Prompt trực tiếp — nếu nội dung chứa từ khoá kích hoạt (như "tạo steering", "tạo spec", "triển khai"), rule `aidlc-develop-trigger` sẽ tự động nhận diện và gọi skill. AI tự nhận diện flow phù hợp.
 
 ### Steering Flow
 
@@ -85,6 +85,8 @@ Tạo spec cho tính năng user-auth.
 ```
 
 Hoặc attach file requirement/brief có sẵn, kèm câu: "Tạo spec dựa trên tài liệu này."
+
+Nếu đã có SRS/BD hoặc tài liệu requirement hoàn thiện (tài liệu **base-on**), `requirements.md` chỉ ghi phần chưa có hoặc khác base-on — phần còn lại trỏ ID, không viết lại.
 
 **Pipeline:** `requirements.md` → `design.md` → `tasks.md` (mỗi bước dừng chờ bạn xác nhận)
 

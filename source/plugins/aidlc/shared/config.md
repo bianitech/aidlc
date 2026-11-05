@@ -30,12 +30,12 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
     ├── testcases/                       # skill testcase
     └── details/
         └── {platform}[_{subspec}]/      ← {detail_dir}
-            ├── requirements.md          # skill workflow — spec flow
+            ├── requirements.md          # skill develop — spec flow
             ├── design.md                # tương đương TDD / Detailed Design
             ├── tasks.md
-            ├── plan.md                  # skill workflow — quick flow plan
-            ├── fixbug_{bug}.md          # skill workflow — quick flow fixbug
-            ├── cr_{cr}.md               # skill workflow — quick flow cr
+            ├── plan.md                  # skill develop — quick flow plan
+            ├── fixbug_{bug}.md          # skill develop — quick flow fixbug
+            ├── cr_{cr}.md               # skill develop — quick flow cr
             └── review/
                 └── report-{task}-YYMMDD-HHmm.md   # skill review
 ```
@@ -83,15 +83,15 @@ Perspective **không phải** nguồn requirement: không thêm, bớt hay sửa
 |----------|--------------|------------------|
 | Review report | `review` | `{perspective_dir}/review.md` |
 | Test case | `testcase` | `{perspective_dir}/testcase.md` |
-| Steering (`product.md`, `tech.md`, `structure.md`) | `workflow` — steering flow | `{perspective_dir}/steering.md` |
+| Steering (`product.md`, `tech.md`, `structure.md`) | `develop` — steering flow | `{perspective_dir}/steering.md` |
 | SRS | `spec` — SRS mode | `{perspective_dir}/SRS.md` |
 | BD | `spec` — BD mode | `{perspective_dir}/BD.md` |
-| `requirements.md` | `workflow` — spec flow | `{perspective_dir}/spec/requirements.md` |
-| `design.md` | `workflow` — spec flow | `{perspective_dir}/spec/design.md` |
-| `tasks.md` | `workflow` — spec flow | `{perspective_dir}/spec/task.md` |
-| Plan | `workflow` — quick flow `plan` | `{perspective_dir}/spec/plan.md` |
-| Change request | `workflow` — quick flow `cr` | `{perspective_dir}/spec/cr.md` |
-| Fix bug | `workflow` — quick flow `fixbug` | `{perspective_dir}/spec/fixbug.md` |
+| `requirements.md` | `develop` — spec flow | `{perspective_dir}/spec/requirements.md` |
+| `design.md` | `develop` — spec flow | `{perspective_dir}/spec/design.md` |
+| `tasks.md` | `develop` — spec flow | `{perspective_dir}/spec/task.md` |
+| Plan | `develop` — quick flow `plan` | `{perspective_dir}/spec/plan.md` |
+| Change request | `develop` — quick flow `cr` | `{perspective_dir}/spec/cr.md` |
+| Fix bug | `develop` — quick flow `fixbug` | `{perspective_dir}/spec/fixbug.md` |
 
 ### Khi nào đọc
 

@@ -21,11 +21,16 @@ status: draft
 >   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án
 > - **AI generating this file:** File này chỉ đặc tả **WHAT** và **WHY**. Không viết schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
-> - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): user story + rules (nếu có upstream) + acceptance criteria. Không lặp thông tin ở section khác.
+> - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): user story + base-on (nếu có) + acceptance criteria. Không lặp thông tin ở section khác.
 > - **AI generating this file:** Acceptance criteria viết theo **EARS** (bảng pattern ở Section 4), dạng danh sách đánh số — **không bọc trong code block**.
-> - **AI generating this file — Upstream Source (SRS/Basic Design):** Nếu input là tài liệu **đã approved, ổn định, có ID cố định** (SRS từ skill `aidlc-srs`, Basic Design, hoặc tương đương — không phải ticket/note nháp) → dùng `**Rules:**` để trỏ tới ID tài liệu gốc dạng `SRS:FR-03`, `SRS:BR-002`, `SRS:VAL-01`, `SRS:ERR-XXX`. **Nội dung đã nêu đủ logic và case ở tài liệu gốc thì KHÔNG viết lại vào acceptance criteria** — chỉ reference; criteria khi đó chỉ bổ sung phần tài liệu gốc chưa nói (VD: hành vi UI cụ thể của spec này). Nếu input là brief/ticket/note thông thường (chưa qua review, có thể đổi/xóa) → **bỏ dòng `Rules`**, viết acceptance criteria đầy đủ như bình thường.
+> - **AI generating this file — Tài liệu base-on (dạng delta):** Dự án có SRS/BD (skill `aidlc:spec`) hoặc tài liệu requirement khác **đã hoàn thiện** — đã approved/ổn định, có ID hoặc heading cố định để trỏ tới, đặc tả đủ actor, flow, rule, validation, lỗi cho phạm vi detail này — thì file này **chỉ ghi requirement chưa có trong base-on hoặc khác base-on**:
+>   - Phần base-on đã đặc tả đủ: chỉ liệt kê ID/heading ở scope slice (Section 1). **Không** viết lại thành requirement, user story hay acceptance criteria.
+>   - Mỗi requirement delta có dòng `**Base-on:**` ghi loại — `Bổ sung` (base-on chưa có) hoặc `Khác {ID}` (nêu ngắn base-on ghi gì → ở đây đổi thành gì). Trỏ ID dạng `SRS:FR-03`, `BD:SCR-02`, hoặc `{tên file} > {heading}` với tài liệu không có mã.
+>   - Không có delta → Section 4 ghi `Không có — triển khai đúng base-on trong scope slice.`
+>   - Base-on chưa hoàn thiện (brief, ticket, note nháp — có thể đổi/xóa) → bỏ block base-on, viết đầy đủ như bình thường. Không chắc tài liệu đủ hoàn thiện → hỏi người dùng.
+>   - Mục tiêu: file ngắn, người đọc chỉ thấy điểm mới so với base-on.
 > - **AI generating this file:** Scale theo complexity. Feature nhỏ có thể dùng 1–2 requirements, bỏ Glossary/NFR/Integrations nếu không chạm tới.
-> - **AI reading this file (khi execute tasks):** Đây là source of truth cho WHAT và WHY. Mỗi requirement đủ context để implement mà không cần cross-reference nhiều section.
+> - **AI reading this file (khi execute tasks):** Đây là source of truth cho WHAT và WHY. Mỗi requirement đủ context để implement mà không cần cross-reference nhiều section. Có base-on → đọc thêm phần base-on trong scope slice; requirement `Khác` ở đây thắng base-on cho detail này.
 > - **Truy vết:** `design.md` / `tasks.md` trỏ về requirement bằng `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion. Số thứ tự requirement giữ ổn định — thêm requirement mới thì nối tiếp, không đánh số lại.
 > - **Sections `[REQUIRED]`:** Phải điền đầy đủ trước khi trình người dùng review. Agent không bắt đầu tạo `design.md` cho đến khi `requirements.md` có `Status: Approved` hoặc người dùng xác nhận rõ trong chat.
 > - **Sections có điều kiện:** Chỉ thêm khi applicable — không để section trống gây noise.
@@ -36,20 +41,20 @@ status: draft
 ## 1. Introduction `[REQUIRED]`
 
 <!--
-Tóm tắt rõ ràng và súc tích về tính năng này: vấn đề cần giải quyết, lý do cần thiết, và phạm vi feature (nếu lấy từ SRS/BD thì khai báo scope slice ở đây). Tối đa 2-3 đoạn văn.
+Tóm tắt rõ ràng và súc tích về tính năng này: vấn đề cần giải quyết, lý do cần thiết, và phạm vi feature. Có base-on → 1-2 câu là đủ, không tóm tắt lại base-on.
 -->
 
 
-**Upstream source** *(bỏ dòng này và block dưới nếu không có SRS/Basic Design làm input)*
+**Base-on** *(bỏ dòng này và block dưới nếu không có tài liệu base-on hoàn thiện)*
 
 <!--
-Chỉ điền khi input là tài liệu đã approved, ổn định, ID cố định (không phải ticket/note nháp).
-Từ đây, mỗi requirement dùng dòng `**Rules:**` trỏ tới ID tài liệu gốc,
-không rewrite lại logic/case đã có ở đó.
+Chỉ điền khi base-on đã hoàn thiện (xem blockquote đầu file).
+Scope slice là danh sách phần base-on detail này triển khai nguyên trạng —
+Section 4 chỉ ghi phần bổ sung/khác.
 -->
 
-- **Tài liệu:** [SRS / Basic Design] — [đường dẫn file, VD: `docs/specs/{spec}/SRS.md`]
-- **Phạm vi lấy (scope slice):** [spec này implement phần nào của tài liệu gốc — VD: chỉ role Admin, chỉ FR-03/FR-05, không bao gồm mobile]
+- **Tài liệu:** [SRS / Basic Design / tài liệu khác] — [đường dẫn file, VD: `docs/specs/{spec}/SRS.md`]
+- **Phạm vi lấy (scope slice):** [ID/heading base-on thuộc detail này — VD: `SRS:FR-03`, `SRS:FR-05`, chỉ role Admin, không bao gồm mobile]
 
 ---
 
@@ -69,7 +74,7 @@ VD:
 - **effective_relation_type**: Field từ API response, biểu thị quyền thực tế của user trên entity
 - **allow_member_invite**: Cờ trong project settings, kiểm soát quyền invite member
 
-Term đã có trong product.md Section 3 (Glossary) thì KHÔNG định nghĩa lại ở đây.
+Term đã có trong product.md Section 3 (Glossary) hoặc trong base-on thì KHÔNG định nghĩa lại ở đây.
 Bỏ toàn bộ section nếu feature không có term riêng.
 -->
 
@@ -77,11 +82,12 @@ Bỏ toàn bộ section nếu feature không có term riêng.
 
 ---
 
-## 3. Scope `[REQUIRED]`
+## 3. Scope `[REQUIRED — trừ khi có base-on]`
 
 <!--
 Chỉ liệt kê những gì thuộc phạm vi.
 Nếu có hạng mục dễ bị hiểu là in-scope nhưng thực tế không làm, ghi rõ ở Out of Scope hoặc Open Questions.
+Có base-on: scope slice ở Section 1 đã là scope — chỉ ghi phần ngoài scope dễ hiểu nhầm; không có thì bỏ section.
 -->
 
 -
@@ -94,8 +100,11 @@ Nếu có hạng mục dễ bị hiểu là in-scope nhưng thực tế không l
 CẤU TRÚC MỖI REQUIREMENT (đúng thứ tự):
   ### Requirement N: <tiêu đề>
   **User Story:**       ← As a / I want to / so that
-  **Rules:**            ← chỉ khi có Upstream source; bỏ dòng này nếu không có
+  **Base-on:**          ← chỉ khi có base-on: `Bổ sung` hoặc `Khác {ID}`; bỏ dòng này nếu không có
   #### Acceptance Criteria  ← list đánh số, EARS, KHÔNG bọc code block
+
+Có base-on: chỉ ghi requirement bổ sung/khác base-on. Requirement `Khác` viết
+criteria cho phần đổi, không chép lại phần base-on giữ nguyên.
 
 Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.
 
@@ -110,7 +119,7 @@ min/max) — viết trực tiếp trong criterion, không tách section riêng.
 
 **User Story:** As a [persona từ product.md], I want to [hành động cụ thể], so that [giá trị mang lại].
 
-**Rules:** <!-- CHỈ khi có Upstream source (Section 1). VD: SRS:FR-03, SRS:BR-002, SRS:VAL-01. Nội dung đã đặc tả đủ ở các ID này thì không viết lại xuống Acceptance Criteria. Bỏ hẳn dòng này nếu không có upstream. -->
+**Base-on:** <!-- CHỈ khi có base-on (Section 1). VD: `Bổ sung` · `Khác SRS:FR-03 — SRS: khóa sau 5 lần sai → ở đây: 3 lần (yêu cầu bảo mật app mobile)`. Bỏ hẳn dòng này nếu không có base-on. -->
 
 #### Acceptance Criteria
 
@@ -135,8 +144,7 @@ Chỉ NFR đặc thù của feature. NFR chung đã có trong tech.md.
 Bỏ section nếu không có NFR đặc biệt.
 Cột Refs: ghi rõ NFR áp dụng cho requirement nào (VD: Requirement 3, Requirement 5.2)
 — tránh AI áp dụng tràn lan toàn feature khi design.md thiết kế performance/caching/security.
-Nếu có Upstream source: NFR đã có trong tài liệu gốc (PERF-XX/SEC-XX) thì
-reference ID kèm tóm tắt 1 dòng, không rewrite chi tiết.
+Có base-on: chỉ ghi NFR chưa có hoặc khác base-on; NFR base-on giữ nguyên thì không ghi.
 -->
 
 | Loại | Yêu cầu | Cách measure | Refs |
@@ -149,6 +157,7 @@ reference ID kèm tóm tắt 1 dòng, không rewrite chi tiết.
 
 <!--
 Bỏ section này nếu feature không gọi/nhận từ external system.
+Có base-on: chỉ ghi integration chưa có hoặc khác base-on.
 Chỉ ghi mức business: hệ thống nào, để làm gì, chiều gọi. Endpoint/retry/timeout thuộc design.md.
 -->
 

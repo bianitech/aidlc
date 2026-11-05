@@ -1,7 +1,7 @@
 ---
-version: 1.1.0
+version: 2.0.0
 description: >-
-  Trigger aidlc-workflow cho cả steering cấp dự án và spec cấp tính năng.
+  Trigger aidlc-develop cho cả steering cấp dự án và spec cấp tính năng.
   Route nội bộ đến steering-flow hoặc spec-flow dựa trên ý định người dùng.
   Treat steering files ({steering_dir}) as project rules; Your rules take priority on conflicts.
 alwaysApply: true
@@ -12,9 +12,9 @@ alwaysApply: true
 # When user requests software development, ALWAYS follow this workflow FIRST
 ---
 
-# aidlc Workflow — Trigger
+# aidlc Develop — Trigger
 
-Khi user yêu cầu một trong các việc sau, hãy **đọc và làm theo** skill `aidlc-workflow`:
+Khi user yêu cầu một trong các việc sau, hãy **đọc và làm theo** skill `aidlc-develop`:
 
 > **Paths:** Đọc `aidlc.config.yml` ở project root. `steering_dir` (mặc định: `docs/steering`), `specs_dir` (mặc định: `docs/specs`). Detail của spec: `{detail_dir}` = `{specs_dir}/<spec>/details/<platform>[_<subspec>]`.
 

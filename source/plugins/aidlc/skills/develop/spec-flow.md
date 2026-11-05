@@ -47,13 +47,15 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Template:** `templates/requirements.md` — nguồn sự thật duy nhất cho cấu trúc section, thứ tự field, và hướng dẫn từng mục.
 
-**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`) đã approved. SRS/BD dùng chung cho mọi detail; `requirements.md` chỉ lấy phần/case thuộc detail này (giữ trace ID) — khai báo scope slice ở Section 1 (Introduction). Được thêm yêu cầu kỹ thuật riêng của platform chưa có trong SRS: đánh dấu rõ và ghi vào Open Questions để dev báo team cập nhật SRS. Không có SRS/BD → soạn trực tiếp từ yêu cầu của user.
+**Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — **tài liệu base-on**: `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`) đã approved, hoặc tài liệu requirement khác đã hoàn thiện (tiêu chí ở blockquote đầu `templates/requirements.md`). Không có base-on → soạn đầy đủ từ yêu cầu của user.
+
+**Có base-on → `requirements.md` dạng delta:** chỉ ghi requirement chưa có trong base-on (`Bổ sung`) hoặc khác base-on (`Khác {ID}`). Phần base-on thuộc detail này giữ nguyên thì chỉ liệt kê ID ở scope slice (Section 1) — không viết lại. Base-on dùng chung cho mọi detail nên điểm `Khác` thường là riêng của platform; điểm `Khác` có thể áp dụng cho cả spec → ghi Open Questions để dev báo team cập nhật base-on.
 
 **Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 
-**Tiêu chuẩn chất lượng:** Mỗi acceptance criterion kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được); kể cả field-level validation trừ khi đã đặc tả đủ ở tài liệu upstream. Component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section. Xem bảng EARS pattern tại `references/ears-patterns.md`.
+**Tiêu chuẩn chất lượng:** Mỗi acceptance criterion kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được); kể cả field-level validation trừ khi đã đặc tả đủ ở base-on. Component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section. Xem bảng EARS pattern tại `references/ears-patterns.md`.
 
-**Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion.
+**Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, `Requirement N.M` khi cần chỉ đúng một acceptance criterion, hoặc ID base-on trong scope slice.
 
 ---
 
@@ -65,7 +67,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Template:** `templates/design.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-**Đầu vào:** `requirements.md` đã approved + steering files. Thứ tự đọc steering chi tiết xem blockquote đầu `templates/design.md`.
+**Đầu vào:** `requirements.md` đã approved + phần base-on trong scope slice (nếu có) + steering files. Thứ tự đọc chi tiết xem blockquote đầu `templates/design.md`.
 
 **Tiêu chuẩn chất lượng:** Áp dụng `references/design-criteria.md` khi soạn — mọi quyết định kỹ thuật truy vết đến requirement, interface contract tường minh, chiến lược lỗi/security/logging được định nghĩa rõ trước khi xuống code.
 
@@ -98,7 +100,7 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 ### B2. Đọc spec (theo thứ tự)
 
-1. `requirements.md` — ý định, tiêu chí, bảng chú giải.
+1. `requirements.md` — ý định, tiêu chí, bảng chú giải. Có base-on → đọc thêm phần base-on trong scope slice; requirement `Khác` thắng base-on.
 2. `design.md` — kiến trúc, hợp đồng, truy vết.
 3. `tasks.md` — **nguồn sự thật** cho thứ tự và checkbox.
 
@@ -129,7 +131,7 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 
 ## Mode Cập nhật — sửa spec đã có
 
-Dùng khi `requirements.md` / `design.md` / `tasks.md` đã tồn tại và người dùng yêu cầu sửa, bổ sung, hoặc SRS/BD upstream đã đổi. Sửa tại chỗ, không sinh lại cả file — `design.md`, `tasks.md` và test case trỏ vào số `Requirement N` hiện có, đánh số lại sẽ làm vỡ truy vết.
+Dùng khi `requirements.md` / `design.md` / `tasks.md` đã tồn tại và người dùng yêu cầu sửa, bổ sung, hoặc tài liệu base-on đã đổi. Sửa tại chỗ, không sinh lại cả file — `design.md`, `tasks.md` và test case trỏ vào số `Requirement N` hiện có, đánh số lại sẽ làm vỡ truy vết.
 
 1. **Đọc bộ spec hiện tại** — cả ba file, `status` của từng file, các task đã `[x]` trong `tasks.md`.
 2. **Xác định thay đổi** — tìm file sớm nhất bị chạm theo thứ tự `requirements.md` → `design.md` → `tasks.md`. Phân loại từng điểm: sửa item có sẵn · thêm mới · bỏ. Điểm chưa rõ → hỏi một lượt, hoặc ghi Open Questions.

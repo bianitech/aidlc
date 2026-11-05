@@ -2,6 +2,13 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.2.0]
+
+### Changed
+
+- **Bước 1.1 — `requirements.md` dạng delta:** requirement đánh dấu `Khác {ID}` thắng tài liệu base-on cho detail đó (không coi là mâu thuẫn); base-on không phải SRS/BD → đọc thêm phần base-on trong scope slice. Theo skill `develop` 5.0.0.
+- **Đổi tên tham chiếu skill `workflow` → `develop`.**
+
 ## [5.1.1]
 
 ### Fixed

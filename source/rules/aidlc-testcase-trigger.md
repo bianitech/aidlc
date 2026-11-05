@@ -1,5 +1,5 @@
 ---
-version: 1.3.1
+version: 1.3.2
 description: Trigger aidlc-testcase skill to generate test cases after spec completion, fix bug, code generation, or user request
 alwaysApply: true
 ---
@@ -12,7 +12,7 @@ alwaysApply: true
 
 ### 1. Hoàn thành tasks.md trong spec workflow
 
-Khi vừa tạo xong `tasks.md` trong `{detail_dir}/` (bước cuối của Giai đoạn A — skill `aidlc-workflow`, spec flow):
+Khi vừa tạo xong `tasks.md` trong `{detail_dir}/` (bước cuối của Giai đoạn A — skill `aidlc-develop`, spec flow):
 
 - Kiểm tra `{spec_dir}/testcases/` đã có test case cho phạm vi này chưa
 - Nếu **chưa có** → hỏi: _"Spec đã hoàn thành. Bạn có muốn tạo test case cho `<spec>` không?"_

@@ -1,6 +1,7 @@
 ## Nguyên tắc diễn đạt nội dung
 
-* **Đầy đủ nhưng không dư thừa:** Tài liệu phải đủ thông tin để người đọc hiểu, quyết định hoặc hành động trong phạm vi của nó; loại bỏ phần không liên quan, trùng lặp hoặc dư thừa. Không cắt bớt nội dung cần thiết chỉ để tài liệu ngắn hơn — mục tiêu là "đủ và rõ", không phải "ngắn nhất có thể".
+* **Ngắn để dễ đọc:** Mục tiêu chung là tài liệu dễ đọc, và ngắn là tiêu chí quan trọng để đạt điều đó. Mỗi section, câu, dòng bảng phải có lý do tồn tại; nội dung đã có ở tài liệu khác (steering, base-on, file spec khác) thì trỏ tới, không chép lại.
+* **Đầy đủ nhưng không dư thừa:** Tài liệu phải đủ thông tin để người đọc hiểu, quyết định hoặc hành động trong phạm vi của nó; loại bỏ phần không liên quan, trùng lặp hoặc dư thừa. Không cắt bớt nội dung cần thiết — ngắn nhưng phải "đủ và rõ".
 * **Dẫn dắt để đi đến trọng tâm, không đi vòng:** Nếu người đọc đã có đủ context, đi thẳng vào nội dung chính. Nếu nội dung phụ thuộc vào bối cảnh, hiện trạng, vấn đề hoặc mục tiêu, cung cấp thông tin đó trước — không cắt bỏ phần dẫn dắt chỉ để ngắn hơn nếu thiếu nó khiến người đọc khó hiểu hoặc hiểu sai. Không mở đầu bằng filler, background dài, hoặc thông tin không liên quan.
 * **Theo flow logic:** Nếu phải trình bầy 1 vấn đề, mặc định đi theo `Tổng quan → Chi tiết` và `Hiện tượng → Vấn đề → [Nguyên nhân / Mục tiêu] → Giải pháp`.
 * **Giải thích trước, implementation sau:** Không đưa code/configuration trước khi người đọc hiểu concept và mục đích.
