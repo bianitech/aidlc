@@ -1,6 +1,6 @@
 # Code Criteria
 
-> Các tiêu chí này dùng ở hai điểm: (1) **khi viết code** ở Giai đoạn B bước 3 — code theo tiêu chí ngay từ đầu; (2) **final check** ở bước 4 — rà lại lần cuối trước khi báo hoàn thành. Tiêu chí nào không pass thì sửa code rồi verify lại đúng tiêu chí đó, không cần chạy lại toàn bộ danh sách.
+> Các tiêu chí này dùng ở hai điểm: (1) **khi viết code** ở Phase B — B3 (`spec-flow.md`) — code theo tiêu chí ngay từ đầu; (2) **final check** ở B4 — rà lại lần cuối trước khi báo hoàn thành. Tiêu chí nào không pass thì sửa code rồi verify lại đúng tiêu chí đó, không cần chạy lại toàn bộ danh sách.
 
 ## 1. Coding conventions & cấu trúc
 

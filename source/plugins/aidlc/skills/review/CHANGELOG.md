@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.0.1]
+
+### Fixed
+
+- **Bước 0 — Xác định mode:** xác định `{spec}`, `{detail}`, `{task}` (bước 1.2–1.3) trước khi tìm report. Trước đây bước 0 tìm `{detail_dir}/review/report-{task}-*.md` khi chưa có hai biến này → có thể không thấy report cũ, tạo report mới thay vì re-review. Bước 1 dùng lại giá trị đã xác định.
+
 ## [4.0.0]
 
 Sửa workflow theo `audits/aidlc-review-skill-discussion.md` mục 9.

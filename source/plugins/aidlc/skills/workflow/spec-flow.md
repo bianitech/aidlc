@@ -89,22 +89,22 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải soạn spec.
 
-### 1. Xác định ngữ cảnh
+### B1. Xác định ngữ cảnh
 
 1. Xác định workspace root.
 2. Đọc **tất cả** `{steering_dir}/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
 3. Mở `{detail_dir}/`; xác định `{spec}` / `{detail}` theo `shared/config.md` nếu thiếu.
 4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
 
-### 2. Đọc spec (theo thứ tự)
+### B2. Đọc spec (theo thứ tự)
 
 1. `requirements.md` — ý định, tiêu chí, bảng chú giải.
 2. `design.md` — kiến trúc, hợp đồng, truy vết.
 3. `tasks.md` — **nguồn sự thật** cho thứ tự và checkbox.
 
-### 3. Thực thi
+### B3. Thực thi
 
-> **Trước khi viết code:** đọc `references/code-criteria.md` và code theo các tiêu chí đó ngay từ đầu (conventions, đúng phạm vi spec, không hardcode, logging/security theo design) — không code tự do rồi mới sửa ở bước 4.
+> **Trước khi viết code:** đọc `references/code-criteria.md` và code theo các tiêu chí đó ngay từ đầu (conventions, đúng phạm vi spec, không hardcode, logging/security theo design) — không code tự do rồi mới sửa ở B4.
 
 - Làm theo `tasks.md` từ trên xuống; chỉ sắp xếp lại khi phụ thuộc bắt buộc — nêu lý do.
 - Thay đổi tối thiểu, đúng phạm vi; tuân theo `_Requirements:_` / `_Design:_` trên task khi có.
@@ -112,14 +112,14 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 - Tại checkpoint, chạy xác minh (từ nội dung task hoặc steering). Dừng và hỏi khi task yêu cầu hoặc requirements không rõ.
 - Khi task bị block hoặc spec lệch thực tế lúc triển khai, xem `references/troubleshooting.md`.
 
-### 4. Quality Gate (final check)
+### B4. Quality Gate (final check)
 
-> Code đã bám `code-criteria.md` từ bước 3; đây là lượt rà cuối để bắt sai sót trôi qua giữa chừng, chạy trước khi báo hoàn thành cho người dùng.
+> Code đã bám `code-criteria.md` từ B3; đây là lượt rà cuối để bắt sai sót trôi qua giữa chừng, chạy trước khi báo hoàn thành cho người dùng.
 
 1. Rà nhanh code vừa triển khai theo `references/code-criteria.md`. Tiêu chí không áp dụng thì ghi chú ngắn và bỏ qua.
 2. Tiêu chí nào không pass: sửa code, verify lại tiêu chí đó — không cần chạy lại toàn bộ danh sách.
 
-### 5. Kết thúc
+### B5. Kết thúc
 
 - Sau các chỉnh sửa thực chất, chạy lint/test thông thường theo steering; sửa lỗi từ thay đổi này.
 - Không mở rộng phạm vi ngoài spec trừ khi người dùng yêu cầu.
@@ -146,7 +146,7 @@ Kết thúc bằng § Thông báo kết quả.
 
 ## Thông báo kết quả
 
-Thông báo ngắn, một lần cuối lượt chạy — sau gate cuối của lượt (Phase A, Mode Cập nhật) hoặc sau Phase B bước 5:
+Thông báo ngắn, một lần cuối lượt chạy — sau gate cuối của lượt (Phase A, Mode Cập nhật) hoặc sau Phase B — B5:
 
 1. File đã tạo/sửa kèm `status`. Mode Cập nhật: version mới, file phía sau đã chuyển về `draft`, task bị bỏ tick.
 2. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).

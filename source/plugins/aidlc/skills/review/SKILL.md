@@ -1,6 +1,6 @@
 ---
 name: review
-version: 4.0.0
+version: 4.0.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -52,7 +52,7 @@ R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bư�
 
 ## 0. Xác định mode
 
-Tìm `{detail_dir}/review/report-{task}-*.md` mới nhất theo thời gian trong tên file (`{task}`: § Tạo file report).
+Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/review/report-{task}-*.md` mới nhất theo thời gian trong tên file.
 
 - User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Dev Self-Review / Tech Review còn placeholder → **Re-review** (bước R).
 - Còn lại → **Review mới** (bước 1).
@@ -61,7 +61,7 @@ Tìm `{detail_dir}/review/report-{task}-*.md` mới nhất theo thời gian tron
 
 ## 1. Thu thập context và hiểu ý định
 
-Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định được.
+Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định được. Mục đã xác định ở bước 0 (spec, detail, `{task}`) → dùng lại, không xác định lại.
 
 1. **Scope review:** file/module/PR/feature cần review. Detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng → đọc để lấy danh sách file. Ghi lại commit HEAD hiện tại (dòng **Commit** trong report — dùng khi re-review).
 2. **Spec và detail** (quyết định nơi lưu report): theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.

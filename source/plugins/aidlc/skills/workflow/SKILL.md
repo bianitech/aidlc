@@ -1,6 +1,6 @@
 ---
 name: workflow
-version: 4.4.0
+version: 4.4.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -78,7 +78,7 @@ Mỗi bước dưới đây có section chi tiết cùng số.
 | --- | --- | --- |
 | Artifact của yêu cầu chưa có (steering, spec, file plan) | **Tạo mới** | Bước 1 |
 | Artifact đã có + user yêu cầu sửa/bổ sung, hoặc tài liệu upstream (SRS/BD) đã đổi | **Cập nhật** | Bước 1 → flow chứa artifact đó, mục Cập nhật: `steering-flow.md` § Mode Cập nhật · `spec-flow.md` § Mode Cập nhật · `quick-flow.md` § Mode Cập nhật |
-| `tasks.md` hoặc file plan đã duyệt + user yêu cầu triển khai | **Triển khai** | `spec-flow.md` Phase B · `quick-flow.md` Bước 3 |
+| `tasks.md` hoặc file plan đã duyệt + user yêu cầu triển khai | **Triển khai** | `spec-flow.md` Phase B · `quick-flow.md` Q3 |
 
 Mode Cập nhật / Triển khai: flow đã được xác định bởi artifact có sẵn — bước 2 chỉ khám phá phần thay đổi, bỏ bước 3. Ngoại lệ: thay đổi làm file plan vượt ngưỡng Quick Flow (§ Cây quyết định) → hỏi user chuyển sang Spec Flow.
 
@@ -206,7 +206,7 @@ Không tạo section, task group, schema, API, test plan, hoặc migration nếu
 
 1. **Sửa code** — theo steering và `references/code-criteria.md`.
 2. **Kiểm tra** — chạy lint/test liên quan theo lệnh trong steering (`tech.md`), nếu repo có.
-3. **Báo user** — 2–3 dòng: file đã sửa, thay đổi gì, kết quả lint/test (đây là bước 5 của Vibe code).
+3. **Báo user** — 2–3 dòng: file đã sửa, thay đổi gì, kết quả lint/test.
 
 Đang sửa mà phát hiện thay đổi không còn thỏa § Tiêu chí Light change → dừng, báo user, chốt lại flow theo § Cây quyết định.
 

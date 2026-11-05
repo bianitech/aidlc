@@ -12,7 +12,7 @@ Quick Flow thay thế luồng đầy đủ `requirements.md` + `design.md` + `ta
 | **cr** | Change request nhỏ (≤ ~30% logic chức năng đã có) | `{detail_dir}/cr_{cr}.md` | `templates/cr.md` |
 | **plan** | Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ | `{detail_dir}/plan.md` | `templates/plan.md` |
 
-AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước khi code (approval gate ở Bước 2).
+AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước khi code (approval gate ở Q2).
 
 > **Điều kiện vào:** sub-flow đã chốt ở SKILL.md bước 3 (làm rõ + khám phá theo sub-flow: SKILL.md § Quick Flow theo sub-flow). File này lo soạn plan → duyệt → triển khai → thông báo. File plan đã có → § Mode Cập nhật.
 
@@ -22,16 +22,16 @@ AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước k
 
 ```
 [SKILL.md bước 2–3: Các bước tiền đề + chốt sub-flow]
-  → Bước 1 — Soạn file plan theo template tương ứng
-  → Bước 2 — Approval gate
-  → Bước 3 — Triển khai sau khi được approve
-  → Bước 4 — Kiểm tra cuối
-  → Bước 5 — Thông báo kết quả
+  → Q1 — Soạn file plan theo template tương ứng
+  → Q2 — Approval gate
+  → Q3 — Triển khai sau khi được approve
+  → Q4 — Kiểm tra cuối
+  → Q5 — Thông báo kết quả
 ```
 
 ---
 
-### Bước 1 — Soạn file plan
+### Q1 — Soạn file plan
 
 Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): `{perspective_dir}/spec/fixbug.md`, `{perspective_dir}/spec/cr.md` hoặc `{perspective_dir}/spec/plan.md` — áp dụng theo `shared/config.md` § Perspective.
 
@@ -41,7 +41,7 @@ Trước khi trình cho người dùng, chạy self-review theo `references/cros
 
 ---
 
-### Bước 2 — Approval gate (bắt buộc)
+### Q2 — Approval gate (bắt buộc)
 
 Sau khi file plan sạch, thông báo:
 
@@ -53,7 +53,7 @@ Nếu người dùng yêu cầu chỉnh sửa plan → cập nhật file → th�
 
 ---
 
-### Bước 3 — Triển khai
+### Q3 — Triển khai
 
 > Chỉ thực hiện sau khi người dùng approve. File plan là nguồn sự thật duy nhất — không improvise ngoài plan.
 
@@ -67,7 +67,7 @@ Nếu người dùng yêu cầu chỉnh sửa plan → cập nhật file → th�
 
 ---
 
-### Bước 4 — Kiểm tra cuối
+### Q4 — Kiểm tra cuối
 
 Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
@@ -77,12 +77,12 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 ---
 
-### Bước 5 — Thông báo kết quả
+### Q5 — Thông báo kết quả
 
-Thông báo ngắn, một lần cuối lượt chạy — sau Bước 4, hoặc sau Bước 2 nếu người dùng chưa cho triển khai:
+Thông báo ngắn, một lần cuối lượt chạy — sau Q4, hoặc sau Q2 nếu người dùng chưa cho triển khai:
 
 1. File plan và các file code đã sửa.
-2. Kết quả verify ở Bước 4 (lint, test, build); điểm lệch khỏi plan đã approved (nếu có).
+2. Kết quả verify ở Q4 (lint, test, build); điểm lệch khỏi plan đã approved (nếu có).
 3. Gợi ý bước tiếp (nếu skill có trong project), chỉ nêu bước chưa làm:
    - Review bằng `aidlc:review` ở **phiên mới** để có lượt kiểm độc lập.
    - Sinh test case bằng `aidlc:testcase` từ file plan — fixbug/cr: test tái hiện bug (regression) và phạm vi ảnh hưởng; plan: test cho tính năng mới.
@@ -96,4 +96,4 @@ Dùng khi `fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md` đã tồn tại và ngư
 1. **Đọc file plan hiện tại** — các bước đã `[x]`, `Ghi chú`, `status`.
 2. **Kiểm tra ngưỡng** — thay đổi chạm § Tiêu chí phân loại tính năng mới (SKILL.md), hoặc CR vượt ~30% logic chức năng hiện có → dừng, hỏi có chuyển sang Spec Flow không.
 3. **Sửa plan** — bước đã `[x]` bị ảnh hưởng → bỏ tick, ghi lý do vào `Ghi chú`. Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
-4. **Tiếp tục quy trình chung** — self-review như Bước 1 → Bước 2 (approval gate) → Bước 3 từ bước chưa tick đầu tiên → Bước 4 → Bước 5.
+4. **Tiếp tục quy trình chung** — self-review như Q1 → Q2 (approval gate) → Q3 từ bước chưa tick đầu tiên → Q4 → Q5.

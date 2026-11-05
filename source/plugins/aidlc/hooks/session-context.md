@@ -11,7 +11,6 @@ Khi user yêu cầu phát triển phần mềm (steering, spec, triển khai, fi
 | Test case, test plan, QA, xuất Excel test case | `aidlc:testcase` |
 | Review code (nói thẳng hoặc ngụ ý: "code này ổn không?", chuẩn bị merge/ship) | `aidlc:review` — dùng skill thay vì tự review |
 
-- Fix bug xong → tạo test case cho bug đó bằng `aidlc:testcase`, không cần hỏi.
 - Đề xuất review / test case sau khi code: chỉ hỏi một lần, không nhắc lại nếu user từ chối.
 
 ## Steering là project rules

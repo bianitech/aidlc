@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.4.1]
+
+### Changed
+
+- **Đánh số bước trong flow file có tiền tố riêng**, tránh trùng với bước 0–5 của SKILL.md: Quick Flow `Bước 1–5` → `Q1–Q5`; Spec Flow Phase B `1–5` → `B1–B5`. Cập nhật tham chiếu ở SKILL.md bước 0 và `references/code-criteria.md`. Bỏ chú thích "bước 5 của Vibe code" ở § Vibe code.
+
+### Fixed
+
+- **Gợi ý test case sau fix bug thống nhất "hỏi một lần":** bỏ dòng "Fix bug xong → tạo test case, không cần hỏi" trong `hooks/session-context.md` — mâu thuẫn với SKILL.md bước 5 và `quick-flow.md` Q5.
+
 ## [4.4.0]
 
 ### Changed
