@@ -1,6 +1,6 @@
 ---
 name: review
-version: 4.0.2
+version: 4.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -69,7 +69,8 @@ Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định �
 4. **Steering** (nếu có): đọc `{steering_dir}/` để nắm convention, kiến trúc, lệnh test/lint. Không có → áp dụng best practice của tech stack.
 5. **Tài liệu spec** (nếu có): `{detail_dir}/requirements.md`, `{detail_dir}/design.md`, `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`.
 6. **Perspective** (nếu có): `{perspective_dir}/review.md` — dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/conventions.md` § Perspective; checklist trong perspective bổ sung vào câu hỏi ở bước "Soi code".
-7. **Hiểu ý định:** từ các nguồn trên cùng PR description, commit message — thay đổi nhằm làm gì, theo spec/task nào, hành vi mong đợi là gì.
+7. **Tải dự kiến:** từ steering `tech.md`, README, deploy config (số replica, cron, serverless…) — một người chạy script, hay nhiều user/process chạy cùng lúc. Không tìm thấy → tự giả định theo loại code. Ghi vào dòng **Tải giả định**; finding performance/concurrency đánh giá theo mức tải này.
+8. **Hiểu ý định:** từ các nguồn trên cùng PR description, commit message — thay đổi nhằm làm gì, theo spec/task nào, hành vi mong đợi là gì.
 
 ---
 
@@ -93,7 +94,10 @@ Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định �
 1. **Đọc test và chạy kiểm chứng** — có test cho thay đổi không; test kiểm hành vi hay chi tiết implementation; edge case có được cover; nếu code bị sửa sai thì test có bắt được không. Repo có lệnh test/lint (theo steering `tech.md`, `package.json`, `Makefile`…) → chạy, ghi kết quả vào dòng **Kiểm chứng**. Không chạy được (thiếu môi trường, quá lâu) → ghi lý do.
 2. **Phân tích phạm vi ảnh hưởng** — chỉ khi `{review_impact_analysis}` = `true`: làm theo `references/impact-analysis-strategy.md`, điền bảng "Phạm vi ảnh hưởng". `false` → bỏ bước này và bỏ bảng khỏi report.
 3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/ai-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
+   Thay đổi đổi signature, giá trị trả về hoặc hành vi của hàm → grep mọi caller, kể cả ngoài scope. Fix ở một caller trong khi hàm dùng chung vẫn sai → ghi finding.
 4. **Kiểm chứng từng finding** — đối chiếu với caller, guard và test liên quan; nếu chúng đã chặn được vấn đề → bỏ finding. Lỗi đã có từ trước, không do thay đổi này gây ra → giữ nhưng gắn `[có sẵn]`.
+   Finding ❌ phải nêu được tình huống cụ thể: input/trạng thái nào → kết quả sai nào. Chỉ có câu hỏi, chưa đủ evidence để nêu tình huống → không ghi finding; chuyển thành mục động ở Dev Self-Review (bước 5) hoặc gợi ý Tech Review (bước 6).
+   Điều quan trọng nhưng không kiểm được (code ngoài workspace, thiếu môi trường, thiếu quyền truy cập) → ghi vào dòng **Chưa kiểm**.
 5. **Phân loại và sắp xếp** — gán mức độ theo bảng dưới. Thứ tự: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; trong cùng mức, correctness/security trước, rồi cấu trúc, rồi còn lại. Đánh số `#1`, `#2`… theo thứ tự này.
 6. **Tạo report** — theo § Tạo file report: header + phần AI Review (finding theo § Format finding); phần Dev Self-Review và Tech Review ghi placeholder "Chưa thực hiện" (hoặc placeholder Light review).
 
@@ -165,7 +169,7 @@ Light review → ghi placeholder Light review cho phần này và phần Tech Re
 | C — Đặt tên & dễ đọc | Luôn có |
 
 - **Tối đa 10 mục** (cả tĩnh và động). Vượt 10 → giữ mục rủi ro cao nhất, bỏ mục ít khả năng AI sai với feature này.
-- **Mục động:** chỉ thêm khi còn ngân sách; ưu tiên rủi ro cụ thể quan sát được ở bước 3, không thêm mục chung chung đã có trong nhóm tĩnh.
+- **Mục động:** chỉ thêm khi còn ngân sách; ưu tiên rủi ro cụ thể quan sát được ở bước 3 (kể cả câu hỏi chưa đủ evidence chuyển từ bước 3.4), không thêm mục chung chung đã có trong nhóm tĩnh.
 - Số thứ tự tiếp nối phần AI Review (không reset về #1).
 
 ```
@@ -191,7 +195,7 @@ Link chỉ khi xác định được vị trí cụ thể.
 Thông báo ngắn, một lần cuối lượt chạy:
 
 1. Path file report. Re-review → nêu rõ đã cập nhật report nào.
-2. Dòng tóm tắt (số finding chưa resolve theo mức) và kết quả kiểm chứng (test/lint).
+2. Dòng tóm tắt (số finding chưa resolve theo mức), kết quả kiểm chứng (test/lint) và dòng **Chưa kiểm** nếu có.
 3. Finding ❌ chưa resolve: liệt kê ngắn (`#{n}` + title). Dev đang tự fix → thêm _"Fix xong thì chạy lại review nhé."_
 4. ⚠️ Consider: liệt kê ngắn (`#{n}` + title) và **đề xuất user đánh giá lại từng mục để quyết định có fix không trước khi merge**. ⚠️ Nit/FYI chỉ nêu số lượng.
 5. Full review: nhắc dev tick `[x]` và ghi **Action** cho từng mục ở phần Dev Self-Review — **xong hết mới được tạo MR**.
@@ -222,7 +226,7 @@ Thông báo ngắn, một lần cuối lượt chạy:
 4. **Cập nhật report** (cùng file, không tạo file mới):
    - Đạt → resolve + History `Lần {N} (…): đạt`. Chưa đạt → History `Lần {N} (…): chưa đạt — {lý do}`.
    - Lỗi mới → finding mới, số thứ tự tiếp theo.
-   - Cập nhật dòng **Commit**, **Kiểm chứng**, dòng tóm tắt.
+   - Cập nhật dòng **Commit**, **Kiểm chứng**, **Chưa kiểm**, dòng tóm tắt.
 5. Còn finding ❌ chưa resolve → bước 4. Hết → bước 5 (sinh phần Dev Self-Review / Tech Review nếu còn placeholder; đã có thì giữ nguyên) → bước 7.
 
 ---

@@ -42,6 +42,7 @@ Chỉ đưa thông tin giúp người đọc hiểu, quyết định hoặc hàn
 - **Đừng gọi là bug khi behavior không sai.** Code đúng nhưng khó đọc là ⚠️ Nit/Consider, nói rõ "không sai behavior, nhưng…".
 - **Hậu quả** trả lời "nếu chuyện này xảy ra thì điều gì thay đổi?", không lặp lại implementation ("query nhiều page nên query nhiều page").
 - **Câu hỏi tốt** có đủ: điều kiện xảy ra + hành vi đáng lo + tiêu chí cần xác nhận.
+- **Finding ❌ phải có fact và tình huống cụ thể** (input/trạng thái nào → kết quả sai nào). Chỉ có câu hỏi, không có fact → không phải finding AI Review; đưa vào Dev Self-Review hoặc Tech Review (SKILL.md bước 3.4).
 
 ## 6. Đề xuất sửa
 

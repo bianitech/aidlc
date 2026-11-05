@@ -35,6 +35,8 @@ Chỉ áp dụng khi có nguồn requirement (`tasks.md` → `requirements.md` �
 - Tên biến/hàm/class/file theo convention của steering và dùng đúng thuật ngữ dự án đang dùng nhất quán?
 - Có làm được với ít code hơn? Abstraction có đáng với độ phức tạp nó thêm vào (chưa tới use case thứ ba thì chưa cần tổng quát hoá)?
 - Có copy-paste logic đã có ở chỗ khác, hoặc viết lại helper đã có sẵn?
+- Có tự viết điều mà thư viện chuẩn hoặc nền tảng đã làm được?
+- Có hàm làm nhiều việc không liên quan, khó đọc hoặc khó test? Tách theo việc, không tách theo số dòng.
 - Có nhánh điều kiện mới gắn vào một flow không liên quan?
 - Có dead code, `TODO`, `FIXME`, placeholder chưa thay?
 - Format/style là việc của linter — chỉ ghi ⚠️ Nit khi repo không có linter/formatter và code lệch rõ với code xung quanh.
@@ -62,9 +64,14 @@ Chỉ áp dụng khi có nguồn requirement (`tasks.md` → `requirements.md` �
 
 ## 6. Performance
 
-**AI hay sai ở đâu:** query trong vòng lặp, lấy dữ liệu không giới hạn.
+**AI hay sai ở đâu:** query trong vòng lặp, lấy dữ liệu không giới hạn; code đúng khi một user chạy nhưng sai khi nhiều user/process chạy cùng lúc.
+
+Đánh giá theo dòng **Tải giả định**: chậm hoặc hỏng ở mức tải đó → ❌ Required; chỉ có vấn đề ở mức tải cao hơn → ⚠️ Consider hoặc bỏ.
 
 - Có N+1 query, query trong vòng lặp?
+- Có đọc để kiểm tra rồi mới ghi (check-then-write) mà không có lock/transaction/unique constraint — hai request cùng lúc đều qua bước kiểm tra?
+- Có việc mà mọi process/replica cùng làm lặp lại (VD: cron chạy trên mọi instance)?
+- Có state giữ riêng trong từng process (cache, counter, rate limit trong RAM) nhưng cần dùng chung giữa các instance, hoặc bộ nhớ/list chỉ tăng không giới hạn?
 - Có lấy dữ liệu không giới hạn, list endpoint thiếu pagination?
 - Có thao tác đồng bộ nặng trong request path đáng lẽ nên async?
 - Có tạo object lớn hoặc tính toán lặp lại trong hot path?

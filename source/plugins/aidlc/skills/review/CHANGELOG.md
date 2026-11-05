@@ -2,6 +2,19 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.1.0]
+
+### Added
+
+- **Bước 1.7 — Tải dự kiến:** xác định mức tải (một người chạy script hay nhiều user/process) từ steering/README/deploy config, ghi vào dòng **Tải giả định** trong header report. Finding performance/concurrency đánh giá theo mức tải này.
+- **Bước 3.3 — Grep caller:** thay đổi đổi signature, giá trị trả về hoặc hành vi của hàm → grep mọi caller, kể cả ngoài scope; fix ở một caller mà hàm dùng chung vẫn sai → finding.
+- **Dòng `Chưa kiểm`** trong report: điều quan trọng nhưng không kiểm được (code ngoài workspace, thiếu môi trường…). Cập nhật khi re-review, nêu trong thông báo kết quả.
+- **`ai-review-criteria.md`:** §3 thêm câu hỏi về thư viện chuẩn/nền tảng và hàm làm nhiều việc; §6 thêm check-then-write race, việc lặp ở mọi process, state riêng từng process / bộ nhớ chỉ tăng, và quy tắc mức độ theo tải giả định.
+
+### Changed
+
+- **Bước 3.4 — Finding ❌ phải có tình huống cụ thể** (input/trạng thái nào → kết quả sai nào). Câu hỏi chưa đủ evidence không ghi thành finding mà chuyển sang mục động Dev Self-Review hoặc Tech Review. Cập nhật tương ứng `writing-principles.md` §5.
+
 ## [4.0.2]
 
 ### Changed

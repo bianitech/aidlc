@@ -5,12 +5,14 @@
 **Ngày review:** {YYYY-MM-DD HH:MM}
 **AI Reviewer:** {model-name}
 **Luồng:** {Full review | Light review — Dev Self-Review và Tech Review bỏ qua (thay đổi nhỏ, rủi ro thấp).}
+**Tải giả định:** {VD: một người chạy script | API nhiều user, 3 replica — nguồn: `tech.md` / deploy config / AI tự giả định}
 
 ---
 
 ## AI Review
 
 **Kiểm chứng:** {VD: `npm test` pass (124 test) · `npm run lint` pass | Không chạy: {lý do}}
+**Chưa kiểm:** {điều quan trọng nhưng không kiểm được — VD: caller ở repo `billing-service` nằm ngoài workspace. Không có → xoá dòng này.}
 
 ### Phạm vi ảnh hưởng
 
