@@ -1,0 +1,27 @@
+{
+  "description": "AIDLC: load AIDLC rules at session start, remind about test cases when tasks.md is created, suggest review/test cases after code edits",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" session-start", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" post-tool-use", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" stop", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
