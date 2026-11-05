@@ -1,5 +1,20 @@
 # Changelog
 
+## [5.1.0] — Tách hướng dẫn BR/FR, BR = ràng buộc nghiệp vụ, single source cho giá trị nghiệp vụ
+
+### Added
+
+- **`references/br-fr-guidelines.md` (mới):** Nguồn duy nhất về BR/FR — định nghĩa BR (chính sách/ràng buộc) vs FR (hành vi hệ thống), overlap hợp lệ ≠ duplication, đơn vị BR/FR, yêu cầu scope/condition/boundary/exception cho BR, cấu trúc FR, quy tắc một nơi định nghĩa cho mỗi giá trị nghiệp vụ, tham chiếu một chiều FR → BR, ngôn ngữ requirement, checklist BR-C/FR-C/CS.
+
+### Changed
+
+- **`srs-flow.md`:** Thay section "Quy tắc Business Rules — Grouping" bằng tham chiếu tới `br-fr-guidelines.md`. STEP 1B tách ràng buộc nghiệp vụ thành BR (group chỉ là capability → không có BR). STEP 2, GATE 2, G2-02, G2-04 bỏ quy tắc "1 group → 1 BR". Mục 2, Mục 4 của STEP 3 rút gọn, trỏ tới guidelines. Gate 10 → BR/FR checklist, gate 11 không còn yêu cầu BR testable từ UI, gate 14 → Consistency, gộp 18g vào checklist (18h → 18g), gộp RG-02/03/09/10 vào checklist (đánh số lại RG-01 → RG-06), gate 28 → BR/FR audit. Ma trận phân vùng và quy tắc tham chiếu: BR giữ giá trị nghiệp vụ, tham chiếu một chiều, không sinh traceability matrix. Thêm red flag BR mô tả hệ thống/UI và FR chép giá trị BR; thêm 3 entry anti-rationalization; Mode Edit rà VAL/ERR khi đổi giá trị nghiệp vụ.
+- **`templates/SRS.md`:** Comment hướng dẫn BR/FR theo định nghĩa mới, thay ví dụ BR capability bằng ví dụ ràng buộc có boundary.
+- **`references/srs-examples.md`:** Sửa ví dụ BR chứa hành vi UI/hệ thống (BR-001, BR-005 → UI Behavior, BR-010 → FR, BR-011 → chính sách lưu giữ); thêm cặp BR + FR tham chiếu.
+- **`SKILL.md`:** Bảng Requirement Language — bỏ "nên/có thể" làm mức requirement hợp lệ; chưa chắc chắn → `[ASSUMPTION]` + OQ.
+
+---
+
 ## [5.0.0] — Chuyển vào plugin `aidlc`, cấu trúc thư mục spec dùng chung
 
 ### Changed

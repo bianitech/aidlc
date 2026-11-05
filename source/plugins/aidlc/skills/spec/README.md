@@ -22,6 +22,7 @@ spec/
 │   ├── SRS.md                        # Template SRS output
 │   └── BD.md                         # Template BD output
 └── references/
+    ├── br-fr-guidelines.md           # Định nghĩa, quy tắc viết, checklist BR/FR
     ├── srs-examples.md               # Ví dụ Good/Bad cho BR, FR, UI, NFR
     ├── domains/                      # Domain knowledge files
     │   ├── INDEX.md

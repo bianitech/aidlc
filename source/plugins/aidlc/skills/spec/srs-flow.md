@@ -96,17 +96,19 @@ Nếu không → chuyển thành behavior/kết quả người dùng quan sát, 
 
 ## Flow Files bổ trợ
 
-Skill này có 3 flow files hỗ trợ chuyên sâu, **đọc khi cần**:
+Skill này có các file hỗ trợ chuyên sâu, **đọc khi cần**:
 
 | File | Mục đích | Kích hoạt khi |
 |------|----------|---------------|
+| `./references/br-fr-guidelines.md` | Định nghĩa, quy tắc viết và checklist BR/FR — nguồn duy nhất về BR/FR | **Luôn đọc** — trước STEP 1B và STEP 3 |
 | `./references/srs-extended-flows/elicit-flow.md` | Kỹ thuật elicitation + context ledger cho STEP 0-1 | **Luôn đọc** — enrich STEP 0 và STEP 1 |
 | `./references/srs-extended-flows/data-model-flow.md` | Mô hình hóa dữ liệu chi tiết | MH có ≥ 3 entities phức tạp, có state machine, hoặc user yêu cầu |
 | `./references/srs-extended-flows/nfr-flow.md` | Viết NFR chi tiết với metric | Domain yêu cầu compliance, MH critical path, hoặc user yêu cầu |
 | `./references/srs-extended-flows/wireframe-marking-flow.md` | Quy trình inject `data-component-id` và đánh dấu UI Component ID vào wireframe | User cung cấp file wireframe HTML, ảnh, Figma hoặc PDF |
 
 **Quy tắc sử dụng:**
-- `elicit-flow.md` luôn áp dụng — là phần mở rộng bắt buộc của STEP 0 + STEP 1
+- `br-fr-guidelines.md` và `elicit-flow.md` luôn áp dụng
+- `elicit-flow.md` là phần mở rộng bắt buộc của STEP 0 + STEP 1
 - `data-model-flow.md`, `nfr-flow.md` và `wireframe-marking-flow.md` là tùy chọn — chỉ kích hoạt khi đáp ứng điều kiện trigger
 
 ---
@@ -177,10 +179,10 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Security/logging/analytics mô tả bằng implementation mechanism thay vì mục đích nghiệp vụ
 - Phần tử có trong wireframe nhưng chưa implement được giải thích bằng implementation gap ("code bị comment-out") thay vì trạng thái thực tế ("không hiển thị ở phase này")
 - Biến implementation detail thành requirement mà không có bằng chứng behavior thực tế
-- BR gắn chặt với một event/UI/FR/flow đơn lẻ, hoặc tạo ra chỉ để có mã reference
-- BR liệt kê toàn bộ case chi tiết hoặc chứa trigger/event cụ thể của FR
-- **BR tách thành nhiều BR chỉ vì có nhiều option, trạng thái hoặc case của cùng một yêu cầu nghiệp vụ**
-- **Không thực hiện Requirement Grouping (STEP 1B) trước khi tạo BR**
+- **BR mô tả hệ thống/UI/API làm gì (hiển thị, popup, click, lưu…) hoặc mô tả capability, thay vì chính sách/ràng buộc nghiệp vụ**
+- BR liệt kê toàn bộ case chi tiết, chứa trigger/event cụ thể của FR, hoặc tạo ra chỉ để có mã reference
+- **BR tách thành nhiều BR chỉ vì có nhiều option, trạng thái hoặc case của cùng một rule**
+- **FR chép lại ngưỡng/điều kiện/công thức của BR thay vì tham chiếu BR-ID**
 - **Lặp lại một requirement ở nhiều section thay vì đặt vào đúng section và tham chiếu**
 - **Đặt thông tin hỗ trợ (navigation, auth, definitions) vào BR hoặc FR**
 - **Đặt FR chi tiết vào mục Product Functions thay vì chỉ liệt kê chức năng cấp cao**
@@ -252,18 +254,20 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 2. Xác định mục tiêu nghiệp vụ hoặc thay đổi chính của từng yêu cầu.
 3. Gom các chi tiết cùng phục vụ một mục tiêu vào cùng một requirement group.
 4. Xác định option, trạng thái, case và điều kiện thuộc từng requirement group.
-5. Xác định những chi tiết nào cần đặc tả ở FR, UI hoặc Validation.
-6. Chỉ tạo requirement group riêng khi đó thực sự là một yêu cầu nghiệp vụ độc lập.
+5. Tách phần **ràng buộc nghiệp vụ** của group (chính sách, ngưỡng, công thức, ngoại lệ) → BR, theo `./references/br-fr-guidelines.md` §2.
+6. Xác định những chi tiết nào cần đặc tả ở FR, UI hoặc Validation.
+7. Chỉ tạo requirement group riêng khi đó thực sự là một yêu cầu nghiệp vụ độc lập.
 
 **Output nội bộ (không viết vào SRS):**
 
-| Requirement Group | Main Goal | Included Details | Will go to |
-|-------------------|-----------|------------------|------------|
-| RG-001 | | (option, case, trạng thái) | FR/UI/Val |
+| Requirement Group | Main Goal | Business Rules | Included Details | Will go to |
+|-------------------|-----------|----------------|------------------|------------|
+| RG-001 | | (ràng buộc nghiệp vụ, hoặc "Không có") | (option, case, trạng thái) | FR/UI/Val |
 
 **Nguyên tắc:**
-- Nhiều yêu cầu cùng phục vụ một mục tiêu → 1 group → 1 BR.
-- Nhiều option/trạng thái của cùng một setting → 1 group, chi tiết xuống FR.
+- Nhiều yêu cầu cùng phục vụ một mục tiêu → 1 group → 1 Product Function.
+- Group có ràng buộc nghiệp vụ → BR; group chỉ là capability → không có BR, đi thẳng vào FR.
+- Nhiều option/trạng thái của cùng một setting → 1 group, 1 rule, chi tiết xuống FR.
 - Chỉ tách group khi có mục tiêu nghiệp vụ khác biệt thực sự.
 
 > Thực hiện nội bộ — không trình bày Requirement Group table cho user. Chuyển ngay STEP 2 sau khi groups xác định.
@@ -282,85 +286,25 @@ Tạo outline theo luồng chuẩn:
 2. **Scope / Impact** — Màn hình/module/data bị ảnh hưởng.
 3. **Main Product Functions** — Chức năng cấp cao (không phải case chi tiết).
 4. **Supporting Information** — Navigation, auth, definitions cần thiết.
-5. **Business Rules (sơ bộ)** — Mỗi Requirement Group → 1 BR dự kiến.
+5. **Business Rules (sơ bộ)** — Ràng buộc nghiệp vụ đã xác định ở STEP 1B.
 6. **UI Specification (scope)** — Những gì cần đặc tả trên giao diện.
-7. **Functional Requirements (sơ bộ)** — Case và flow chính cho mỗi BR.
+7. **Functional Requirements (sơ bộ)** — Trigger và flow chính cho mỗi Product Function, BR nào FR thực thi.
 8. **Notes / NFR / OQ** — Điểm chưa rõ và constraints.
 
 Kiểm tra outline trước khi chuyển sang STEP 3:
-- Mỗi Requirement Group có đúng 1 BR dự kiến.
-- Không có thông tin nào dự kiến xuất hiện ở nhiều section.
-- Luồng Customer Request → BR → FR không có lỗ hổng.
+- BR không bị tách theo option/case; mỗi BR có ít nhất 1 FR dự kiến thực thi.
+- Mỗi giá trị nghiệp vụ (ngưỡng, giới hạn, công thức) có đúng một nơi định nghĩa.
+- Luồng Customer Request → Product Function → FR (và BR mà FR thực thi) không có lỗ hổng.
 
 > Thực hiện nội bộ — không trình bày outline cho user. Chuyển ngay STEP 3 sau khi outline hoàn chỉnh.
 
-**GATE 2:** Outline hoàn chỉnh. Traceability map Customer Request → BR → FR sơ bộ đã xây dựng.
+**GATE 2:** Outline hoàn chỉnh. Traceability map Customer Request → Product Function → FR (và BR được thực thi) sơ bộ đã xây dựng.
 
 ---
 
-## Quy tắc Business Rules — Grouping
+## Quy tắc viết BR và FR
 
-> Đọc section này trước khi viết bất kỳ BR nào trong STEP 3.
-
-### Đơn vị của một BR
-
-**Một BR tương ứng với một yêu cầu nghiệp vụ chính, một mục tiêu thay đổi hoặc một business capability có ý nghĩa độc lập.**
-
-Không tạo BR mới chỉ vì:
-- Có nhiều option của cùng một setting.
-- Có nhiều giá trị ON/OFF, Yes/No của cùng một thuộc tính.
-- Có nhiều trường hợp xử lý thuộc cùng một yêu cầu.
-- Có nhiều trạng thái của cùng một chức năng.
-- Có nhiều bước UI để hoàn thành một mục tiêu.
-- Có nhiều FR triển khai cùng một yêu cầu.
-- Có nhiều điều kiện hoặc nhánh xử lý của một business rule duy nhất.
-
-### Chỉ tạo BR riêng khi
-
-Đáp ứng ít nhất một trong các điều kiện:
-- Có mục tiêu nghiệp vụ khác biệt.
-- Có chính sách hoặc nguyên tắc nghiệp vụ độc lập.
-- Có phạm vi áp dụng độc lập.
-- Có thể thay đổi hoặc phê duyệt độc lập.
-- Việc gộp vào BR khác làm mất ý nghĩa hoặc gây khó khăn cho traceability.
-
-### Phân biệt BR và FR
-
-| Tiêu chí | BR | FR |
-|----------|----|----|
-| Mục đích | Yêu cầu nghiệp vụ chính hoặc nguyên tắc nghiệp vụ | Đặc tả chi tiết cách hệ thống đáp ứng yêu cầu |
-| Đơn vị | Một business requirement độc lập | Một flow, case hoặc behavior cụ thể |
-| Mức độ | Tổng quát, có ý nghĩa và kiểm thử được | Chi tiết, có trigger và các bước xử lý |
-| Option ON/OFF | Nằm trong cùng BR nếu thuộc một setting | Có thể tách thành các case trong FR |
-| Trigger UI | Không phải trọng tâm | Mô tả rõ |
-| Error/Alternative | Không liệt kê toàn bộ case | Mô tả các trường hợp tương ứng |
-| Số lượng | Không tăng chỉ vì có nhiều case | Có thể có nhiều FR cho một BR |
-
-### Ví dụ — BR Grouping
-
-**Input:** "Thêm setting Public với 2 option On và Off."
-
-**Không được:**
-
-| ID | Rule | Source | Note |
-|----|------|--------|------|
-| BR-001 | Thêm setting Public | ... | |
-| BR-002 | Public On cho phép... | ... | |
-| BR-003 | Public Off không cho phép... | ... | |
-
-**Đúng:**
-
-| ID | Rule | Source | Note |
-|----|------|--------|------|
-| BR-001 | Người dùng có thể cấu hình chế độ Public với hai lựa chọn On và Off. Hệ thống áp dụng hành vi tương ứng với lựa chọn đã cấu hình. | User request | Các trường hợp On/Off được đặc tả trong FR liên quan. |
-
-**FR làm mịn BR-001 (ví dụ):**
-- FR-001: Hiển thị và thay đổi setting Public.
-- FR-002: Xử lý khi người dùng chọn On.
-- FR-003: Xử lý khi người dùng chọn Off.
-- FR-004: Lưu hoặc áp dụng cấu hình Public.
-
-Nhiều FR không có nghĩa là phải nhiều BR.
+> Toàn bộ định nghĩa, quy tắc grouping, ví dụ và checklist BR/FR nằm ở `./references/br-fr-guidelines.md`. Đọc file này trước khi viết BR/FR. Không lặp lại nội dung đó trong SRS flow.
 
 ---
 
@@ -415,13 +359,9 @@ Nhiều FR không có nghĩa là phải nhiều BR.
 
 Render dưới dạng **markdown table**: `ID | Rule | Source | Note`
 
-Quy tắc viết BR (xem section **Quy tắc Business Rules — Grouping** ngay trên):
-- Mỗi BR tương ứng với một Requirement Group đã xác định ở STEP 1B.
-- BR mô tả **nguyên tắc nghiệp vụ tổng quát** — có thể áp dụng cho nhiều FR/flow.
-- BR không chứa case chi tiết, trigger cụ thể hoặc UI event.
-- Một BR có thể bao gồm nhiều option, trạng thái và case — chi tiết thuộc FR.
+- Viết theo `./references/br-fr-guidelines.md` §2 và §4.
 - Source: ghi rõ nguồn gốc (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`).
-- Nếu logic chỉ áp dụng cho 1 FR duy nhất → mô tả trong FR, không tạo BR riêng.
+- Không có ràng buộc nghiệp vụ nào → ghi "Không có", không tạo BR cho đủ mục.
 
 #### Mục 3 — UI Specification
 
@@ -436,11 +376,8 @@ Quy tắc viết BR (xem section **Quy tắc Business Rules — Grouping** ngay 
 
 Render dưới dạng **markdown table**: `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
 
+- Viết theo `./references/br-fr-guidelines.md` §3 và §4.
 - Cột Main Flow dùng `<br>` giữa các bước numbered.
-- Main Flow tham chiếu BR-ID khi liên quan.
-- Mỗi FR phải có ít nhất 1 alternative/error path HOẶC ghi rõ "Không có ngoại lệ".
-- FR làm mịn BR nhưng **không tạo ra bản sao của BR**.
-- WHAT not HOW — không chứa implementation detail.
 
 #### Mục 5 — Non-functional Requirements (optional)
 
@@ -480,7 +417,7 @@ Chạy Output Quality Gate:
 6. **Anti-slop** — không cụm từ generic AI?
 7. **Open Questions populated** — mọi assumption và điểm chưa rõ có OQ-item?
 8. **User-facing cleanliness** — không còn implementation terminology trong field ngoài Source?
-9. **Requirement Grouping** — không có BR nào bị tách không cần thiết?
+9. **BR/FR & Consistency** — pass checklist §6 của `./references/br-fr-guidelines.md` (BR, FR, Consistency)?
 10. **Content Ownership** — mỗi nội dung ở đúng section, không lặp lại?
 11. **Flow Coherence** — người đọc không chuyên kỹ thuật có thể theo dõi từ Customer Request đến FR?
 
@@ -490,6 +427,7 @@ Chạy Output Quality Gate:
 - Có hiểu chức năng chính trước khi đi vào BR không?
 - Có biết cách truy cập chức năng không?
 - Có thể theo dõi từ BR đến UI và FR không?
+- Khi một rule thay đổi, tìm BR-ID có ra đủ mọi chỗ cần sửa không?
 - Có phải quay lại nhiều section để hiểu một yêu cầu đơn giản không?
 
 Nếu có issues → fix → chạy lại check. Nếu PASS → trình output cho user.
@@ -514,10 +452,10 @@ Mỗi thông tin phải có một vị trí chính trong SRS. Các section khác
 | Navigation giữa màn hình | 1.6 Navigation / Screen Flow | UI Behavior |
 | Điều kiện đăng nhập, quyền truy cập | 1.7 Access Control | Lặp trong mọi FR nếu không cần |
 | Thuật ngữ | 1.5 Definitions | Lặp lại định nghĩa trong từng section |
-| Yêu cầu nghiệp vụ chính | 2. Business Rules | Tạo bản sao ở UI và FR |
+| Chính sách, ràng buộc, ngưỡng, công thức nghiệp vụ | 2. Business Rules | Chép giá trị/điều kiện vào UI, VAL, FR |
 | Cách thể hiện trên UI | 3. UI Specification | Lặp toàn bộ UI trong BR |
 | Luồng xử lý chi tiết | 4. Functional Requirements | Chép nguyên văn vào BR |
-| Validation của control | Validations | Lặp lại trong Main Flow nếu không cần |
+| Ràng buộc nhập liệu của control | Validations | Lặp lại trong Main Flow, UI Format nếu không cần |
 | Error message | Error Messages | Chép lại nhiều lần thay vì tham chiếu ID |
 | Technical mapping | Source / Technical Appendix | User-facing fields |
 | Điểm chưa rõ | 7. Open Questions | Rải assumption không có hệ thống |
@@ -525,11 +463,12 @@ Mỗi thông tin phải có một vị trí chính trong SRS. Các section khác
 ### Quy tắc tham chiếu
 
 Khi cần kết nối giữa các section, dùng ID rõ ràng:
-- BR → FR (BR-ID tham chiếu trong Main Flow FR)
+- FR / VAL → BR (ghi "theo BR-xxx" tại bước áp dụng rule)
 - UI Behavior → FR (FR-ID)
 - Validation → UI Component (UI-ID) và Error Message (ERR-ID)
-- FR → BR khi áp dụng nguyên tắc nghiệp vụ chung
 - OQ → BR, FR hoặc UI liên quan
+
+Tham chiếu chỉ theo **một chiều** — không ghi ngược danh sách FR trong BR, không sinh traceability matrix BR → FR. Chi tiết: `./references/br-fr-guidelines.md` §4.
 
 Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải mô tả case và hành vi đủ rõ để đọc độc lập.
 
@@ -554,9 +493,9 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | # | Tiêu chí |
 |---|----------|
 | G2-01 | **Outline hoàn chỉnh** — 8 phần của outline đã có nội dung sơ bộ |
-| G2-02 | **1 group → 1 BR** — Mỗi Requirement Group từ STEP 1B có đúng 1 BR dự kiến |
+| G2-02 | **BR đúng đơn vị** — BR là ràng buộc nghiệp vụ từ STEP 1B, không tách theo option/case; mỗi BR có FR dự kiến thực thi |
 | G2-03 | **Không nội dung lặp** — Không có thông tin nào dự kiến xuất hiện ở nhiều section |
-| G2-04 | **Traceability map** — Customer Request → BR → FR sơ bộ không có lỗ hổng |
+| G2-04 | **Traceability map** — Customer Request → Product Function → FR (và BR được thực thi) sơ bộ không có lỗ hổng |
 
 ### Nhóm 3: Content Quality Gate (GATE 3)
 
@@ -568,11 +507,11 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | 7 | **UI Granularity:** Sub-element có Desc/Format/Behavior riêng → hàng UI-NN riêng |
 | 8 | **UI Format đúng nghĩa:** Format chỉ chứa format dữ liệu, không CSS/visual style |
 | 9 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
-| 10 | **Mỗi FR có:** Trigger + Main Flow (numbered steps), tham chiếu BR khi cần |
-| 11 | **Requirement testable từ UI** — Mọi FR/BR/Behavior có thể kiểm thử bằng hành động và quan sát UI. QA có thể trả lời "tôi làm gì và thấy gì để biết requirement này đúng?" |
+| 10 | **BR/FR checklist** — Pass nhóm BR và FR trong checklist §6 của `./references/br-fr-guidelines.md` |
+| 11 | **Requirement testable** — Mọi FR/Behavior có thể kiểm thử bằng hành động và quan sát. QA có thể trả lời "tôi làm gì và thấy gì để biết requirement này đúng?" BR được kiểm chứng qua FR tham chiếu nó. |
 | 12 | **Cross-reference nhất quán** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
 | 13 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
-| 14 | **Error handling đầy đủ** — Mỗi FR có alternative/error path hoặc "Không có ngoại lệ" |
+| 14 | **Consistency** — Pass nhóm Consistency (CS-1 → CS-5) trong checklist §6 của `./references/br-fr-guidelines.md` |
 | 15 | **NFR có metric cụ thể** — Mỗi NFR có con số đo được (ms, %, lần...) |
 | 16 | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
 | 17 | **Source traceability** — Mỗi BR và FR phải có field Source ghi rõ nguồn gốc |
@@ -583,23 +522,18 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | 18d | **Product Functions scope** — Chỉ liệt kê chức năng lớn, không liệt kê sub-step hay operation riêng lẻ. |
 | 18e | **Definitions purity** — Chỉ chứa định nghĩa thuật ngữ/keyword/abbreviation. Không chứa business logic hay validation rule. |
 | 18f | **Screen Flow scope** — Chỉ mô tả navigation giữa screens/pages. Không chứa UI interaction bên trong màn hình. |
-| 18g | **BR generality** — Mỗi BR có thể áp dụng cho nhiều FR/flow. Logic chỉ dùng trong 1 FR → nằm trong FR đó. FR đủ rõ để đọc độc lập. |
-| 18h | **Appendix non-redundancy** — Appendix không lặp lại hay diễn giải lại FR/BR từ section chính. |
+| 18g | **Appendix non-redundancy** — Appendix không lặp lại hay diễn giải lại FR/BR từ section chính. |
 
 **3B — Requirement Grouping Quality**
 
 | # | Tiêu chí |
 |---|----------|
 | RG-01 | **Requirement grouping** — Mỗi yêu cầu chính được common hóa thành một requirement group trước khi tạo BR. |
-| RG-02 | **BR không bị tách** — Một BR không bị tách thành nhiều BR chỉ vì có nhiều option, trạng thái hoặc case. |
-| RG-03 | **BR mục tiêu độc lập** — Mỗi BR có mục tiêu nghiệp vụ độc lập, không chỉ đại diện cho một UI event hoặc FR. |
-| RG-04 | **Case chi tiết đúng nơi** — Các case chi tiết của BR nằm ở FR, UI hoặc Validation phù hợp. |
-| RG-05 | **SRS có luồng đọc** — SRS có luồng từ Customer Request → Scope → Functions → Supporting Info → BR → UI → FR. |
-| RG-06 | **Section ownership rõ** — Mỗi section có ownership rõ ràng; không lặp lại requirement đã đặc tả đầy đủ. |
-| RG-07 | **Cross-reference có ý nghĩa** — Các section liên kết thông qua ID và tham chiếu có ý nghĩa. |
-| RG-08 | **Low-tech readable** — Người đọc không chuyên kỹ thuật có thể hiểu mục tiêu, phạm vi, chức năng và hành vi sản phẩm. |
-| RG-09 | **FR làm mịn BR** — FR làm mịn BR nhưng không tạo ra bản sao của BR. |
-| RG-10 | **Không BR trùng ý nghĩa** — Không có BR trùng ý nghĩa hoặc BR được tạo chỉ để đáp ứng số lượng ID. |
+| RG-02 | **Case chi tiết đúng nơi** — Các case chi tiết nằm ở FR, UI hoặc Validation phù hợp. |
+| RG-03 | **SRS có luồng đọc** — SRS có luồng từ Customer Request → Scope → Functions → Supporting Info → BR → UI → FR. |
+| RG-04 | **Section ownership rõ** — Mỗi section có ownership rõ ràng; không lặp lại requirement đã đặc tả đầy đủ. |
+| RG-05 | **Cross-reference có ý nghĩa** — Các section liên kết thông qua ID và tham chiếu có ý nghĩa. |
+| RG-06 | **Low-tech readable** — Người đọc không chuyên kỹ thuật có thể hiểu mục tiêu, phạm vi, chức năng và hành vi sản phẩm. |
 
 ### Nhóm 4: Output Quality Gate (GATE 4)
 
@@ -614,7 +548,7 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | 25 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ trong mục 7 |
 | 26 | **User-facing cleanliness audit** — Toàn bộ user-facing field sạch khỏi implementation detail. Code reference chỉ trong `Source`. |
 | 27 | **Flow coherence** — Người đọc không chuyên kỹ thuật có thể theo dõi từ Customer Request đến FR mà không cần quay lại nhiều section |
-| 28 | **Requirement grouping audit** — Không có BR nào tách không cần thiết từ cùng một yêu cầu nghiệp vụ |
+| 28 | **BR/FR audit** — Pass toàn bộ checklist §6 của `./references/br-fr-guidelines.md`, bao gồm Consistency |
 
 ---
 
@@ -687,10 +621,13 @@ Khi domain được detect ở STEP 0:
 | "Ghi metric kỹ thuật vào NFR để developer tham khảo" | NFR là yêu cầu QA kiểm thử từ góc nhìn người dùng — chỉ ghi metric người dùng cảm nhận được. |
 | "Platform difference ghi implementation cho chắc" | Platform difference phải trả lời: người dùng trên platform này thấy gì khác? Không phải: code chạy khác nhau thế nào. |
 | "Tôi đang reverse-engineering nên phải ghi tên hàm cho rõ" | Reverse-engineering không có nghĩa là copy code vào SRS. Quy trình: implementation → behavior → user-facing. Tên hàm vào Source. |
-| "Có 3 option nên phải có 3 BR" | Số lượng BR không tăng theo số option. 3 option của cùng 1 setting = 1 BR + 3 case FR. |
+| "Có 3 option nên phải có 3 BR" | Số lượng BR không tăng theo số option. 3 option của cùng 1 setting = tối đa 1 BR (nếu có ràng buộc nghiệp vụ) + các case trong FR. |
 | "Mỗi case xử lý quan trọng, phải có BR riêng" | Case xử lý thuộc FR. BR là nguyên tắc nghiệp vụ, không phải case. |
 | "Không cần Customer Request vì ai cũng biết bối cảnh" | Customer Request là section bắt buộc — làm rõ mục đích cho người đọc mới và người không chuyên kỹ thuật. |
-| "Có thể lặp lại BR ở FR để tiện đọc" | Single Source of Truth. Lặp lại tạo divergence khi BR bị sửa. Tham chiếu BR-ID thay vì copy. |
+| "Có thể lặp lại BR ở FR để tiện đọc" | Single Source of Truth. Lặp lại tạo divergence khi BR bị sửa. FR mô tả hành vi + ghi "theo BR-xxx"; giá trị/điều kiện chỉ nằm ở BR. |
+| "Rule này chỉ 1 FR dùng, ghi luôn con số vào FR cho gọn" | Ngưỡng/giới hạn/công thức nghiệp vụ có thể thay đổi → đặt ở BR để có một nơi định nghĩa rõ ràng. |
+| "Viết BR dạng 'hệ thống hiển thị…' cho dễ test" | Đó là FR. BR là ràng buộc nghiệp vụ, được kiểm chứng qua FR tham chiếu nó. |
+| "Thêm traceability matrix BR → FR cho đầy đủ" | Matrix là bản sao thứ hai của tham chiếu FR → BR, sẽ lệch khi sửa. Cần tra ảnh hưởng → tìm BR-ID. |
 | "Outline STEP 2 mất thời gian với feature nhỏ" | Outline 5 phút tiết kiệm 30 phút sửa BR trùng lặp. LUÔN thực hiện STEP 2 — dù ngắn. |
 
 ---
@@ -712,7 +649,8 @@ Khi skill detect `{spec_dir}/SRS.md` đã tồn tại, hoặc user yêu cầu s�
 1. **Đọc SRS hiện tại** — load file `{spec_dir}/SRS.md`
 2. **Xác định scope sửa** — từ yêu cầu user hoặc từ input mới. So sánh input mới với SRS hiện tại để tìm diff.
 3. **Phân tích impact:**
-   - Sửa BR → check FR nào tham chiếu BR đó
+   - Sửa BR → tìm BR-ID để check mọi FR/VAL tham chiếu BR đó
+   - Sửa giá trị nghiệp vụ (ngưỡng, giới hạn, công thức) → sửa tại nơi định nghĩa duy nhất; rà text ERR có chứa giá trị cũ
    - Sửa UI → check VAL và FR liên quan
    - Sửa FR → check UI Behavior trỏ đến FR đó
    - Thêm/xóa field → update UI + VAL + ERR tương ứng

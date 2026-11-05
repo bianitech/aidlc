@@ -7,19 +7,39 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 
 ## Business Rule
 
-❌ **Bad:**
+> Định nghĩa, quy tắc và pattern BR → FR đầy đủ: `./br-fr-guidelines.md`.
+
+❌ **Bad — mơ hồ, mô tả hệ thống thay vì rule:**
 ```
 ### BR-001
 - **Rule:** Hệ thống phải xử lý đăng nhập một cách an toàn và hợp lý
 - **Note:**
 ```
 
-✅ **Good:**
+❌ **Bad — hành vi UI trong BR:**
 ```
 ### BR-001
-- **Rule:** Nếu user nhập sai mật khẩu 5 lần liên tiếp → khóa tài khoản 30 phút. Đếm reset khi đăng nhập thành công.
+- **Rule:** Khi user nhập sai mật khẩu 5 lần, hệ thống hiển thị popup báo khóa tài khoản.
+```
+
+✅ **Good — rule nghiệp vụ, rõ boundary và điều kiện reset:**
+```
+### BR-001
+- **Rule:** Tài khoản bị khóa 30 phút khi nhập sai mật khẩu 5 lần liên tiếp. Số lần sai được tính lại từ 0 sau mỗi lần đăng nhập thành công.
 - **Source:** URD mục 3.2 "Security Requirements"
-- **Note:** Áp dụng cho cả login form và API authentication.
+- **Note:** Áp dụng cho mọi hình thức đăng nhập.
+```
+
+✅ **FR thực thi BR-001 — tham chiếu, không chép con số:**
+```
+### FR-02
+- **Trigger:** User nhấn "Đăng nhập" (UI-03)
+- **Main Flow:**
+  1. Kiểm tra thông tin đăng nhập
+  2. Nếu đúng → đưa user vào màn hình Trang chủ
+- **Alternative / Error:**
+  - Sai mật khẩu → hiển thị ERR-001
+  - Tài khoản đang bị khóa (theo BR-001) → hiển thị ERR-002, không cho đăng nhập
 ```
 
 ---
@@ -143,16 +163,18 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 
 ## State / Enum — Chuyển từ implementation sang UI label
 
+> Hiển thị badge là hành vi UI → thuộc UI Behavior / FR, không phải BR.
+
 ❌ **Bad:**
 ```
-### BR-005
-- **Rule:** Khi state là `ON_AIR`, hiển thị badge trạng thái.
+### UI-04
+- **Behavior:** Khi state là `ON_AIR`, hiển thị badge trạng thái.
 ```
 
 ✅ **Good:**
 ```
-### BR-005
-- **Rule:** Khi chương trình đang phát sóng, hiển thị badge "NOW ON AIR".
+### UI-04
+- **Behavior:** Khi chương trình đang phát sóng, hiển thị badge "NOW ON AIR".
 ```
 
 ---
@@ -177,14 +199,16 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 
 ❌ **Bad:**
 ```
-### BR-010
-- **Rule:** Dùng debounce 500ms khi user nhập để tránh query quá nhiều lần.
+### FR-04
+- **Main Flow:**
+  1. Dùng debounce 500ms khi user nhập để tránh query quá nhiều lần.
 ```
 
 ✅ **Good:**
 ```
-### BR-010
-- **Rule:** Khi người dùng dừng nhập ít nhất 500ms, hệ thống mới thực hiện tìm kiếm.
+### FR-04
+- **Main Flow:**
+  1. Khi người dùng dừng nhập ít nhất 500ms, hệ thống thực hiện tìm kiếm.
 ```
 
 ---
@@ -195,10 +219,10 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 - **Rule:** Áp dụng FIFO khi queue vượt 1.000 items — removeAt(0) để loại bỏ item cũ nhất.
 ```
 
-✅ **Good:**
+✅ **Good — chính sách lưu giữ, không mô tả cơ chế:**
 ```
 ### BR-011
-- **Rule:** Khi danh sách vượt 1.000 mục, mục cũ nhất tự động bị loại bỏ.
+- **Rule:** Danh sách bình luận chỉ giữ tối đa 1.000 bình luận gần nhất.
 ```
 
 ---

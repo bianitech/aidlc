@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 5.0.0
+version: 5.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -116,10 +116,10 @@ python3 <skill-dir>/scripts/export_doc.py  {spec_dir}/BD.md  [output.docx]
 
 ## Requirement Language — Dùng chung
 
-| Từ | Ý nghĩa | Ví dụ |
-|----|----------|-------|
-| **phải** / **shall** | Bắt buộc | "Hệ thống phải hiển thị thông báo lỗi ERR-001" |
-| **nên** / **should** | Khuyến nghị | "Hệ thống nên cache kết quả trong 5 phút" |
-| **có thể** / **may** | Tùy chọn | "Hệ thống có thể hỗ trợ dark mode" |
+| Cách viết | Dùng khi | Ví dụ |
+|-----------|----------|-------|
+| Câu khẳng định / **phải** / **shall** | Bắt buộc — mặc định của mọi BR, FR, NFR. Không cần lặp "phải" ở từng bước Main Flow. | "Hệ thống hiển thị thông báo lỗi ERR-001" |
+| **Người dùng có thể / được** | Mô tả quyền của người dùng | "Chỉ chủ sở hữu được đổi chế độ hiển thị" |
+| **nên** / **có thể** / **dự kiến** với chủ ngữ là hệ thống | Không dùng trong requirement. Chưa chắc chắn → `[ASSUMPTION]` + Open Question (SRS) hoặc Open Issue (BD) | ~~"Hệ thống nên cache kết quả"~~ |
 
 Không dùng từ mơ hồ: "nhanh", "hiệu quả", "thân thiện", "hợp lý", "phù hợp".

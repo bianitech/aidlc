@@ -67,12 +67,12 @@ status: draft
 
 ## 2. Business Rules
 
-<!-- Quy tắc nghiệp vụ có tính tổng quát — mỗi BR đại diện cho một yêu cầu nghiệp vụ chính (Requirement Group).
-     Một BR có thể áp dụng cho nhiều FR/flow. Không tách BR chỉ vì có nhiều option, trạng thái hoặc case. -->
+<!-- Chính sách / ràng buộc nghiệp vụ: điều gì phải đúng, không phụ thuộc hệ thống. Đây là nơi DUY NHẤT định nghĩa ngưỡng, giới hạn, công thức nghiệp vụ.
+     Không mô tả hệ thống/UI làm gì. Không tách BR theo option/case. Không có ràng buộc nghiệp vụ → ghi "Không có". -->
 
 | ID | Rule | Source | Note |
 |----|------|--------|------|
-| BR-001 | <!-- Nguyên tắc/chính sách/giới hạn nghiệp vụ có tính tổng quát. VD: "Người dùng có thể cấu hình chế độ Public với hai lựa chọn On và Off. Hệ thống áp dụng hành vi tương ứng." — các case On/Off chi tiết xuống FR. --> | <!-- URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | |
+| BR-001 | <!-- Rõ scope, điều kiện, boundary (≥ / >), ngoại lệ. VD: "Đơn hàng có tổng giá trị ≥ 10.000.000 VND phải được quản lý phê duyệt trước khi giao hàng." --> | <!-- URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | |
 
 ---
 
@@ -110,12 +110,12 @@ status: draft
 
 ## 4. Functional Requirements
 
-<!-- Chi tiết từng chức năng. Mô tả luồng xử lý và case cụ thể. Tham chiếu BR khi cần. Mô tả WHAT, không HOW.
-     FR làm mịn BR nhưng không tạo ra bản sao của BR. -->
+<!-- 1 FR = 1 trigger / 1 mục tiêu người dùng. Mô tả WHAT, không HOW.
+     Ghi "theo BR-xxx" tại bước áp dụng rule — không chép lại ngưỡng/điều kiện/công thức của BR. -->
 
 | ID | Trigger | Main Flow | Alternative / Error | Source | Note |
 |----|---------|-----------|---------------------|--------|------|
-| FR-01 | <!-- Sự kiện/điều kiện kích hoạt. VD: User click nút "Lưu" --> | 1. <br>2. <br>3. | <!-- Luồng thay thế hoặc xử lý lỗi. Ghi "Không có ngoại lệ" nếu không có --> | <!-- URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | <!-- Tech constraint nếu bắt buộc. Main Flow chỉ mô tả WHAT, không HOW --> |
+| FR-01 | <!-- Sự kiện/điều kiện kích hoạt. VD: User click nút "Lưu" --> | 1. <br>2. <br>3. <!-- Bước cuối là kết quả quan sát được --> | <!-- Hành vi khi điều kiện/BR không thỏa (VD: từ chối, hiển thị ERR-xxx). Ghi "Không có ngoại lệ" nếu không có --> | <!-- URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | <!-- Tech constraint nếu bắt buộc. Main Flow chỉ mô tả WHAT, không HOW --> |
 
 ---
 
