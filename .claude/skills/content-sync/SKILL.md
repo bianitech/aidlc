@@ -1,6 +1,6 @@
 ---
 name: content-sync
-version: 1.0.0
+version: 1.1.0
 description: >-
   Đồng bộ nội dung từ source/ sang dict/ cho tất cả platform (Claude, Cursor,
   Codex, Kiro). Dùng skill này khi người dùng yêu cầu sync, đồng bộ, cập nhật
@@ -36,7 +36,7 @@ Nếu `.sync.log` chưa tồn tại, coi như tất cả file đều cần sync.
 
 ### Bước 2: Xác định file cần sync
 
-Quét `source/rules/*.md`, `source/skills/*/` và `source/plugins/*/skills/*/` để tìm:
+Quét `source/rules/*.md`, `source/skills/*/`, `source/plugins/*/` (Claude) và `source/plugins/*/skills/*/` (platform khác) để tìm:
 - File có version mới hơn so với `.sync.log`
 - File source mới chưa có trong log
 - File source đã bị xóa (có trong log nhưng không còn trong source)
@@ -47,14 +47,17 @@ Với mỗi file source cần sync, cập nhật target theo đúng mapping:
 
 | Source | Claude | Cursor | Codex | Kiro |
 |--------|--------|--------|-------|------|
-| `source/rules/*.md` | `dict/claude/rules/*.md` | `dict/cursor/rules/*.mdc` | Merge vào `dict/codex/AGENTS.md` | `dict/kiro/steering/*.md` |
+| `source/rules/*.md` | `dict/claude/rules/*.md` (trừ `<plugin>-*-trigger.md`) | `dict/cursor/rules/*.mdc` | Merge vào `dict/codex/AGENTS.md` | `dict/kiro/steering/*.md` |
 | `source/skills/<name>/` | `dict/claude/skills/<name>/` | `dict/cursor/skills/<name>/` | `dict/codex/skills/<name>/` | `dict/kiro/skills/<name>/` |
-| `source/plugins/<plugin>/skills/<name>/` | `dict/claude/skills/<plugin>-<name>/` | `dict/cursor/skills/<plugin>-<name>/` | `dict/codex/skills/<plugin>-<name>/` | `dict/kiro/skills/<plugin>-<name>/` |
-| `source/plugins/<plugin>/shared/aidlc.config.yml` | `dict/claude/aidlc.config.yml` | `dict/cursor/aidlc.config.yml` | `dict/codex/aidlc.config.yml` | `dict/kiro/aidlc.config.yml` |
+| `source/plugins/<plugin>/` (toàn bộ plugin) | `dict/claude/plugins/<plugin>/` | — | — | — |
+| `source/plugins/<plugin>/skills/<name>/` | (nằm trong plugin ở trên) | `dict/cursor/skills/<plugin>-<name>/` | `dict/codex/skills/<plugin>-<name>/` | `dict/kiro/skills/<plugin>-<name>/` |
+| `source/plugins/<plugin>/shared/aidlc.config.yml` | (nằm trong plugin ở trên) | `dict/cursor/aidlc.config.yml` | `dict/codex/aidlc.config.yml` | `dict/kiro/aidlc.config.yml` |
 
-> Skill trong plugin khi sync sang `dict/` đổi tên thành `<plugin>-<name>` (vd. `source/plugins/aidlc/skills/review/` → `dict/*/skills/aidlc-review/`), đồng thời đổi `name:` trong SKILL.md và lệnh `/<plugin>:<name>` thành `/<plugin>-<name>`.
+> **Claude hỗ trợ plugin** → `dict/claude/` giữ đúng cấu trúc `source/`: plugin sync nguyên khối sang `dict/claude/plugins/<plugin>/` (`.claude-plugin/plugin.json`, `skills/`, `shared/`, `hooks/`, `README.md`). **Không** tách skill của plugin thành `dict/claude/skills/<plugin>-<name>/`, không đổi `name:`, giữ lệnh `/<plugin>:<name>`, giữ `shared/` và các tham chiếu `../../shared/...` như source. Dịch cả text tiếng Việt trong `plugin.json`, `hooks.json`, `hooks/*.md` và comment/chuỗi prompt trong hook `.js`; sau đó chạy test hook (nếu có) để chắc không vỡ. Rule trigger của skill trong plugin (`source/rules/<plugin>-*-trigger.md`, vd. `aidlc-review-trigger.md`) **không** sync sang `dict/claude/rules/` — hook SessionStart của plugin đã nạp quy tắc kích hoạt, sync thêm sẽ trùng.
 >
-> `source/plugins/<plugin>/shared/*.md` không có thư mục tương ứng trong `dict/`: khi sync, thay dòng "Đọc `../../shared/<file>.md` ..." trong SKILL.md bằng nội dung file đó (bỏ heading H1), giữ nguyên bảng biến bên dưới.
+> **Cursor, Codex, Kiro** (không hỗ trợ plugin): skill trong plugin khi sync đổi tên thành `<plugin>-<name>` (vd. `source/plugins/aidlc/skills/review/` → `dict/*/skills/aidlc-review/`), đồng thời đổi `name:` trong SKILL.md và lệnh `/<plugin>:<name>` thành `/<plugin>-<name>`. `source/plugins/<plugin>/shared/*.md` không có thư mục tương ứng: thay dòng "Đọc `../../shared/<file>.md` ..." trong SKILL.md bằng nội dung file đó (bỏ heading H1), giữ nguyên bảng biến bên dưới.
+>
+> Trước khi ghi vào một thư mục target, xem `git log` của nó: nếu target từng bị xoá có chủ ý (commit "remove ...") hoặc mapping mâu thuẫn với hiện trạng `dict/` → dừng và hỏi user, không tự tạo lại.
 
 ### Bước 4: Quy tắc chuyển đổi
 
@@ -110,22 +113,23 @@ File `.sync.log` nằm ở root workspace, dùng JSON để dễ parse:
 ```json
 {
   "last_sync": "2025-07-14T10:30:00Z",
-  "skill_version": "1.0.0",
+  "skill_version": "1.1.0",
   "entries": {
     "rules/communication.md": {
-      "version": "1.0.0",
-      "synced_at": "2025-07-14T10:30:00Z",
-      "platforms": ["claude", "cursor", "codex", "kiro"]
+      "platforms": {
+        "claude": { "version": "1.1.0", "synced_at": "2025-07-14T10:30:00Z" },
+        "cursor": { "version": "1.0.0", "synced_at": "2025-07-01T08:00:00Z" }
+      }
     },
-    "rules/aidlc-workflow-trigger.md": {
-      "version": "1.0.0",
-      "synced_at": "2025-07-14T10:30:00Z",
-      "platforms": ["claude", "cursor", "codex", "kiro"]
+    "plugins/aidlc": {
+      "platforms": {
+        "claude": { "version": "<md5 của toàn bộ file plugin>", "synced_at": "2025-07-14T10:30:00Z" }
+      }
     },
-    "skills/aidlc-workflow": {
-      "version": "3.0.0",
-      "synced_at": "2025-07-14T10:30:00Z",
-      "platforms": ["claude", "cursor", "codex", "kiro"]
+    "plugins/aidlc/skills/review": {
+      "platforms": {
+        "cursor": { "version": "4.1.0", "synced_at": "2025-07-14T10:30:00Z" }
+      }
     }
   }
 }
@@ -135,14 +139,16 @@ File `.sync.log` nằm ở root workspace, dùng JSON để dễ parse:
 
 - **Rules**: đọc field `version` trong YAML front-matter của file source
 - **Skills**: đọc field `version` trong YAML front-matter của `SKILL.md` trong thư mục skill source
+- **Plugin (Claude)**: hash MD5 của toàn bộ file trong `source/plugins/<plugin>/` (bỏ `__pycache__`, `.DS_Store`) — vì sửa `hooks/`, `shared/` hay skill đều phải sync lại cả plugin
 - Nếu file source không có field `version`, dùng hash MD5 của nội dung file làm version
+- Version ghi **theo từng platform** (`platforms.<platform>.version`): sync một phần platform chỉ cập nhật platform đó, platform khác giữ version cũ (để vẫn báo out of date). Log cũ dạng `version` + `platforms: [...]` → đổi sang dạng này khi ghi.
 
 ### Logic kiểm tra
 
 ```
 Với mỗi entry trong source:
   1. Lấy version hiện tại từ source file
-  2. Lấy version đã ghi trong .sync.log
+  2. Lấy version đã ghi trong .sync.log cho platform đang xét
   3. Nếu khác nhau → cần sync
   4. Nếu không có trong .sync.log → file mới, cần sync
   5. Nếu giống nhau → bỏ qua (unchanged)
