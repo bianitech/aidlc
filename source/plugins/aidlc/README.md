@@ -18,25 +18,41 @@ Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình đ�
 
 **Yêu cầu**
 
-- Claude Code (đã có sẵn Node.js — hook của plugin chạy bằng Node).
+- Node.js (hook của plugin chạy bằng Node).
 - Python 3 — chỉ cần khi xuất file:
   - DOCX (SRS/BD): `pip install python-docx`
   - Excel (test case): `pip install openpyxl`
   - Đánh dấu wireframe HTML: `pip install beautifulsoup4`
 
+### dành cho Claude Code
+
 **Chạy thử plugin từ thư mục local**
 
 ```bash
-# Bản tiếng Việt
-claude --plugin-dir path/to/ai-skills/source/plugins/aidlc
+claude --plugin-dir <đường-dẫn-hoặc-git-url-tới-ai-skills>
 
-# Bản tiếng Anh
-claude --plugin-dir path/to/ai-skills/dict/claude/plugins/aidlc
 ```
 
-Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của plugin đã được nạp.
+### dành cho VS Claude Extension
 
-**Cài cho team:** khi plugin đã được thêm vào marketplace của team, cài bằng `/plugin install aidlc@<tên-marketplace>`.
+**Cài ở scope project**
+
+Repo `ai-skills` là một marketplace (khai báo ở `.claude-plugin/marketplace.json`, tên `ai-skills`). Chạy trong terminal, tại thư mục gốc của dự án cần dùng plugin:
+
+```bash
+claude plugin marketplace add <đường-dẫn-hoặc-git-url-tới-ai-skills> --scope project
+claude plugin install aidlc@ai-skills --scope project
+```
+
+- Cấu hình được ghi vào `.claude/settings.json` của dự án. Commit file này để cả team dùng chung.
+- Nên dùng git URL cho team. Đường dẫn local chỉ chạy được trên máy có đúng đường dẫn đó.
+- Chỉ muốn dùng riêng cho bạn trong dự án này: thay `--scope project` bằng `--scope local` (ghi vào `.claude/settings.local.json`).
+- Khởi động lại Claude Code sau khi cài.
+- Cập nhật khi plugin có bản mới: `claude plugin marketplace update ai-skills`.
+
+### Sau khi cài
+
+Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của plugin đã được nạp.
 
 ---
 
