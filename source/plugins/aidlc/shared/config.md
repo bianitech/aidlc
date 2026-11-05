@@ -17,6 +17,7 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 | `steering_dir` | `docs/steering` | Steering cấp dự án (`product.md`, `tech.md`, `structure.md`) |
 | `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm (perspective) của dự án |
+| `review_impact_analysis` | `false` | `aidlc:review` có phân tích phạm vi ảnh hưởng của code change không. `true` → thêm bước phân tích, bảng "Phạm vi ảnh hưởng" và mục dev xác nhận trong report |
 
 ## Cấu trúc thư mục spec
 

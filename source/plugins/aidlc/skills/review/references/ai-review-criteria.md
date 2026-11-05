@@ -1,94 +1,84 @@
-# Tiêu chí AI Review
+# Câu hỏi soi code — AI Review
 
-> AI sử dụng danh sách này ở Step 1 để tự review code đã triển khai. Nếu dự án
-> có `{steering_dir}/`, ưu tiên quy ước trong steering hơn best practice mặc định.
+> Dùng ở bước "Soi code" của AI Review. Đây là câu hỏi gợi ý, không phải checklist để chấm đủ: chỉ ghi finding cho điều tìm thấy và đã kiểm chứng. Steering (`{steering_dir}/`) có quy ước riêng → ưu tiên steering hơn best practice mặc định.
 >
-> Các tiêu chí được ký hiệu `[NHÓM-NN]` để traceable trong report. Một số tiêu
-> chí có nhãn `(áp dụng nếu phù hợp)` — đánh N/A kèm lý do nếu không áp dụng.
+> Mỗi góc nhìn có một dòng **AI hay sai ở đâu** — chỗ code do AI viết thường lệch, nên soi kỹ hơn.
 
 ---
 
-## Nhóm 1 — Coding Conventions & Cấu trúc (CONV)
+## 1. Đúng spec và phạm vi
 
-**Lý do nhóm này quan trọng:** AI đôi khi tạo file ở sai thư mục, dùng naming
-không nhất quán, viết code không đúng code style của tech stack, hoặc để lại
-placeholder chưa xóa — những lỗi nhỏ nhưng gây noise lớn khi review.
+**AI hay sai ở đâu:** thêm tính năng ngoài yêu cầu, sửa file ngoài scope, hiểu đúng câu chữ nhưng sai ý định.
 
-- **[CONV-01]** Naming convention (biến, hàm, class, file) tuân thủ đúng quy ước đã định trong steering hoặc convention của tech stack.
-- **[CONV-02]** Code style và formatting (indentation, line length, dấu cách, newline, trailing whitespace) tuân thủ theo thứ tự ưu tiên: steering → linter/formatter config trong repo → convention đang dùng phổ biến trong code hiện tại → tiêu chuẩn mặc định của ngôn ngữ (PSR-12 cho PHP, PEP 8 cho Python, Google Style cho Java/Go, StandardJS cho JS…).
-- **[CONV-03]** File mới được tạo đúng thư mục theo kiến trúc đã có; không tự tạo layer/thư mục mới ngoài thiết kế.
-- **[CONV-04]** Import path/module path nhất quán với cấu trúc thư mục thực tế.
-- **[CONV-05]** Comment và docstring (nếu có) theo đúng style quy ước dự án (ví dụ: JSDoc, docstring Python, Godoc).
-- **[CONV-06]** Không có dead code, `TODO`, `FIXME`, `pass`, hay placeholder chưa được thay thế.
+Chỉ áp dụng khi có nguồn requirement (`tasks.md` → `requirements.md` → PR description → yêu cầu của user trong session).
 
----
+- Code làm đủ và chỉ làm những gì requirement yêu cầu? Có tính năng, tham số, nhánh nào không ai yêu cầu?
+- Có file nào bị sửa ngoài phạm vi đã thống nhất?
+- Chỗ spec mơ hồ, code chọn cách hiểu nào? Có hợp lý với ý định nghiệp vụ không, hay cần dev xác nhận?
+- Có `design.md` / BD đã duyệt: code có lệch quyết định thiết kế (luồng, contract, data model) không? Lệch — kể cả khi đúng về kỹ thuật → ❌ Required: sửa code hoặc cập nhật tài liệu design.
 
-## Nhóm 2 — Đúng Phạm Vi Spec (SCOPE)
+## 2. Correctness
 
-**Lý do nhóm này quan trọng:** AI có xu hướng "thêm thắt" tính năng ngoài yêu
-cầu hoặc sửa file không thuộc scope, gây side-effect khó kiểm soát.
+**AI hay sai ở đâu:** viết happy path tốt nhưng bỏ sót error path, edge case, và retry.
 
-**Điều kiện áp dụng:** Nhóm này chỉ áp dụng khi có ít nhất một nguồn requirements xác định được (theo thứ tự ưu tiên: `tasks.md` → `requirements.md` → PR description → yêu cầu của người dùng trong session). **Nếu không có nguồn nào → đánh toàn bộ nhóm là N/A, ghi lý do "Không có requirements".**
+- Code có làm đúng điều test (hoặc spec) nói nó phải làm?
+- Edge case: null/empty, giá trị biên, danh sách rỗng, giá trị trùng?
+- Error path: lỗi từ DB/API/IO được xử lý thế nào? Response lỗi có đúng format và convention của dự án?
+- Có shared state, race condition, off-by-one, trạng thái không nhất quán khi một bước giữa chừng thất bại?
+- Operation có thể bị gọi lại (HTTP retry, queue re-delivery, scheduled job) — gọi lại có an toàn (idempotent)?
+- Có hardcode giá trị cấu hình (URL, timeout, limit, key) thay vì lấy từ config/env/constants?
 
-- **[SCOPE-01]** Logic code khớp chính xác với requirements — không thiếu feature, không thêm feature ngoài spec.
-- **[SCOPE-02]** Không có file nào bị sửa ngoài phạm vi đã thống nhất.
+## 3. Readability và đơn giản
 
----
+**AI hay sai ở đâu:** code dài, lặp, thêm abstraction không cần thiết; đặt tên đúng kỹ thuật nhưng lệch thuật ngữ dự án.
 
-## Nhóm 3 — Clean Code (CLEAN)
+- Tên biến/hàm/class/file theo convention của steering và dùng đúng thuật ngữ dự án đang dùng nhất quán?
+- Có làm được với ít code hơn? Abstraction có đáng với độ phức tạp nó thêm vào (chưa tới use case thứ ba thì chưa cần tổng quát hoá)?
+- Có copy-paste logic đã có ở chỗ khác, hoặc viết lại helper đã có sẵn?
+- Có nhánh điều kiện mới gắn vào một flow không liên quan?
+- Có dead code, `TODO`, `FIXME`, placeholder chưa thay?
+- Format/style là việc của linter — chỉ ghi ⚠️ Nit khi repo không có linter/formatter và code lệch rõ với code xung quanh.
 
-**Lý do nhóm này quan trọng:** AI có xu hướng viết code dài, lặp, hoặc thêm
-abstraction không cần thiết — đặc biệt khi prompt không ràng buộc rõ phạm vi.
+## 4. Kiến trúc và tích hợp
 
-- **[CLEAN-01]** **SRP** (Single Responsibility): mỗi hàm/class làm một việc rõ ràng, không phình trách nhiệm.
-- **[CLEAN-02]** **DRY** (Don't Repeat Yourself): không copy-paste logic; phần lặp lại được extract thành hàm/module dùng chung.
-- **[CLEAN-03]** **KISS/YAGNI**: chọn giải pháp đơn giản nhất đủ dùng; không thêm abstraction/tham số/nhánh cho tình huống chưa ai yêu cầu.
+**AI hay sai ở đâu:** tạo file sai thư mục, tự thêm layer, tích hợp lệch interface đã định.
 
----
+- File mới nằm đúng thư mục theo kiến trúc (`structure.md`)? Có tự tạo layer/thư mục ngoài thiết kế?
+- Import/dependency đi đúng chiều, không vòng?
+- Code gọi module khác có đúng interface/contract đã định?
+- Có phá backward compatibility của API/interface dùng chung mà design không có migration path?
+- Logic riêng của feature có bị đặt vào module dùng chung?
+- Refactor có thật sự giảm độ phức tạp, hay chỉ dời nó sang chỗ khác?
 
-## Nhóm 4 — Correctness (CORR)
+## 5. Security
 
-**Lý do nhóm này quan trọng:** AI thường viết happy path tốt nhưng hay bỏ sót
-error path, edge case, và không xử lý idempotency cho các operation có thể retry.
+**AI hay sai ở đâu:** để credential trong code, bỏ qua validation, log dữ liệu nhạy cảm.
 
-- **[CORR-01]** Happy path chạy đúng end-to-end theo design.
-- **[CORR-02]** Error path trả response đúng format và convention đã định (status code, error message structure).
-- **[CORR-03]** Edge case được xử lý: null/empty input, boundary values.
-- **[CORR-04]** Concurrent access được xử lý đúng (áp dụng nếu có shared state, race condition, hay lock). _(áp dụng nếu phù hợp)_
-- **[CORR-05]** Không hardcode giá trị cấu hình; lấy từ config / env / constants.
-- **[CORR-06]** Side-effect an toàn khi retry — idempotency được đảm bảo nếu operation có thể được gọi lại (HTTP retry, queue re-delivery, scheduled job). _(áp dụng nếu phù hợp)_
+- Có credential, secret, token trong code, comment, string literal, hoặc log?
+- Input từ bên ngoài được validate ở đúng layer theo design?
+- Có SQL injection, path traversal, XSS, mass assignment, insecure deserialization?
+- Kiểm tra quyền (authentication/authorization) có ở mọi chỗ cần?
+- Log có chứa password, token, session, PII?
 
----
+## 6. Performance
 
-## Nhóm 5 — Logging & Observability (LOG)
+**AI hay sai ở đâu:** query trong vòng lặp, lấy dữ liệu không giới hạn.
 
-**Lý do nhóm này quan trọng:** AI hay quên log hoặc log quá nhiều. Thiếu log
-ở điểm quan trọng khiến debug production rất khó; log sensitive data là rủi ro
-bảo mật.
+- Có N+1 query, query trong vòng lặp?
+- Có lấy dữ liệu không giới hạn, list endpoint thiếu pagination?
+- Có thao tác đồng bộ nặng trong request path đáng lẽ nên async?
+- Có tạo object lớn hoặc tính toán lặp lại trong hot path?
 
-- **[LOG-01]** Có log đủ để debug khi xảy ra lỗi production (log input, output, error detail tại các điểm quan trọng).
-- **[LOG-02]** Log level phù hợp (info / warn / error) — không verbose quá mức, không thiếu.
-- **[LOG-03]** Không log thông tin nhạy cảm (password, token, session, PII).
+## 7. Logging và vận hành
 
----
+**AI hay sai ở đâu:** quên log ở điểm quan trọng, hoặc log quá nhiều.
 
-## Nhóm 6 — Security (SEC)
+- Khi lỗi xảy ra trên production, log có đủ để debug (input, output, error detail ở điểm quan trọng)?
+- Log level phù hợp (info / warn / error)?
 
-**Lý do nhóm này quan trọng:** AI đôi khi để credential trong code, bỏ qua
-validation input, hoặc không filter output — những lỗi bảo mật cơ bản nhưng
-nghiêm trọng.
+## 8. Dependency
 
-- **[SEC-01]** Không lộ credential, secret, hoặc thông tin nhạy cảm trong code (kể cả trong comment hay string literal).
-- **[SEC-02]** Input từ bên ngoài được validate đúng layer theo design (không validate sai tầng, không bỏ qua).
-- **[SEC-03]** Không có lỗ hổng phổ biến: SQL injection, path traversal, XSS, mass assignment, insecure deserialization.
+**AI hay sai ở đâu:** thêm thư viện khi stack hiện có đã làm được, dùng wildcard version.
 
----
-
-## Nhóm 7 — Dependency & Integration (DEP)
-
-**Lý do nhóm này quan trọng:** AI hay dùng wildcard version hoặc tích hợp không
-đúng interface đã định, gây vỡ contract sau khi dependency update.
-
-- **[DEP-01]** Version của dependency mới được pin cụ thể (không dùng `*`, `latest` — trừ khi đó là convention dự án đã định trong steering).
-- **[DEP-02]** Code tích hợp đúng với interface/contract của các module khác trong dự án.
-- **[DEP-03]** Không break backward compatibility của shared API/interface trừ khi design đã định rõ migration path.
+- Dependency mới có thật sự cần, hay stack hiện có đã làm được?
+- Version được pin cụ thể (không `*`, `latest` — trừ khi steering cho phép)?

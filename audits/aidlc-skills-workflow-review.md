@@ -20,7 +20,7 @@ Cả 4 skill đều có workflow, không skill nào thiếu hẳn. Mức độ r
 
 | Skill | Mức rõ ràng | Vấn đề chính |
 |---|---|---|
-| **review** | 🔴 Kém nhất | Thứ tự bước rải ở 8 section, 3 cách đánh số khác nhau, một số nhánh không dẫn tới đâu |
+| **review** | 🔴 Kém nhất | Thứ tự bước rải ở 8 section, 3 cách đánh số khác nhau, một số nhánh không dẫn tới đâu — ✅ đã sửa (`4.0.0`: điều tra, diễn đạt, workflow) |
 | **workflow** | 🟡 Trung bình | Bước bên trong từng flow rõ; phần chọn flow có 3 chỗ cùng ghi "làm trước tiên" — ✅ đã sửa |
 | **spec** | 🟡 Trung bình | Tạo mới chặt chẽ (STEP + GATE); Mode Edit sơ sài — ✅ đã sửa |
 | **testcase** | 🟢 Tốt nhất | Chạy tuần tự Chuẩn bị → Phase 1–4 → Output; chỉ thiếu luồng cập nhật file đã có — ✅ đã sửa |
@@ -30,6 +30,8 @@ Thứ tự ưu tiên điều chỉnh: **review → workflow → spec (Mode Edit)
 ---
 
 ## 1. review
+
+> Thảo luận về cách điều tra, diễn đạt và trình bày report: [aidlc-review-skill-discussion.md](aidlc-review-skill-discussion.md).
 
 ### Vấn đề
 

@@ -2,6 +2,50 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.0.0]
+
+Sửa workflow theo `audits/aidlc-review-skill-discussion.md` mục 9.
+
+### Added
+
+- **§ Quy trình:** mục điều hướng duy nhất (bước 0–7 + R); các section chi tiết đánh số theo bước.
+- **Bước 0 — Xác định mode:** tìm report mới nhất cùng `{task}`; còn ❌ chưa resolve hoặc phần Dev/Tech còn placeholder, và user yêu cầu review lại → Re-review.
+- **Config `review_impact_analysis`** (mặc định `false`): bật/tắt phân tích phạm vi ảnh hưởng, bảng "Phạm vi ảnh hưởng" và mục dev xác nhận.
+- **Dòng `Commit`** trong header report — re-review đọc diff từ commit này tới HEAD.
+- **Kiểm kích thước thay đổi:** diff > ~1000 dòng → finding ⚠️ Consider đề xuất tách.
+- **Chuyển report format cũ** (< 3.0) sang format mới khi re-review, giữ Action/History/trạng thái/số thứ tự.
+
+### Changed
+
+- **BREAKING — Đổi tên Peer Review → Tech Review:** phần report, section SKILL.md, `references/peer-review-guide.md` → `references/tech-review-guide.md`. Bỏ cách gọi "Step 1/2/3"; dùng tên phần AI Review / Dev Self-Review / Tech Review.
+- **Nhánh AI fix:** sửa → hỏi trước khi xoá code không còn dùng → chạy lại test/lint → cập nhật từng finding (Action, History `AI fix`, resolve) → còn ❌ thì hỏi lại.
+- **Nhánh dev tự fix:** re-review hết ❌ thì sinh phần Dev Self-Review / Tech Review còn placeholder.
+- **Light review:** vẫn qua bước xử lý finding ❌, chỉ bỏ sinh hai phần sau.
+- **Re-review:** kiểm finding ❌ chưa resolve, finding ⚠️ đã có Action và phần code mới trong diff; cập nhật Commit/Kiểm chứng/tóm tắt.
+- **Design drift:** chuyển từ mục riêng trong re-review sang câu hỏi soi code §1 (`ai-review-criteria.md`) — kiểm cả lần review đầu; lệch → ❌ Required.
+- **Thông báo kết quả:** một lần cuối lượt chạy; khuyến nghị re-review ở phiên mới khi AI đã fix finding ❌ Critical.
+- **Gộp "Trước khi bắt đầu" và bước "Hiểu ý định"** thành bước 1. Placeholder chỉ định nghĩa ở § Tạo file report; template trỏ về.
+
+## [3.0.0]
+
+Điều chỉnh cách điều tra và diễn đạt, tham khảo `agent-skills:code-review-and-quality`. Workflow (các nhánh fix, re-review) chưa đổi — xem `audits/aidlc-review-skill-discussion.md`.
+
+### Changed
+
+- **BREAKING — Format report:**
+  - Mức độ ❌ Fail / ⚠️ Warning / N/A → ❌ **Critical**, ❌ **Required** (sửa trước merge); ⚠️ **Consider**, ⚠️ **Nit**, ⚠️ **FYI** (không bắt buộc).
+  - Finding 5 field (Hiện trạng / Vấn đề–Rủi ro / Vị trí / Đề xuất / Action) → title nói vấn đề + một link + 1–3 câu giải thích + **Sửa** + **Action**.
+  - Bỏ bảng đếm theo tiêu chí; dòng tóm tắt đếm finding theo mức độ.
+  - Thêm dòng **Kiểm chứng** (kết quả test/lint).
+  - Header bỏ danh sách file, thay bằng một dòng Scope; thêm dòng **Luồng**.
+- **AI Review — trình tự điều tra:** hiểu ý định → đọc test và chạy test/lint → phân tích phạm vi ảnh hưởng → soi code theo góc nhìn → kiểm chứng từng finding với caller/guard/test → phân loại và sắp xếp (quan trọng lên trước) → ghi report. Lỗi có sẵn gắn `[có sẵn]`. Không có finding là kết quả hợp lệ.
+- **Link đến code:** text hiển thị ngắn (`file.ext:line`, `Class.method`), URL tương đối từ report; mỗi finding chỉ link nơi vấn đề bắt nguồn. Bỏ quy tắc bắt buộc đường dẫn đầy đủ trong text.
+- **`references/ai-review-criteria.md`:** checklist ~30 tiêu chí có mã (`CONV-01`…) → câu hỏi gợi ý theo 8 góc nhìn, mỗi góc có "AI hay sai ở đâu". Thêm góc Performance. Format/style chỉ ghi ⚠️ Nit khi repo không có linter.
+- **`references/writing-principles.md`:** 533 → ~80 dòng. Bỏ phần trùng nhau (cấu trúc finding, title/summary, self-check) và phần format đã nằm ở `SKILL.md`; thêm danh sách cách tái cấu trúc cụ thể cho đề xuất sửa; ví dụ viết lại theo format mới.
+- **`references/impact-analysis-strategy.md`:** cột `Refer` dùng link text ngắn theo quy tắc link chung.
+- **Dev Self-Review:** format gọn — mục cần xác nhận + một đoạn quan sát/rủi ro/cách verify + Action.
+- **Re-review:** cập nhật theo format finding mới (resolve → `[x]` và icon ✅).
+
 ## [2.1.0]
 
 ### Changed

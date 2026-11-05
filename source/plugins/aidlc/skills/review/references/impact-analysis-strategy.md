@@ -414,10 +414,10 @@ Trong đó:
 Ví dụ:
 
 ```text
-src/services/TaxCalculator.ts:42 → src/services/InvoiceService.ts:87
+TaxCalculator.ts:42 → InvoiceService.ts:87
 ```
 
-Nếu môi trường cung cấp repository URL thì tạo link markdown trực tiếp đến file/line.
+Mỗi đầu là một markdown link: text hiển thị ngắn (tên file:line), URL tương đối từ vị trí report — theo `SKILL.md` § Quy tắc viết output.
 
 ### Reference phải chỉ ra:
 
@@ -556,7 +556,6 @@ Thực hiện theo thứ tự:
 9. Loại bỏ các dependency chỉ dựa trên assumption.
 10. Xuất bảng Impact Scope theo format yêu cầu.
 11. Mỗi row phải có file và line của code change gây ra impact, kèm evidence nếu cần.
-12. Nếu có thể, tạo link markdown trực tiếp đến file/line trong repository.
 
 ---
 

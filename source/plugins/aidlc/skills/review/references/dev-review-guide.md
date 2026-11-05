@@ -3,8 +3,8 @@
 > Đây là những điểm **chỉ con người mới xác nhận được** — hoặc vì cần chạy app thật, hoặc vì cần hiểu bối cảnh nghiệp vụ mà AI không có. Đó cũng là những chỗ AI hay làm sai, nên dev phải tự kiểm.
 
 **Cách dùng:**
-- Không phải nhóm nào cũng áp dụng. Nhóm A và C luôn kiểm; B chỉ khi có thay đổi DB (AI đã lọc sẵn — xem bảng lọc trong SKILL.md Step 2).
-- Trước tất cả các nhóm, Step 2 luôn mở đầu bằng việc **xác nhận phạm vi ảnh hưởng** AI phân tích ở Step 1: đối chiếu và đính chính nếu sai hoặc thiếu.
+- Không phải nhóm nào cũng áp dụng. Nhóm A và C luôn kiểm; B chỉ khi có thay đổi DB (AI đã lọc sẵn — xem bảng lọc ở SKILL.md § 5. Dev Self-Review).
+- Khi `{review_impact_analysis}` = `true`: trước tất cả các nhóm, phần Dev Self-Review mở đầu bằng việc **xác nhận phạm vi ảnh hưởng** AI đã phân tích: đối chiếu và đính chính nếu sai hoặc thiếu.
 - AI có thể thêm 1–3 mục động tùy rủi ro của code đang review.
 
 ## Nhóm A — Đúng nghiệp vụ & tích hợp

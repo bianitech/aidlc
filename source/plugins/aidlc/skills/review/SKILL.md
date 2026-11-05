@@ -1,298 +1,261 @@
 ---
 name: review
-version: 2.1.0
+version: 4.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Skill review code theo 3-bước quality gate: (1) AI tự review code theo checklist kỹ thuật có thể kiểm chứng tự động; (2) sinh checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) gợi ý tiêu chí để tech lead review trên merge request. Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file report-{task}-YYMMDD-HHmm.md trong {detail_dir}/review/ (mặc định: docs/specs/{spec}/details/{detail}/review/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
+  Skill review code, sinh một report gồm 3 phần: (1) AI Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Dev Self-Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Tech Review — gợi ý để tech lead review trên merge request. Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file report-{task}-YYMMDD-HHmm.md trong {detail_dir}/review/ (mặc định: docs/specs/{spec}/details/{detail}/review/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 ---
 
 # aidlc:review
 
 ## Biến đường dẫn
 
-Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}`. Report luôn nằm trong `{detail_dir}/review/`.
+Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` và `{review_impact_analysis}`. Report luôn nằm trong `{detail_dir}/review/`.
 
 ---
 
 ## Tổng quan
 
-Skill thực hiện 3 lượt review liên tiếp và gộp tất cả vào một file report:
+Report gồm 3 phần. AI sinh cả 3 phần trong một lượt chạy; con người xử lý sau:
 
-```
-[Code bất kỳ] → [Step 1: AI Review] → [Step 2: Dev Self-Review] → [Step 3: Peer Review on MR]
-```
+| Phần trong report | AI làm | Con người làm |
+|-------------------|--------|---------------|
+| **AI Review** | Review code, ghi finding | Dev/agent fix finding ❌, ghi **Action** |
+| **Dev Self-Review** | Sinh checklist những điểm chỉ người xác nhận được | Dev tick `[x]` và ghi **Action** — điều kiện để tạo MR |
+| **Tech Review** | Gợi ý 2–4 câu hỏi cho tech lead | Tech lead review MR, comment trực tiếp trên MR (không tick file) |
 
-Review được code bất kỳ, nhưng report luôn gắn với một spec và một detail (tìm spec phù hợp, không có thì tạo mới — xem `shared/config.md`). Tận dụng `tasks.md`, `requirements.md`, `design.md`, SRS/BD nếu có để review có ngữ cảnh hơn.
-
-**Ai làm gì:**
-
-| Bước | Người thực hiện | Hành động |
-|------|----------------|-----------|
-| Step 1 | AI | Tự review code, ghi kết quả vào report |
-| Step 2 | Developer | Tick checklist trong file report |
-| Step 3 | Tech Lead | Review MR, comment trực tiếp trên MR (không tick file) |
+Review được code bất kỳ, nhưng report luôn gắn với một spec và một detail (tìm spec phù hợp, không có thì tạo mới — xem `shared/config.md`).
 
 ---
 
-## Trước khi bắt đầu
+## Quy trình
 
-**0. Đọc config:** Theo mục "Biến đường dẫn" ở trên.
+Mỗi bước dưới đây có section chi tiết cùng số.
 
-Xác định những thông tin sau — hỏi người dùng nếu không có đủ:
+```
+0. Xác định mode → Review mới (bước 1) hoặc Re-review (bước R)
+1. Thu thập context và hiểu ý định
+2. Chọn Full / Light review
+3. AI Review → tạo report
+4. Xử lý finding ❌            (áp dụng cả Light review)
+   - Dev tự fix → bước 7 → DỪNG
+   - AI fix / không có ❌ → bước 5
+5. Light → bước 7 · Full → sinh phần Dev Self-Review
+6. Sinh phần Tech Review
+7. Thông báo kết quả           (một lần, cuối lượt chạy)
 
-1. **Scope review**: File/module/PR/feature cần review. Nếu người dùng không chỉ định cụ thể, hỏi một câu ngắn. Nếu detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng, đọc để lấy danh sách file.
-
-2. **Spec và detail** (quyết định nơi lưu report): xác định `{spec}` và `{detail}` theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
-
-3. **`{task}`** (dùng trong tên file report) — xem section "Tạo file report".
-
-4. **Steering** (nếu có): Đọc `{steering_dir}/` để nắm coding convention và kiến trúc. Nếu không có, áp dụng best practice phổ biến cho tech stack đang dùng.
-
-5. **Tài liệu spec** (nếu có): Đọc `{detail_dir}/requirements.md`, `{detail_dir}/design.md` và `{spec_dir}/SRS.md`, `{spec_dir}/BD.md` để review với đầy đủ ngữ cảnh nghiệp vụ và quyết định kỹ thuật.
-
-6. **Perspective** (nếu có): Đọc `{perspective_dir}/review.md` sau các bước trên, trước AI Review — để biết dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/config.md` § Perspective; checklist trong perspective bổ sung vào checklist AI Review.
+R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bước 5
+```
 
 ---
 
-## Phân loại luồng review
+## 0. Xác định mode
 
-Trước khi bắt đầu Step 1, đánh giá quy mô thay đổi để chọn luồng phù hợp:
+Tìm `{detail_dir}/review/report-{task}-*.md` mới nhất theo thời gian trong tên file (`{task}`: § Tạo file report).
 
-| Luồng | Khi nào áp dụng | Các bước thực hiện |
-|-------|-----------------|-------------------|
-| **Full review** | Thay đổi đáng kể: nhiều file, có logic nghiệp vụ, DB, API, hoặc cross-module | Step 1 → Step 2 → Step 3 |
-| **Light review** | Light change (xem tiêu chí bên dưới) | Chỉ Step 1; bỏ qua Step 2 và Step 3 |
+- User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Dev Self-Review / Tech Review còn placeholder → **Re-review** (bước R).
+- Còn lại → **Review mới** (bước 1).
 
-**Tiêu chí áp dụng Light review** — thay đổi là light change; không thỏa → Full review:
+---
+
+## 1. Thu thập context và hiểu ý định
+
+Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định được.
+
+1. **Scope review:** file/module/PR/feature cần review. Detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng → đọc để lấy danh sách file. Ghi lại commit HEAD hiện tại (dòng **Commit** trong report — dùng khi re-review).
+2. **Spec và detail** (quyết định nơi lưu report): theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
+3. **`{task}`:** theo § Tạo file report.
+4. **Steering** (nếu có): đọc `{steering_dir}/` để nắm convention, kiến trúc, lệnh test/lint. Không có → áp dụng best practice của tech stack.
+5. **Tài liệu spec** (nếu có): `{detail_dir}/requirements.md`, `{detail_dir}/design.md`, `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`.
+6. **Perspective** (nếu có): `{perspective_dir}/review.md` — dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/config.md` § Perspective; checklist trong perspective bổ sung vào câu hỏi ở bước "Soi code".
+7. **Hiểu ý định:** từ các nguồn trên cùng PR description, commit message — thay đổi nhằm làm gì, theo spec/task nào, hành vi mong đợi là gì.
+
+---
+
+## 2. Chọn Full / Light review
+
+| Luồng | Khi nào | Phần trong report |
+|-------|---------|-------------------|
+| **Full review** | Không phải light change | AI Review + Dev Self-Review + Tech Review |
+| **Light review** | Light change | Chỉ AI Review; hai phần còn lại ghi placeholder Light review |
+
+**Tiêu chí light change** — không thỏa → Full review:
 
 Đọc `../../shared/light-change.md` (tính từ thư mục skill này).
 
-Khi chạy Light review:
-- Ghi rõ trong header report: `Luồng: Light review — Step 2 và Step 3 bỏ qua (thay đổi nhỏ, rủi ro thấp).`
-- Mục **Dev Self-Review** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI Review là đủ để merge.)_`
-- Mục **Peer Review** trong report: thay toàn bộ nội dung bằng `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI Review là đủ để merge.)_`
+---
+
+## 3. AI Review
+
+> **Mục tiêu:** AI tự review code trước khi dev tốn thời gian đọc. Chỉ báo vấn đề đã kiểm chứng; vấn đề quan trọng lên trước. Không có finding nào là kết quả hợp lệ — không tạo finding để báo cho đủ.
+
+1. **Đọc test và chạy kiểm chứng** — có test cho thay đổi không; test kiểm hành vi hay chi tiết implementation; edge case có được cover; nếu code bị sửa sai thì test có bắt được không. Repo có lệnh test/lint (theo steering `tech.md`, `package.json`, `Makefile`…) → chạy, ghi kết quả vào dòng **Kiểm chứng**. Không chạy được (thiếu môi trường, quá lâu) → ghi lý do.
+2. **Phân tích phạm vi ảnh hưởng** — chỉ khi `{review_impact_analysis}` = `true`: làm theo `references/impact-analysis-strategy.md`, điền bảng "Phạm vi ảnh hưởng". `false` → bỏ bước này và bỏ bảng khỏi report.
+3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/ai-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
+4. **Kiểm chứng từng finding** — đối chiếu với caller, guard và test liên quan; nếu chúng đã chặn được vấn đề → bỏ finding. Lỗi đã có từ trước, không do thay đổi này gây ra → giữ nhưng gắn `[có sẵn]`.
+5. **Phân loại và sắp xếp** — gán mức độ theo bảng dưới. Thứ tự: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; trong cùng mức, correctness/security trước, rồi cấu trúc, rồi còn lại. Đánh số `#1`, `#2`… theo thứ tự này.
+6. **Tạo report** — theo § Tạo file report: header + phần AI Review (finding theo § Format finding); phần Dev Self-Review và Tech Review ghi placeholder "Chưa thực hiện" (hoặc placeholder Light review).
+
+**Mức độ:**
+
+| Nhãn | Khi nào | Dev cần làm |
+|------|---------|-------------|
+| ❌ **Critical** | Lỗ hổng bảo mật, mất/hỏng dữ liệu, chức năng hỏng | Sửa trước merge — chặn merge |
+| ❌ **Required** | Sai logic, thiếu error path, lệch spec/design, vi phạm convention đã định | Sửa trước merge |
+| ⚠️ **Consider** | Đề xuất đáng cân nhắc (đơn giản hoá, cấu trúc tốt hơn, tách thay đổi lớn) | Không bắt buộc |
+| ⚠️ **Nit** | Nhỏ, thuộc về trình bày | Có thể bỏ qua |
+| ⚠️ **FYI** | Thông tin để biết | Không cần làm gì |
+
+### Format finding
+
+```
+- [ ] #{n} {❌|⚠️} **{Critical|Required|Consider|Nit|FYI}** — {vấn đề / hậu quả} · [{file}:{line}]({url})
+  {1–3 câu: code đang làm gì → vì sao là vấn đề, hậu quả gì (có số liệu nếu được).}
+  **Sửa:** {cách sửa cụ thể}
+  **Action:** _(dev/agent ghi: hành động — lý do)_
+```
+
+- **Title** nói vấn đề hoặc hậu quả, không lặp tên câu hỏi/góc nhìn. Lỗi có sẵn → `**Required** [có sẵn] — …`.
+- **Link** chỉ một vị trí: nơi vấn đề bắt nguồn. Vị trí khác chỉ nhắc trong câu khi cần để hiểu. Cách viết link: § Quy tắc viết output.
+- **Câu giải thích** viết theo `references/writing-principles.md` (fact khẳng định, inference theo điều kiện, chưa chắc → câu hỏi cần xác nhận).
+- **Sửa:** vấn đề cấu trúc → nêu cách tái cấu trúc cụ thể, không chỉ nói "phức tạp". Chưa chắc cách sửa → `Cần dev xác nhận: {điều cần xác nhận}`.
+- ⚠️ **FYI** bỏ dòng **Sửa** và **Action**.
+- Dev hoặc agent fix phải ghi **Action**; reviewer chỉ chuyển `[ ]` → `[x]` sau khi verify.
+- **History** (chỉ thêm khi finding được fix hoặc re-review) — append, không xoá dòng cũ:
+
+```
+  **History:**
+  - Lần 1 (YYYY-MM-DD HH:mm, AI fix): {kết quả ngắn}
+  - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
+```
+
+Finding đã resolve: `[ ]` → `[x]`, icon → ✅, giữ nguyên nhãn và nội dung.
+
+**Dòng tóm tắt** (đầu phần Kết quả review): số finding chưa resolve theo mức, bỏ mức bằng 0 — VD: `❌ 1 Critical · ❌ 2 Required · ⚠️ 3 Consider`. Không có finding → `✅ Không phát hiện vấn đề.` và không ghi thêm.
 
 ---
 
-## AI Review
+## 4. Xử lý finding ❌
 
-> **Mục tiêu:** AI tự kiểm tra code đã triển khai theo các tiêu chí kỹ thuật có thể xác minh được từ source code. Đây là lượt review tự động, bắt lỗi trước khi dev tốn thời gian đọc.
-
-Đọc `references/ai-review-criteria.md` để biết danh sách tiêu chí đầy đủ và giải thích từng nhóm.
-
-**Quy trình:**
-
-1. Xác định danh sách file trong scope (từ `tasks.md` nếu có, hoặc do người dùng chỉ định, hoặc từ PR diff).
-2. Đọc từng file trong scope.
-3. Phân tích và báo cáo **phạm vi ảnh hưởng** — xem hướng dẫn bên dưới.
-4. Đánh giá từng tiêu chí trong `ai-review-criteria.md`.
-5. Ghi kết quả vào report theo bảng chuẩn.
-
-**Phân tích phạm vi ảnh hưởng (bước 3):**
-
-Đọc `references/impact-analysis-strategy.md` và làm theo toàn bộ quy trình đó. Kết quả điền vào bảng "Phạm vi ảnh hưởng" của report theo format 2 cột: `Chức năng bị ảnh hưởng` (dạng `Screen > Logic` hoặc `HTTP Method /endpoint > Logic`) và `Refer` (dạng `cause:line → evidence:line`).
-
-Impact Scope chỉ gồm các dependency bị ảnh hưởng bởi code change — không đưa bản thân chức năng được requirement yêu cầu thay đổi vào. Mọi entry phải có evidence từ codebase; không suy đoán.
-
-**Tiêu chí động:** Ngoài danh sách tĩnh trong `ai-review-criteria.md`, bổ sung thêm tiêu chí nếu ngữ cảnh review có yêu cầu đặc thù (ví dụ: idempotency cho payment flow, rate limiting cho public API, RBAC cho tính năng phân quyền).
-
-**Quy ước kết quả:**
-
-| Ký hiệu | Ý nghĩa |
-|---------|---------|
-| ✅ Pass | Đạt, không cần action |
-| ❌ Fail | Không đạt — phải fix trước khi merge |
-| ⚠️ Warning | Đáng chú ý nhưng không block merge |
-| N/A | Không áp dụng cho feature/tech stack này |
-
-Khi đánh N/A, ghi lý do ngắn trong cột Ghi chú (ví dụ: "N/A — không có DB trong feature này").
-
-**Quy tắc ghi kết quả review:**
-
-Vẫn **đánh giá tất cả tiêu chí** để lấy số đếm cho dòng Tóm tắt (`✅ X / ❌ Y / ⚠️ Z / N/A W`), nhưng phần chi tiết tuân theo các quy tắc sau:
-
-- **KHÔNG in ra bất kỳ nhóm hay tiêu chí nào có kết quả ✅ Pass** — dù ở dạng bảng, heading, danh sách, hay ghi chú.
-- Chỉ ghi entry chi tiết cho tiêu chí ❌ Fail và ⚠️ Warning.
-- Nếu **toàn bộ tiêu chí đều pass** → ghi đúng một dòng: `"✅ Không phát hiện vấn đề — toàn bộ tiêu chí pass."` và dừng, không ghi thêm gì.
-
-Mỗi vấn đề là một entry độc lập, đánh số thứ tự liên tiếp `#1`, `#2`, … từ đầu report. Một tiêu chí có nhiều vấn đề riêng biệt → tạo nhiều entry, mỗi entry mang số riêng. Format mỗi entry:
-
-```
-- [ ] #{n} {❌/⚠️}: {Tên tiêu chí}
-  - **Hiện trạng:** {mô tả sự thật quan sát được từ code — chỉ fact, không inference}
-  - **Vấn đề / Rủi ro:** {hệ quả hoặc rủi ro — chỉ inference, không fact}
-  - **Vị trí:** [`path/to/file.go:42`]({relative-prefix}/path/to/file.go#L42), [`path/to/file.go:18`]({relative-prefix}/path/to/file.go#L18)
-  - **Đề xuất:** {đề xuất fix cụ thể | "Dev tự xác nhận" | để trống nếu không có}
-  - **Action:** _(Ghi: **hành động** — **lý do**. Ví dụ: "Thêm null check ở line 42 — tránh panic khi value rỗng")_
-```
-
-Field **History** không xuất hiện ở lần review đầu — chỉ thêm vào khi có re-review.
-
-> **Quy tắc quan trọng:** Dev hoặc agent thực hiện fix phải ghi rõ **Action**; reviewer chỉ chuyển `[ ]` → `[x]` sau khi verify.
-
-**Hiện trạng** chỉ ghi fact thuần túy: điều quan sát được trong code. **Vấn đề / Rủi ro** chỉ ghi inference: hệ quả có thể xảy ra. Không trộn fact và inference vào cùng một trường. **Vị trí** phải là đường dẫn đầy đủ từ project root, dạng markdown link có số dòng, dùng prefix tương đối (xem mục "Đường dẫn tương đối trong markdown link" trong Quy tắc viết output). Không dùng parenthetical lồng nhau. Nếu không chắc cách fix, ghi `(cần dev xem xét — {lý do})` vào Đề xuất.
+- **Không có finding ❌ chưa resolve** → bước 5.
+- **Có** → hỏi dev: _"Có {N} lỗi cần fix trước khi merge. Bạn muốn tôi fix luôn hay tự fix?"_
+  - **Dev tự fix:** phần Dev Self-Review và Tech Review giữ placeholder "dev đang tự fix" → bước 7 → dừng.
+  - **AI fix:**
+    1. Sửa các finding ❌. Code trở thành không dùng nữa (hàm, biến, file) → liệt kê và **hỏi user trước khi xoá**.
+    2. Chạy lại test/lint như bước 3.1, cập nhật dòng **Kiểm chứng**.
+    3. Cập nhật từng finding đã sửa: ghi **Action**, thêm **History** `Lần {N} (…, AI fix)`, resolve nếu test/lint pass và vấn đề đã hết. Fix sinh lỗi mới → finding mới, số thứ tự tiếp theo.
+    4. Còn finding ❌ chưa resolve → hỏi lại dev như trên. Hết → bước 5.
 
 ---
 
-## Sau AI Review — Tạo report và hỏi dev
+## 5. Dev Self-Review
 
-**Bước bắt buộc — luôn thực hiện trước tiên:** Tạo file report với đầy đủ kết quả Step 1 (phạm vi ảnh hưởng, toàn bộ trạng thái tiêu chí, danh sách ❌ Fail và ⚠️ Warning). Xem hướng dẫn tạo file ở section "Tạo file report" bên dưới.
+Light review → ghi placeholder Light review cho phần này và phần Tech Review → bước 7.
 
-Sau khi file report đã được tạo và thông báo kết quả Step 1:
+> **Mục tiêu:** checklist cho dev tự verify những điểm **chỉ con người mới xác nhận được** — đặc biệt là điểm AI thường bỏ sót hoặc làm sai.
 
-**Nếu không có ❌ Fail** → tiếp tục Step 2 và Step 3 ngay.
-
-**Nếu có ít nhất một ❌ Fail** → hỏi dev một câu ngắn:
-
-> _"Có [Y] lỗi cần fix trước khi merge. Bạn muốn tôi fix luôn hay tự fix?"_
-
-- **Dev tự fix:** Đánh dấu Step 2 và Step 3 trong report là `_(Chưa thực hiện — dev đang tự fix. Chạy lại review sau khi fix xong.)_`, rồi thông báo _"Fix xong thì chạy lại review nhé."_ Dừng tại đây.
-- **AI fix:** Fix các ❌ Fail, sau đó tiếp tục Step 2 và Step 3 như bình thường.
-
----
-
-## Re-review (Lần 2+)
-
-Khi dev báo đã fix xong và yêu cầu review lại:
-
-**Phạm vi re-review — chỉ kiểm tra:**
-- Các tiêu chí đã ❌ Fail trong lần review trước
-- Code mới / thay đổi trong bản fix (không đọc lại file ngoài phạm vi sửa đổi)
-
-Kết quả ✅ Pass và N/A từ report lần trước được giữ nguyên — không re-run lại.
-
-**Kiểm tra design drift (nếu có tài liệu design):**
-
-Nếu project có `design.md` hoặc tài liệu thiết kế tương đương: đối chiếu code fix với tài liệu. Nếu code fix đi khác so với thiết kế đã ghi — dù fix đúng về mặt kỹ thuật — ghi vào report:
-
-> `[Design Drift]` {mô tả điểm sai khác} — Dev cần cập nhật lại tài liệu design.
-
-Áp dụng cho cả fix của AI lẫn fix của dev.
-
-**Cập nhật file report hiện tại — không tạo file mới.** Re-review thuộc cùng phiên review ban đầu. Với mỗi entry đã ❌ Fail: cập nhật `[ ]` → `[x]` và emoji nếu đã resolve, **append** một dòng mới vào cuối field **History** — không xóa các dòng history trước đó:
-
-```
-- [x] #{n} ✅: {Tên tiêu chí}
-  - **Hiện trạng:** {giữ nguyên nội dung gốc}
-  - **Vấn đề / Rủi ro:** {giữ nguyên nội dung gốc}
-  - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
-  - **Đề xuất:** {giữ nguyên hoặc bổ sung}
-  - **Action:** {hành động — lý do}
-  - **History:**
-    - Lần 2 (YYYY-MM-DD HH:mm): {kết quả ngắn}
-    - Lần 3 (YYYY-MM-DD HH:mm): {kết quả ngắn}  ← append, không xóa dòng trên
-```
-
-Nếu fix sinh ra lỗi mới, tạo entry mới theo đúng format Step 1 (với số thứ tự tiếp theo).
-
----
-
-## Dev Self-Review Checklist
-
-> **Mục tiêu:** Sinh danh sách checklist cho developer tự verify những điểm **chỉ con người mới có thể xác nhận** — đặc biệt là điểm AI agent thường bỏ sót hoặc làm sai trong thực tế.
-
-Đọc `references/dev-review-guide.md` để biết toàn bộ tiêu chí tĩnh.
-
-**Quan trọng — chỉ đưa vào checklist những mục phù hợp với scope:** Không liệt kê tất cả mọi tiêu chí. Dựa vào loại code đang review để lọc:
+Đọc `references/dev-review-guide.md`. Chỉ đưa vào mục phù hợp với scope:
 
 | Nhóm | Chỉ đưa vào khi |
 |------|----------------|
-| Xác nhận phạm vi ảnh hưởng | Luôn có |
+| Xác nhận phạm vi ảnh hưởng | `{review_impact_analysis}` = `true` |
 | A — Đúng nghiệp vụ & tích hợp | Luôn có |
 | B — Dữ liệu & Database | Có DB migration, query, hoặc thay đổi schema |
 | C — Đặt tên & dễ đọc | Luôn có |
 
-**Giới hạn tổng số mục: tối đa 10 checkbox** (gồm cả tĩnh và động). Checklist quá dài mất giá trị thực tế — người review dễ tick qua loa. Nếu sau khi lọc nhóm mà vẫn vượt 10, ưu tiên giữ những mục có rủi ro cao nhất và bỏ bớt mục ít khả năng AI sai với feature này.
-
-**Tiêu chí động:** Chỉ thêm khi còn ngân sách (tổng < 10). Ưu tiên rủi ro cụ thể quan sát được ở Step 1 — không thêm tiêu chí chung chung đã có trong nhóm tĩnh.
-
-**Format output:** Mỗi mục dùng format đầy đủ — cùng cấu trúc với entry AI Review. AI điền sẵn các trường có thể xác định từ code (Hiện trạng, Vị trí, Đề xuất); để trống Feedback và Action cho dev tự điền:
+- **Tối đa 10 mục** (cả tĩnh và động). Vượt 10 → giữ mục rủi ro cao nhất, bỏ mục ít khả năng AI sai với feature này.
+- **Mục động:** chỉ thêm khi còn ngân sách; ưu tiên rủi ro cụ thể quan sát được ở bước 3, không thêm mục chung chung đã có trong nhóm tĩnh.
+- Số thứ tự tiếp nối phần AI Review (không reset về #1).
 
 ```
-- [ ] #{n}: {nội dung tiêu chí}
-  - **Hiện trạng:** {điều AI quan sát được liên quan đến tiêu chí này — fact}
-  - **Vấn đề / Rủi ro:** {rủi ro nếu tiêu chí không được thỏa mãn — inference}
-  - **Vị trí:** [`path/to/file.go:line`]({relative-prefix}/path/to/file.go#Lline)
-  - **Đề xuất:** {gợi ý cụ thể để dev tự verify}
-  - **Action:** _(Ghi: **hành động** — **lý do**. Ví dụ: "Thêm null check ở line 42 — tránh panic khi value rỗng")_
+- [ ] #{n}: {điều dev cần xác nhận}
+  {Điều AI thấy trong code liên quan đến mục này, và rủi ro nếu không thỏa. Gợi ý cách verify.} · [{file}:{line}]({url})
+  **Action:** _(dev ghi: hành động — lý do)_
 ```
 
-Dùng số thứ tự tiếp nối sau phần AI Review (không reset về #1). Dev sẽ tick `[x]` trong file report sau khi verify từng mục.
+Link chỉ khi xác định được vị trí cụ thể.
 
 ---
 
-## Peer Review Suggestions (Tech Lead on MR)
+## 6. Tech Review
 
-> **Mục tiêu:** Gợi ý focus point cho tech lead khi review merge request. Peer review bổ sung góc nhìn hệ thống mà dev không thể tự thấy — không phải xác nhận lại những gì dev đã làm ở Step 2.
+> **Mục tiêu:** gợi ý focus point cho tech lead khi review merge request — góc nhìn hệ thống mà dev không tự thấy, không xác nhận lại những gì dev đã làm ở phần Dev Self-Review.
 
-Đọc `references/peer-review-guide.md` để biết danh sách strategic lenses và hướng dẫn cách sinh gợi ý.
+Đọc `references/tech-review-guide.md`. Đọc diff → chọn **2–4 câu hỏi cụ thể** từ các lens liên quan đến thay đổi thực tế; không chọn đều mọi lens. Format: danh sách gạch đầu dòng (`- câu hỏi cụ thể`) — gợi ý cho tech lead, không phải checklist cần tick.
 
-**Cách thực hiện:** Đọc diff của PR → chọn **2–4 câu hỏi cụ thể** từ các lens phù hợp với thay đổi thực tế trong diff. Không chọn đều tất cả lens — chỉ lens nào có liên quan mới sinh câu hỏi.
+---
 
-**Không lặp lại Step 2:** Những điểm dev đã xác nhận (test pass, nghiệp vụ đúng, thông báo các bên, DB safety, đặt tên) — tech lead không cần kiểm lại.
+## 7. Thông báo kết quả
 
-**Format output:** Danh sách gạch đầu dòng (`- câu hỏi cụ thể`). Đây là input gợi ý cho tech lead — không phải checklist cần tick trong file. Feedback sẽ được comment trực tiếp trên MR.
+Thông báo ngắn, một lần cuối lượt chạy:
+
+1. Path file report. Re-review → nêu rõ đã cập nhật report nào.
+2. Dòng tóm tắt (số finding chưa resolve theo mức) và kết quả kiểm chứng (test/lint).
+3. Finding ❌ chưa resolve: liệt kê ngắn (`#{n}` + title). Dev đang tự fix → thêm _"Fix xong thì chạy lại review nhé."_
+4. ⚠️ Consider: liệt kê ngắn (`#{n}` + title) và **đề xuất user đánh giá lại từng mục để quyết định có fix không trước khi merge**. ⚠️ Nit/FYI chỉ nêu số lượng.
+5. Full review: nhắc dev tick `[x]` và ghi **Action** cho từng mục ở phần Dev Self-Review — **xong hết mới được tạo MR**.
+6. AI đã fix finding ❌ **Critical** trong lượt này → khuyến nghị chạy re-review ở **một phiên mới** để có lượt kiểm độc lập.
+
+---
+
+## R. Re-review
+
+1. **Đọc report** đã chọn ở bước 0. Report format cũ (bản skill < 3.0: nhãn ❌ Fail / ⚠️ Warning, entry 5 field) → chuyển các entry sang § Format finding trước:
+
+   | Format cũ | Format mới |
+   |-----------|------------|
+   | ❌ Fail | ❌ Required (hoặc ❌ Critical nếu là bảo mật / mất dữ liệu / chức năng hỏng) |
+   | ⚠️ Warning | ⚠️ Consider |
+   | Tên tiêu chí | Title nói vấn đề / hậu quả |
+   | Hiện trạng + Vấn đề / Rủi ro | Câu giải thích |
+   | Vị trí | Một link — nơi vấn đề bắt nguồn |
+   | Đề xuất | **Sửa** |
+   | Action, History, trạng thái `[ ]`/`[x]`, số thứ tự | Giữ nguyên |
+
+   Thêm vào History của mỗi entry đã chuyển: `Lần {N} (…): chuyển sang format 3.0`. Bảng đếm tiêu chí cũ → thay bằng dòng tóm tắt.
+2. **Xác định phần cần kiểm** — diff từ commit ghi ở dòng **Commit** tới HEAD. Report không có dòng Commit → hỏi user phạm vi code đã đổi.
+3. **Kiểm tra lại:**
+   - Các finding ❌ chưa `[x]`, và finding ⚠️ đã có **Action**.
+   - Phần code mới trong diff: chạy lại bước 3.1 (test/lint), 3.3–3.5 cho riêng phần này.
+   - Finding đã resolve và finding không liên quan tới diff giữ nguyên, không kiểm lại.
+4. **Cập nhật report** (cùng file, không tạo file mới):
+   - Đạt → resolve + History `Lần {N} (…): đạt`. Chưa đạt → History `Lần {N} (…): chưa đạt — {lý do}`.
+   - Lỗi mới → finding mới, số thứ tự tiếp theo.
+   - Cập nhật dòng **Commit**, **Kiểm chứng**, dòng tóm tắt.
+5. Còn finding ❌ chưa resolve → bước 4. Hết → bước 5 (sinh phần Dev Self-Review / Tech Review nếu còn placeholder; đã có thì giữ nguyên) → bước 7.
 
 ---
 
 ## Quy tắc viết output
 
-Áp dụng cho tất cả nội dung trong report — entry AI Review, checklist Dev Self-Review, gợi ý Peer Review.
+Áp dụng cho mọi nội dung trong report — finding AI Review, checklist Dev Self-Review, gợi ý Tech Review.
 
-**Nguyên tắc diễn đạt:** Đọc và tuân theo toàn bộ `references/writing-principles.md` trước khi viết bất kỳ nội dung nào vào report.
+**Diễn đạt:** theo `references/writing-principles.md`. Giọng đồng nghiệp giải thích cho nhau: thẳng thắn, không nói giảm vấn đề thật, không phóng đại khi chưa có evidence.
 
-**Giọng văn:** Viết như đồng nghiệp giải thích vấn đề cho nhau — không phải viết tài liệu kỹ thuật học thuật.
+**Link đến code:**
 
-**Khi trích dẫn ID:** Mỗi ID phải kèm hai thứ — (1) tóm tắt nội dung 1 câu ngắn để người đọc hiểu ngay không cần tra cứu, và (2) link đến file nguồn nếu xác định được dòng.
-
-- **Nếu biết file nguồn và dòng:** dùng markdown link `[ID](đường-dẫn-file#Lxx)`, tiếp theo là dấu gạch ngang và tóm tắt nội dung.
-  - Ví dụ (report tại `{detail_dir}/review/`): `[BR-014](../requirements.md#L45) — số lượng tối đa 99 sản phẩm mỗi đơn hàng`, `[BR-014](../../../SRS.md#L45)` nếu ID nằm trong SRS
-- **Nếu không xác định được file:line (fallback):** viết ID kèm tóm tắt trong ngoặc đơn — `BR-014 (số lượng tối đa 99 sản phẩm mỗi đơn hàng)`.
-- **Không viết ID đơn độc** trong bất kỳ trường hợp nào.
-
-Để tìm dòng của ID trong spec: grep `BR-014` trong `{detail_dir}/requirements.md`, `{detail_dir}/design.md` và `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`. Để tìm tiêu chí kỹ thuật: grep ID trong `references/ai-review-criteria.md` và `references/dev-review-guide.md`.
-
-**Tham chiếu file trong report:** Mọi đề cập đến file name ở bất kỳ chỗ nào trong report PHẢI dùng đường dẫn đầy đủ từ project root, dạng markdown link có số dòng:
+- **Text hiển thị ngắn:** `order_service.go:42`, hoặc `OrderService.Create` khi nói về method. Trùng tên file ở hai thư mục → thêm một cấp thư mục cha (`services/order.go:42`). Không viết đường dẫn đầy đủ trong text.
+- **URL tương đối từ vị trí report** (`{detail_dir}/review/`) ra project root rồi tới file: đếm số segment của `{specs_dir}/{spec}/details/{detail}/review`. Mặc định `docs/specs/{spec}/details/{detail}/review/` → 6 segment → `../../../../../..`.
+- **Chỉ link nơi vấn đề bắt nguồn** — không liệt kê mọi file liên quan.
 
 ```
-✅ [`src/services/order_service.go:42`](../../../../../../src/services/order_service.go#L42)
-❌ `order_service.go:42`                    — thiếu full path
-❌ src/services/order_service.go:42         — thiếu markdown link
+✅ [order_service.go:42](../../../../../../src/services/order_service.go#L42)
+❌ [`src/services/order_service.go:42`](../../../../../../src/services/order_service.go#L42)   — text dài
+❌ [order_service.go:42](src/services/order_service.go#L42)                                   — URL thiếu prefix, link hỏng
 ```
 
-**Tham chiếu method/function trong report:** Mọi đề cập đến method name ở bất kỳ chỗ nào trong report PHẢI kèm đường dẫn đầy đủ file:method từ project root, dạng markdown link đến dòng định nghĩa:
-
-```
-✅ [`src/services/order_service.go:OrderService.Create`](../../../../../../src/services/order_service.go#L15)
-❌ `Create()`          — không rõ file
-❌ `OrderService.Create` — thiếu file path và link
-```
-
-**Đường dẫn tương đối trong markdown link:** File report nằm tại `{detail_dir}/review/`, không phải tại project root. Markdown link phải dùng đường dẫn tương đối so với vị trí file report — không phải từ project root.
-
-Cách tính prefix ra project root — đếm số path segment trong `{specs_dir}/{spec}/details/{detail}/review`:
-- `docs/specs/{spec}/details/{detail}/review/` (mặc định) → 6 segment → prefix = `../../../../../..`
-- `specs/{spec}/details/{detail}/review/` → 5 segment → prefix = `../../../../..`
-
-Áp dụng: display text giữ nguyên đường dẫn từ root; URL dùng prefix đã tính:
-
-```
-✅ [`src/services/order.go:42`](../../../../../../src/services/order.go#L42)   — report tại docs/specs/{spec}/details/{detail}/review/
-❌ [`src/services/order.go:42`](src/services/order.go#L42)            — link không hoạt động vì thiếu prefix
-```
-
-**Cấu trúc entry ❌/⚠️:** Các trường **Hiện trạng**, **Vấn đề / Rủi ro**, **Đề xuất** phải là ba dòng riêng biệt — không nhồi cả ba vào một câu, không dùng parenthetical lồng nhau kiểu `[khẳng định] — [khái niệm] ([mã tham chiếu])`. **Hiện trạng** chỉ ghi fact; **Vấn đề / Rủi ro** chỉ ghi inference.
+**ID trong spec** (BR-014, FR-02…): luôn kèm tóm tắt ngắn; link tới dòng nếu tìm được (grep ID trong `{detail_dir}/requirements.md`, `{detail_dir}/design.md`, `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`) — VD: `[BR-014](../requirements.md#L45) (tối đa 99 sản phẩm mỗi đơn)`. Không viết ID đơn độc.
 
 ---
 
 ## Tạo file report
 
-**Đọc template:** `templates/review-report.md`
+**Template:** `templates/review-report.md`
 
-**Vị trí:** `{detail_dir}/review/report-{task}-YYMMDD-HHmm.md`
+**Vị trí:** `{detail_dir}/review/report-{task}-YYMMDD-HHmm.md` — tạo thư mục nếu chưa có.
 
-**Xác định `{task}`** (kebab-case):
+**Xác định `{task}`** (kebab-case). Không rõ phạm vi → hỏi một câu ngắn.
 
 | Phạm vi review | `{task}` | Ví dụ tên file |
 |----------------|----------|----------------|
@@ -302,19 +265,12 @@ Cách tính prefix ra project root — đếm số path segment trong `{specs_di
 | Code theo `cr_{cr}.md` | `cr-{cr}` | `report-cr-add-tag-filter-260920-1435.md` |
 | Code theo `fixbug_{bug}.md` | `fixbug-{bug}` | `report-fixbug-login-timeout-260920-1435.md` |
 
-Không rõ phạm vi → hỏi một câu ngắn trước khi tạo file.
+**Placeholder** cho phần Dev Self-Review và Tech Review (thay toàn bộ nội dung phần đó):
 
-Tạo thư mục `{detail_dir}/review/` nếu chưa tồn tại. Điền nội dung đầy đủ theo template — không để trống bất kỳ section nào.
+| Khi nào | Nội dung |
+|---------|----------|
+| Vừa tạo report ở bước 3, chưa tới bước 5–6 | `_(Chưa thực hiện.)_` |
+| Dev tự fix (bước 4) | `_(Chưa thực hiện — dev đang tự fix. Chạy lại review sau khi fix xong.)_` |
+| Light review | `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI Review là đủ để merge.)_` |
 
----
-
-## Thông báo kết quả
-
-Sau khi tạo xong file report, thông báo ngắn:
-
-1. Path đầy đủ của file report.
-2. Tóm tắt Step 1: `X ✅ / Y ❌ / Z ⚠️`.
-3. Nếu có ❌ Fail: liệt kê ngắn các item cần fix (`#{n}` + mô tả một dòng).
-4. Nếu có ⚠️ Warning: liệt kê ngắn các item warning (`#{n}` + mô tả một dòng) và **đề xuất user đánh giá lại từng issue để quyết định có fix không trước khi merge**.
-5. Nhắc dev review lại checklist ở mục `## Dev Self-Review`, tick [x] và điền field `action` (hành động đã thực hiện và lý do) cho từng mục trước khi mark done.
-6. Nhắc dev phải check xong hết checklist `## Dev Self-Review` mới được tạo MR.
+Trước khi thông báo (bước 7), mọi phần trong report phải có nội dung thật hoặc một placeholder ở bảng trên.

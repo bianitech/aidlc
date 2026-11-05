@@ -151,7 +151,7 @@ Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.m
 /aidlc:review review code vừa làm cho article-management/web
 ```
 
-Report gồm 3 phần: lỗi AI tìm thấy, checklist cho dev tự kiểm, gợi ý cho tech lead khi review MR. Tên file theo phạm vi review:
+Report gồm 3 phần: **AI Review** (lỗi AI tìm thấy), **Dev Self-Review** (checklist cho dev tự kiểm), **Tech Review** (gợi ý cho tech lead khi review MR). Fix xong, nói "review lại" → Claude cập nhật đúng report đó và giữ lịch sử từng lần. Phân tích phạm vi ảnh hưởng tắt mặc định; bật bằng `review_impact_analysis: true` trong `aidlc.config.yml`. Tên file theo phạm vi review:
 
 | Phạm vi | Tên file |
 |---------|----------|
@@ -185,7 +185,7 @@ Ví dụ `docs/perspectives/review.md`:
 
 ```markdown
 - Ưu tiên kiểm tra phân quyền ở mọi API thay đổi dữ liệu.
-- Query trong vòng lặp luôn đánh mức ❌.
+- Query trong vòng lặp luôn là ❌ Required.
 - Checklist bổ sung:
   - [ ] Log không chứa số điện thoại, email người dùng.
 ```
