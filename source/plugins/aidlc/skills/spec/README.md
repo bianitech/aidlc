@@ -67,7 +67,7 @@ Mỗi flow tự chọn Tạo mới hoặc Mode Edit theo file đã có.
 
 1. **STEP 0:** Nhận input, xác định context (tên MH, domain, scope, context ledger) — theo `srs-extended-flows/elicit-flow.md` Phase 1
 2. **STEP 1:** Brainstorm, clarify, gom requirement thành group — theo `srs-extended-flows/elicit-flow.md` Phase 2
-3. **STEP 2:** Dựng outline SRS và traceability Customer Request → Product Function → FR
+3. **STEP 2:** Dựng outline SRS và traceability Customer Request → chức năng trong Scope → FR
 4. **STEP 3:** Generate SRS theo template (đánh dấu wireframe ở Mục 3 nếu có file wireframe)
 5. **STEP 4:** Verify theo checklist chất lượng & trình user duyệt
 

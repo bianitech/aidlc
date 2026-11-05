@@ -148,7 +148,7 @@ Trước khi chuyển sang STEP 2 (Generate SRS), verify:
 | User request | MH: Chuyển tiền nội bộ | — | proposed | — |
 | User request | Flow: chọn TK nguồn → nhập số tiền → chọn TK đích → OTP → hoàn tất | FR-01 | proposed | — |
 | [Suy luận] | Domain: finance | NFR inject | assumption | — |
-| [Suy luận] | Số tiền có min/max limit | BR-001, VAL-01 | assumption | Cần xác nhận limit cụ thể |
+| [Suy luận] | Số tiền có min/max limit | BR-001, UI-xx (Validation) | assumption | Cần xác nhận limit cụ thể |
 | [Suy luận] | OTP qua SMS, hết hạn 5 phút | BR-002, FR-01 step 4 | assumption | Có thể là email/app |
 | [Suy luận] | Không cho chuyển cho chính mình | BR-003 | assumption | — |
 

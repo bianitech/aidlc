@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 5.3.3
+version: 5.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -127,7 +127,6 @@ Sau GATE duyệt cuối cùng của lượt chạy (và bước 3 nếu có), th
 | Business Rule | `BR-NNN` | BR-001, BR-002 |
 | Wireframe | `WF-NN` | WF-01, WF-02 |
 | UI Component | `UI-NN` | UI-01, UI-02 |
-| Validation | `VAL-NN` | VAL-01, VAL-02 |
 | Error Message | `ERR-NNN` | ERR-001, ERR-002 |
 | Functional Requirement | `FR-NN` | FR-01, FR-02 |
 | Performance | `PERF-NN` | PERF-01 |

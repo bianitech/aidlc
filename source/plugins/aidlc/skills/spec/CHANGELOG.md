@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.4.0] — SRS đặc tả theo màn hình
+
+### Changed
+
+- **`templates/SRS.md` — Mục 3 "UI Specification" → "Screen Specification":** đặc tả theo từng màn hình, mỗi wireframe một sub-section `3.N WF-NN` theo thứ tự Wireframe → UI Components → Functional Requirements của màn hình đó. UI-NN, FR-NN đánh liên tục xuyên suốt các màn hình. Không có wireframe → vẫn tách sub-section theo màn hình; FR không gắn màn hình → sub-section "Xử lý chung".
+- **Bỏ bảng Validations (`VAL-NN`):** gộp vào cột `Validation` của UI Components, mỗi rule một dòng `{Trigger}: {Condition} → ERR-xxx`.
+- **Error Messages thành Mục 4**, đặt sau toàn bộ FR. Số mục giữ nguyên 7 (NFR, Appendix, Open Questions vẫn là 5, 6, 7).
+- `srs-flow.md`, `SKILL.md` (ID Convention), `br-fr-guidelines.md`, `srs-examples.md`, `data-model-flow.md`, `elicit-flow.md`, `wireframe-marking-flow.md` cập nhật theo. Mode Edit: SRS cấu trúc cũ giữ nguyên, chỉ chuyển khi user yêu cầu.
+- **Bỏ 1.3 Product Perspective và 1.4 Product Functions** (trùng với 1.2 Scope / Impact, 1.6 Navigation và danh sách FR). 1.2 Scope / Impact nhận thêm: chức năng lớn (không liệt kê case/sub-step) và hệ thống/module liên quan. Đánh số lại: Definitions 1.3, Navigation 1.4, Access Control 1.5, References 1.6. Traceability STEP 2 / GATE 2 / RG-03 rút còn Customer Request → Scope → BR → màn hình (UI → FR); checklist 18d đổi thành "Scope granularity".
+
+### Fixed
+
+- **`scripts/export_doc.py` — kích thước ảnh:** ảnh luôn nhúng rộng cố định 24cm nên tràn ô bảng. Giờ ảnh rộng 100% container (giữ tỉ lệ): trong bảng = độ rộng cột trừ padding ô, ngoài bảng = độ rộng vùng in của trang (26.7cm). Ảnh cao quá trang thì thu nhỏ theo chiều cao (ngoài bảng ≤ 18cm, trong bảng ≤ 16.5cm chừa chỗ hàng header). Cột `Reference / Image` (hoặc `Image`) rộng 12cm để wireframe đọc được.
+
 ## [5.3.3]
 
 ### Changed

@@ -54,6 +54,9 @@ HEADING_SIZES = {
 HEADING_WORD_LEVEL = {2: 1, 3: 2, 4: 3, 5: 4, 6: 4}
 
 _PAGE_USABLE_CM = 26.7
+_PAGE_USABLE_HEIGHT_CM = 18.0  # A4 ngang 21cm − lề trên/dưới 1.5cm
+_CELL_PADDING_CM = 0.38  # Table Grid: 0.19cm lề trái + phải mỗi ô
+_CELL_IMG_MAX_HEIGHT_CM = _PAGE_USABLE_HEIGHT_CM - 1.5  # chừa chỗ cho hàng header bảng
 _BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
 
@@ -78,6 +81,7 @@ COL_RULES = [
     ColRule(re.compile(r"^(id|#|no\.?|stt)$",               re.IGNORECASE), width=2.0),
     ColRule(re.compile(r"^(rule|business\s+rule)$",          re.IGNORECASE), width=16.0),
     ColRule(re.compile(r"^(desc|description|content|text)$", re.IGNORECASE), width=8.0),
+    ColRule(re.compile(r"^(reference\s*/\s*)?image$",       re.IGNORECASE), width=12.0),
     ColRule(
         re.compile(r"^(source|ref(erence)?s?)$", re.IGNORECASE),
         font_size=Pt(8), font_color=RGBColor(0xAA, 0xAA, 0xAA),
@@ -157,17 +161,23 @@ def resolve_image_path(img_src):
     return abs_path if os.path.isfile(abs_path) else None
 
 
-def insert_image(paragraph, img_path, alt_text="", max_width=Cm(24)):
+def insert_image(paragraph, img_path, alt_text="", width=Cm(_PAGE_USABLE_CM),
+                 max_height=Cm(_PAGE_USABLE_HEIGHT_CM)):
+    """Nhúng ảnh rộng 100% container (trang hoặc ô bảng), giữ tỉ lệ; ảnh cao quá max_height thì thu nhỏ theo chiều cao."""
     try:
-        paragraph.add_run().add_picture(img_path, width=max_width)
+        pic = paragraph.add_run().add_picture(img_path, width=width)
     except Exception:
         try:
-            paragraph.add_run().add_picture(img_path)
+            pic = paragraph.add_run().add_picture(img_path)
         except Exception as e:
             paragraph.add_run(f"[Image không thể nhúng: {alt_text or img_path}] ({e})")
+            return
+    if pic.height > max_height:
+        pic.width = int(pic.width * max_height / pic.height)
+        pic.height = max_height
 
 
-def add_formatted_text(paragraph, text):
+def add_formatted_text(paragraph, text, img_width=Cm(_PAGE_USABLE_CM), img_max_height=Cm(_PAGE_USABLE_HEIGHT_CM)):
     """Parse inline markdown: **bold**, `code`, [link](url), ![img](src)."""
     text = _normalize_html(text)
     pattern = r"(!\[.*?\]\(.+?\)|\[.+?\]\(.+?\)|\*\*.+?\*\*|`.+?`)"
@@ -181,7 +191,7 @@ def add_formatted_text(paragraph, text):
             if img_m:
                 resolved = resolve_image_path(img_m.group(2))
                 if resolved:
-                    insert_image(paragraph, resolved, img_m.group(1))
+                    insert_image(paragraph, resolved, img_m.group(1), img_width, img_max_height)
                 elif img_m.group(2).startswith("http"):
                     add_hyperlink(paragraph, img_m.group(2), f"[Image: {img_m.group(1) or img_m.group(2)}]")
                 else:
@@ -210,7 +220,7 @@ def set_paragraph_font(paragraph, size=Pt(10)):
             run.font.size = size
 
 
-def add_cell_content(cell, text, col_rule: ColRule = None, default_font_size=Pt(9.5)):
+def add_cell_content(cell, text, col_rule: ColRule = None, default_font_size=Pt(9.5), width_cm=_PAGE_USABLE_CM):
     """
     Write text into a table cell, applying col_rule styles to data runs.
     col_rule overrides even Consolas defaults when font_size/font_color is set (criterion 5).
@@ -227,7 +237,7 @@ def add_cell_content(cell, text, col_rule: ColRule = None, default_font_size=Pt(
         p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
         p.paragraph_format.space_before = Pt(1)
         p.paragraph_format.space_after  = Pt(1)
-        add_formatted_text(p, line)
+        add_formatted_text(p, line, Cm(max(width_cm - _CELL_PADDING_CM, 0.5)), Cm(_CELL_IMG_MAX_HEIGHT_CM))
         for run in p.runs:
             if col_size:
                 # col_rule overrides Consolas too
@@ -293,16 +303,7 @@ def render_md_table(doc, headers, rows):
 
     col_rules = [_get_col_rule(h) for h in headers]
 
-    table = doc.add_table(rows=1, cols=len(headers))
-    table.style = "Table Grid"
-    render_table_header(table, headers)
-
-    for row_data in rows:
-        row_cells = table.add_row().cells
-        for ci, rule in enumerate(col_rules):
-            add_cell_content(row_cells[ci], row_data[ci] if ci < len(row_data) else "", col_rule=rule)
-
-    # Auto-calculate widths; explicit col_rule.width takes priority
+    # Auto-calculate widths first (ảnh trong ô cần biết độ rộng cột); explicit col_rule.width takes priority
     raw = [rule.width for rule in col_rules]
     auto_count = sum(1 for w in raw if w is None)
     declared_total = sum(w for w in raw if w is not None)
@@ -314,6 +315,15 @@ def render_md_table(doc, headers, rows):
     if total > _PAGE_USABLE_CM:
         scale = _PAGE_USABLE_CM / total
         raw = [w * scale for w in raw]
+
+    table = doc.add_table(rows=1, cols=len(headers))
+    table.style = "Table Grid"
+    render_table_header(table, headers)
+
+    for row_data in rows:
+        row_cells = table.add_row().cells
+        for ci, rule in enumerate(col_rules):
+            add_cell_content(row_cells[ci], row_data[ci] if ci < len(row_data) else "", col_rule=rule, width_cm=raw[ci])
 
     for i, w in enumerate(raw):
         table.columns[i].width = Cm(w)

@@ -66,7 +66,7 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 - **Actors** (Phase 2.1): Phân loại Primary / Secondary / External system / Timer + source traceability.
 - **Entities & Data** (Phase 2.2): CRUD behavior cho mỗi entity. Nếu ≥ 3 entities có state machine, hoặc user yêu cầu → kích hoạt `./references/srs-extended-flows/data-model-flow.md`.
 - **Uncertainty** (Phase 2.3): Phân loại `assumption` / `provisional` / `missing`. Đánh dấu `[ASSUMPTION]`/`[PROVISIONAL]`. `missing` → placeholder `Missing - OI-###` + OQ bắt buộc.
-- **Glossary** (Phase 2.4): Feed trực tiếp vào mục 1.5 Definitions. Viết thuật ngữ theo ngôn ngữ của SRS đang tạo; giữ nguyên text thực tế hiển thị trên UI dù khác ngôn ngữ SRS. Không dịch máy móc nếu khiến thuật ngữ khó hiểu hơn. Một khái niệm nghiệp vụ chỉ dùng một tên duy nhất xuyên suốt tài liệu.
+- **Glossary** (Phase 2.4): Feed trực tiếp vào mục 1.3 Definitions. Viết thuật ngữ theo ngôn ngữ của SRS đang tạo; giữ nguyên text thực tế hiển thị trên UI dù khác ngôn ngữ SRS. Không dịch máy móc nếu khiến thuật ngữ khó hiểu hơn. Một khái niệm nghiệp vụ chỉ dùng một tên duy nhất xuyên suốt tài liệu.
 - **Pre-generation Checklist** (Phase 3): Verify đủ điều kiện → bổ sung bằng suy luận nếu thiếu.
 - **Ngoại lệ hiếm:** Input không đủ để suy luận bất kỳ business logic nào → được hỏi clarification.
 
@@ -79,17 +79,17 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 3. Gom các chi tiết cùng phục vụ một mục tiêu vào cùng một requirement group.
 4. Xác định option, trạng thái, case và điều kiện thuộc từng requirement group.
 5. Tách phần **ràng buộc nghiệp vụ** của group (chính sách, ngưỡng, công thức, ngoại lệ) → BR, theo `./references/br-fr-guidelines.md` §2.
-6. Xác định những chi tiết nào cần đặc tả ở FR, UI hoặc Validation.
+6. Xác định những chi tiết nào cần đặc tả ở FR hoặc UI (kể cả cột Validation), và thuộc màn hình nào.
 7. Chỉ tạo requirement group riêng khi đó thực sự là một yêu cầu nghiệp vụ độc lập.
 
 **Output nội bộ (không viết vào SRS):**
 
 | Requirement Group | Main Goal | Business Rules | Included Details | Will go to |
 |-------------------|-----------|----------------|------------------|------------|
-| RG-001 | | (ràng buộc nghiệp vụ, hoặc "Không có") | (option, case, trạng thái) | FR/UI/Val |
+| RG-001 | | (ràng buộc nghiệp vụ, hoặc "Không có") | (option, case, trạng thái) | FR/UI |
 
 **Nguyên tắc:**
-- Nhiều yêu cầu cùng phục vụ một mục tiêu → 1 group → 1 Product Function.
+- Nhiều yêu cầu cùng phục vụ một mục tiêu → 1 group → 1 chức năng lớn trong 1.2 Scope / Impact.
 - Group có ràng buộc nghiệp vụ → BR; group chỉ là capability → không có BR, đi thẳng vào FR.
 - Nhiều option/trạng thái của cùng một setting → 1 group, 1 rule, chi tiết xuống FR.
 - Chỉ tách group khi có mục tiêu nghiệp vụ khác biệt thực sự.
@@ -107,22 +107,20 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 Tạo outline theo luồng chuẩn:
 
 1. **Customer Request** — Nhu cầu hoặc thay đổi cốt lõi (1-3 câu).
-2. **Scope / Impact** — Màn hình/module/data bị ảnh hưởng.
-3. **Main Product Functions** — Chức năng cấp cao (không phải case chi tiết).
-4. **Supporting Information** — Navigation, auth, definitions cần thiết.
-5. **Business Rules (sơ bộ)** — Ràng buộc nghiệp vụ đã xác định ở STEP 1B.
-6. **UI Specification (scope)** — Những gì cần đặc tả trên giao diện.
-7. **Functional Requirements (sơ bộ)** — Trigger và flow chính cho mỗi Product Function, BR nào FR thực thi.
-8. **Notes / NFR / OQ** — Điểm chưa rõ và constraints.
+2. **Scope / Impact** — Màn hình/module/data bị ảnh hưởng, chức năng lớn (không phải case chi tiết), hệ thống/module liên quan.
+3. **Supporting Information** — Navigation, auth, definitions cần thiết.
+4. **Business Rules (sơ bộ)** — Ràng buộc nghiệp vụ đã xác định ở STEP 1B.
+5. **Screen Specification (scope)** — Danh sách màn hình (WF); mỗi màn hình: những gì cần đặc tả trên giao diện + FR sơ bộ (trigger, flow chính, BR nào FR thực thi) gắn với màn hình đó.
+6. **Error Messages / NFR / OQ** — Message dùng chung, điểm chưa rõ và constraints.
 
 Kiểm tra outline trước khi chuyển sang STEP 3:
 - BR không bị tách theo option/case; mỗi BR có ít nhất 1 FR dự kiến thực thi.
 - Mỗi giá trị nghiệp vụ (ngưỡng, giới hạn, công thức) có đúng một nơi định nghĩa.
-- Luồng Customer Request → Product Function → FR (và BR mà FR thực thi) không có lỗ hổng.
+- Luồng Customer Request → chức năng trong Scope → FR (và BR mà FR thực thi) không có lỗ hổng.
 
 > Thực hiện nội bộ — không trình bày outline cho user. Chuyển ngay STEP 3 sau khi outline hoàn chỉnh.
 
-**GATE 2:** Outline hoàn chỉnh. Traceability map Customer Request → Product Function → FR (và BR được thực thi) sơ bộ đã xây dựng.
+**GATE 2:** Outline hoàn chỉnh. Traceability map Customer Request → chức năng trong Scope → FR (và BR được thực thi) sơ bộ đã xây dựng.
 
 ---
 
@@ -147,32 +145,25 @@ Kiểm tra outline trước khi chuyển sang STEP 3:
 **1.2 Scope / Impact:**
 - Màn hình, chức năng hoặc module bị ảnh hưởng.
 - Đối tượng dữ liệu hoặc nhóm người dùng liên quan.
-- Chức năng hiện có cần điều chỉnh; chức năng mới cần bổ sung.
+- Chức năng hiện có cần điều chỉnh; chức năng mới cần bổ sung — chỉ ở cấp **chức năng lớn**. Không liệt kê từng case, sub-step hay thao tác riêng lẻ — những chi tiết đó thuộc FR, BR, hoặc UI > Behavior.
+- Hệ thống / module liên quan mà màn hình/chức năng phụ thuộc hoặc tương tác (nếu có).
 - Những nội dung nằm ngoài phạm vi, nếu có.
 - Chỉ mô tả phạm vi và tác động, không viết chi tiết xử lý.
 
-**1.3 Product Perspective:**
-- MH này nằm ở đâu trong hệ thống? Liên kết với module/hệ thống nào?
-
-**1.4 Product Functions:**
-- Liệt kê **chức năng lớn, chính** của màn hình/chức năng.
-- Không liệt kê từng case, sub-step hay thao tác riêng lẻ — những chi tiết đó thuộc FR, BR, hoặc UI > Behavior.
-- Nếu chỉ có 1 chức năng đã mô tả đầy đủ trong Product Perspective → có thể bỏ mục này.
-
-**1.5 Definitions:**
+**1.3 Definitions:**
 - Chỉ định nghĩa thuật ngữ, keyword, abbreviation cần giải thích.
 - Không đưa business logic, FR, điều kiện xử lý hay validation rule vào Definitions.
 - Giữ nguyên keyword từ input — không tự ý thay thế, dịch hoặc đổi tên khi không có cơ sở.
 - Chỉ tạo entry khi thực sự cần; không tạo cho từ thông dụng.
 
-**1.6 Navigation:**
+**1.4 Navigation:**
 - URL (nếu web), menu path.
 - **Screen Flow:** chỉ mô tả navigation giữa các màn hình/page — không mô tả UI interaction bên trong màn hình.
 
-**1.7 Access Control:**
+**1.5 Access Control:**
 - Authentication + authorization. Chỉ mô tả điều kiện truy cập, không lặp lại logic nghiệp vụ chi tiết.
 
-**1.8 References:**
+**1.6 References:**
 - Link đến tài liệu liên quan.
 
 #### Mục 2 — Business Rules
@@ -183,22 +174,29 @@ Render dưới dạng **markdown table**: `ID | Rule | Source | Note`
 - Source: ghi rõ nguồn gốc (URD mục X, ticket #Y, user request, hoặc `[ASSUMPTION]`).
 - Không có ràng buộc nghiệp vụ nào → ghi "Không có", không tạo BR cho đủ mục.
 
-#### Mục 3 — UI Specification
+#### Mục 3 — Screen Specification
 
-- **Wireframe:** `ID | Desc | Version | Format | Reference / Image | Note`
+Đặc tả **theo từng màn hình**: mỗi wireframe một sub-section `### 3.N WF-NN: {Tên màn hình}`, bên trong theo thứ tự **Wireframe → UI Components → Functional Requirements** của màn hình đó. Người đọc xem xong một màn hình (hình → thành phần → xử lý) rồi mới sang màn hình tiếp theo.
+
+- **Wireframe:** `ID | Desc | Version | Format | Reference / Image | Note` — một hàng cho WF của sub-section.
   - User cung cấp file wireframe (HTML, Excalidraw, ảnh, Figma, PDF) → chạy `./references/srs-extended-flows/wireframe-marking-flow.md` ngay sau khi gán WF-ID, **trước khi** lập bảng UI Components — UI-NN trong bảng phải khớp thứ tự đã gán trên wireframe.
-- **UI Components:** `ID | Desc | Label | Value | Control type | Format | Behavior | Note`
+- **UI Components:** `ID | Desc | Label | Value | Control type | Format | Validation | Behavior | Note`
   - Granularity: Sub-element có Desc/Format/Behavior riêng → phải là hàng UI-NN riêng.
   - Format: Chỉ mô tả format **dữ liệu**. Không ghi CSS/visual style.
-- **Validations:** `ID | UI Components | Trigger | Condition | Error Message | Note`
-- **Error Messages:** `ID | Message | Note`
+  - Validation: ràng buộc nhập liệu của control, mỗi rule một dòng `{Trigger}: {Condition} → ERR-xxx`, ngăn bởi `<br>`. Control không có ràng buộc → để trống.
+- **Functional Requirements:** `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
+  - Viết theo `./references/br-fr-guidelines.md` §3 và §4.
+  - Cột Main Flow dùng `<br>` giữa các bước numbered.
+  - FR đặt dưới màn hình nơi trigger xảy ra (kể cả khi kết quả chuyển sang màn hình khác).
 
-#### Mục 4 — Functional Requirements
+Quy tắc chung:
+- UI-NN và FR-NN đánh **liên tục xuyên suốt các màn hình** — không đánh lại từ 01 ở mỗi WF.
+- Không có wireframe → mỗi màn hình vẫn là một sub-section `### 3.N {Tên màn hình}`, bỏ bảng Wireframe.
+- FR không gắn màn hình nào (timer, batch, sự kiện hệ thống) → sub-section cuối `### 3.N Xử lý chung`, chỉ có bảng FR.
 
-Render dưới dạng **markdown table**: `ID | Trigger | Main Flow | Alternative / Error | Source | Note`
+#### Mục 4 — Error Messages
 
-- Viết theo `./references/br-fr-guidelines.md` §3 và §4.
-- Cột Main Flow dùng `<br>` giữa các bước numbered.
+Render dưới dạng **markdown table**: `ID | Message | Note` — danh sách message dùng chung cho mọi màn hình, đặt sau toàn bộ FR. Cột Validation và FR chỉ tham chiếu ERR-ID.
 
 #### Mục 5 — Non-functional Requirements (optional)
 
@@ -252,7 +250,7 @@ Nếu có issues → fix → chạy lại check. Nếu PASS → trình output ch
 > SRS mô tả WHAT sản phẩm cung cấp cho người dùng và HOW người dùng trải nghiệm nó.
 > Source / Technical Appendix mới mô tả WHERE/WHY trong code để phục vụ traceability.
 
-**SRS không phải tập hợp các bảng độc lập.** SRS là một đặc tả sản phẩm có luồng giải thích từ nhu cầu kinh doanh đến trải nghiệm người dùng và hành vi hệ thống. Người đọc phải có thể theo dõi một yêu cầu từ Customer Request → Scope → Product Function → BR → UI → FR mà không cần quay lại nhiều section.
+**SRS không phải tập hợp các bảng độc lập.** SRS là một đặc tả sản phẩm có luồng giải thích từ nhu cầu kinh doanh đến trải nghiệm người dùng và hành vi hệ thống. Người đọc phải có thể theo dõi một yêu cầu từ Customer Request → Scope → BR → màn hình (UI → FR) mà không cần quay lại nhiều section.
 
 ### Luồng đọc chuẩn
 
@@ -261,20 +259,18 @@ SRS tổ chức theo mạch từ tổng quan đến chi tiết, cho phép ngư�
 ```
 Customer Request        ← Khách hàng muốn gì?
       ↓
-Scope / Impact          ← Ảnh hưởng đến đâu?
-      ↓
-Main Product Functions  ← Chức năng chính là gì?
+Scope / Impact          ← Ảnh hưởng đến đâu? Chức năng chính là gì?
       ↓
 Supporting Information  ← Cách truy cập và điều kiện nền?
 (Navigation, Auth, Definitions...)
       ↓
 Business Rules          ← Quy tắc nghiệp vụ nào chi phối?
       ↓
-UI Specification        ← UI thể hiện ra sao?
+Screen Specification    ← Từng màn hình: Wireframe → UI Components → FR
       ↓
-Functional Requirements ← Hệ thống xử lý thế nào?
+Error Messages          ← Thông báo hiển thị cho người dùng
       ↓
-Additional Notes / NFR / Open Questions
+NFR / Appendix / Open Questions
 ```
 
 ### Phân vùng nội dung bắt buộc
@@ -306,7 +302,7 @@ Không được copy trực tiếp:
 | Giá trị cấu hình (`afterglowBuffer`, timeout...) | Giá trị thực tế nếu ảnh hưởng behavior ("10 phút"; business/admin chỉnh được → "10 phút (có thể điều chỉnh)") |
 | Tên analytics event / API endpoint / config key | Mục đích nghiệp vụ, hoặc bỏ qua |
 
-Chỉ giữ thuật ngữ kỹ thuật khi business thực sự cần biết, khi đó là thuật ngữ phổ biến không thể thay mà vẫn đủ ý, hoặc khi đã định nghĩa trong 1.5 Definitions — không giữ chỉ vì code dùng nó.
+Chỉ giữ thuật ngữ kỹ thuật khi business thực sự cần biết, khi đó là thuật ngữ phổ biến không thể thay mà vẫn đủ ý, hoặc khi đã định nghĩa trong 1.3 Definitions — không giữ chỉ vì code dùng nó.
 
 **8 bước khi viết requirement từ source code:**
 
@@ -379,14 +375,15 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - Viết BR/NFR mơ hồ không có điều kiện cụ thể hoặc metric
 - Bỏ qua error/alternative path cho FR
 - UI Component không có Behavior trỏ về FR-ID
-- Validation không có Error Message ID
+- Rule trong cột Validation không có Error Message ID
 - Output không khớp cấu trúc 7 mục của template
 - Dùng banned phrases (anti-slop) mà không thay thế bằng mô tả cụ thể
 - Gộp nhiều màn hình/chức năng vào 1 file SRS
 - Bỏ qua mục 7 (Open Questions) khi còn điểm chưa rõ
 - Ghi đè file SRS cũ mà không thông báo user
 - Viết FR chứa implementation detail (tên framework, "dùng React", "query MySQL", "gọi hàm X")
-- UI field có range/limit nhưng không có validation tương ứng trong mục Validations
+- UI field có range/limit nhưng cột Validation của UI-NN đó để trống
+- UI Components / FR của nhiều màn hình gộp chung một bảng thay vì tách theo sub-section từng WF
 - Gộp nhiều sub-element (VD: thumbnail, title, date) vào Value của 1 UI-NN thay vì tạo UI-NN riêng cho từng element có Desc/Format/Behavior riêng
 - Field Format chứa CSS/visual style (màu sắc, padding, border-radius...) — Format chỉ dùng cho data format
 - BR hoặc FR không có Source
@@ -408,7 +405,7 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 - **FR chép lại ngưỡng/điều kiện/công thức của BR thay vì tham chiếu BR-ID**
 - **Lặp lại một requirement ở nhiều section thay vì đặt vào đúng section và tham chiếu**
 - **Đặt thông tin hỗ trợ (navigation, auth, definitions) vào BR hoặc FR**
-- **Đặt FR chi tiết vào mục Product Functions thay vì chỉ liệt kê chức năng cấp cao**
+- **Đặt FR chi tiết vào 1.2 Scope / Impact thay vì chỉ liệt kê chức năng cấp cao**
 - FR chỉ ghi "xử lý theo BR-xxx" mà không mô tả case và hành vi cụ thể
 - Definitions chứa business logic, FR, điều kiện xử lý hoặc validation rule thay vì định nghĩa thuật ngữ
 - Definitions tự ý thay thế, dịch hoặc đổi tên keyword từ input không có cơ sở rõ ràng
@@ -436,25 +433,24 @@ Mỗi thông tin phải có một vị trí chính trong SRS. Các section khác
 | Nội dung | Vị trí chính | Không đặt lặp lại ở |
 |----------|--------------|---------------------|
 | Mong muốn của khách hàng | 1.1 Customer Request | Mọi BR, UI, FR |
-| Phạm vi ảnh hưởng | 1.2 Scope / Impact | Chi tiết từng FR |
-| Chức năng lớn | 1.4 Product Functions | Liệt kê lại toàn bộ case |
-| Navigation giữa màn hình | 1.6 Navigation / Screen Flow | UI Behavior |
-| Điều kiện đăng nhập, quyền truy cập | 1.7 Access Control | Lặp trong mọi FR nếu không cần |
-| Thuật ngữ | 1.5 Definitions | Lặp lại định nghĩa trong từng section |
-| Chính sách, ràng buộc, ngưỡng, công thức nghiệp vụ | 2. Business Rules | Chép giá trị/điều kiện vào UI, VAL, FR |
-| Cách thể hiện trên UI | 3. UI Specification | Lặp toàn bộ UI trong BR |
-| Luồng xử lý chi tiết | 4. Functional Requirements | Chép nguyên văn vào BR |
-| Ràng buộc nhập liệu của control | Validations | Lặp lại trong Main Flow, UI Format nếu không cần |
-| Error message | Error Messages | Chép lại nhiều lần thay vì tham chiếu ID |
+| Phạm vi ảnh hưởng, chức năng lớn, hệ thống liên quan | 1.2 Scope / Impact | Chi tiết từng FR, liệt kê lại toàn bộ case |
+| Navigation giữa màn hình | 1.4 Navigation / Screen Flow | UI Behavior |
+| Điều kiện đăng nhập, quyền truy cập | 1.5 Access Control | Lặp trong mọi FR nếu không cần |
+| Thuật ngữ | 1.3 Definitions | Lặp lại định nghĩa trong từng section |
+| Chính sách, ràng buộc, ngưỡng, công thức nghiệp vụ | 2. Business Rules | Chép giá trị/điều kiện vào UI (kể cả Validation), FR |
+| Cách thể hiện trên UI | 3. Screen Specification > UI Components | Lặp toàn bộ UI trong BR |
+| Luồng xử lý chi tiết | 3. Screen Specification > Functional Requirements | Chép nguyên văn vào BR |
+| Ràng buộc nhập liệu của control | Cột Validation của UI Components | Lặp lại trong Main Flow, UI Format nếu không cần |
+| Error message | 4. Error Messages | Chép lại nhiều lần thay vì tham chiếu ID |
 | Technical mapping | Source / Technical Appendix | User-facing fields |
 | Điểm chưa rõ | 7. Open Questions | Rải assumption không có hệ thống |
 
 ### Quy tắc tham chiếu
 
 Khi cần kết nối giữa các section, dùng ID rõ ràng:
-- FR / VAL → BR (ghi "theo BR-xxx" tại bước áp dụng rule)
+- FR / Validation → BR (ghi "theo BR-xxx" tại bước áp dụng rule)
 - UI Behavior → FR (FR-ID)
-- Validation → UI Component (UI-ID) và Error Message (ERR-ID)
+- Validation (cột trong UI Components) → Error Message (ERR-ID)
 - OQ → BR, FR hoặc UI liên quan
 
 Tham chiếu chỉ theo **một chiều** — không ghi ngược danh sách FR trong BR, không sinh traceability matrix BR → FR. Chi tiết: `./references/br-fr-guidelines.md` §4.
@@ -476,11 +472,11 @@ Dùng ở STEP 4 (toàn bộ SRS) và Mode Edit (phần bị sửa + phần bị
 | 6 | **Mỗi UI Component có đủ:** Label, Control type, Value source, Behavior (→ FR-ID) |
 | 7 | **UI Granularity:** Sub-element có Desc/Format/Behavior riêng → hàng UI-NN riêng |
 | 8 | **UI Format đúng nghĩa:** Format chỉ chứa format dữ liệu, không CSS/visual style |
-| 9 | **Mỗi Validation có đủ:** Trigger, Condition, Error Message ID |
+| 9 | **Mỗi rule trong cột Validation có đủ:** Trigger, Condition, Error Message ID |
 | 10 | **BR/FR checklist** — Pass nhóm BR và FR trong checklist §6 của `./references/br-fr-guidelines.md` |
 | 11 | **Requirement testable** — Mọi FR/Behavior có thể kiểm thử bằng hành động và quan sát. QA có thể trả lời "tôi làm gì và thấy gì để biết requirement này đúng?" BR được kiểm chứng qua FR tham chiếu nó. |
-| 12 | **Cross-reference nhất quán** — FR↔BR, VAL↔ERR, UI Behavior↔FR |
-| 13 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, VAL-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
+| 12 | **Cross-reference nhất quán** — FR↔BR, Validation↔ERR, UI Behavior↔FR |
+| 13 | **ID format nhất quán** — BR-NNN, WF-NN, UI-NN, ERR-NNN, FR-NN, PERF-NN, SEC-NN, LOG-NN, MON-NN, AVL-NN, CMP-NN |
 | 14 | **Consistency** — Pass nhóm Consistency (CS-1 → CS-5) trong checklist §6 của `./references/br-fr-guidelines.md` |
 | 15 | **NFR có metric cụ thể** — Mỗi NFR có con số đo được (ms, %, lần...) |
 | 16 | **Open Questions đầy đủ** — Mọi `[ASSUMPTION]` và điểm chưa rõ phải có OQ tương ứng |
@@ -489,7 +485,7 @@ Dùng ở STEP 4 (toàn bộ SRS) và Mode Edit (phần bị sửa + phần bị
 | 18a | **User-facing cleanliness** — Không có tên class/method/biến/enum/state nội bộ trong Rule/Behavior/Value/Desc/Note/Main Flow. Tên field kỹ thuật → ý nghĩa nghiệp vụ. |
 | 18b | **Code reference phân vùng đúng** — Tham chiếu code chỉ xuất hiện trong field `Source`. |
 | 18c | **Giá trị cấu hình và metric** — Timeout/threshold/limit ảnh hưởng behavior thể hiện bằng giá trị thực tế. NFR chỉ chứa metric người dùng cảm nhận được. |
-| 18d | **Product Functions scope** — Chỉ liệt kê chức năng lớn, không liệt kê sub-step hay operation riêng lẻ. |
+| 18d | **Scope granularity** — 1.2 Scope / Impact chỉ liệt kê chức năng lớn, không liệt kê sub-step hay operation riêng lẻ. |
 | 18e | **Definitions purity** — Chỉ chứa định nghĩa thuật ngữ/keyword/abbreviation. Không chứa business logic hay validation rule. |
 | 18f | **Screen Flow scope** — Chỉ mô tả navigation giữa screens/pages. Không chứa UI interaction bên trong màn hình. |
 | 18g | **Appendix non-redundancy** — Appendix không lặp lại hay diễn giải lại FR/BR từ section chính. |
@@ -499,8 +495,8 @@ Dùng ở STEP 4 (toàn bộ SRS) và Mode Edit (phần bị sửa + phần bị
 | # | Tiêu chí |
 |---|----------|
 | RG-01 | **Requirement grouping** — Mỗi yêu cầu chính được common hóa thành một requirement group trước khi tạo BR. |
-| RG-02 | **Case chi tiết đúng nơi** — Các case chi tiết nằm ở FR, UI hoặc Validation phù hợp. |
-| RG-03 | **SRS có luồng đọc** — SRS có luồng từ Customer Request → Scope → Functions → Supporting Info → BR → UI → FR. |
+| RG-02 | **Case chi tiết đúng nơi** — Các case chi tiết nằm ở FR hoặc UI (kể cả cột Validation) phù hợp. |
+| RG-03 | **SRS có luồng đọc** — SRS có luồng từ Customer Request → Scope → Supporting Info → BR → từng màn hình (Wireframe → UI → FR) → Error Messages. |
 | RG-04 | **Section ownership rõ** — Mỗi section có ownership rõ ràng; không lặp lại requirement đã đặc tả đầy đủ. |
 | RG-05 | **Cross-reference có ý nghĩa** — Các section liên kết thông qua ID và tham chiếu có ý nghĩa. |
 | RG-06 | **Low-tech readable** — Người đọc không chuyên kỹ thuật có thể hiểu mục tiêu, phạm vi, chức năng và hành vi sản phẩm. |
@@ -575,7 +571,7 @@ Khi domain được detect ở STEP 0:
 | "Chức năng đơn giản nên không cần error path" | Mọi FR đều có thể fail. Ghi rõ "Không có ngoại lệ" nếu thực sự không có. |
 | "User muốn nhanh, skip bước verify" | Skip verify = lỗi phát hiện muộn = sửa tốn gấp đôi. KHÔNG skip STEP 4. |
 | "NFR không cần metric vì chưa có benchmark" | Ghi con số estimate + đưa vào Open Questions để user confirm. Không bỏ trống. |
-| "Chỉ 1 field thay đổi, không cần check cross-ref" | 1 field thay đổi có thể ảnh hưởng VAL, FR, ERR. LUÔN check cross-ref. |
+| "Chỉ 1 field thay đổi, không cần check cross-ref" | 1 field thay đổi có thể ảnh hưởng Validation, FR, ERR. LUÔN check cross-ref. |
 | "Template quá chi tiết cho feature này" | Template = CONTRACT. Mục bắt buộc phải có; chỉ mục optional (STEP 3 ghi rõ điều kiện bỏ) mới được bỏ khi không áp dụng. |
 | "Tôi tự suy luận được, không cần hỏi user" | Suy luận = assumption. PHẢI đánh dấu `[ASSUMPTION]` + đưa vào Open Questions. |
 | "Không có yêu cầu NFR nhưng thêm defaults của domain cho đầy đủ" | NFR chỉ viết khi có yêu cầu cụ thể hoặc domain bắt buộc (STEP 3, Mục 5). Không có → bỏ Mục 5, không inject NFR từ file domain để lấp chỗ trống. |
@@ -614,14 +610,15 @@ Khi skill detect `{spec_dir}/SRS.md` đã tồn tại, hoặc user yêu cầu s�
 1. **Đọc context** — `{spec_dir}/SRS.md`, `{perspective_dir}/SRS.md` (nếu có — áp dụng theo `shared/config.md` § Perspective), `./references/br-fr-guidelines.md`.
 2. **Xác định thay đổi** — so yêu cầu user / input mới với SRS hiện tại. Phân loại từng điểm: sửa item có sẵn · thêm requirement mới · xoá item. Điểm chưa rõ → xử lý theo STEP 1A (Uncertainty), không hỏi user từng điểm.
 3. **Phân tích impact** — từ mỗi thay đổi, lập danh sách item bị ảnh hưởng:
-   - Sửa BR → mọi FR/VAL tham chiếu BR-ID đó
+   - Sửa BR → mọi FR/Validation tham chiếu BR-ID đó
    - Sửa giá trị nghiệp vụ (ngưỡng, giới hạn, công thức) → nơi định nghĩa duy nhất + text ERR có chứa giá trị cũ
-   - Sửa UI → VAL và FR liên quan
+   - Sửa UI → Validation (cùng hàng UI-NN) và FR liên quan
    - Sửa FR → UI Behavior trỏ đến FR đó
-   - Thêm/xóa field → UI + VAL + ERR tương ứng
-   - Thêm requirement mới → chạy STEP 1B và STEP 2 chỉ cho phần thêm, để xác định BR/FR/UI/VAL cần tạo và vị trí trong SRS
+   - Thêm/xóa field → UI (kể cả Validation) + ERR tương ứng
+   - Thêm requirement mới → chạy STEP 1B và STEP 2 chỉ cho phần thêm, để xác định BR/FR/UI cần tạo và màn hình (sub-section WF) đặt vào
 4. **Sửa** — sửa trực tiếp trên `SRS.md` (không tạo file mới trừ khi user yêu cầu), chỉ các item ở bước 2–3, viết theo hướng dẫn STEP 3 của section tương ứng.
    - ID: giữ nguyên ID cũ; item mới đánh số tiếp; xoá item → xoá mọi tham chiếu tới ID đó, không để ID "mồ côi".
+   - SRS theo cấu trúc cũ (bảng Validations `VAL-NN` riêng, UI/FR không tách theo màn hình) → giữ cấu trúc cũ, chỉ chuyển sang cấu trúc template hiện tại khi user yêu cầu.
    - Open Questions: điểm chưa rõ mới → thêm OQ; OQ đã có câu trả lời → điền cột Answer và cập nhật nội dung liên quan.
 5. **Kiểm tra** — chạy § Checklist chất lượng cho item đã sửa và item bị ảnh hưởng; riêng #21 (cross-ref integrity) chạy cho toàn file. Có mục fail → quay lại bước 4.
 6. **Tăng version** — cập nhật `version` trong frontmatter theo `./references/output-conventions.md`.

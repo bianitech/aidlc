@@ -1,7 +1,7 @@
 ---
 name: srs-{tên màn hình / chức năng, kebab-case}
 version: 1.0.0
-description: {Tóm tắt 1 câu màn hình/chức năng nào được đặc tả — không lặp lại nội dung Section 1.4 Product Functions}
+description: {Tóm tắt 1 câu màn hình/chức năng nào được đặc tả — không lặp lại nội dung Section 1.2 Scope / Impact}
 based-on: {Đường dẫn tài liệu / URL}
 author: {username}
 created-at: {YYYY-MM-DD}
@@ -25,39 +25,30 @@ status: draft
 
 <!-- Phạm vi thay đổi:
      - Màn hình, chức năng hoặc module bị ảnh hưởng.
-     - Chức năng hiện có cần điều chỉnh / chức năng mới cần bổ sung.
+     - Chức năng hiện có cần điều chỉnh / chức năng mới cần bổ sung — chỉ ở cấp chức năng lớn, không liệt kê từng case hoặc sub-step.
+     - Hệ thống / module liên quan mà màn hình/chức năng phụ thuộc hoặc tương tác (nếu có).
      - Đối tượng dữ liệu hoặc nhóm người dùng liên quan.
      - Những nội dung nằm ngoài phạm vi (nếu cần làm rõ).
      Chỉ mô tả phạm vi và tác động, không viết chi tiết xử lý. -->
 
-### 1.3 Product Perspective
-
-<!-- Hệ thống này là gì? Màn hình/chức năng này nằm ở đâu trong tổng thể? Tương tác với những module/hệ thống nào? -->
-
-### 1.4 Product Functions
-
-<!-- Tên các chức năng lớn của màn hình/chức năng. Không liệt kê từng case hoặc sub-step. -->
-
-- 
-
-### 1.5 Definitions
+### 1.3 Definitions
 
 <!-- Thuật ngữ, keyword, abbreviation cần giải thích trong tài liệu. Không đưa business logic, FR hay validation vào đây. -->
 
 - **{Thuật ngữ}:** {Định nghĩa}
 
-### 1.6 Navigation
+### 1.4 Navigation
 
 - **URL:** <!-- Chỉ dành cho web. Bỏ trống nếu không áp dụng -->
 - **Menu:** <!-- VD: Left menu > List product. Bỏ trống nếu không có -->
 - **Screen Flow:** <!-- Navigation giữa các màn hình/page. Không mô tả UI interaction bên trong màn hình. -->
 
-### 1.7 Access Control
+### 1.5 Access Control
 
 - **Authentication:** <!-- Có yêu cầu đăng nhập hay không -->
 - **Authorization:** <!-- Quyền hạn / role cần thiết -->
 
-### 1.8 References
+### 1.6 References
 
 <!-- Link đến tài liệu liên quan: URD, mockup, SRS khác... -->
 
@@ -76,9 +67,15 @@ status: draft
 
 ---
 
-## 3. UI Specification
+## 3. Screen Specification
 
-### Wireframe
+<!-- Đặc tả theo từng màn hình, mỗi wireframe một sub-section theo thứ tự: Wireframe → UI Components → Functional Requirements của màn hình đó.
+     ID đánh liên tục xuyên suốt các màn hình (WF-02 tiếp tục UI-NN, FR-NN sau WF-01), không đánh lại từ 01.
+     Không có wireframe → mỗi màn hình vẫn là một sub-section, bỏ bảng Wireframe. FR không gắn màn hình nào (timer, batch, sự kiện hệ thống) → sub-section cuối "Xử lý chung", chỉ có bảng FR. -->
+
+### 3.1 WF-01: {Tên màn hình}
+
+#### Wireframe
 
 <!-- Reference / Image: dùng markdown image cho ảnh `![Mô tả](wireframes/file.ext)`, markdown link cho định dạng khác `[file.ext](wireframes/file.ext)`. HTML: luôn trỏ tới `{name}_marked.html`. -->
 
@@ -86,36 +83,36 @@ status: draft
 |----|------|---------|--------|-------------------|------|
 | WF-01 | | | <!-- HTML / IMAGE / Figma / PDF / ... --> | | |
 
-### UI Components
+#### UI Components
 
 <!-- Mỗi sub-element có Desc/Format/Behavior riêng → tạo hàng UI-NN riêng. Format chỉ mô tả format dữ liệu, không ghi CSS/visual style. -->
 
-| ID | Desc | Label | Value | Control type | Format | Behavior | Note |
-|----|------|-------|-------|--------------|--------|----------|------|
-| UI-01 | | | <!-- Ý nghĩa dữ liệu bằng ngôn ngữ nghiệp vụ. VD: "Tên bài hát", "Ngày đặt hàng". KHÔNG dùng tên field kỹ thuật (userId, roomName...) --> | <!-- text, input, checkbox, dropdown, button, date-picker... --> | <!-- Format dữ liệu. VD: YYYY/MM/DD HH:MM, #,###.##. Để trống nếu không có. KHÔNG ghi CSS --> | <!-- Sự kiện gán với element. VD: FR-01 (click → submit form) --> | |
+| ID | Desc | Label | Value | Control type | Format | Validation | Behavior | Note |
+|----|------|-------|-------|--------------|--------|------------|----------|------|
+| UI-01 | | | <!-- Ý nghĩa dữ liệu bằng ngôn ngữ nghiệp vụ. VD: "Tên bài hát", "Ngày đặt hàng". KHÔNG dùng tên field kỹ thuật (userId, roomName...) --> | <!-- text, input, checkbox, dropdown, button, date-picker... --> | <!-- Format dữ liệu. VD: YYYY/MM/DD HH:MM, #,###.##. Để trống nếu không có. KHÔNG ghi CSS --> | <!-- Mỗi rule một dòng `{Trigger}: {Condition} → ERR-xxx`, nhiều rule ngăn bởi `<br>`. VD: "On blur: Không được để trống → ERR-001<br>On submit: Tối đa 100 ký tự → ERR-002". Để trống nếu control không có ràng buộc nhập liệu --> | <!-- Sự kiện gán với element. VD: FR-01 (click → submit form) --> | |
 
-### Validations
+#### Functional Requirements
 
-| ID | UI Components | Trigger | Condition | Error Message | Note |
-|----|---------------|---------|-----------|---------------|------|
-| VAL-01 | <!-- Áp dụng cho control nào. VD: UI-01 --> | <!-- Validate khi nào. VD: On blur, On submit --> | <!-- Điều kiện validate. VD: Không được để trống --> | <!-- VD: ERR-001 --> | |
-
-### Error Messages
-
-| ID | Message | Note |
-|----|---------|------|
-| ERR-001 | | |
-
----
-
-## 4. Functional Requirements
-
-<!-- 1 FR = 1 trigger / 1 mục tiêu người dùng. Mô tả WHAT, không HOW.
+<!-- 1 FR = 1 trigger / 1 mục tiêu người dùng. Mô tả WHAT, không HOW. FR đặt dưới màn hình nơi trigger xảy ra.
      Ghi "theo BR-xxx" tại bước áp dụng rule — không chép lại ngưỡng/điều kiện/công thức của BR. -->
 
 | ID | Trigger | Main Flow | Alternative / Error | Source | Note |
 |----|---------|-----------|---------------------|--------|------|
-| FR-01 | <!-- Sự kiện/điều kiện kích hoạt. VD: User click nút "Lưu" --> | 1. <br>2. <br>3. <!-- Bước cuối là kết quả quan sát được --> | <!-- Hành vi khi điều kiện/BR không thỏa (VD: từ chối, hiển thị ERR-xxx). Ghi "Không có ngoại lệ" nếu không có --> | <!-- URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | <!-- Tech constraint nếu bắt buộc. Main Flow chỉ mô tả WHAT, không HOW --> |
+| FR-01 | <!-- Sự kiện/điều kiện kích hoạt. VD: User click nút "Lưu" (UI-05) --> | 1. <br>2. <br>3. <!-- Bước cuối là kết quả quan sát được --> | <!-- Hành vi khi điều kiện/BR không thỏa (VD: từ chối, hiển thị ERR-xxx). Ghi "Không có ngoại lệ" nếu không có --> | <!-- URD mục X, ticket #Y, user request, hoặc [ASSUMPTION] --> | <!-- Tech constraint nếu bắt buộc. Main Flow chỉ mô tả WHAT, không HOW --> |
+
+### 3.2 WF-02: {Tên màn hình}
+
+<!-- Lặp lại cấu trúc 3.1 cho từng màn hình. -->
+
+---
+
+## 4. Error Messages
+
+<!-- Danh sách message dùng chung cho mọi màn hình. Cột Validation và FR chỉ tham chiếu ERR-ID, không chép lại nội dung. -->
+
+| ID | Message | Note |
+|----|---------|------|
+| ERR-001 | | |
 
 ---
 

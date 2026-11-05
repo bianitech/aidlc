@@ -60,7 +60,7 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 ### FR-01
 - **Trigger:** User click nút "Đăng ký" (UI-05)
 - **Main Flow:**
-  1. Validate tất cả field theo VAL-01 → VAL-04
+  1. Kiểm tra tất cả field theo validation của UI-01 → UI-04
   2. Gửi thông tin đăng ký lên hệ thống (địa chỉ email, mật khẩu, họ tên đầy đủ)
   3. Nếu đăng ký thành công → hiển thị màn hình "Đăng ký thành công"
   4. Gửi email xác nhận đến địa chỉ email đã đăng ký (theo BR-003)
@@ -135,7 +135,8 @@ Tài liệu tham chiếu minh họa cách viết đúng và sai cho từng loạ
 - **Value:** Trống khi load. Giá trị do user nhập. Nếu từ link mời → tự động điền địa chỉ email được mời.
 - **Control type:** input (type="email")
 - **Format:** RFC 5322 email format
-- **Behavior:** FR-01 (submit form đăng ký). On blur → VAL-01 (validate format)
+- **Validation:** On blur: Không được để trống → ERR-005<br>On blur: Sai định dạng email → ERR-006
+- **Behavior:** FR-01 (submit form đăng ký)
 - **Note:** Autofocus khi page load
 ```
 

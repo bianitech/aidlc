@@ -23,7 +23,7 @@
 [{WF_ID}]_{wireframe}.{ext}          ← Image, PDF, và các định dạng khác
 ```
 
-`{WF_ID}` lấy từ ID hàng Wireframe tương ứng trong mục **3. UI Specification > Wireframe** của SRS.
+`{WF_ID}` lấy từ ID hàng Wireframe tương ứng trong mục **3. Screen Specification > 3.N WF-NN > Wireframe** của SRS.
 
 ```bash
 # HTML / Excalidraw
@@ -51,7 +51,7 @@ Sau bước này, **file gốc không được chạm thêm**. Mọi thao tác t
 
 **2A — Xác định và đánh số UI Component ID:**
 
-Duyệt bản copy theo document order, gán `UI-NN` tuần tự liên tục **từ trên xuống dưới, trái sang phải**. Không bỏ số, không quay lại gán số cũ. Chỉ gán **1 lượt duy nhất**.
+Duyệt bản copy theo document order, gán `UI-NN` tuần tự liên tục **từ trên xuống dưới, trái sang phải**. Không bỏ số, không quay lại gán số cũ. Chỉ gán **1 lượt duy nhất**. Nhiều wireframe → WF sau tiếp tục từ số cuối của WF trước (không đánh lại từ UI-01).
 
 **2B — Inject `data-component-id` vào bản copy:**
 
@@ -77,7 +77,7 @@ Yêu cầu: `pip install beautifulsoup4`
 
 **2A — Xác định và đánh số UI Component ID:**
 
-Sắp xếp element theo `y` rồi `x`, gán `UI-NN` tuần tự liên tục **từ trên xuống dưới, trái sang phải**. Bỏ qua `line`, `arrow`, text label do script tạo (`id` bắt đầu bằng `__label_`). Không bỏ số, không quay lại gán số cũ. Chỉ gán **1 lượt duy nhất**.
+Sắp xếp element theo `y` rồi `x`, gán `UI-NN` tuần tự liên tục **từ trên xuống dưới, trái sang phải**. Bỏ qua `line`, `arrow`, text label do script tạo (`id` bắt đầu bằng `__label_`). Không bỏ số, không quay lại gán số cũ. Chỉ gán **1 lượt duy nhất**. Nhiều wireframe → WF sau tiếp tục từ số cuối của WF trước (không đánh lại từ UI-01).
 
 **2B — Inject `customData.componentId` vào bản copy:**
 

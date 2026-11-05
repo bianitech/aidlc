@@ -26,7 +26,7 @@ Mở rộng bảng entities từ STEP 1 (elicit-workflow) thành data dictionary
 
 **Quy tắc:**
 - Type ở mức requirements (number, string, enum, datetime, boolean, file), không phải DB type (VARCHAR(255), BIGINT)
-- Rules/Constraints link về BR-ID hoặc VAL-ID khi có
+- Rules/Constraints link về BR-ID hoặc UI-ID (cột Validation) khi có
 - Source = trích dẫn input hoặc `[Suy luận]`
 - Không thêm implementation-only fields (created_by, updated_at) trừ khi có requirement rõ (audit trail, logging)
 
@@ -106,8 +106,8 @@ Liệt kê constraints ảnh hưởng đến SRS:
 
 | Rule | Loại | Entities | Impact | Ghi trong SRS |
 |------|------|----------|--------|---------------|
-| TK nguồn ≠ TK đích | Business constraint | Transfer, Account | BR-003, VAL-xx | BR + Validation |
-| Số dư ≥ số tiền chuyển | Business constraint | Transfer, Account | BR-004, VAL-xx | BR + Validation |
+| TK nguồn ≠ TK đích | Business constraint | Transfer, Account | BR-003, UI-xx | BR + cột Validation |
+| Số dư ≥ số tiền chuyển | Business constraint | Transfer, Account | BR-004, UI-xx | BR + cột Validation |
 | Transfer immutable | Data policy | Transfer | Không cho sửa/xóa | FR note |
 
 ---
@@ -118,11 +118,11 @@ Kết quả từ workflow này feed vào các mục SRS:
 
 | Output | Feed vào mục SRS |
 |--------|-------------------|
-| Data Dictionary attributes | Mục 3 (UI Components — Value, Format, Boundary) |
-| Entity Relationships | Mục 1.1 (Product Perspective) + Mục 2 (BR) |
-| State Transitions | Mục 4 (FR — Main Flow steps + Alternative/Error) |
-| CRUD Matrix | Mục 4 (FR — xác nhận đủ chức năng) |
-| Data Integrity Rules | Mục 2 (BR) + Mục 3 (Validations) |
+| Data Dictionary attributes | Mục 3 (UI Components — Value, Format, Validation) |
+| Entity Relationships | Mục 1.2 (Scope / Impact — hệ thống/module liên quan) + Mục 2 (BR) |
+| State Transitions | Mục 3 (FR của màn hình tương ứng — Main Flow steps + Alternative/Error) |
+| CRUD Matrix | Mục 3 (FR — xác nhận đủ chức năng) |
+| Data Integrity Rules | Mục 2 (BR) + Mục 3 (cột Validation của UI Components) |
 | Unknowns | Mục 7 (Open Questions) |
 
 ---

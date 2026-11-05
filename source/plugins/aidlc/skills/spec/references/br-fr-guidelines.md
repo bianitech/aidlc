@@ -39,11 +39,11 @@ Ngưỡng 10.000.000 VND chỉ nằm ở BR-001. Khi ngưỡng đổi thành 20.
 
 | Là BR | Không phải BR → đặt ở đâu |
 |-------|---------------------------|
-| Chính sách: "Chỉ khách hàng đang hoạt động được đặt hàng." | Chức năng / capability: "Người dùng có thể xuất báo cáo" → 1.4 Product Functions + FR |
+| Chính sách: "Chỉ khách hàng đang hoạt động được đặt hàng." | Chức năng / capability: "Người dùng có thể xuất báo cáo" → 1.2 Scope / Impact + FR |
 | Ngưỡng, giới hạn nghiệp vụ: "Mỗi tài khoản tối đa 3 thiết bị." | Hành vi hệ thống: "Hệ thống hiển thị popup khi…" → FR |
-| Công thức: "Phí = 1% giá trị, tối thiểu 10.000 VND." | Hiển thị UI: label, badge, màu, vị trí → UI Specification |
-| Điều kiện quyền / trạng thái nghiệp vụ: "Đơn đã giao không được hủy." | Ràng buộc nhập liệu thuần túy (độ dài, format, bắt buộc nhập) → Validations |
-| Ngoại lệ của chính sách: "…trừ khách hàng VIP." | Điều kiện đăng nhập, phân quyền màn hình → 1.7 Access Control |
+| Công thức: "Phí = 1% giá trị, tối thiểu 10.000 VND." | Hiển thị UI: label, badge, màu, vị trí → Screen Specification > UI Components |
+| Điều kiện quyền / trạng thái nghiệp vụ: "Đơn đã giao không được hủy." | Ràng buộc nhập liệu thuần túy (độ dài, format, bắt buộc nhập) → cột Validation của UI Components |
+| Ngoại lệ của chính sách: "…trừ khách hàng VIP." | Điều kiện đăng nhập, phân quyền màn hình → 1.5 Access Control |
 
 Một tính năng **không có ràng buộc nghiệp vụ** thì không cần BR. Không tạo BR chỉ để FR có mã tham chiếu. Nếu cả SRS không có BR nào → mục 2 ghi "Không có".
 
@@ -78,7 +78,7 @@ Không thêm cột vào bảng BR. Câu Rule (1–2 câu) phải tự trả lờ
 | Constraint / công thức | Phát biểu rõ điều phải đúng; công thức viết tường minh | "Phí = 1% giá trị, tối thiểu 10.000 VND" |
 | Exception | Ngoại lệ chính, nếu có | "…trừ khách hàng VIP." |
 
-Không dùng từ mơ hồ ("lớn", "nhỏ", "thường", "hợp lệ", "gần đây") nếu chưa được định nghĩa ở 1.5 Definitions hoặc trong chính BR.
+Không dùng từ mơ hồ ("lớn", "nhỏ", "thường", "hợp lệ", "gần đây") nếu chưa được định nghĩa ở 1.3 Definitions hoặc trong chính BR.
 
 ### 2.4 BR không chứa hành vi hệ thống
 
@@ -159,13 +159,13 @@ FR thực thi BR-001:
 
 | Loại giá trị | Nơi định nghĩa | Nơi khác ghi |
 |--------------|----------------|--------------|
-| Ngưỡng, giới hạn, công thức, chính sách nghiệp vụ | BR | FR, VAL: "theo BR-xxx" |
-| Ràng buộc nhập liệu (độ dài, format, bắt buộc nhập) | Validations (VAL) | UI Behavior / FR: "theo VAL-xx" |
-| Nội dung thông báo | Error Messages (ERR) | FR, VAL: chỉ ghi ERR-ID |
-| Thuật ngữ | 1.5 Definitions | Dùng đúng thuật ngữ, không định nghĩa lại |
+| Ngưỡng, giới hạn, công thức, chính sách nghiệp vụ | BR | FR, Validation: "theo BR-xxx" |
+| Ràng buộc nhập liệu (độ dài, format, bắt buộc nhập) | Cột Validation của UI Components | FR: "theo validation của UI-xx" |
+| Nội dung thông báo | Error Messages (ERR) | FR, Validation: chỉ ghi ERR-ID |
+| Thuật ngữ | 1.3 Definitions | Dùng đúng thuật ngữ, không định nghĩa lại |
 
 - **Ngoại lệ:** Text của ERR là câu hiển thị thật, có thể chứa giá trị (VD: "Tối đa 100 ký tự"). Được phép, nhưng khi đổi giá trị phải cập nhật cả ERR (xem Mode Edit trong `srs-flow.md`).
-- **Tham chiếu một chiều:** FR / VAL trỏ tới BR. Không ghi danh sách FR trong BR, không sinh traceability matrix BR → FR — đó là bản sao thứ hai, sẽ lệch khi một bên được sửa. Cần biết BR ảnh hưởng đến đâu → tìm BR-ID trong file.
+- **Tham chiếu một chiều:** FR / Validation trỏ tới BR. Không ghi danh sách FR trong BR, không sinh traceability matrix BR → FR — đó là bản sao thứ hai, sẽ lệch khi một bên được sửa. Cần biết BR ảnh hưởng đến đâu → tìm BR-ID trong file.
 
 ---
 
