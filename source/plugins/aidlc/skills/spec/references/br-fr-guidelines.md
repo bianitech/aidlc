@@ -151,7 +151,7 @@ FR thực thi BR-001:
 ### 3.4 Kiểm thử được, không implementation detail
 
 - QA phải trả lời được: "Tôi làm gì và quan sát gì để biết FR này đúng hay sai?"
-- FR mô tả WHAT, không HOW: không tên bảng, framework, API, class, cơ chế kỹ thuật (chi tiết tại `./srs-perspectives.md`). Code reference chỉ nằm ở Source.
+- FR mô tả WHAT, không HOW: không tên bảng, framework, API, class, cơ chế kỹ thuật (chi tiết tại `srs-flow.md` § Quy tắc chuyển đổi khi reverse-engineering). Code reference chỉ nằm ở Source.
 
 ---
 
@@ -179,7 +179,7 @@ FR thực thi BR-001:
 
 ## 6. Checklist BR / FR
 
-Dùng trong GATE 3 và GATE 4 của `srs-flow.md`. Thực hiện nội bộ — không đưa checklist vào SRS.
+Dùng trong STEP 4 và Mode Edit của `srs-flow.md`. Thực hiện nội bộ — không đưa checklist vào SRS.
 
 **BR**
 

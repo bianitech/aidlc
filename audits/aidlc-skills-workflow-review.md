@@ -4,6 +4,16 @@
 - **Ngày:** 2026-11-05
 - **Phương pháp:** Đọc `SKILL.md`, các flow file, template và reference. **Chưa chạy eval** — mọi đánh giá tác động là suy luận từ cách viết skill, chưa quan sát trên lần chạy thật.
 
+## Nguyên tắc refactor
+
+Áp dụng cho toàn bộ đợt refactor các skill trong báo cáo này. Đây là nguyên tắc cho người sửa skill, không phải nội dung để chép vào skill. Chỉ đưa vào skill khi agent thực sự cần nó để làm đúng.
+
+1. **Mỗi step trong workflow thực hiện công việc cụ thể, không overlap chức năng nhau.**
+   - Mỗi step có một mục đích riêng, đầu ra rõ ràng, ví dụ: thu thập context, phân tích, sinh nội dung, kiểm tra, trình duyệt.
+   - Một loại việc chỉ nằm ở một step. Ví dụ: kiểm tra chất lượng chỉ chạy ở một step, không rải ở GATE của step sinh nội dung rồi chạy lại ở step sau.
+   - Gate cuối mỗi step chỉ ghi điều kiện để sang step tiếp theo, không chứa checklist riêng.
+2. **Hạn chế trùng lặp.** Mỗi quy tắc hoặc checklist chỉ có một nơi định nghĩa; nơi khác tham chiếu tới, không chép lại. Trước khi thêm nội dung, kiểm tra xem nó đã có ở file khác chưa. Nếu một file reference đã được phản ánh hết vào file khác thì gộp phần còn thiếu rồi xoá file đó.
+
 ## Kết luận chung
 
 Cả 4 skill đều có workflow, không skill nào thiếu hẳn. Mức độ rõ ràng khác nhau nhiều.
@@ -12,8 +22,8 @@ Cả 4 skill đều có workflow, không skill nào thiếu hẳn. Mức độ r
 |---|---|---|
 | **review** | 🔴 Kém nhất | Thứ tự bước rải ở 8 section, 3 cách đánh số khác nhau, một số nhánh không dẫn tới đâu |
 | **workflow** | 🟡 Trung bình | Bước bên trong từng flow rõ; phần chọn flow có 3 chỗ cùng ghi "làm trước tiên" |
-| **spec** | 🟡 Trung bình | Tạo mới chặt chẽ (STEP + GATE); Mode Edit sơ sài |
-| **testcase** | 🟢 Tốt nhất | Chạy tuần tự Chuẩn bị → Phase 1–4 → Output; chỉ thiếu luồng cập nhật file đã có |
+| **spec** | 🟡 Trung bình | Tạo mới chặt chẽ (STEP + GATE); Mode Edit sơ sài — ✅ đã sửa |
+| **testcase** | 🟢 Tốt nhất | Chạy tuần tự Chuẩn bị → Phase 1–4 → Output; chỉ thiếu luồng cập nhật file đã có — ✅ đã sửa |
 
 Thứ tự ưu tiên điều chỉnh: **review → workflow → spec (Mode Edit) → testcase (luồng cập nhật)**. Không cần viết lại skill nào — chỉ cần thêm khung quy trình rõ ràng và vá các nhánh đứt.
 
@@ -100,6 +110,22 @@ Sửa câu "không để trống bất kỳ section nào" thành "điền đủ 
 - `srs-perspectives.md`: thêm vào bảng file hỗ trợ kèm điều kiện đọc (VD: khi reverse-engineer từ code), hoặc gộp phần cần thiết vào srs-flow rồi xoá.
 - Thêm bản tóm tắt quy trình khoảng 10 dòng ở đầu srs-flow.
 
+### Trạng thái: ✅ Đã sửa (2026-11-05, spec `5.2.0`) — chưa commit, chưa sync `dict/`, chưa chạy eval
+
+Sửa theo § Nguyên tắc refactor.
+
+- **Mode Edit (SRS và BD):** viết lại thành 7 bước theo cùng một khuôn: đọc context → xác định thay đổi → phân tích impact → sửa → kiểm tra → tăng version → trình user + GATE duyệt.
+  - Bước kiểm tra dùng lại checklist có sẵn (SRS: § Checklist chất lượng; BD: checklist STEP 3), không viết thêm danh sách mới.
+  - SRS: khi có requirement mới thì chạy STEP 1B + STEP 2 cho riêng phần thêm.
+  - "Quy tắc Edit" được gộp vào các bước tương ứng.
+- **Chỉ còn một lượt kiểm tra:**
+  - SRS: GATE 3 chỉ còn là điều kiện "đã sinh đủ 8 mục"; STEP 4 là lượt kiểm tra duy nhất. Xoá Nhóm 1/Nhóm 2 (trùng GATE 0–2 và phần kiểm tra outline ở STEP 2), bỏ 4 mục trùng trong Nhóm 4, bỏ danh sách 11 mục lặp lại ở STEP 4.
+  - BD: "3 bước" → "4 bước". GATE 2 chỉ còn là điều kiện "đã sinh đủ section". Checklist STEP 3 là nguồn duy nhất, bổ sung 3 mục chỉ có ở bảng chi tiết (#31–#33). Xoá "BD Quality Gates — Chi tiết".
+- **`srs-perspectives.md`: đã xoá.** Đối chiếu 27 mục thì gần như toàn bộ đã có trong `srs-flow.md` và `br-fr-guidelines.md`; riêng §25 (đánh số lại ID) mâu thuẫn với Mode Edit. Vài ý chưa có ở nơi khác được chuyển vào bảng chuyển đổi và STEP 0 của `srs-flow.md`.
+- **Tóm tắt quy trình ở đầu srs-flow: không thêm**, vì sẽ lặp lại sơ đồ "Workflow — 5 bước". Thay vào đó, đưa phần "Tự động xác định mode" lên đầu file làm điều hướng (tạo mới → STEP 0–4, đã có file → Mode Edit).
+- **Phần còn trùng chưa xử lý:** Red Flags B, bảng chuyển đổi và Anti-rationalization trong `srs-flow.md` vẫn nói lại cùng một số quy tắc (user-facing cleanliness, enum, tên field…). Chưa gộp vì nằm ngoài phạm vi đề xuất.
+- **File đã sửa:** `srs-flow.md`, `bd-flow.md`, `SKILL.md`, `references/br-fr-guidelines.md`, `CHANGELOG.md`; xoá `references/srs-perspectives.md`.
+
 ---
 
 ## 4. testcase
@@ -115,6 +141,20 @@ Cập nhật file đã có ([SKILL.md:39](../source/plugins/aidlc/skills/testcas
 ### Đề xuất
 
 Thêm mục "Cập nhật test case đã có": đọc bản cũ → so sánh requirement mới với cũ → chỉ sinh / sửa / đánh dấu bỏ TC bị ảnh hưởng → giữ TC ID cũ, đánh số tiếp cho TC mới → tăng version theo `output-conventions.md`.
+
+### Trạng thái: ✅ Đã sửa (2026-11-05, testcase `5.0.0`) — chưa commit, chưa sync `dict/`, chưa chạy eval
+
+- **Luồng cập nhật:** thêm `### Cập nhật test case đã có` (6 bước: đọc → so sánh requirement → sửa TC bị ảnh hưởng → cập nhật phần chung → kiểm tra → báo cáo; ban đầu viết 10 bước, sau gộp các quy tắc ID / execution fields / đánh dấu bỏ / Phase 2–3 vào bước "sửa TC" theo § Nguyên tắc refactor) vào Workflow trong [SKILL.md](../source/plugins/aidlc/skills/testcase/SKILL.md), làm đúng theo đề xuất. Thêm các chi tiết:
+  - Kết quả tester được giữ lại cho TC không đổi. TC bị sửa thì Status quay về `Not Run`.
+  - TC bị bỏ không xoá: thêm `[REMOVED]` vào đầu title, đặt `Status: Skipped`. Script xuất Excel không cần sửa.
+  - Notes của từng TC ghi `Added` / `Updated` / `Removed in v{version}`.
+  - Phase 2–3 chỉ chạy cho TC mới hoặc đã sửa.
+- **Mở rộng ngoài đề xuất ban đầu:** khi bàn tiếp, phát hiện cơ chế "mỗi lần cập nhật sinh một file `{name}-{version}.md`" làm AI và người đọc dễ mở nhầm bản lạc hậu. Ví dụ: so tên file như chuỗi thì `1.10.0` bị xếp trước `1.9.0`. Đã đổi như sau:
+  - File markdown chỉ còn `{spec_dir}/testcases/{name}.md`, sửa trực tiếp khi cập nhật. Version chỉ ghi trong frontmatter, lịch sử xem qua git.
+  - File Excel vẫn là `{name}-{version}.xlsx` (phương án A), vì đây là bản chụp gửi tester.
+  - File kiểu cũ: chọn bản mới nhất bằng cách so semver theo từng phần số, rồi đổi tên thành `{name}.md`. Bản cũ còn lại chỉ xoá khi user xác nhận.
+  - File chưa có trong git: hỏi user trước khi ghi đè. Không tạo file `.bak` trong `testcases/`, vì nó lại thành một bản cũ dễ đọc nhầm.
+- **File liên quan đã sửa theo:** testcase `README.md`, `CHANGELOG.md`, `docs/excel-template-guide.md`, docstring của 2 script export, plugin `README.md`, rule `source/rules/aidlc-testcase-trigger.md` (`1.3.1`).
 
 ---
 

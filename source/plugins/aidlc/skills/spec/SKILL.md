@@ -1,6 +1,6 @@
 ---
 name: spec
-version: 5.1.0
+version: 5.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -30,7 +30,7 @@ Skill này đảm nhận **hai loại tài liệu đặc tả** trong AIDLC pipe
 
 Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (tầng spec — SRS, BD, wireframes dùng chung cho mọi team), không ghi vào `details/`.
 
-Trước khi tạo/cập nhật SRS hoặc BD, đọc file perspective tương ứng theo `shared/config.md` § Perspective.
+File perspective (`{perspective_dir}/SRS.md`, `{perspective_dir}/BD.md`) được đọc tại bước ghi trong từng flow file — cả khi tạo mới lẫn Mode Edit.
 
 ---
 

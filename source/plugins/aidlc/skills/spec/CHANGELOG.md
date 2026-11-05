@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.2.0] — Mode Edit đầy đủ, gộp checklist trùng lặp, bỏ `srs-perspectives.md`
+
+### Changed
+
+- **`srs-flow.md` — Mode Edit:** viết lại thành 7 bước, mỗi bước một việc: đọc context (SRS + perspective + `br-fr-guidelines.md`) → xác định thay đổi → phân tích impact (thêm requirement mới → chạy STEP 1B + STEP 2 cho phần thêm) → sửa → kiểm tra bằng § Checklist chất lượng → tăng version → trình user + GATE duyệt. Gộp "Quy tắc Edit" vào các bước.
+- **`srs-flow.md` — một lượt kiểm tra duy nhất:** GATE 3 chỉ còn là điều kiện "đã sinh đủ 8 mục"; STEP 4 chạy § Checklist chất lượng (Nội dung + Output) thay vì danh sách 11 mục lặp lại Nhóm 4. Xoá Nhóm 1/Nhóm 2 (trùng GATE 0–2 và phần kiểm tra outline ở STEP 2). Nhóm 4 bỏ #25–#28 (trùng #16, #18a/18b, RG-03/RG-06, #10/#14 của Nhóm 3).
+- **`srs-flow.md` — điều hướng:** đưa "Tự động xác định mode" lên đầu file. Bỏ "Quy tắc bổ sung #4" (trùng phần xác định mode).
+- **`bd-flow.md`:** "Workflow — 3 bước" → "4 bước" (STEP 0–3). GATE 2 chỉ còn là điều kiện "đã sinh đủ section"; checklist STEP 3 là nguồn duy nhất, bổ sung #31–#33 (SRS coverage, BD-ID format, `srs-ref`) từ bảng chi tiết. Xoá "BD Quality Gates — Chi tiết". Mode Edit viết lại 7 bước cùng khuôn với SRS (thêm đọc perspective, kiểm tra theo checklist STEP 3, tăng version, GATE duyệt).
+- **`SKILL.md`:** bỏ chỉ dẫn đọc perspective chung (trùng với bước cụ thể trong từng flow), thay bằng ghi chú trỏ về flow file.
+- **`references/br-fr-guidelines.md`:** trỏ tham chiếu sang `srs-flow.md` § Quy tắc chuyển đổi khi reverse-engineering; checklist §6 dùng trong STEP 4 và Mode Edit.
+
+### Removed
+
+- **`references/srs-perspectives.md`:** 27 mục gần như đã có trong `srs-flow.md` (Nguyên tắc cốt lõi, bảng chuyển đổi, 8 bước, Red Flags B, STEP 0, STEP 1A) và `br-fr-guidelines.md` §3.4; §25 (đánh số lại ID) mâu thuẫn với Mode Edit (giữ nguyên ID). Phần chưa có được chuyển vào `srs-flow.md`: thêm ví dụ thuật ngữ kỹ thuật và điều kiện giữ thuật ngữ, "(có thể điều chỉnh)" cho giá trị cấu hình, Source chỉ ghi tên đủ để truy vết, phân biệt SRS mô tả behavior hiện tại hay requirement mục tiêu.
+
+---
+
 ## [5.1.0] — Tách hướng dẫn BR/FR, BR = ràng buộc nghiệp vụ, single source cho giá trị nghiệp vụ
 
 ### Added

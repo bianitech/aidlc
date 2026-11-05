@@ -105,7 +105,7 @@ Khi BD mode được kích hoạt:
 1. Xác định `{spec}` từ yêu cầu user.
 2. Kiểm tra `{spec_dir}/SRS.md` — phải tồn tại. Nếu không → thông báo và dừng.
 3. Kiểm tra `{spec_dir}/BD.md`:
-   - Nếu **chưa có** → Mode **Tạo mới** → bắt đầu workflow 3 bước
+   - Nếu **chưa có** → Mode **Tạo mới** → § Workflow — 4 bước (STEP 0 → STEP 3)
    - Nếu **đã có** → Mode **Edit** → chuyển sang Mode Edit BD (xem cuối file)
 
 ---
@@ -140,14 +140,15 @@ Khi BD mode được kích hoạt:
 
 ---
 
-## Workflow — 3 bước
+## Workflow — 4 bước
 
 ```
 STEP 0 ──→ STEP 1 ──→ STEP 2 ──→ STEP 3
   │           │           │           │
 GATE 0     GATE 1     GATE 2     GATE 3
-(SRS       (BD plan)  (content   (output
- loaded)               quality)   quality)
+(SRS       (BD plan)  (BD đủ     (checklist
+ loaded)               section)   pass +
+                                  user duyệt)
 ```
 
 ---
@@ -318,7 +319,7 @@ Mỗi flow là một đơn vị độc lập. Tất cả thông tin liên quan �
 - Bảng: Trường hợp / Nguyên nhân / Xử lý
 - Nếu xử lý lỗi phức tạp → mô tả thêm hoặc liên kết với flow riêng
 
-**GATE 2:** Content quality checklist passed.
+**GATE 2:** BD đã sinh đủ section theo trigger ở STEP 0. Kiểm tra chất lượng thực hiện ở STEP 3.
 
 ---
 
@@ -326,11 +327,11 @@ Mỗi flow là một đơn vị độc lập. Tất cả thông tin liên quan �
 
 > **BẮT BUỘC.**
 
-Chạy BD Quality Gate:
+Chạy checklist dưới đây — nguồn duy nhất về tiêu chí chất lượng BD, dùng cho cả Mode Edit:
 
 **Structure:**
 1. Có đủ các section cần thiết (I, II, III nếu có content, V nếu có risk)?
-2. Section không có nội dung đã được bỏ qua (không có heading trống)?
+2. Section có điều kiện xuất hiện đúng khi có trigger ở STEP 0, bỏ qua khi không có (không có heading trống)?
 3. Thứ tự từ tổng quát → chi tiết?
 4. Happy Case xuất hiện trước Error Case trong mỗi flow?
 
@@ -372,76 +373,36 @@ Chạy BD Quality Gate:
 29. Không đưa class/method/variable vào diagram BD?
 30. Cross-ref SRS: tham chiếu FR-NN, BR-NNN, SEC-NN đúng ID không?
 
+**Traceability:**
+31. SRS coverage: mỗi FR chính có flow ở II.4, mỗi SEC-NN có giải pháp ở V.2, mỗi NFR có metric có giải pháp ở V.3/V.4?
+32. BD-ID format nhất quán (BD-IF-NN, BD-RISK-NN, BD-OI-NN)?
+33. `srs-ref` trong frontmatter trỏ đúng file SRS?
+
 Nếu có issues → fix → chạy lại. Nếu PASS → trình output cho user.
 
 **GATE 3:** User approved.
 
 ---
 
-## BD Quality Gates — Chi tiết
-
-### Input Quality Gate (GATE 0 + GATE 1)
-
-| # | Tiêu chí |
-|---|----------|
-| 1 | **SRS đã đọc** — load toàn bộ SRS trước khi bắt đầu |
-| 2 | **Trigger đã xác định** — biết section nào cần viết, section nào skip |
-| 3 | **Công việc cần làm đã xác định** — theo nghiệp vụ, không theo implementation |
-| 4 | **Vấn đề/khó khăn đã nhận diện** — phân biệt CRUD đơn giản vs có challenge |
-| 5 | **Giải pháp tổng quan đề xuất** — component list, cách phối hợp, data flow |
-| 6 | **FR → Flow mapping** — biết FR nào cần flow diagram |
-| 7 | **Open BD issues list** — phát hiện điểm chưa quyết định |
-
-### Content Quality Gate (GATE 2)
-
-| # | Tiêu chí |
-|---|----------|
-| 8  | **Phần I rõ ràng** — công việc và vấn đề dễ hiểu cho cả khách hàng và BrSE |
-| 9  | **Solution Overview diagram có sẵn** — thể hiện được kiến trúc tổng thể |
-| 10 | **Mỗi flow có diagram Happy Case** |
-| 11 | **Data biến động được mô tả trong từng flow (4.x.3)** |
-| 12 | **Transaction/Exception/Concurrency nằm trong flow (4.x.6)** — không tách thành chapter |
-| 13 | **Error Case (4.x.7) tách biệt với Happy Case** trong từng flow |
-| 14 | **Section có điều kiện trigger-based** — xuất hiện đúng khi có trigger, bỏ qua khi không có |
-| 15 | **BD level không vượt** — không schema vật lý, không full JSON schema |
-| 16 | **Không có giá trị placeholder** — giá trị thực tế hoặc đưa vào Open Issues |
-| 17 | **SRS coverage** — mỗi FR chính có flow, mỗi SEC-NN có solution, mỗi NFR metric có giải pháp |
-
-### Output Quality Gate (GATE 3)
-
-| # | Tiêu chí |
-|---|----------|
-| 18 | **Thứ tự đọc tự nhiên** — I → II → III → V |
-| 19 | **Không còn placeholder** — không `[TODO]`, `[TBD]` trong output cuối |
-| 20 | **Cross-ref integrity** — mọi ID SRS tham chiếu đều tồn tại trong SRS |
-| 21 | **BD-ID format nhất quán** — BD-RISK-NN, BD-OI-NN |
-| 22 | **srs-ref đúng** — frontmatter trỏ đúng file SRS |
-| 23 | **Diagram render được** — Mermaid syntax hợp lệ |
-| 24 | **Không có heading section trống** |
-
----
-
 ## Mode Edit — Sửa BD đã có
 
-Khi skill detect `{spec_dir}/BD.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật BD:
+Khi skill detect `{spec_dir}/BD.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật BD. Cách viết nội dung lấy từ STEP 2, tiêu chí kiểm tra lấy từ checklist STEP 3.
 
 ### Quy trình Edit
 
-1. **Đọc BD và SRS hiện tại** — load cả hai file.
-2. **Xác định scope sửa** — từ yêu cầu user hoặc từ SRS đã update.
-3. **Phân tích impact:**
-   - SRS thêm/sửa FR → cần update/thêm flow trong II.4
-   - Flow có thêm edge case → update 4.x.6/4.x.7 trong flow đó
-   - Architecture thay đổi → update II.1 và có thể III
-   - SRS thêm SEC-NN → thêm/update V.2
-   - SRS thêm NFR metric → thêm/update V.3 hoặc V.4
-4. **Thực hiện sửa** — chỉ sửa phần liên quan.
-5. **Verify cross-ref** — SRS ID trong BD còn đúng không?
-6. **Báo cáo changes** — liệt kê mục đã sửa và mục bị ảnh hưởng.
+1. **Đọc context** — `{spec_dir}/BD.md`, `{spec_dir}/SRS.md`, `{perspective_dir}/BD.md` (nếu có — áp dụng theo `shared/config.md` § Perspective).
+2. **Xác định thay đổi** — từ yêu cầu user, hoặc từ phần SRS đã thay đổi so với lúc viết BD (đối chiếu FR/BR/SEC/NFR mà BD tham chiếu với SRS hiện tại). Phân loại từng điểm: sửa phần có sẵn · thêm mới · xoá.
+3. **Phân tích impact** — từ mỗi thay đổi, lập danh sách section bị ảnh hưởng:
+   - SRS thêm/sửa FR → thêm/sửa flow trong II.4 và bảng II.1.3
+   - Flow có thêm edge case → 4.x.6 / 4.x.7 trong flow đó
+   - Architecture thay đổi → II.1 và có thể III
+   - SRS thêm/sửa SEC-NN → V.2; NFR metric → V.3 hoặc V.4
+   - Thay đổi tạo trigger mới (DB, API, batch, external service…) → chạy lại phần xác định trigger của STEP 0 cho phần thay đổi
+4. **Sửa** — sửa trực tiếp trên `BD.md` (không tạo file mới trừ khi user yêu cầu), chỉ các section ở bước 2–3, viết theo hướng dẫn STEP 2 của section tương ứng.
+   - ID: giữ nguyên BD-IF-NN, BD-RISK-NN, BD-OI-NN; mục mới đánh số tiếp; xoá mục → xoá mọi tham chiếu tới ID đó.
+   - Giá trị chưa quyết định mới phát sinh → thêm Open Issue; Open Issue đã được quyết định → cập nhật nội dung liên quan.
+5. **Kiểm tra** — chạy checklist STEP 3 cho section đã sửa và section bị ảnh hưởng; riêng #30–#33 (cross-ref và traceability với SRS) chạy cho toàn file. Có mục fail → quay lại bước 4.
+6. **Tăng version** — cập nhật `version` trong frontmatter theo `./references/output-conventions.md`.
+7. **Trình user** — liệt kê section đã sửa, section bị ảnh hưởng đã cập nhật theo, Open Issue mới / đã đóng.
 
-### Quy tắc Edit
-
-- **Update trực tiếp** file hiện tại. Không tạo version mới trừ khi user yêu cầu.
-- **KHÔNG sửa mục không liên quan.**
-- **PHẢI check SRS sync** — nếu SRS đã thay đổi, kiểm tra BD có cần update theo không.
-- **PHẢI giữ nguyên ID** — BD-RISK-NN, BD-OI-NN không đổi. Thêm mới → tiếp tục numbering.
+**GATE Edit:** User approved.

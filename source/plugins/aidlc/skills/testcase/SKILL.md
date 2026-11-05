@@ -433,9 +433,9 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
 
 **Mục tiêu:** giữ ổn định TC ID và kết quả test đã chạy. Tester đối chiếu giữa các version bằng TC ID — đánh số lại hoặc sinh lại toàn bộ làm kết quả cũ mất nghĩa.
 
-1. **Đọc bản hiện tại** — `{name}.md` (file kiểu cũ → xử lý theo § Phạm vi trước). File không nằm trong git (`git ls-files` không trả về) → hỏi user trước khi ghi đè, vì sửa trực tiếp sẽ mất bản cũ; đề nghị commit trước. Không tạo file sao lưu trong `testcases/` (lại thành bản lạc hậu dễ đọc nhầm). Lấy: danh sách TC (ID, Requirement, Category), số thứ tự lớn nhất của mỗi `{MODULE}` (tính cả TC đã bỏ), Open Questions còn mở, `based-on`.
-2. **So sánh requirement** — đối chiếu requirement hiện tại với nguồn đã dùng cho bản cũ (`based-on`; nếu file nguồn nằm trong git, dùng lịch sử git để thấy thay đổi). Phân loại từng requirement: thêm mới / sửa / xoá / không đổi. Open Question cũ đã có câu trả lời → coi là requirement thêm mới. Không xác định được thay đổi (nguồn không còn, không có lịch sử) → đối chiếu từng TC với requirement hiện tại.
-3. **Chỉ xử lý TC bị ảnh hưởng** — chạy Phase 1 (chỉ các nhóm liên quan) cho requirement thêm mới/sửa:
+1. **Đọc bản hiện tại** — `{name}.md` (file kiểu cũ → xử lý theo § Phạm vi trước). File không nằm trong git (`git ls-files` không trả về) → hỏi user trước khi sửa, vì sửa trực tiếp sẽ mất bản cũ; đề nghị commit trước. Không tạo file sao lưu trong `testcases/` (lại thành bản lạc hậu dễ đọc nhầm). Lấy: danh sách TC (ID, Requirement, Category), số thứ tự lớn nhất của mỗi `{MODULE}` (tính cả TC đã bỏ), Open Questions còn mở, `based-on`.
+2. **So sánh requirement** — đối chiếu requirement hiện tại với nguồn đã dùng cho bản cũ (`based-on`; nếu file nguồn nằm trong git, dùng lịch sử git để thấy thay đổi). Phân loại từng requirement: thêm mới / sửa / xoá / không đổi. Open Question cũ đã có câu trả lời → coi là requirement thêm mới. Không xác định được thay đổi (nguồn không còn, không có lịch sử) → đối chiếu từng TC với requirement hiện tại. Từ kết quả phân loại, xác định version mới theo `references/output-conventions.md` §2 (thêm/sửa/bỏ TC → Minor; chỉ sửa câu chữ → Patch).
+3. **Sửa TC bị ảnh hưởng** — sửa trực tiếp trên `{name}.md`. Chạy Phase 1 (chỉ các nhóm liên quan), Phase 2 và Phase 3 cho requirement thêm mới/sửa:
 
    | Requirement | Xử lý TC |
    |-------------|----------|
@@ -444,19 +444,16 @@ Chạy toàn bộ checklist tại `references/quality-gate.md`. Nếu phát hi�
    | Xoá / ra khỏi scope | Đánh dấu bỏ TC liên quan |
    | Không đổi | Giữ nguyên toàn bộ, kể cả execution fields |
 
-4. **Giữ ID** — TC cũ giữ nguyên ID kể cả khi sửa nội dung, priority hay Category. TC mới đánh số tiếp từ số lớn nhất của module ở bước 1. Không lấp số trống, không tái dùng ID của TC đã bỏ.
-5. **Execution fields và Notes:**
-   - TC không đổi: giữ `Status`, `Actual Result`, `Tester`.
-   - TC sửa: reset `Status: Not Run`, xoá `Actual Result` và `Tester` (kết quả cũ không còn đúng với case mới); thêm vào Notes `Updated in v{version mới} — {thay đổi gì}`.
-   - TC mới: giá trị mặc định; thêm vào Notes `Added in v{version mới}`.
-6. **Đánh dấu bỏ** (không xoá khỏi file) — thêm `[REMOVED]` vào đầu title, đặt `Status: Skipped`, thêm vào Notes `Removed in v{version mới} — {lý do + requirement liên quan}`. Giữ nguyên vị trí. TC đã bỏ ở version trước giữ nguyên, không tính vào coverage.
-7. **Phase 2–4 trên phạm vi thay đổi:**
-   - Phase 2: chỉ gán priority cho TC mới/sửa. Phân bổ lệch → báo user, không đổi priority TC cũ để cân bằng.
-   - Phase 3: dedup TC mới/sửa với TC cũ cùng Category.
-   - Phase 4: chạy cho toàn file.
-8. **Cập nhật phần chung** — Requirement Summary, Open Questions, Test Coverage Strategy khớp với requirement hiện tại.
-9. **Version và lưu file** — tăng `version` theo `references/output-conventions.md` §2 (thêm/sửa/bỏ TC → Minor; chỉ sửa câu chữ → Patch); cập nhật `based-on` nếu nguồn đổi. Ghi đè trực tiếp `{spec_dir}/testcases/{name}.md`.
-10. **Báo cáo user** — TC thêm (ID), TC sửa (ID + tóm tắt thay đổi), TC đánh dấu bỏ (ID + lý do), Open Questions mới hoặc đã đóng.
+   Quy tắc áp dụng khi sửa:
+   - **ID:** TC cũ giữ nguyên ID kể cả khi sửa nội dung, priority hay Category. TC mới đánh số tiếp từ số lớn nhất của module ở bước 1. Không lấp số trống, không tái dùng ID của TC đã bỏ.
+   - **TC sửa:** reset `Status: Not Run`, xoá `Actual Result` và `Tester` (kết quả cũ không còn đúng với case mới); thêm vào Notes `Updated in v{version mới} — {thay đổi gì}`.
+   - **TC mới:** execution fields mặc định; thêm vào Notes `Added in v{version mới}`.
+   - **TC bỏ** (không xoá khỏi file): thêm `[REMOVED]` vào đầu title, đặt `Status: Skipped`, thêm vào Notes `Removed in v{version mới} — {lý do + requirement liên quan}`. Giữ nguyên vị trí. TC đã bỏ ở version trước giữ nguyên, không tính vào coverage.
+   - **Phase 2:** chỉ gán priority cho TC mới/sửa. Phân bổ lệch → báo user, không đổi priority TC cũ để cân bằng.
+   - **Phase 3:** dedup TC mới/sửa với TC cũ cùng Category.
+4. **Cập nhật phần chung** — Requirement Summary, Open Questions, Test Coverage Strategy khớp với requirement hiện tại; frontmatter: `version` mới (bước 2), `based-on` nếu nguồn đổi.
+5. **Kiểm tra** — chạy Phase 4 (Quality Gate) cho toàn file. Có vấn đề → quay lại bước 3 hoặc 4.
+6. **Báo cáo user** — TC thêm (ID), TC sửa (ID + tóm tắt thay đổi), TC đánh dấu bỏ (ID + lý do), Open Questions mới hoặc đã đóng.
 
 ### Excel Export (khi user yêu cầu)
 

@@ -3,6 +3,19 @@
 > File này chứa toàn bộ quy trình SRS. Được đọc bởi `SKILL.md` khi routing vào SRS mode.
 > **Paths:** `{spec_dir}` = `{specs_dir}/{spec}` — xem `shared/config.md` § Cấu trúc thư mục spec.
 
+## Tự động xác định mode — KHÔNG HỎI user
+
+Khi SRS mode được kích hoạt, **tự động** xác định create vs edit:
+
+1. Xác định `{spec}` (slug kebab-case) từ tên màn hình/chức năng.
+2. Kiểm tra thư mục `{spec_dir}/` có file `SRS.md` không.
+   - Nếu **chưa có** → Mode **Tạo mới** → § Workflow — 5 bước (STEP 0 → STEP 4)
+   - Nếu **đã có** → **Mode Edit** → § Mode Edit — Sửa SRS đã có. Không chạy workflow 5 bước.
+
+KHÔNG HỎI user "tạo mới hay sửa". Tự detect. Nếu user yêu cầu rõ ràng (VD: "tạo lại từ đầu") → ưu tiên theo yêu cầu user (overwrite, chạy workflow 5 bước).
+
+Các section còn lại (nguyên tắc, Red Flags, phân vùng nội dung, checklist chất lượng…) là quy tắc được các STEP và Mode Edit trỏ tới.
+
 ---
 
 ## Nguyên tắc cốt lõi — SRS là đặc tả sản phẩm có luồng đọc
@@ -62,9 +75,11 @@ Không được copy trực tiếp:
 | Tên class / method / biến / constant | Behavior hoặc kết quả người dùng quan sát |
 | Enum / state nội bộ (`ON_AIR`, `ACTIVE`...) | Nhãn/trạng thái hiển thị thực tế trên UI |
 | Tên field dữ liệu (`userId`, `roomName`...) | Ý nghĩa dữ liệu (Mã người dùng, Tên phòng) |
-| Thuật ngữ kỹ thuật (`debounce`, `FIFO`, `cache`...) | Hành vi quan sát được ("chỉ xử lý sau khi dừng thao tác") |
-| Giá trị cấu hình (`afterglowBuffer`, timeout...) | Giá trị thực tế nếu ảnh hưởng behavior ("10 phút") |
+| Thuật ngữ kỹ thuật (`debounce`, `FIFO`, `optimistic update`, `pagination`...) | Hành vi quan sát được ("chỉ xử lý sau khi dừng thao tác", "khi vượt giới hạn, mục cũ nhất bị loại bỏ trước", "thay đổi hiển thị ngay sau khi thao tác", "người dùng có thể tải thêm dữ liệu") |
+| Giá trị cấu hình (`afterglowBuffer`, timeout...) | Giá trị thực tế nếu ảnh hưởng behavior ("10 phút"; business/admin chỉnh được → "10 phút (có thể điều chỉnh)") |
 | Tên analytics event / API endpoint / config key | Mục đích nghiệp vụ, hoặc bỏ qua |
+
+Chỉ giữ thuật ngữ kỹ thuật khi business thực sự cần biết, khi đó là thuật ngữ phổ biến không thể thay mà vẫn đủ ý, hoặc khi đã định nghĩa trong 1.5 Definitions — không giữ chỉ vì code dùng nó.
 
 **8 bước khi viết requirement từ source code:**
 
@@ -73,7 +88,7 @@ Không được copy trực tiếp:
 3. Xác định kết quả người dùng quan sát được
 4. Loại bỏ toàn bộ implementation detail
 5. Viết requirement bằng ngôn ngữ user-facing
-6. Đưa class/method reference vào field `Source`
+6. Đưa class/method reference vào field `Source` — chỉ tên class/method/module/file đủ để truy vết, không chép signature hay đoạn code
 7. Kiểm tra lại: mọi field ngoài `Source` không còn code terminology
 8. Nếu behavior không xác định được từ code → đánh dấu `[PROVISIONAL]` + OQ, không tự bịa
 
@@ -121,19 +136,6 @@ Sử dụng template tại `./templates/SRS.md` (đường dẫn tương đối 
 
 Khi tạo file output, thay thế các placeholder trong frontmatter theo quy ước tại `./references/output-conventions.md`.
 - `name`: `srs-{spec}` (kebab-case)
-
----
-
-## Tự động xác định mode — KHÔNG HỎI user
-
-Khi SRS mode được kích hoạt, **tự động** xác định create vs edit:
-
-1. Xác định `{spec}` (slug kebab-case) từ tên màn hình/chức năng.
-2. Kiểm tra thư mục `{spec_dir}/` có file `SRS.md` không.
-   - Nếu **chưa có** → Mode **Tạo mới** → bắt đầu workflow 5 bước (STEP 0 → STEP 4)
-   - Nếu **đã có** → **⚠️ EDIT MODE — DỪNG. Đọc ngay section "Mode Edit — Sửa SRS đã có" ở cuối file. Không tiếp tục workflow 5 bước.**
-
-KHÔNG HỎI user "tạo mới hay sửa". Tự detect. Nếu user yêu cầu rõ ràng (VD: "tạo lại từ đầu") → ưu tiên theo yêu cầu user.
 
 ---
 
@@ -208,9 +210,9 @@ Nếu bạn đang làm BẤT KỲ điều nào dưới đây → **DỪNG. Quay 
 STEP 0 ──→ STEP 1 ──────────────→ STEP 2 ──→ STEP 3 ──→ STEP 4
   │           │                      │           │           │
 GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
-(context + (brainstorm +          (outline   (content   (output
- customer    req.consol.)          ready)     quality)   quality)
- req.)
+(context + (brainstorm +          (outline   (SRS đủ    (checklist
+ customer    req.consol.)          ready)     8 mục)     pass +
+ req.)                                                    user duyệt)
 ```
 
 ---
@@ -225,7 +227,7 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 - **Scope:** Suy luận ranh giới trong/ngoài scope. Điểm mơ hồ → `[ASSUMPTION]` + OQ. Không hỏi user.
 - **Customer Request:** Xác định nhu cầu hoặc thay đổi cốt lõi mà khách hàng yêu cầu. Dùng ngôn ngữ nghiệp vụ — không phải implementation detail.
 - **Requirement Candidates:** Tạo danh sách sơ bộ các yêu cầu chính từ input. **Chưa phân loại BR/FR** ở bước này — chỉ liệt kê những gì được yêu cầu.
-- **Xung đột nguồn:** Khi source code, wireframe, design và tài liệu mâu thuẫn → xác định source of truth theo context project. Chưa xác định được → ưu tiên behavior có bằng chứng từ nhiều nguồn, đánh dấu `[PROVISIONAL]`, đưa vào OQ. Không tự động ưu tiên source code chỉ vì đang reverse-engineering.
+- **Xung đột nguồn:** Khi source code, wireframe, design và tài liệu mâu thuẫn → xác định source of truth theo context project. Chưa xác định được → ưu tiên behavior có bằng chứng từ nhiều nguồn, đánh dấu `[PROVISIONAL]`, đưa vào OQ. Không tự động ưu tiên source code chỉ vì đang reverse-engineering. SRS mô tả behavior hiện tại → phản ánh behavior thực tế; SRS mô tả requirement mục tiêu → phản ánh mục tiêu (ghi rõ trong 1.2 Scope).
 - **Context Ledger:** Khởi tạo bảng trace theo elicit-flow Phase 1.2. Feed vào field `Source` của BR/FR.
 - **Perspective:** Sau khi đọc input, đọc `{perspective_dir}/SRS.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/config.md` § Perspective. Không lấy perspective làm nguồn BR/FR.
 
@@ -272,7 +274,7 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 
 > Thực hiện nội bộ — không trình bày Requirement Group table cho user. Chuyển ngay STEP 2 sau khi groups xác định.
 
-**GATE 1:** Actors, entities, glossary xác định. Uncertainty phân loại. Requirement Groups có. Không có requirement chính nào bị split thành nhiều groups mà không có lý do. Checklist passed.
+**GATE 1:** Actors, entities, glossary xác định. Uncertainty phân loại; mọi `[ASSUMPTION]` có OQ. Requirement Groups có. Không có requirement chính nào bị split thành nhiều groups mà không có lý do. Checklist passed.
 
 ---
 
@@ -399,7 +401,7 @@ Render dưới dạng **markdown table**: `ID | Trigger | Main Flow | Alternativ
 - Mỗi item: `ID | Question / Proposal | Related to | Answer`
 - SRS **không được coi là hoàn chỉnh** khi còn Open Questions chưa giải đáp.
 
-**GATE 3:** Content quality checklist passed (xem Quality Gates).
+**GATE 3:** SRS đã sinh đủ 8 mục theo template. Kiểm tra chất lượng thực hiện ở STEP 4.
 
 ---
 
@@ -407,19 +409,7 @@ Render dưới dạng **markdown table**: `ID | Trigger | Main Flow | Alternativ
 
 > **BẮT BUỘC.** Không được trình output cho user khi chưa pass tất cả checks.
 
-Chạy Output Quality Gate:
-
-1. **Template match** — output khớp đúng 8 mục?
-2. **Không còn placeholder** — không `[TODO]`, `«...»`, `[TBD]`?
-3. **Cross-ref integrity** — mọi ID tham chiếu đều tồn tại?
-4. **Readability** — bảng không quá rộng, câu không quá 40 từ?
-5. **Domain compliance** — nếu domain yêu cầu, có đủ NFR bắt buộc?
-6. **Anti-slop** — không cụm từ generic AI?
-7. **Open Questions populated** — mọi assumption và điểm chưa rõ có OQ-item?
-8. **User-facing cleanliness** — không còn implementation terminology trong field ngoài Source?
-9. **BR/FR & Consistency** — pass checklist §6 của `./references/br-fr-guidelines.md` (BR, FR, Consistency)?
-10. **Content Ownership** — mỗi nội dung ở đúng section, không lặp lại?
-11. **Flow Coherence** — người đọc không chuyên kỹ thuật có thể theo dõi từ Customer Request đến FR?
+Chạy toàn bộ § Checklist chất lượng (Nội dung + Output) cho SRS vừa sinh, kèm Flow Coherence Audit bên dưới.
 
 **Flow Coherence Audit — tự hỏi:**
 - Người đọc có hiểu khách hàng muốn gì không?
@@ -474,32 +464,13 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 
 ---
 
-## Quality Gates — Chi tiết
+## Checklist chất lượng
 
-### Nhóm 1: Input Quality Gate (GATE 0 + GATE 1)
+Dùng ở STEP 4 (toàn bộ SRS) và Mode Edit (phần bị sửa + phần bị ảnh hưởng). Điều kiện qua STEP 0–2 nằm ở GATE 0–2 trong từng STEP, không lặp lại ở đây.
 
-| # | Tiêu chí |
-|---|----------|
-| 1 | **Tên MH/chức năng xác định** — rõ từ input, hoặc user đã trả lời câu hỏi duy nhất khi không suy luận được |
-| 2 | **Domain đã xác định** — bằng detect từ input hoặc default `general`, không hỏi user |
-| 3 | **Input đã đọc kỹ** — URD/mockup/wireframe đã phân tích, điểm mơ hồ được liệt kê |
-| 4 | **Assumption đánh dấu rõ** — Mọi giả định chưa xác nhận gắn tag `[ASSUMPTION]` và có mặt trong Open Questions |
-| 5 | **Glossary nghiệp vụ có sẵn** — Thuật ngữ domain được định nghĩa trước khi viết |
-| 5a | **Customer Request đã xác định** — Nhu cầu/thay đổi cốt lõi của khách hàng được viết rõ bằng ngôn ngữ nghiệp vụ |
-| 5b | **Requirement Consolidation hoàn tất** — Toàn bộ requirement candidates đã gom nhóm; không có BR draft nào bỏ qua STEP 1B |
+### Nội dung
 
-### Nhóm 2: Outline Quality Gate (GATE 2)
-
-| # | Tiêu chí |
-|---|----------|
-| G2-01 | **Outline hoàn chỉnh** — 8 phần của outline đã có nội dung sơ bộ |
-| G2-02 | **BR đúng đơn vị** — BR là ràng buộc nghiệp vụ từ STEP 1B, không tách theo option/case; mỗi BR có FR dự kiến thực thi |
-| G2-03 | **Không nội dung lặp** — Không có thông tin nào dự kiến xuất hiện ở nhiều section |
-| G2-04 | **Traceability map** — Customer Request → Product Function → FR (và BR được thực thi) sơ bộ không có lỗ hổng |
-
-### Nhóm 3: Content Quality Gate (GATE 3)
-
-**3A — Artifact Quality**
+**Artifact Quality**
 
 | # | Tiêu chí |
 |---|----------|
@@ -524,7 +495,7 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | 18f | **Screen Flow scope** — Chỉ mô tả navigation giữa screens/pages. Không chứa UI interaction bên trong màn hình. |
 | 18g | **Appendix non-redundancy** — Appendix không lặp lại hay diễn giải lại FR/BR từ section chính. |
 
-**3B — Requirement Grouping Quality**
+**Requirement Grouping Quality**
 
 | # | Tiêu chí |
 |---|----------|
@@ -535,7 +506,7 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | RG-05 | **Cross-reference có ý nghĩa** — Các section liên kết thông qua ID và tham chiếu có ý nghĩa. |
 | RG-06 | **Low-tech readable** — Người đọc không chuyên kỹ thuật có thể hiểu mục tiêu, phạm vi, chức năng và hành vi sản phẩm. |
 
-### Nhóm 4: Output Quality Gate (GATE 4)
+### Output
 
 | # | Tiêu chí |
 |---|----------|
@@ -545,10 +516,6 @@ Tham chiếu không thay thế nội dung bắt buộc của FR. FR vẫn phải
 | 22 | **Readability** — Bảng không scroll ngang; cột Main Flow dùng `<br>`. Câu không quá 40 từ |
 | 23 | **Domain compliance** — Nếu domain yêu cầu, có đủ NFR bắt buộc |
 | 24 | **Anti-slop** — Không cụm từ generic AI. Mỗi câu mang thông tin cụ thể |
-| 25 | **Open Questions populated** — Mọi `[ASSUMPTION]` và điểm chưa rõ có OQ trong mục 7 |
-| 26 | **User-facing cleanliness audit** — Toàn bộ user-facing field sạch khỏi implementation detail. Code reference chỉ trong `Source`. |
-| 27 | **Flow coherence** — Người đọc không chuyên kỹ thuật có thể theo dõi từ Customer Request đến FR mà không cần quay lại nhiều section |
-| 28 | **BR/FR audit** — Pass toàn bộ checklist §6 của `./references/br-fr-guidelines.md`, bao gồm Consistency |
 
 ---
 
@@ -597,8 +564,7 @@ Khi domain được detect ở STEP 0:
 1. **Không gen SRS từ 1 câu mơ hồ.** Input quá ít → hỏi clarification ở STEP 1 (ngoại lệ hiếm). Input đủ → tự suy luận + đánh dấu `[ASSUMPTION]` + đưa vào Open Questions.
 2. **Assumption phải transparent.** Mọi `[ASSUMPTION]` phải giải thích lý do giả định.
 3. **Mỗi lần chạy = 1 MH/chức năng.** Không gộp nhiều MH vào 1 file SRS.
-4. **Versioning file output:** File đã tồn tại → tự động Mode Edit. User yêu cầu "tạo lại từ đầu" → overwrite.
-5. **Cross-reference giữa các SRS:** Khi tham chiếu MH/chức năng khác → ghi `[CROSS-REF: {tên MH}]`.
+4. **Cross-reference giữa các SRS:** Khi tham chiếu MH/chức năng khác → ghi `[CROSS-REF: {tên MH}]`.
 
 ---
 
@@ -642,27 +608,24 @@ Xem file `./references/srs-examples.md` để xem ví dụ đầy đủ cho BR, 
 
 ## Mode Edit — Sửa SRS đã có
 
-Khi skill detect `{spec_dir}/SRS.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS:
+Khi skill detect `{spec_dir}/SRS.md` đã tồn tại, hoặc user yêu cầu sửa/cập nhật SRS. Cách viết nội dung lấy từ STEP 3, tiêu chí kiểm tra lấy từ § Checklist chất lượng.
 
 ### Quy trình Edit
 
-1. **Đọc SRS hiện tại** — load file `{spec_dir}/SRS.md`
-2. **Xác định scope sửa** — từ yêu cầu user hoặc từ input mới. So sánh input mới với SRS hiện tại để tìm diff.
-3. **Phân tích impact:**
-   - Sửa BR → tìm BR-ID để check mọi FR/VAL tham chiếu BR đó
-   - Sửa giá trị nghiệp vụ (ngưỡng, giới hạn, công thức) → sửa tại nơi định nghĩa duy nhất; rà text ERR có chứa giá trị cũ
-   - Sửa UI → check VAL và FR liên quan
-   - Sửa FR → check UI Behavior trỏ đến FR đó
-   - Thêm/xóa field → update UI + VAL + ERR tương ứng
-4. **Thực hiện sửa** — chỉ sửa phần liên quan, giữ nguyên phần không đổi
-5. **Verify cross-ref** — sau khi sửa, chạy lại check cross-ref integrity
-6. **Báo cáo changes** — liệt kê: mục đã sửa, mục bị ảnh hưởng, mục cần user review
+1. **Đọc context** — `{spec_dir}/SRS.md`, `{perspective_dir}/SRS.md` (nếu có — áp dụng theo `shared/config.md` § Perspective), `./references/br-fr-guidelines.md`.
+2. **Xác định thay đổi** — so yêu cầu user / input mới với SRS hiện tại. Phân loại từng điểm: sửa item có sẵn · thêm requirement mới · xoá item. Điểm chưa rõ → xử lý theo STEP 1A (Uncertainty), không hỏi user từng điểm.
+3. **Phân tích impact** — từ mỗi thay đổi, lập danh sách item bị ảnh hưởng:
+   - Sửa BR → mọi FR/VAL tham chiếu BR-ID đó
+   - Sửa giá trị nghiệp vụ (ngưỡng, giới hạn, công thức) → nơi định nghĩa duy nhất + text ERR có chứa giá trị cũ
+   - Sửa UI → VAL và FR liên quan
+   - Sửa FR → UI Behavior trỏ đến FR đó
+   - Thêm/xóa field → UI + VAL + ERR tương ứng
+   - Thêm requirement mới → chạy STEP 1B và STEP 2 chỉ cho phần thêm, để xác định BR/FR/UI/VAL cần tạo và vị trí trong SRS
+4. **Sửa** — sửa trực tiếp trên `SRS.md` (không tạo file mới trừ khi user yêu cầu), chỉ các item ở bước 2–3, viết theo hướng dẫn STEP 3 của section tương ứng.
+   - ID: giữ nguyên ID cũ; item mới đánh số tiếp; xoá item → xoá mọi tham chiếu tới ID đó, không để ID "mồ côi".
+   - Open Questions: điểm chưa rõ mới → thêm OQ; OQ đã có câu trả lời → điền cột Answer và cập nhật nội dung liên quan.
+5. **Kiểm tra** — chạy § Checklist chất lượng cho item đã sửa và item bị ảnh hưởng; riêng #21 (cross-ref integrity) chạy cho toàn file. Có mục fail → quay lại bước 4.
+6. **Tăng version** — cập nhật `version` trong frontmatter theo `./references/output-conventions.md`.
+7. **Trình user** — liệt kê item đã sửa, item bị ảnh hưởng đã cập nhật theo, OQ mới / đã đóng.
 
-### Quy tắc Edit
-
-- **Update trực tiếp** file hiện tại (overwrite in-place). Không tạo version mới trừ khi user yêu cầu rõ ràng.
-- **KHÔNG sửa mục không liên quan** — chỉ touch phần trong scope.
-- **PHẢI check impact** — 1 thay đổi có thể cascade sang nhiều mục.
-- **PHẢI update Open Questions** — nếu sửa tạo ra điểm chưa rõ mới → thêm OQ.
-- **PHẢI giữ nguyên ID** — không đổi ID của item existing. Thêm mới → tiếp tục numbering.
-- **Xóa item có ID** → xóa toàn bộ cross-reference trỏ tới ID đó và kiểm tra lại traceability. Không để lại ID "mồ côi".
+**GATE Edit:** User approved.
