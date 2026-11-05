@@ -39,6 +39,16 @@ assert.strictEqual(run('stop', { stop_hook_active: true, transcript_path: withCo
 const docOnlyTurn = jsonl([user('sửa code'), tool('Edit', '/p/src/a.ts'), user('giờ sửa doc'), tool('Write', '/p/docs/x.md')]);
 assert.strictEqual(run('stop', { transcript_path: docOnlyTurn }), '');
 
+// Stop — retro: phiên có dùng skill aidlc (Skill tool hoặc lệnh /aidlc:*) và lượt này có sửa file
+const skill = (name) => ({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: name } }] } });
+const viaSkill = jsonl([user('viết fixbug'), skill('aidlc:develop'), tool('Write', '/p/fixbug_a.md'), user('thiếu case null, sửa lại'), tool('Edit', '/p/fixbug_a.md')]);
+o = run('stop', { transcript_path: viaSkill, session_id: 'abcdef123456' });
+assert(o.includes('Retro:') && o.includes('session abcdef12') && o.includes('skills/retro/references/log.md') && !o.includes('Review:'), 'retro doc: ' + o);
+const viaCommand = jsonl([user('<command-name>/aidlc:spec</command-name>'), user('sửa lại'), tool('Edit', '/p/src/a.ts')]);
+o = run('stop', { transcript_path: viaCommand });
+assert(o.includes('(1) Review:') && o.includes('(2) Retro:'), 'retro + review: ' + o);
+assert.strictEqual(run('stop', { transcript_path: jsonl([skill('aidlc:retro'), user('x'), tool('Edit', '/p/docs/perspectives/review.md')]) }), '');
+
 // Input hỏng / file không tồn tại → im lặng, exit 0
 assert.strictEqual(run('stop', 'not json'), '');
 assert.strictEqual(run('stop', { transcript_path: '/khong/ton/tai.jsonl' }), '');

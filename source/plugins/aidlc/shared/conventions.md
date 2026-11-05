@@ -17,6 +17,7 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 | `steering_dir` | `docs/steering` | Steering cấp dự án (`product.md`, `tech.md`, `structure.md`) |
 | `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm (perspective) của dự án |
+| `retro_dir` | `docs/retro` | Retro log và `feedback.md` cho plugin owner (skill `retro`) |
 | `review_impact_analysis` | `false` | `aidlc:review` có phân tích phạm vi ảnh hưởng của code change không. `true` → thêm bước phân tích, bảng "Phạm vi ảnh hưởng" và mục dev xác nhận trong report |
 
 ## Cấu trúc thư mục spec
@@ -98,7 +99,7 @@ Perspective **không phải** nguồn requirement: không thêm, bớt hay sửa
 - Đọc **ngay trước khi soạn** artifact, sau khi đã đọc input (requirement, spec, steering, code cần review). Không đọc từ đầu phiên.
 - Flow tạo nhiều artifact (vd. `requirements.md` → `design.md` → `tasks.md`): đọc file perspective của **từng** artifact ngay trước artifact đó.
 - Cập nhật artifact đã có: vẫn đọc perspective, nhưng chỉ áp dụng cho phần đang sửa — không viết lại phần khác chỉ để khớp perspective.
-- File không tồn tại → bỏ qua, không hỏi user, không tự tạo.
+- File không tồn tại → bỏ qua, không hỏi user, không tự tạo. Chỉ skill `retro` được tạo/sửa perspective (từ retro log).
 
 ### Thứ tự ưu tiên khi mâu thuẫn
 

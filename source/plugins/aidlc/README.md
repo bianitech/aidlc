@@ -8,6 +8,7 @@ Plugin giúp Claude làm việc theo quy trình có tài liệu: hiểu dự án
 | `spec` | `/aidlc:spec` | Viết SRS, BD cho màn hình/chức năng; xuất DOCX |
 | `testcase` | `/aidlc:testcase` | Sinh test case từ SRS/BD/requirements; xuất Excel |
 | `review` | `/aidlc:review` | Review code, sinh report có checklist cho dev và tech lead |
+| `retro` | `/aidlc:retro` | Cập nhật perspective từ retro log (log tự ghi khi bạn sửa output của Claude); ghi feedback cho plugin owner |
 
 Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình đăng nhập", "review code vừa sửa") thì Claude tự chọn skill phù hợp.
 
@@ -29,7 +30,7 @@ Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình đ�
 claude --plugin-dir path/to/ai-skills/source/plugins/aidlc
 ```
 
-Gõ `/aidlc:` để thấy 4 lệnh. Gõ `/hooks` để xác nhận hook của plugin đã được nạp.
+Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của plugin đã được nạp.
 
 **Cài cho team:** khi plugin đã được thêm vào marketplace của team, cài bằng `/plugin install aidlc@<tên-marketplace>`.
 
@@ -57,6 +58,7 @@ Gõ `/aidlc:` để thấy 4 lệnh. Gõ `/hooks` để xác nhận hook của p
 | `steering_dir` | `docs/steering` | Steering cấp dự án: `product.md`, `tech.md`, `structure.md` |
 | `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm của dự án (xem [mục 6](#6-perspective--quan-điểm-của-dự-án)) |
+| `retro_dir` | `docs/retro` | Retro log và feedback cho plugin owner (xem [mục 6.1](#61-retro--tự-cập-nhật-perspective)) |
 
 Ví dụ chỉ đổi thư mục spec:
 
@@ -190,6 +192,24 @@ Ví dụ `docs/perspectives/review.md`:
   - [ ] Log không chứa số điện thoại, email người dùng.
 ```
 
+### 6.1. Retro — tự cập nhật perspective
+
+Khi bạn sửa, chê hoặc bắt làm lại output (tài liệu, code) của skill aidlc, Claude tự ghi một retro log vào `{retro_dir}/{ngày}-{session}.yml` mà không hỏi lại. Mỗi issue trong log có nguyên nhân, bài học, và đích cần đưa bài học tới:
+
+| Nguyên nhân | Đích |
+|-------------|------|
+| Cách làm riêng của dự án | File perspective tương ứng |
+| Skill thiếu chỉ dẫn, hoặc có chỉ dẫn nhưng Claude không làm theo | `{retro_dir}/feedback.md` cho plugin owner |
+| Chỉ đúng cho feature đó, hoặc sai requirement | Chỉ lưu trong log |
+
+Retro log **không** tự đổi perspective. Muốn áp dụng thì chạy:
+
+```text
+/aidlc:retro
+```
+
+Claude đọc các issue chưa xử lý (`status: new`), cập nhật perspective, ghi feedback (đã ẩn dữ liệu dự án), rồi đánh dấu `applied` / `skipped` để lần sau không quét lại. Plugin owner tự thu thập `feedback.md` từ các dự án.
+
 ---
 
 ## 7. Hành vi tự động (hook)
@@ -201,8 +221,9 @@ Plugin cài 3 hook, chạy trong mọi phiên Claude Code có bật plugin:
 | Mở phiên | Nạp quy tắc: ưu tiên quy trình AIDLC, coi file steering là project rule (CLAUDE.md và rule của dự án vẫn thắng khi mâu thuẫn) |
 | Claude vừa tạo `details/*/tasks.md` | Nhắc Claude hỏi bạn một lần: có muốn tạo test case không |
 | Cuối lượt có sửa file code | Nếu thay đổi đáng kể, Claude đề xuất review và test case; thay đổi nhỏ thì bỏ qua |
+| Cuối lượt có sửa file, trong phiên có dùng skill aidlc | Nếu bạn vừa sửa output của skill, Claude ghi retro log (không hỏi) — xem [mục 6.1](#61-retro--tự-cập-nhật-perspective) |
 
-Mỗi đề xuất chỉ hỏi một lần — từ chối thì Claude không nhắc lại. Hook cuối lượt tốn thêm một lượt xử lý ngắn của Claude mỗi khi có sửa code.
+Mỗi đề xuất chỉ hỏi một lần — từ chối thì Claude không nhắc lại. Hook cuối lượt tốn thêm một lượt xử lý ngắn của Claude mỗi khi có sửa code, hoặc sửa file trong phiên có dùng skill aidlc.
 
 Muốn tắt toàn bộ hành vi tự động: tắt plugin bằng `/plugin`.
 

@@ -6,4 +6,5 @@ specs_dir: docs/specs               # Gốc chứa toàn bộ spec: {spec}/SRS.m
 steering_dir: docs/steering         # Steering cấp dự án (product.md, tech.md, structure.md)
 template_dir: docs/templates        # Template của dự án: testcase.xlsx (export Excel), testcase.md (cấu trúc file test case)
 perspective_dir: docs/perspectives  # File quan điểm cho từng skill: review.md, testcase.md, steering.md, SRS.md, BD.md, spec/*.md
+retro_dir: docs/retro               # aidlc:retro — retro log ({date}-{session}.yml) và feedback.md cho plugin owner
 review_impact_analysis: false       # aidlc:review — true: phân tích phạm vi ảnh hưởng của code change (thêm bảng "Phạm vi ảnh hưởng" vào report)
