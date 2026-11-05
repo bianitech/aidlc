@@ -21,7 +21,7 @@ Cả 4 skill đều có workflow, không skill nào thiếu hẳn. Mức độ r
 | Skill | Mức rõ ràng | Vấn đề chính |
 |---|---|---|
 | **review** | 🔴 Kém nhất | Thứ tự bước rải ở 8 section, 3 cách đánh số khác nhau, một số nhánh không dẫn tới đâu |
-| **workflow** | 🟡 Trung bình | Bước bên trong từng flow rõ; phần chọn flow có 3 chỗ cùng ghi "làm trước tiên" |
+| **workflow** | 🟡 Trung bình | Bước bên trong từng flow rõ; phần chọn flow có 3 chỗ cùng ghi "làm trước tiên" — ✅ đã sửa |
 | **spec** | 🟡 Trung bình | Tạo mới chặt chẽ (STEP + GATE); Mode Edit sơ sài — ✅ đã sửa |
 | **testcase** | 🟢 Tốt nhất | Chạy tuần tự Chuẩn bị → Phase 1–4 → Output; chỉ thiếu luồng cập nhật file đã có — ✅ đã sửa |
 
@@ -87,6 +87,21 @@ Sửa câu "không để trống bất kỳ section nào" thành "điền đủ 
 - Thêm danh sách đánh số ở đầu `## Điều hướng flow`: (1) chọn flow tạm theo lời user, (2) chạy Các bước tiền đề, (3) chốt flow theo cây quyết định, (4) xác định Scale, (5) vào flow file. Bỏ các câu "ngay khi nhận yêu cầu" trùng nhau.
 - Vibe code: code → lint/test → báo thay đổi trong 2–3 dòng.
 - Chuyển tiêu chí Light change ra `shared/light-change.md`, để `review` và `workflow` cùng tham chiếu.
+
+### Trạng thái: ✅ Đã sửa (2026-11-05, workflow `4.1.0`, review `2.1.0`) — chưa commit, chưa sync `dict/`, chưa chạy eval
+
+Sửa theo § Nguyên tắc refactor.
+
+- **Trình tự chọn flow:** thêm `### Trình tự chọn flow` (5 bước) ở đầu `## Điều hướng flow`, đúng theo đề xuất. Bỏ các blockquote ghi thời điểm chạy ở Cây quyết định, Scale và Các bước tiền đề. Bỏ nhánh "là steering?" trong Cây quyết định, vì bước 1 của trình tự đã tách steering ra. Bỏ blockquote về chốt sub-flow, vì trùng với trình tự và `quick-flow.md`.
+- **Vibe code:** thêm `## Vibe code` gồm sửa code → chạy lint/test → báo user 2–3 dòng. Nếu đang sửa mà thấy không còn là light change thì dừng và chốt lại flow.
+- **Tiêu chí Light change:** tạo `shared/light-change.md`. Workflow và review đều tham chiếu bằng dòng `Đọc ../../shared/light-change.md`, đúng quy ước để `content-sync` chèn nội dung khi sync. Nguyên tắc phán đoán của review được gộp vào file này.
+- **Gỡ trùng lặp khác trong skill workflow** (theo nguyên tắc 2):
+  - Gating: § Nguyên tắc gating trong SKILL.md là nơi định nghĩa duy nhất (thêm "Draft chưa xác nhận → dừng hỏi" và "user muốn bỏ gate → cảnh báo"). `spec-flow.md` và `steering-flow.md` chỉ còn tham chiếu.
+  - Làm rõ yêu cầu: bỏ đoạn "Context tối thiểu" trong `spec-flow.md`, vì trùng § Các bước tiền đề.
+  - Perspective: bỏ chỉ dẫn chung ở Setup; mỗi flow file đã ghi bước đọc.
+  - `quick-flow.md`: rút gọn "Điều kiện vào". Phần làm rõ và khám phá của từng luồng đổi tên thành "(bước tiền đề)" để thấy rõ chúng chạy trước khi chốt flow. Bỏ các bullet tự quyết escalate trong phần khám phá của `cr`/`plan`, vì việc chốt flow thuộc Cây quyết định.
+  - Sửa tham chiếu "Bước 0" không tồn tại trong Các bước tiền đề.
+- **File đã sửa:** workflow `SKILL.md`, `spec-flow.md`, `steering-flow.md`, `quick-flow.md`, `README.md`, `CHANGELOG.md`; review `SKILL.md`, `CHANGELOG.md`; thêm `shared/light-change.md`.
 
 ---
 

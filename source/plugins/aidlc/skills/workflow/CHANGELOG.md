@@ -2,6 +2,24 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-workflow`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.1.0]
+
+### Added
+
+- **§ Trình tự chọn flow** (SKILL.md): một danh sách đánh số duy nhất — chọn flow tạm → chạy Các bước tiền đề → chốt flow theo Cây quyết định → xác định Scale → vào flow. Thay cho các blockquote "Khi áp dụng" ở Cây quyết định, Scale, Các bước tiền đề (trước đây cùng ghi "ngay khi nhận yêu cầu").
+- **§ Vibe code** (SKILL.md): sửa code → chạy lint/test liên quan → báo user 2–3 dòng; phát hiện không còn là light change → dừng, chốt lại flow.
+
+### Changed
+
+- **Tiêu chí Light change:** chuyển sang `shared/light-change.md`, dùng chung với skill `review`.
+- **Cây quyết định:** bỏ nhánh "là steering?" (đã xử lý ở bước chọn flow tạm); bỏ blockquote về chốt sub-flow (trùng Trình tự chọn flow và `quick-flow.md`).
+- **Các bước tiền đề:** đổi "Spec Flow & Quick Flow" → "Yêu cầu code (Spec Flow, Quick Flow, Vibe code)"; bỏ blockquote mở đầu (có tham chiếu "Bước 0" không tồn tại); Quick Flow lấy nội dung làm rõ và trọng tâm khám phá từ `quick-flow.md` § Luồng tương ứng.
+- **Nguyên tắc gating:** là nơi định nghĩa duy nhất — thêm "Draft/Reviewed chưa xác nhận → dừng hỏi" và "user muốn bỏ qua gate → cảnh báo, hỏi". `spec-flow.md`, `steering-flow.md` thay đoạn gating/cảnh báo bỏ gate bằng tham chiếu.
+- **`spec-flow.md`:** bỏ "Context tối thiểu trước khi soạn draft" (trùng § Các bước tiền đề > Làm rõ yêu cầu).
+- **`quick-flow.md`:** rút gọn "Điều kiện vào"; "Thu thập thông tin trước khi soạn" → "Làm rõ (bước tiền đề)"; bỏ bullet tự chốt escalate trong phần khám phá của `cr`/`plan` (việc chốt thuộc Cây quyết định), `cr` giữ bullet ước lượng tỷ lệ logic thay đổi.
+- **Setup:** bỏ chỉ dẫn đọc perspective chung (từng flow file đã ghi bước đọc), thay bằng ghi chú.
+- **README:** Vibe code trỏ tới tiêu chí dùng chung, thêm bước lint/test và báo cáo.
+
 ## [4.0.0]
 
 ### Changed

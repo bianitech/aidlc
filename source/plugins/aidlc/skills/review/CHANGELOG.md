@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [2.1.0]
+
+### Changed
+
+- **Tiêu chí Light review:** thay danh sách tiêu chí và nguyên tắc phán đoán bằng tham chiếu `shared/light-change.md` (dùng chung với skill `workflow`). Nội dung tiêu chí không đổi.
+
 ## [2.0.0]
 
 ### Changed

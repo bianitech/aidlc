@@ -14,7 +14,7 @@ Quick Flow thay thế luồng đầy đủ `requirements.md` + `design.md` + `ta
 
 AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước khi code (approval gate ở Bước 2).
 
-> **Điều kiện vào:** Sub-flow (`fixbug` / `cr` / `plan`) và quyết định *không* escalate đã được chốt ở **SKILL.md § Điều hướng flow** (sau khi chạy Các bước tiền đề để có phạm vi thực tế). Flow file này bắt đầu khi luồng đã xác định — chỉ lo soạn plan → duyệt → triển khai. Nếu trong lúc triển khai mới phát hiện scope vượt ngưỡng → xem Bước 3 mục escalate.
+> **Điều kiện vào:** sub-flow đã chốt ở SKILL.md § Điều hướng flow. File này lo soạn plan → duyệt → triển khai. Phần "Làm rõ" và "Trọng tâm khám phá" của từng luồng (bên dưới) dùng ở SKILL.md § Các bước tiền đề, trước khi chốt flow.
 
 ---
 
@@ -80,7 +80,7 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 **Kích hoạt:** Người dùng báo có bug, lỗi, crash, behavior sai.
 
-**Thu thập thông tin trước khi soạn:**
+**Làm rõ (bước tiền đề):**
 - Triệu chứng: bug xảy ra như thế nào, khi nào, input/output thực tế
 - Môi trường (nếu cần): browser, OS, version
 - Spec/feature liên quan: để xác định `{spec}` trong đường dẫn
@@ -96,16 +96,16 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 ## Luồng 2 — cr (Change Request)
 
-**Kích hoạt:** Người dùng yêu cầu thay đổi chức năng đã có (CR, change request). Scope thực tế (≤ ~30% logic hiện có) đã được xác nhận ở SKILL.md § Điều hướng flow trước khi vào luồng này.
+**Kích hoạt:** Người dùng yêu cầu thay đổi chức năng đã có (CR, change request).
 
-**Thu thập thông tin trước khi soạn:**
+**Làm rõ (bước tiền đề):**
 - Yêu cầu thay đổi cụ thể là gì
 - Chức năng / component nào bị ảnh hưởng
 - Có breaking change với phần khác không
 
 **Trọng tâm khám phá (bước tiền đề):**
 - Đọc chức năng hiện có để hiểu cấu trúc
-- Xác nhận lại phạm vi thay đổi so với tổng logic hiện có (nếu vượt ~30% → dừng, đề xuất escalate Spec Flow)
+- Ước lượng tỷ lệ logic bị thay đổi so với chức năng hiện có (dùng cho ngưỡng ~30% ở § Cây quyết định)
 
 **File output:** `{detail_dir}/cr_{cr}.md`
 **Template:** `templates/cr.md`
@@ -116,7 +116,7 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 **Kích hoạt:** Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ.
 
-**Thu thập thông tin trước khi soạn:**
+**Làm rõ (bước tiền đề):**
 - Tính năng làm gì, cho ai
 - Constraint hoặc yêu cầu kỹ thuật đặc biệt
 - Tích hợp với phần nào trong hệ thống hiện có
@@ -124,7 +124,6 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 **Trọng tâm khám phá (bước tiền đề):**
 - Tìm module liên quan, hiểu pattern hiện có
 - Xác định chỗ cần thêm code mới
-- Xác nhận lại không chạm 9 tiêu chí phân loại tính năng mới (nếu chạm → dừng, đề xuất escalate Spec Flow)
 
 **File output:** `{detail_dir}/plan.md`
 **Template:** `templates/plan.md`

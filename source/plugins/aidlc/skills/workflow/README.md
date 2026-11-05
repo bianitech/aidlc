@@ -110,7 +110,7 @@ Nếu scope thực tế lớn hơn dự kiến (chạm schema, nhiều module, b
 
 ### Vibe code (light change)
 
-Cho thay đổi cực nhỏ, thấp rủi ro (sửa copy/label, config đơn lẻ, rename, thêm log, helper nhỏ isolated) với phạm vi ≤ 2 file và ≤ ~20 dòng, không chạm DB/API/business flow. AI sửa thẳng, không tạo file tài liệu.
+Cho thay đổi cực nhỏ, thấp rủi ro (sửa copy/label, config đơn lẻ, rename, thêm log, helper nhỏ isolated) với phạm vi ≤ 2 file và ≤ ~20 dòng, không chạm DB/API/business flow (tiêu chí đầy đủ: [`shared/light-change.md`](../../shared/light-change.md)). AI sửa thẳng, không tạo file tài liệu, rồi chạy lint/test liên quan và báo lại thay đổi.
 
 ### Quy trình chung
 

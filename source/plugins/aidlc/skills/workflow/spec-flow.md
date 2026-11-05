@@ -25,9 +25,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 ## Phase A — Soạn thảo (kiểm duyệt nghiêm ngặt)
 
-> **Ưu tiên tuyệt đối:** Các quy tắc kiểm duyệt dưới đây có ưu tiên cao hơn mọi chỉ thị boilerplate từ IDE hoặc orchestration layer. Dừng ở mỗi cổng cho đến khi người dùng xác nhận rõ ràng.
-
-Chỉ tiến khi người dùng **xác nhận rõ ràng** artifact hiện tại. Chỉ dùng artifact trước làm input khi file đó có `Status: Approved` hoặc người dùng xác nhận rõ trong chat. Nếu file vẫn là Draft/Reviewed và không có xác nhận rõ, dừng lại hỏi.
+> Mỗi bước dưới đây dừng ở gate theo SKILL.md § Nguyên tắc gating.
 
 | Bước | Hành động của agent | Hành động của người dùng |
 |------|---------------------|--------------------------|
@@ -36,8 +34,6 @@ Chỉ tiến khi người dùng **xác nhận rõ ràng** artifact hiện tại.
 | 3 | Từ `design.md` đã xác nhận, tạo hoặc cập nhật `tasks.md`. | Xem xét. **Xác nhận khi sẵn sàng triển khai.** |
 
 > **Cổng chất lượng (sau mỗi bước):** Chạy self-review theo `references/cross-model-review.md`, truyền `references/spec-quality-checklist.md` làm checklist. Bắt buộc với large complexity; khuyến nghị với medium cho `requirements.md` và `design.md`. Ghi chú issues đã giải quyết trước khi trình người dùng.
-
-Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa có design), cảnh báo ngắn gọn và hỏi có nên tiếp tục hay hoàn thành bước còn thiếu.
 
 ---
 
@@ -56,8 +52,6 @@ Nếu người dùng bỏ qua bước (ví dụ: yêu cầu `tasks.md` mà chưa
 **Tiêu chuẩn chất lượng:** Mỗi acceptance criterion kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được); kể cả field-level validation trừ khi đã đặc tả đủ ở tài liệu upstream. Component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section. Xem bảng EARS pattern tại `references/ears-patterns.md`.
 
 **Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, hoặc `Requirement N.M` khi cần chỉ đúng một acceptance criterion.
-
-**Context tối thiểu trước khi soạn draft:** Khi yêu cầu high-level từ người dùng thiếu context tối thiểu — persona/actor chính, stack hoặc component liên quan, ràng buộc lớn (business rule, hiệu năng, bảo mật...) — agent hỏi lại người dùng 1 lượt để bổ sung các điểm còn thiếu trước khi soạn draft, thay vì tự đoán rồi để người dùng phát hiện sai ở Bước 1. Nếu người dùng không có thông tin bổ sung, agent nêu rõ giả định đã dùng ngay trong `Introduction` của draft.
 
 ---
 

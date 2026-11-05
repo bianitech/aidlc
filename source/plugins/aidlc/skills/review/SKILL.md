@@ -1,6 +1,6 @@
 ---
 name: review
-version: 2.0.0
+version: 2.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -62,26 +62,11 @@ Trước khi bắt đầu Step 1, đánh giá quy mô thay đổi để chọn l
 | Luồng | Khi nào áp dụng | Các bước thực hiện |
 |-------|-----------------|-------------------|
 | **Full review** | Thay đổi đáng kể: nhiều file, có logic nghiệp vụ, DB, API, hoặc cross-module | Step 1 → Step 2 → Step 3 |
-| **Light review** | Thay đổi nhỏ, rủi ro thấp (xem tiêu chí bên dưới) | Chỉ Step 1; bỏ qua Step 2 và Step 3 |
+| **Light review** | Light change (xem tiêu chí bên dưới) | Chỉ Step 1; bỏ qua Step 2 và Step 3 |
 
-**Tiêu chí áp dụng Light review** — đánh giá theo bản chất thay đổi và rủi ro thực chất:
+**Tiêu chí áp dụng Light review** — thay đổi là light change; không thỏa → Full review:
 
-**Bản chất thay đổi** (thay đổi thuộc loại thấp rủi ro):
-- Chỉnh sửa text/copy, label, message, string literal không ảnh hưởng logic
-- Config đơn lẻ, env var, constant không liên quan đến flow
-- Rename thuần túy không thay đổi behavior
-- Format/style, import order, linting auto-fix
-- Thêm log hoặc comment giải thích, không đổi logic
-- Hàm helper nhỏ isolated (< ~20 dòng), không có side effect
-
-**Phạm vi ảnh hưởng** (không có rủi ro lan rộng):
-- Không có thay đổi DB (schema, migration, query mới)
-- Không có thay đổi API/interface public (endpoint, contract, event)
-- Không ảnh hưởng luồng nghiệp vụ hiện có
-- Không ảnh hưởng cross-module hoặc cross-service
-- Phạm vi thay đổi ≤ 2 file và diff có nghĩa ≤ ~20 dòng (không tính blank line, import, format)
-
-**Nguyên tắc phán đoán:** Nếu thay đổi **không thể gây bug cho người dùng** và **không ảnh hưởng luồng nghiệp vụ** thì Light review là đủ. Khi không chắc → dùng Full review.
+Đọc `../../shared/light-change.md` (tính từ thư mục skill này).
 
 Khi chạy Light review:
 - Ghi rõ trong header report: `Luồng: Light review — Step 2 và Step 3 bỏ qua (thay đổi nhỏ, rủi ro thấp).`

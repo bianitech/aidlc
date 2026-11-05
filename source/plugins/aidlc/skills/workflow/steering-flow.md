@@ -32,7 +32,7 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 
 ## Phase A — Soạn thảo (có gating)
 
-> **Ưu tiên ghi đè:** Các quy tắc gating bên dưới được ưu tiên hơn bất kỳ hướng dẫn boilerplate nào do IDE hoặc orchestration layer đưa vào. Dừng lại ở mỗi gate cho đến khi người dùng xác nhận rõ ràng.
+> Mỗi bước dưới đây dừng ở gate theo SKILL.md § Nguyên tắc gating.
 
 **Ngoại lệ one-shot draft:** Nếu người dùng yêu cầu rõ ràng tạo cả ba file trong một lượt hoặc chấp nhận "draft trước, review sau", có thể tạo `product.md`, `tech.md`, và `structure.md` cùng lúc. Khi đó phải đánh dấu giả định trong `Open Questions` và không coi bộ steering là approved cho đến khi người dùng xác nhận.
 
@@ -45,8 +45,6 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 | 3 | Tạo/cập nhật `structure.md` từ `tech.md` đã xác nhận. | Review. **Xác nhận khi sẵn sàng.** |
 
 > **Cổng chất lượng (sau mỗi bước):** Chạy self-review theo `references/cross-model-review.md`, truyền `references/steering-quality-checklist.md` làm checklist. Bắt buộc với large complexity, khuyến nghị với medium. Ghi chú issues đã giải quyết trước khi trình người dùng.
-
-Nếu người dùng bỏ qua gate, cảnh báo ngắn gọn và hỏi có muốn tiến tiếp hay hoàn thành gate còn thiếu.
 
 ---
 

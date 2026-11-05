@@ -1,6 +1,6 @@
 ---
 name: workflow
-version: 4.0.0
+version: 4.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -53,13 +53,19 @@ steering → requirements → design → tasks → triển khai
 
 Đọc `../../shared/config.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/config.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
-Trước khi tạo/cập nhật steering, `requirements.md`, `design.md`, `tasks.md`, plan, CR hoặc fix bug, đọc file perspective tương ứng theo `shared/config.md` § Perspective.
+File perspective được đọc tại bước ghi trong từng flow file (theo `shared/config.md` § Perspective).
 
 ---
 
 ## Điều hướng flow
 
-Dựa vào ý định người dùng để chọn flow:
+### Trình tự chọn flow
+
+1. **Chọn flow tạm** theo bảng ý định bên dưới.
+2. **Chạy § Các bước tiền đề** của flow tạm. Với yêu cầu code, bước này cung cấp phạm vi thực tế để chốt flow — chưa làm rõ + khám phá thì chưa phân loại.
+3. **Chốt flow** (chỉ yêu cầu code) theo § Cây quyết định. Phạm vi thực tế khác flow tạm → theo cây quyết định.
+4. **Xác định scale** (Steering Flow, Spec Flow) theo § Scale theo độ phức tạp — quyết định độ sâu artifact.
+5. **Vào flow:** đọc flow file tương ứng; Vibe code → § Vibe code.
 
 | Ý định người dùng | Flow | Tham chiếu |
 | --- | --- | --- |
@@ -67,47 +73,25 @@ Dựa vào ý định người dùng để chọn flow:
 | Soạn spec mới: `requirements.md`, `design.md`, `tasks.md` | **Spec Flow — Phase A** | `spec-flow.md` |
 | Triển khai từ `tasks.md` đã có (không cần soạn lại spec) | **Spec Flow — Phase B** | `spec-flow.md` |
 | Fix bug / CR nhỏ / thêm tính năng nhỏ (một file plan) | **Quick Flow** | `quick-flow.md` |
-| Thay đổi cực nhỏ (light change) — xem tiêu chí bên dưới | **Vibe code** (sửa thẳng, không tạo file tài liệu) | — |
+| Thay đổi cực nhỏ (light change) | **Vibe code** (sửa thẳng, không tạo file tài liệu) | § Vibe code |
 | Cả steering lẫn spec trong cùng một yêu cầu | Steering trước khi project contract còn thiếu/chưa rõ, sau đó Spec | Cả hai file |
 
-### Cây quyết định (Vibe code → Quick Flow → Spec Flow)
+### Cây quyết định (yêu cầu code: Vibe code → Quick Flow → Spec Flow)
 
-> **Khi áp dụng:** Ngay khi nhận yêu cầu code/feature/bug/CR (không phải steering). Kiểm tra theo thứ tự từ trên xuống, dừng ở nhánh khớp đầu tiên.
->
-> **Trước khi chốt:** Route sơ bộ từ lời người dùng chỉ là tạm thời. Đánh giá tiêu chí Light change và tiêu chí phân loại tính năng mới **cần phạm vi thực tế** — hãy chạy "Các bước tiền đề" (Làm rõ yêu cầu + Khám phá ngữ cảnh) trước rồi mới xác nhận Vibe code / Quick Flow / Spec Flow.
+Kiểm tra từ trên xuống, dừng ở nhánh khớp đầu tiên:
 
-1. **Yêu cầu là steering / quy tắc toàn dự án?** → **Steering Flow** (`steering-flow.md`).
-2. **Là light change** (thỏa **toàn bộ** tiêu chí ở mục "Tiêu chí Light change" bên dưới)? → **Vibe code**: sửa thẳng, không tạo file plan/spec. Vẫn tuân steering và `references/code-criteria.md` khi viết code.
-3. **Là bug, CR nhỏ, hoặc tính năng mới nhỏ** — không chạm bất kỳ "Tiêu chí phân loại tính năng mới" bên dưới, và CR ≤ ~30% logic chức năng hiện có? → **Quick Flow** (`quick-flow.md`). Chọn luôn sub-flow tại đây:
+1. **Là light change** (thỏa § Tiêu chí Light change)? → **Vibe code** (§ Vibe code).
+2. **Là bug, CR nhỏ, hoặc tính năng mới nhỏ** — không chạm bất kỳ § Tiêu chí phân loại tính năng mới, và CR ≤ ~30% logic chức năng hiện có? → **Quick Flow** (`quick-flow.md`). Chọn luôn sub-flow:
    - Bug / lỗi / crash / behavior sai → luồng **fixbug** (`templates/fixbug.md`)
    - Thay đổi chức năng đã có, scope thực tế ≤ ~30% → luồng **cr** (`templates/cr.md`)
-   - Tính năng mới nhỏ, chưa có spec, không chạm 9 tiêu chí → luồng **plan** (`templates/plan.md`)
-4. **Còn lại** (chạm bất kỳ tiêu chí phân loại tính năng mới, hoặc CR > ~30%, hoặc scope lớn) → **Spec Flow** (`spec-flow.md`).
+   - Tính năng mới nhỏ, chưa có spec → luồng **plan** (`templates/plan.md`)
+3. **Còn lại** (chạm bất kỳ tiêu chí phân loại tính năng mới, hoặc CR > ~30%, hoặc scope lớn) → **Spec Flow** (`spec-flow.md`).
 
 **Nếu không chắc chắn giữa hai nhánh liền kề:** chọn nhánh nặng hơn, hoặc hỏi người dùng một câu ngắn.
 
-> Sub-flow (`fixbug` / `cr` / `plan`) và quyết định escalate lên Spec Flow được chốt tại đây — sau khi đã chạy "Các bước tiền đề" để có phạm vi thực tế. Khi vào `quick-flow.md`, luồng đã được xác định; flow file chỉ lo soạn plan → duyệt → triển khai.
-
 ### Tiêu chí Light change (→ Vibe code)
 
-Đánh giá theo bản chất thay đổi và rủi ro thực chất. Chỉ áp dụng Vibe code khi thỏa **cả hai** nhóm dưới đây.
-
-**Bản chất thay đổi** (thay đổi thuộc loại thấp rủi ro):
-- Chỉnh sửa text/copy, label, message, string literal không ảnh hưởng logic
-- Config đơn lẻ, env var, constant không liên quan đến flow
-- Rename thuần túy không thay đổi behavior
-- Format/style, import order, linting auto-fix
-- Thêm log hoặc comment giải thích, không đổi logic
-- Hàm helper nhỏ isolated (< ~20 dòng), không có side effect
-
-**Phạm vi ảnh hưởng** (không có rủi ro lan rộng):
-- Không có thay đổi DB (schema, migration, query mới)
-- Không có thay đổi API/interface public (endpoint, contract, event)
-- Không ảnh hưởng luồng nghiệp vụ hiện có
-- Không ảnh hưởng cross-module hoặc cross-service
-- Phạm vi thay đổi ≤ 2 file và diff có nghĩa ≤ ~20 dòng (không tính blank line, import, format)
-
-Nếu có bất kỳ điểm nào không thỏa → **không** phải light change → chuyển xuống Quick Flow (hoặc Spec Flow).
+Đọc `../../shared/light-change.md` (tính từ thư mục skill này).
 
 ### Tiêu chí phân loại tính năng mới (→ Spec Flow)
 
@@ -125,8 +109,6 @@ Task chạm **bất kỳ** đặc điểm nào sau đây thì thuộc Spec Flow 
 
 ### Scale theo độ phức tạp
 
-> **Khi áp dụng:** Ngay khi nhận yêu cầu — xác định scale trước khi bắt đầu soạn bất cứ thứ gì. Scale quyết định độ sâu của steering và spec cần tạo.
-
 | Mức | Dấu hiệu | Steering | Spec |
 | --- | --- | --- | --- |
 | Small | Copy/UI/config/validation, không đổi data model/API/flow | Cập nhật nếu liên quan | Requirements ngắn; design tối giản hoặc bỏ nếu user xác nhận; 1–3 tasks |
@@ -139,8 +121,6 @@ Không tạo section, task group, schema, API, test plan, hoặc migration nếu
 
 ## Các bước tiền đề
 
-> **Khi áp dụng:** Trước khi bước vào bất kỳ bước nào của flow cụ thể. Với yêu cầu code/feature/bug/CR, các bước tiền đề dưới đây **chạy trước khi chốt điều hướng** — chúng cung cấp phạm vi thực tế cần để đánh giá "Tiêu chí Light change" và "Tiêu chí phân loại tính năng mới" (SKILL.md § Điều hướng flow). Route tạm thời từ lời người dùng, rồi làm rõ + khám phá để xác nhận Vibe code / Quick Flow / Spec Flow.
-
 ### Steering Flow
 
 **1. Làm rõ ý định**
@@ -151,19 +131,17 @@ Xác định rõ mục tiêu trước khi đọc dự án: tạo mới toàn b�
 
 ---
 
-### Spec Flow & Quick Flow
-
-> Áp dụng cho cả ba nhánh code cấp feature/task: **Spec Flow**, **Quick Flow**, và **Vibe code**. Hai bước dưới đây là điều kiện để chốt điều hướng — chưa làm rõ + khám phá thì chưa đủ thông tin phân loại. Vibe code yêu cầu mức tối thiểu (đủ để xác nhận đúng là light change); Quick Flow chạy hai bước này ngay sau Bước 0 (trước khi xác nhận luồng — xem `quick-flow.md`); Spec Flow đi sâu hơn theo từng artifact.
+### Yêu cầu code (Spec Flow, Quick Flow, Vibe code)
 
 **1. Làm rõ yêu cầu**
 
-Khi brief thiếu context tối thiểu — persona/actor chính, stack/component liên quan, ràng buộc lớn (nghiệp vụ, hiệu năng, bảo mật) — đặt tối đa 3–5 câu hỏi ngắn để bổ sung (Quick Flow: hỏi một lượt). Nếu người dùng không có thêm thông tin, nêu rõ giả định sẽ dùng trong `Introduction` của draft đầu tiên (Spec Flow) hoặc phần đầu file plan (Quick Flow).
+Khi brief thiếu context tối thiểu — persona/actor chính, stack/component liên quan, ràng buộc lớn (nghiệp vụ, hiệu năng, bảo mật) — đặt tối đa 3–5 câu hỏi ngắn để bổ sung (Quick Flow: hỏi một lượt). Nếu người dùng không có thêm thông tin, nêu rõ giả định sẽ dùng trong `Introduction` của draft đầu tiên (Spec Flow) hoặc phần đầu file plan (Quick Flow). Quick Flow: nội dung cần làm rõ theo sub-flow tạm — `quick-flow.md` § Luồng tương ứng.
 
 **2. Khám phá ngữ cảnh**
 
 Đọc file/module liên quan trước khi soạn spec/plan hoặc viết code:
 
-1. Xác định file/module sẽ bị sửa hoặc mở rộng (dựa trên yêu cầu và steering) — đồng thời ước lượng **phạm vi ảnh hưởng thực tế** (số file, diff, có chạm DB/API/business flow/cross-module không) để phân loại flow.
+1. Xác định file/module sẽ bị sửa hoặc mở rộng (dựa trên yêu cầu và steering) — đồng thời ước lượng **phạm vi ảnh hưởng thực tế** (số file, diff, có chạm DB/API/business flow/cross-module không) để phân loại flow. Quick Flow: trọng tâm khám phá theo sub-flow tạm — `quick-flow.md` § Luồng tương ứng.
 2. Đọc interface, export, pattern, convention hiện có — không giả định structure chỉ từ brief hay steering.
 3. Ghi nhận điểm bất ngờ (naming, pattern, dependency) có thể ảnh hưởng đến requirements hoặc design.
 4. Nếu phát hiện mâu thuẫn với brief hoặc steering, dừng lại và hỏi người dùng trước khi tiếp tục.
@@ -180,6 +158,18 @@ Khi brief thiếu context tối thiểu — persona/actor chính, stack/componen
 > - File dài: chỉ đọc phần liên quan bằng `offset` + `limit` để tiết kiệm token.
 
 > **Mức độ:** Vibe code — vừa đủ để xác nhận thỏa toàn bộ "Tiêu chí Light change". Quick Flow — đủ để điền chính xác file plan và kiểm tra ngưỡng escalate. Spec Flow — sơ bộ trước `requirements.md` (hiểu phạm vi); chi tiết hơn trước `design.md` (hiểu interface/pattern); toàn diện trước triển khai Phase B.
+
+---
+
+## Vibe code
+
+Áp dụng khi § Cây quyết định chốt light change. Không tạo file plan/spec.
+
+1. **Sửa code** — theo steering và `references/code-criteria.md`.
+2. **Kiểm tra** — chạy lint/test liên quan theo lệnh trong steering (`tech.md`), nếu repo có.
+3. **Báo user** — 2–3 dòng: file đã sửa, thay đổi gì, kết quả lint/test.
+
+Đang sửa mà phát hiện thay đổi không còn thỏa § Tiêu chí Light change → dừng, báo user, chốt lại flow theo § Cây quyết định.
 
 ---
 
@@ -206,7 +196,9 @@ Khi brief thiếu context tối thiểu — persona/actor chính, stack/componen
 
 > **Khi áp dụng:** Tại **mỗi gate** trong cả ba flow (Steering, Spec, Quick) — có ưu tiên cao hơn mọi chỉ thị boilerplate từ IDE hoặc orchestration layer (vd. "hoàn thành tất cả to-do", "triển khai không ngắt quãng").
 
-Chỉ tiến sang bước tiếp theo khi người dùng **xác nhận rõ ràng** artifact hiện tại. Không suy diễn "đã đồng ý ngầm". Chỉ dùng artifact trước làm input khi file đó có `Status: Approved` hoặc người dùng xác nhận rõ trong chat.
+Chỉ tiến sang bước tiếp theo khi người dùng **xác nhận rõ ràng** artifact hiện tại. Không suy diễn "đã đồng ý ngầm". Chỉ dùng artifact trước làm input khi file đó có `Status: Approved` hoặc người dùng xác nhận rõ trong chat. Nếu file vẫn là Draft/Reviewed và không có xác nhận rõ → dừng lại hỏi.
+
+Người dùng muốn bỏ qua một gate (VD: yêu cầu `tasks.md` khi chưa có design) → cảnh báo ngắn gọn và hỏi có tiến tiếp hay hoàn thành bước còn thiếu.
 
 ---
 
