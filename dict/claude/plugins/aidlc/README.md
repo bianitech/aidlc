@@ -49,7 +49,7 @@ claude plugin install aidlc@ai-skills --scope project
 
 **Option 2: UI.** Open the project that will use the plugin, then:
 
-1. Open the plugin manager (Manage Plugins, or type `/plugin` in a Claude session).
+1. Open the plugin manager (Manage Plugins, or type `/plugins` in a Claude session).
 2. In the **Marketplaces** tab, add a marketplace whose value is the path to the directory that contains `.claude-plugin/` (the root of the `ai-skills` repo), or the repo's git URL.
 3. In the **Plugins** tab, select the `aidlc` plugin, click **Install** and choose the **project** scope.
 
