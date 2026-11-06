@@ -1,0 +1,12 @@
+{
+  "name": "aidlc-skills",
+  "description": "Plugin của repo aidlc-skills cho Claude Code",
+  "owner": { "name": "TuyenNV" },
+  "plugins": [
+    {
+      "name": "aidlc",
+      "source": "./dict/claude/plugins/aidlc",
+      "description": "AI Development Lifecycle for Claude Code"
+    }
+  ]
+}

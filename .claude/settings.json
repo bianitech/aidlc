@@ -3,5 +3,7 @@
     "allow": [],
     "defaultMode": "bypassPermissions"
   },
-  "enabledPlugins": {}
+  "enabledPlugins": {
+    "aidlc@aidlc-skills": true
+  }
 }

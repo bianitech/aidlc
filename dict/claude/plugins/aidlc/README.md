@@ -24,19 +24,44 @@ Typing a command is not required: speak naturally ("write an SRS for the login s
   - Excel (test cases): `pip install openpyxl`
   - Marking HTML wireframes: `pip install beautifulsoup4`
 
-**Try the plugin from a local directory**
+### Try it without installing (one session)
+
+`--plugin-dir` takes the plugin root (the directory that contains `.claude-plugin/plugin.json`), not a git URL:
 
 ```bash
 # Vietnamese version
-claude --plugin-dir path/to/ai-skills/source/plugins/aidlc
+claude --plugin-dir <ai-skills>/source/plugins/aidlc
 
 # English version
-claude --plugin-dir path/to/ai-skills/dict/claude/plugins/aidlc
+claude --plugin-dir <ai-skills>/dict/claude/plugins/aidlc
 ```
 
-Type `/aidlc:` to see the 5 commands. Type `/hooks` to confirm the plugin's hooks are loaded.
+### Install at project scope (CLI and VS Code extension)
 
-**Install for the team:** once the plugin has been added to the team's marketplace, install it with `/plugin install aidlc@<marketplace-name>`.
+The `ai-skills` repo is a marketplace named `ai-skills` (declared in `.claude-plugin/marketplace.json`; the plugin comes from `dict/claude/plugins/aidlc`). Pick one of two ways.
+
+**Option 1: command line.** Run in a terminal, at the root of the project that will use the plugin:
+
+```bash
+claude plugin marketplace add <git-url-or-path-to-ai-skills> --scope project
+claude plugin install aidlc@ai-skills --scope project
+```
+
+**Option 2: UI.** Open the project that will use the plugin, then:
+
+1. Open the plugin manager (Manage Plugins, or type `/plugin` in a Claude session).
+2. In the **Marketplaces** tab, add a marketplace whose value is the path to the directory that contains `.claude-plugin/` (the root of the `ai-skills` repo), or the repo's git URL.
+3. In the **Plugins** tab, select the `aidlc` plugin, click **Install** and choose the **project** scope.
+
+- The configuration is written to the project's `.claude/settings.json`. Commit this file so the whole team shares it.
+- Prefer a git URL for teams. A local path only works on machines that have that exact path.
+- To use it only for yourself in this project: replace `--scope project` with `--scope local` (written to `.claude/settings.local.json`).
+- Installed from a terminal while a Claude session is open: type `/reload-plugins` to load the plugin, no restart needed.
+- Update when the plugin has a new release: `claude plugin marketplace update ai-skills`. A marketplace added from a local path is read in place, so changes take effect in the next session or after `/reload-plugins`.
+
+### After installing
+
+Type `/aidlc:` to see the 5 commands. Type `/hooks` to confirm the plugin's hooks are loaded.
 
 ---
 

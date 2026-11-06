@@ -24,31 +24,40 @@ Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình đ�
   - Excel (test case): `pip install openpyxl`
   - Đánh dấu wireframe HTML: `pip install beautifulsoup4`
 
-### dành cho Claude Code
+### Chạy thử, không cài (một phiên)
 
-**Chạy thử plugin từ thư mục local**
+`--plugin-dir` nhận thư mục gốc của plugin (thư mục chứa `.claude-plugin/plugin.json`), không nhận git URL:
 
 ```bash
-claude --plugin-dir <đường-dẫn-hoặc-git-url-tới-ai-skills>
+# Bản tiếng Việt
+claude --plugin-dir <ai-skills>/source/plugins/aidlc
 
+# Bản tiếng Anh
+claude --plugin-dir <ai-skills>/dict/claude/plugins/aidlc
 ```
 
-### dành cho VS Claude Extension
+### Cài ở scope project (CLI và VS Code extension)
 
-**Cài ở scope project**
+Repo `ai-skills` là một marketplace tên `ai-skills` (khai báo ở `.claude-plugin/marketplace.json`, plugin lấy từ `dict/claude/plugins/aidlc`). Chọn một trong hai cách.
 
-Repo `ai-skills` là một marketplace (khai báo ở `.claude-plugin/marketplace.json`, tên `ai-skills`). Chạy trong terminal, tại thư mục gốc của dự án cần dùng plugin:
+**Cách 1: dòng lệnh.** Chạy trong terminal, tại thư mục gốc của dự án cần dùng plugin:
 
 ```bash
-claude plugin marketplace add <đường-dẫn-hoặc-git-url-tới-ai-skills> --scope project
+claude plugin marketplace add <git-url-hoặc-đường-dẫn-tới-ai-skills> --scope project
 claude plugin install aidlc@ai-skills --scope project
 ```
+
+**Cách 2: giao diện.** Mở dự án cần dùng plugin, rồi:
+
+1. Mở trình quản lý plugin (Manage Plugins, hoặc gõ `/plugins` trong phiên Claude).
+2. Ở tab **Marketplaces**, thêm marketplace với giá trị là đường dẫn tới thư mục chứa `.claude-plugin/` (thư mục gốc repo `ai-skills`), hoặc git URL của repo.
+3. Ở tab **Plugins**, chọn plugin `aidlc`, bấm **Install** và chọn scope **project**.
 
 - Cấu hình được ghi vào `.claude/settings.json` của dự án. Commit file này để cả team dùng chung.
 - Nên dùng git URL cho team. Đường dẫn local chỉ chạy được trên máy có đúng đường dẫn đó.
 - Chỉ muốn dùng riêng cho bạn trong dự án này: thay `--scope project` bằng `--scope local` (ghi vào `.claude/settings.local.json`).
-- Khởi động lại Claude Code sau khi cài.
-- Cập nhật khi plugin có bản mới: `claude plugin marketplace update ai-skills`.
+- Cài bằng terminal khi đang mở phiên Claude: gõ `/reload-plugins` để nạp plugin, không cần khởi động lại.
+- Cập nhật khi plugin có bản mới: `claude plugin marketplace update ai-skills`. Marketplace thêm từ đường dẫn local được đọc tại chỗ, nên thay đổi có hiệu lực ở phiên sau hoặc sau `/reload-plugins`.
 
 ### Sau khi cài
 
