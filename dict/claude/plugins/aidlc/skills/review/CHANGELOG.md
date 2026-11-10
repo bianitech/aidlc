@@ -2,6 +2,12 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [5.0.0]
+
+### Changed
+
+- **BREAKING — Report location:** `{detail_dir}/review/` → `{detail_dir}/reviews/` (default `docs/specs/{spec}/details/{detail}/reviews/`). Old reports in `review/` must be moved to `reviews/` for re-review to find them.
+
 ## [4.1.0]
 
 ### Added

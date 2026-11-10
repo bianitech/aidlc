@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.0.0]
+
+### Changed
+
+- **BREAKING — Vị trí report:** `{detail_dir}/review/` → `{detail_dir}/reviews/` (mặc định `docs/specs/{spec}/details/{detail}/reviews/`). Report cũ trong `review/` cần chuyển sang `reviews/` để re-review tìm thấy.
+
 ## [4.1.0]
 
 ### Added

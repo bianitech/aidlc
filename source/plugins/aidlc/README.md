@@ -116,7 +116,7 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
         │   ├── plan.md                  # quick flow: tính năng nhỏ
         │   ├── fixbug_{bug}.md          # quick flow: fix bug
         │   ├── cr_{cr}.md               # quick flow: change request
-        │   └── review/
+        │   └── reviews/
         │       └── report-{task}-YYMMDD-HHmm.md   #                  (aidlc:review)
         ├── android/
         └── api_comment/

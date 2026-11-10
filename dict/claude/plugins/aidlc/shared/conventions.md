@@ -37,7 +37,7 @@ Every skill in the `aidlc` plugin reads this file before starting work.
             ├── plan.md                  # skill develop — quick flow plan
             ├── fixbug_{bug}.md          # skill develop — quick flow fixbug
             ├── cr_{cr}.md               # skill develop — quick flow cr
-            └── review/
+            └── reviews/
                 └── report-{task}-YYMMDD-HHmm.md   # skill review
 ```
 
