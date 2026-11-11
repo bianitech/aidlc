@@ -68,7 +68,7 @@ When a skill/flow says "read steering": read `{steering_dir}/overview.md`, then 
             ├── plan.md                  # skill develop — quick flow plan
             ├── fixbug_{bug}.md          # skill develop — quick flow fixbug
             ├── cr_{cr}.md               # skill develop — quick flow cr
-            └── review/
+            └── reviews/
                 └── report-{task}-YYMMDD-HHmm.md   # skill review
 ```
 

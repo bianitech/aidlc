@@ -1,17 +1,17 @@
 ---
 name: review
-version: 4.2.0
+version: 5.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Code review skill that generates a 3-part report: (1) AI Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Dev Self-Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Tech Review — suggestions for the tech lead reviewing the merge request. Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a report-{task}-YYMMDD-HHmm.md file in {detail_dir}/review/ (default: docs/specs/{spec}/details/{detail}/review/). Always trigger when the user mentions: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — even when phrased briefly like "review đi", "check code", "kiểm tra đi", or "cho tôi xem kết quả review"; or when a review is implied: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
+  Code review skill that generates a 3-part report: (1) AI Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Dev Self-Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Tech Review — suggestions for the tech lead reviewing the merge request. Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a report-{task}-YYMMDD-HHmm.md file in {detail_dir}/reviews/ (default: docs/specs/{spec}/details/{detail}/reviews/). Always trigger when the user mentions: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — even when phrased briefly like "review đi", "check code", "kiểm tra đi", or "cho tôi xem kết quả review"; or when a review is implied: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 ---
 
 # aidlc:review
 
 ## Path variables
 
-Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` and `{review_impact_analysis}`. The report always lives in `{detail_dir}/review/`.
+Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` and `{review_impact_analysis}`. The report always lives in `{detail_dir}/reviews/`.
 
 ---
 
@@ -52,7 +52,7 @@ R. Re-review → update report → ❌ remaining: step 4 · no ❌ left: step 5
 
 ## 0. Determine mode
 
-Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then find the latest `{detail_dir}/review/report-{task}-*.md` by the timestamp in the file name.
+Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then find the latest `{detail_dir}/reviews/report-{task}-*.md` by the timestamp in the file name.
 
 - The user reports a fix / asks for a re-review, **and** that report still has ❌ findings not `[x]` or the Dev Self-Review / Tech Review part still has a placeholder → **Re-review** (step R).
 - Otherwise → **New review** (step 1).
@@ -240,7 +240,7 @@ Applies to all content in the report — AI Review findings, the Dev Self-Review
 **Links to code:**
 
 - **Short display text:** `order_service.go:42`, or `OrderService.Create` when talking about a method. Same file name in two directories → add one parent directory level (`services/order.go:42`). Do not write the full path in the text.
-- **URL relative from the report's location** (`{detail_dir}/review/`) out to the project root and then to the file: count the segments of `{specs_dir}/{spec}/details/{detail}/review`. Default `docs/specs/{spec}/details/{detail}/review/` → 6 segments → `../../../../../..`.
+- **URL relative from the report's location** (`{detail_dir}/reviews/`) out to the project root and then to the file: count the segments of `{specs_dir}/{spec}/details/{detail}/reviews`. Default `docs/specs/{spec}/details/{detail}/reviews/` → 6 segments → `../../../../../..`.
 - **Link only where the issue originates** — do not list every related file.
 
 ```
@@ -257,7 +257,7 @@ Applies to all content in the report — AI Review findings, the Dev Self-Review
 
 **Template:** `templates/review-report.md`
 
-**Location:** `{detail_dir}/review/report-{task}-YYMMDD-HHmm.md` — create the directory if it does not exist.
+**Location:** `{detail_dir}/reviews/report-{task}-YYMMDD-HHmm.md` — create the directory if it does not exist.
 
 **Determine `{task}`** (kebab-case). Scope unclear → ask one short question.
 

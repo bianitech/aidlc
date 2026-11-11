@@ -1,17 +1,17 @@
 ---
 name: review
-version: 4.2.0
+version: 5.1.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Skill review code, sinh một report gồm 3 phần: (1) AI Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Dev Self-Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Tech Review — gợi ý để tech lead review trên merge request. Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file report-{task}-YYMMDD-HHmm.md trong {detail_dir}/review/ (mặc định: docs/specs/{spec}/details/{detail}/review/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
+  Skill review code, sinh một report gồm 3 phần: (1) AI Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Dev Self-Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Tech Review — gợi ý để tech lead review trên merge request. Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file report-{task}-YYMMDD-HHmm.md trong {detail_dir}/reviews/ (mặc định: docs/specs/{spec}/details/{detail}/reviews/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 ---
 
 # aidlc:review
 
 ## Biến đường dẫn
 
-Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` và `{review_impact_analysis}`. Report luôn nằm trong `{detail_dir}/review/`.
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{spec_dir}`, `{detail_dir}`, `{perspective_dir}` và `{review_impact_analysis}`. Report luôn nằm trong `{detail_dir}/reviews/`.
 
 ---
 
@@ -52,7 +52,7 @@ R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bư�
 
 ## 0. Xác định mode
 
-Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/review/report-{task}-*.md` mới nhất theo thời gian trong tên file.
+Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/reviews/report-{task}-*.md` mới nhất theo thời gian trong tên file.
 
 - User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Dev Self-Review / Tech Review còn placeholder → **Re-review** (bước R).
 - Còn lại → **Review mới** (bước 1).
@@ -240,7 +240,7 @@ Thông báo ngắn, một lần cuối lượt chạy:
 **Link đến code:**
 
 - **Text hiển thị ngắn:** `order_service.go:42`, hoặc `OrderService.Create` khi nói về method. Trùng tên file ở hai thư mục → thêm một cấp thư mục cha (`services/order.go:42`). Không viết đường dẫn đầy đủ trong text.
-- **URL tương đối từ vị trí report** (`{detail_dir}/review/`) ra project root rồi tới file: đếm số segment của `{specs_dir}/{spec}/details/{detail}/review`. Mặc định `docs/specs/{spec}/details/{detail}/review/` → 6 segment → `../../../../../..`.
+- **URL tương đối từ vị trí report** (`{detail_dir}/reviews/`) ra project root rồi tới file: đếm số segment của `{specs_dir}/{spec}/details/{detail}/reviews`. Mặc định `docs/specs/{spec}/details/{detail}/reviews/` → 6 segment → `../../../../../..`.
 - **Chỉ link nơi vấn đề bắt nguồn** — không liệt kê mọi file liên quan.
 
 ```
@@ -257,7 +257,7 @@ Thông báo ngắn, một lần cuối lượt chạy:
 
 **Template:** `templates/review-report.md`
 
-**Vị trí:** `{detail_dir}/review/report-{task}-YYMMDD-HHmm.md` — tạo thư mục nếu chưa có.
+**Vị trí:** `{detail_dir}/reviews/report-{task}-YYMMDD-HHmm.md` — tạo thư mục nếu chưa có.
 
 **Xác định `{task}`** (kebab-case). Không rõ phạm vi → hỏi một câu ngắn.
 

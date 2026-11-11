@@ -116,7 +116,7 @@ Each feature is one spec directory. Shared business documents sit at the spec le
         │   ├── plan.md                  # quick flow: small feature
         │   ├── fixbug_{bug}.md          # quick flow: fix bug
         │   ├── cr_{cr}.md               # quick flow: change request
-        │   └── review/
+        │   └── reviews/
         │       └── report-{task}-YYMMDD-HHmm.md   #                  (aidlc:review)
         ├── android/
         └── api_comment/
