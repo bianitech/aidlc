@@ -1,6 +1,6 @@
 {
   "name": "aidlc",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "AI Development Lifecycle: spec (SRS/BD), develop (steering → requirements → design → tasks → code, quick flow), sinh test case, review và retro (tự cập nhật perspective từ lỗi output).",
   "author": {
     "name": "TuyenNV",

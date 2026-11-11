@@ -84,7 +84,7 @@ Place it at the project root. All paths are relative to the project root.
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `specs_dir` | `docs/specs` | Root containing all specs |
-| `steering_dir` | `docs/steering` | Project-level steering: `product.md`, `tech.md`, `structure.md` |
+| `steering_dir` | `docs/steerings` | Steering: `overview.md` (whole system, under 100 lines) + `{project}/` (`product.md`, `tech.md`, `structure.md`) |
 | `template_dir` | `docs/templates` | Project templates: `testcase.xlsx` (Excel export), `testcase.md` (test case file structure) |
 | `perspective_dir` | `docs/perspectives` | The project's perspective files (see [section 6](#6-perspective--project-viewpoint)) |
 | `retro_dir` | `docs/retro` | Retro log and feedback for the plugin owner (see [section 6.1](#61-retro--auto-updating-perspective)) |
@@ -122,7 +122,7 @@ Each feature is one spec directory. Shared business documents sit at the spec le
         └── api_comment/
 ```
 
-**Detail naming:** `{platform}` or `{platform}_{subspec}`.
+**Detail naming:** `{project}` or `{project}_{subspec}`. `{project}` matches the project's steering directory (`{steering_dir}/{project}/`), which Claude uses to read the right steering.
 
 - One team builds the whole feature → `web`, `android`, `api`.
 - One team splits the feature into several rounds → add `_{subspec}`: `api_post`, `api_comment`.
@@ -132,7 +132,7 @@ Each feature is one spec directory. Shared business documents sit at the spec le
 - Every document (including test cases, reviews, bug fixes) always belongs to a spec. If you don't name one, Claude finds a matching spec; if there is none, it creates a new spec and tells you its name.
 - Detail not stated: if the spec has only one detail, it is used; if it has several, Claude asks; if there is none yet, Claude proposes a name for you to confirm.
 - Projects that don't do SRS/BD can still use it: `requirements.md` is written directly in the detail.
-- With an SRS: each detail's `requirements.md` extracts BR/FR from the SRS (keeping IDs for traceability). A detail may add platform-specific technical requirements; Claude marks these items so the dev can tell the team to update the SRS.
+- With an SRS: each detail's `requirements.md` extracts BR/FR from the SRS (keeping IDs for traceability). A detail may add project-specific technical requirements; Claude marks these items so the dev can tell the team to update the SRS.
 
 ---
 
@@ -201,7 +201,7 @@ A perspective is the team's notes on **how to produce** each type of document: w
 
 | File in `{perspective_dir}/` | Applies to |
 |------------------------------|------------|
-| `steering.md` | `product.md`, `tech.md`, `structure.md` |
+| `steering.md` | `overview.md`, `product.md`, `tech.md`, `structure.md` |
 | `SRS.md`, `BD.md` | SRS, BD |
 | `spec/requirements.md`, `spec/design.md`, `spec/task.md` | requirements, design, tasks |
 | `spec/plan.md`, `spec/cr.md`, `spec/fixbug.md` | Quick Flow |

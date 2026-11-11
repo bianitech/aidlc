@@ -1,4 +1,4 @@
-# AIDLC — Quy ước dùng chung (config, cấu trúc spec, perspective)
+# AIDLC — Quy ước dùng chung (config, cấu trúc steering và spec, perspective)
 
 Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 
@@ -14,11 +14,42 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 | Key / biến | Mặc định | Ý nghĩa |
 |------------|----------|---------|
 | `specs_dir` | `docs/specs` | Gốc chứa toàn bộ spec (xem § Cấu trúc thư mục spec) |
-| `steering_dir` | `docs/steering` | Steering cấp dự án (`product.md`, `tech.md`, `structure.md`) |
+| `steering_dir` | `docs/steerings` | Gốc chứa steering: `overview.md` + steering từng project (xem § Cấu trúc thư mục steering) |
 | `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm (perspective) của dự án |
 | `retro_dir` | `docs/retro` | Retro log và `feedback.md` cho plugin owner (skill `retro`) |
 | `review_impact_analysis` | `false` | `aidlc:review` có phân tích phạm vi ảnh hưởng của code change không. `true` → thêm bước phân tích, bảng "Phạm vi ảnh hưởng" và mục dev xác nhận trong report |
+
+## Cấu trúc thư mục steering
+
+Một bộ tài liệu có thể phục vụ nhiều project (web, mobile, API, admin…). Steering chia hai tầng:
+
+```
+{steering_dir}/
+├── overview.md                  # toàn hệ thống — dưới 100 dòng
+└── {project}/                   ← {project_steering_dir}
+    ├── product.md               # domain & nghiệp vụ của project
+    ├── tech.md                  # stack & coding standards
+    └── structure.md             # kiến trúc & cấu trúc thư mục
+```
+
+- **`overview.md`** — bức tranh tổng, **dưới 100 dòng**: hệ thống làm gì, danh sách project (tên thư mục `{project}`, vai trò, stack một dòng, đường dẫn code), project nào gọi project nào, thuật ngữ cốt lõi và `GBR-XXX` dùng chung nhiều project. Chi tiết đưa xuống `{project}/`.
+- **`{project}/`** — steering riêng của một project. Nội dung chỉ đúng với một project không ghi vào `overview.md`.
+- Dự án chỉ có một project vẫn dùng cấu trúc này (một thư mục `{project}`).
+- ID `GBR-XXX` không trùng trong toàn bộ `{steering_dir}`.
+
+### Xác định `{project}`
+
+1. User nêu tên project → dùng.
+2. Đang làm việc với một detail → phần trước dấu `_` đầu tiên của `{detail}`.
+3. Không có detail (vibe code, review không gắn spec…) → khớp file code đang làm với đường dẫn code của các project trong `overview.md`.
+4. Không xác định được → hỏi user.
+
+### Đọc steering
+
+Khi skill/flow ghi "đọc steering": đọc `{steering_dir}/overview.md`, rồi mọi file `.md` trong `{project_steering_dir}/`. Chỉ đọc steering của project khác khi việc đang làm chạm tới project đó (vd. đổi API mà project khác gọi).
+
+`{project}/` mâu thuẫn `overview.md` → `{project}/` thắng cho project đó; báo user để sửa một trong hai file.
 
 ## Cấu trúc thư mục spec
 
@@ -30,7 +61,7 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
     ├── wireframes/
     ├── testcases/                       # skill testcase
     └── details/
-        └── {platform}[_{subspec}]/      ← {detail_dir}
+        └── {project}[_{subspec}]/       ← {detail_dir}
             ├── requirements.md          # skill develop — spec flow
             ├── design.md                # tương đương TDD / Detailed Design
             ├── tasks.md
@@ -45,9 +76,11 @@ Mọi skill trong plugin `aidlc` đọc file này trước khi làm việc.
 
 | Biến | Giá trị |
 |------|---------|
+| `{project}` | Tên project (kebab-case, không chứa `_`, vd. `web-admin`, `android-app`, `api`). Trùng tên thư mục trong `{steering_dir}/` |
+| `{project_steering_dir}` | `{steering_dir}/{project}` |
 | `{spec}` | Tên thư mục spec (kebab-case, vd. `article-management`) |
 | `{spec_dir}` | `{specs_dir}/{spec}` |
-| `{detail}` | Tên detail: `{platform}` hoặc `{platform}_{subspec}` (vd. `web`, `android`, `api_comment`) |
+| `{detail}` | Tên detail: `{project}` hoặc `{project}_{subspec}` (vd. `web-admin`, `android-app`, `api_comment`) |
 | `{detail_dir}` | `{spec_dir}/details/{detail}` |
 
 ### Xác định `{spec}`
@@ -62,12 +95,12 @@ Mọi artifact (kể cả review, test case, fix bug, CR) luôn gắn với mộ
 Chỉ áp dụng cho artifact nằm trong `details/` (requirements, design, tasks, plan, fixbug, CR, review):
 1. User nêu tên detail → dùng.
 2. Không nêu → liệt kê các thư mục trong `{spec_dir}/details/`. Chỉ có một và phù hợp → dùng; nhiều → hỏi user chọn.
-3. Chưa có detail phù hợp → đề xuất tên mới theo `{platform}[_{subspec}]` và hỏi user xác nhận. Chỉ thêm `_{subspec}` khi platform đó được chia thành nhiều bộ detail.
+3. Chưa có detail phù hợp → đề xuất tên mới theo `{project}[_{subspec}]` (tên project lấy từ `overview.md`) và hỏi user xác nhận. Chỉ thêm `_{subspec}` khi project đó được chia thành nhiều bộ detail.
 
 ### Quan hệ SRS/BD ↔ detail
 
-- SRS, BD là tài liệu chung cho mọi team. Một spec có thể có nhiều detail: chia theo platform, hoặc một platform chia thành nhiều bộ để triển khai dần.
-- Có SRS/BD → `requirements.md` của detail trích BR/FR từ SRS (giữ trace ID) cho phạm vi detail đó. Được thêm yêu cầu kỹ thuật riêng của platform; khi đó đánh dấu rõ là yêu cầu chưa có trong SRS và nhắc dev báo team cập nhật SRS.
+- SRS, BD là tài liệu chung cho mọi team. Một spec có thể có nhiều detail: chia theo project, hoặc một project chia thành nhiều bộ để triển khai dần.
+- Có SRS/BD → `requirements.md` của detail trích BR/FR từ SRS (giữ trace ID) cho phạm vi detail đó. Được thêm yêu cầu kỹ thuật riêng của project; khi đó đánh dấu rõ là yêu cầu chưa có trong SRS và nhắc dev báo team cập nhật SRS.
 - Không có SRS/BD (không phải dự án nào cũng làm) → tạo thẳng `requirements.md` trong detail.
 
 ## Perspective (quan điểm dự án)
@@ -84,7 +117,7 @@ Perspective **không phải** nguồn requirement: không thêm, bớt hay sửa
 |----------|--------------|------------------|
 | Review report | `review` | `{perspective_dir}/review.md` |
 | Test case | `testcase` | `{perspective_dir}/testcase.md` |
-| Steering (`product.md`, `tech.md`, `structure.md`) | `develop` — steering flow | `{perspective_dir}/steering.md` |
+| Steering (`overview.md`, `product.md`, `tech.md`, `structure.md`) | `develop` — steering flow | `{perspective_dir}/steering.md` |
 | SRS | `spec` — SRS mode | `{perspective_dir}/SRS.md` |
 | BD | `spec` — BD mode | `{perspective_dir}/BD.md` |
 | `requirements.md` | `develop` — spec flow | `{perspective_dir}/spec/requirements.md` |
@@ -123,5 +156,5 @@ File mẫu đầy đủ: `aidlc.config.yml` (cùng thư mục với file này). 
 
 ```yaml
 specs_dir: specs
-steering_dir: docs/steering
+steering_dir: docs/steerings
 ```

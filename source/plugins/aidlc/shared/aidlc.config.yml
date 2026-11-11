@@ -3,7 +3,7 @@
 # Chỉ override key nào cần thay đổi — key không có sẽ dùng giá trị mặc định bên dưới.
 
 specs_dir: docs/specs               # Gốc chứa toàn bộ spec: {spec}/SRS.md, BD.md, wireframes/, testcases/, details/
-steering_dir: docs/steering         # Steering cấp dự án (product.md, tech.md, structure.md)
+steering_dir: docs/steerings        # Steering: overview.md (toàn hệ thống) + {project}/ (product.md, tech.md, structure.md)
 template_dir: docs/templates        # Template của dự án: testcase.xlsx (export Excel), testcase.md (cấu trúc file test case)
 perspective_dir: docs/perspectives  # File quan điểm cho từng skill: review.md, testcase.md, steering.md, SRS.md, BD.md, spec/*.md
 retro_dir: docs/retro               # aidlc:retro — retro log ({date}-{session}.yml) và feedback.md cho plugin owner

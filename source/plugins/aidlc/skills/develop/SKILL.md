@@ -1,12 +1,13 @@
 ---
 name: develop
-version: 5.0.2
+version: 6.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Quy trình AIDLC hợp nhất gồm ba flow: (1) Steering Flow tạo/cập nhật
-  {steering_dir}/ (product.md, tech.md, structure.md — kiến thức toàn dự án
-  định hướng AI, mặc định: docs/steering/); (2) Spec Flow soạn thảo
+  {steering_dir}/ (overview.md toàn hệ thống + {project}/product.md, tech.md,
+  structure.md cho từng project — kiến thức định hướng AI, mặc định:
+  docs/steerings/); (2) Spec Flow soạn thảo
   {spec_dir}/details/{detail}/ (requirements.md, design.md, tasks.md, mặc định:
   docs/specs/{spec}/details/{detail}/) rồi triển khai từ tasks.md; (3) Quick Flow tạo một
   file plan duy nhất (fixbug / cr / plan) cho task nhỏ. Task cực nhỏ
@@ -17,7 +18,7 @@ description: >-
   trúc, fix bug, change request nhỏ, thêm tính năng nhỏ — kể cả khi người dùng
   chỉ nói ngắn như "tạo spec cho X", "viết requirement", "update steering",
   "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash",
-  "hotfix", "tạo steering", "cập nhật product.md/tech.md/structure.md", "triển khai".
+  "hotfix", "tạo steering", "cập nhật overview.md/product.md/tech.md/structure.md", "triển khai".
 ---
 
 # aidlc develop (steering + spec)
@@ -33,13 +34,15 @@ steering → requirements → design → tasks → triển khai
 ```
 
 ```
-{steering_dir}/                # Hợp đồng cấp dự án
-├── product.md                 # Domain & nghiệp vụ
-├── tech.md                    # Tech stack & coding standards
-└── structure.md               # Kiến trúc & cấu trúc thư mục
+{steering_dir}/                # Hợp đồng cấp hệ thống / project
+├── overview.md                # Bức tranh tổng: các project và quan hệ (< 100 dòng)
+└── {project}/                 # = {project_steering_dir}
+    ├── product.md             # Domain & nghiệp vụ
+    ├── tech.md                # Tech stack & coding standards
+    └── structure.md           # Kiến trúc & cấu trúc thư mục
 
 {spec_dir}/                    # Một feature (SRS/BD dùng chung — skill spec)
-└── details/{detail}/          # = {detail_dir}: một bộ triển khai (theo platform / giai đoạn)
+└── details/{detail}/          # = {detail_dir}: một bộ triển khai (theo project / giai đoạn)
     ├── requirements.md        # Cái gì & tại sao
     ├── design.md              # Làm thế nào (tương đương TDD / Detailed Design)
     └── tasks.md               # Theo thứ tự nào
@@ -51,7 +54,7 @@ steering → requirements → design → tasks → triển khai
 
 ### Cấu hình đường dẫn
 
-Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{project_steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`. Đọc steering theo `shared/conventions.md` § Đọc steering (`overview.md` + steering của `{project}`).
 
 File perspective được đọc tại bước ghi trong từng flow file (theo `shared/conventions.md` § Perspective).
 
@@ -105,7 +108,7 @@ Với yêu cầu code, đây chỉ là flow tạm — chưa làm rõ + khám ph�
 
 **1. Làm rõ ý định**
 
-Xác định rõ mục tiêu trước khi đọc dự án: tạo mới toàn bộ steering hay chỉ cập nhật một file? Điều gì kích hoạt yêu cầu (refactor lớn, onboarding AI mới, quyết định kiến trúc mới)? Nếu chưa rõ, hỏi tối đa 2–3 câu ngắn.
+Xác định rõ mục tiêu trước khi đọc dự án: tạo mới toàn bộ steering, thêm project mới, hay chỉ cập nhật một file? Cho project nào? Điều gì kích hoạt yêu cầu (refactor lớn, onboarding AI mới, quyết định kiến trúc mới)? Nếu chưa rõ, hỏi tối đa 2–3 câu ngắn.
 
 → Sau đó thực hiện **Phase 0 — Discovery** trong `steering-flow.md` để khám phá dự án.
 
@@ -224,7 +227,7 @@ Thông báo ngắn, một lần cuối lượt chạy, theo § Thông báo kết
 
 > **Khi áp dụng:** Mỗi khi phân vân "nội dung này thuộc steering hay spec?" — kiểm tra trong suốt quá trình soạn thảo. Câu hỏi nhanh: *nội dung này áp dụng cho nhiều feature hay chỉ một?* Nếu chỉ một feature → thuộc spec.
 
-| Nội dung | Steering (`{steering_dir}/`) | Spec (`{detail_dir}/`) |
+| Nội dung | Steering (`overview.md` + `{project_steering_dir}/`) | Spec (`{detail_dir}/`) |
 | --- | --- | --- |
 | Domain terms | Canonical glossary toàn dự án | Term phụ của feature nếu cần; không đổi canonical term |
 | Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature → acceptance criteria (EARS) trong `requirements.md` |
@@ -277,9 +280,10 @@ Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 ## Templates & Tham chiếu
 
 **Steering** (trong `templates/`):
-- `product.md` → `{steering_dir}/product.md`
-- `tech.md` → `{steering_dir}/tech.md`
-- `structure.md` → `{steering_dir}/structure.md`
+- `overview.md` → `{steering_dir}/overview.md`
+- `product.md` → `{project_steering_dir}/product.md`
+- `tech.md` → `{project_steering_dir}/tech.md`
+- `structure.md` → `{project_steering_dir}/structure.md`
 
 **Spec** (trong `templates/`):
 - `requirements.md` → `{detail_dir}/requirements.md`

@@ -18,7 +18,7 @@ Each implementation set (detail) of a spec lives in:
 ### Spec and detail names
 
 - `{spec}`: lowercase, hyphenated (`user-auth`, `article-management`), matching the names in the existing `{specs_dir}/`.
-- `{detail}`: `{platform}` or `{platform}_{subspec}` (`web`, `android`, `api_comment`).
+- `{detail}`: `{project}` or `{project}_{subspec}` (`web-admin`, `android-app`, `api_comment`).
 - How to determine them: `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`.
 
 ---
@@ -49,7 +49,7 @@ Each implementation set (detail) of a spec lives in:
 
 **Input:** The high-level request from the user, or — when available — a **base-on document**: an approved `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`), or another finalized requirement document (criteria in the blockquote at the top of `templates/requirements.md`). No base-on → draft in full from the user's request.
 
-**With base-on → `requirements.md` as a delta:** only record requirements not in the base-on (`Added`) or different from it (`Differs {ID}`). Base-on parts belonging to this detail that stay unchanged are only listed by ID in the scope slice (Section 1) — not rewritten. The base-on is shared by every detail, so `Differs` points are usually platform-specific; a `Differs` point that may apply to the whole spec → record it in Open Questions so the dev can ask the team to update the base-on.
+**With base-on → `requirements.md` as a delta:** only record requirements not in the base-on (`Added`) or different from it (`Differs {ID}`). Base-on parts belonging to this detail that stay unchanged are only listed by ID in the scope slice (Section 1) — not rewritten. The base-on is shared by every detail, so `Differs` points are usually project-specific; a `Differs` point that may apply to the whole spec → record it in Open Questions so the dev can ask the team to update the base-on.
 
 **Document scope:** WHAT and WHY only. No schemas, endpoint contracts, component trees, algorithms — those belong in `design.md`.
 
@@ -94,7 +94,7 @@ Use this phase when the goal is to **execute** the checklist, not to draft a spe
 ### B1. Establish context
 
 1. Identify the workspace root.
-2. Read **all** `{steering_dir}/*.md` **before** writing code. Steering is the authoritative source for stack, layout, and conventions.
+2. Read steering per `shared/conventions.md` § Read steering (`overview.md` + `{project_steering_dir}/*.md`) **before** writing code. Steering is the authoritative source for stack, layout, and conventions.
 3. Open `{detail_dir}/`; determine `{spec}` / `{detail}` per `shared/conventions.md` if missing.
 4. If the spec requires breaking steering, or steering/spec conflict, stop and ask before modifying code.
 

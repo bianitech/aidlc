@@ -1,4 +1,4 @@
-# AIDLC — Shared conventions (config, spec structure, perspective)
+# AIDLC — Shared conventions (config, steering and spec structure, perspective)
 
 Every skill in the `aidlc` plugin reads this file before starting work.
 
@@ -14,11 +14,42 @@ Every skill in the `aidlc` plugin reads this file before starting work.
 | Key / variable | Default | Meaning |
 |----------------|---------|---------|
 | `specs_dir` | `docs/specs` | Root containing all specs (see § Spec directory structure) |
-| `steering_dir` | `docs/steering` | Project-level steering (`product.md`, `tech.md`, `structure.md`) |
+| `steering_dir` | `docs/steerings` | Steering root: `overview.md` + per-project steering (see § Steering directory structure) |
 | `template_dir` | `docs/templates` | Project templates: `testcase.xlsx` (Excel export), `testcase.md` (test case file structure) |
 | `perspective_dir` | `docs/perspectives` | Project perspective files |
 | `retro_dir` | `docs/retro` | Retro logs and `feedback.md` for the plugin owner (skill `retro`) |
 | `review_impact_analysis` | `false` | Whether `aidlc:review` analyzes the impact scope of the code change. `true` → add the analysis step, the "Impact scope" table and the dev confirmation item to the report |
+
+## Steering directory structure
+
+One documentation set can serve several projects (web, mobile, API, admin…). Steering has two tiers:
+
+```
+{steering_dir}/
+├── overview.md                  # whole system — under 100 lines
+└── {project}/                   ← {project_steering_dir}
+    ├── product.md               # domain & business of the project
+    ├── tech.md                  # stack & coding standards
+    └── structure.md             # architecture & directory structure
+```
+
+- **`overview.md`** — the big picture, **under 100 lines**: what the system does, the list of projects (`{project}` directory name, role, one-line stack, code path), which project calls which, core terms and `GBR-XXX` shared by several projects. Details go down into `{project}/`.
+- **`{project}/`** — steering specific to one project. Content that is true for only one project does not go into `overview.md`.
+- A system with only one project still uses this structure (a single `{project}` directory).
+- `GBR-XXX` IDs are unique across the whole `{steering_dir}`.
+
+### Determine `{project}`
+
+1. The user names the project → use it.
+2. Working on a detail → the part of `{detail}` before the first `_`.
+3. No detail (vibe code, review not tied to a spec…) → match the code files being worked on against the project code paths in `overview.md`.
+4. Cannot determine → ask the user.
+
+### Read steering
+
+When a skill/flow says "read steering": read `{steering_dir}/overview.md`, then every `.md` file in `{project_steering_dir}/`. Only read another project's steering when the current work touches that project (e.g. changing an API another project calls).
+
+`{project}/` contradicts `overview.md` → `{project}/` wins for that project; tell the user so one of the two files gets fixed.
 
 ## Spec directory structure
 
@@ -30,7 +61,7 @@ Every skill in the `aidlc` plugin reads this file before starting work.
     ├── wireframes/
     ├── testcases/                       # skill testcase
     └── details/
-        └── {platform}[_{subspec}]/      ← {detail_dir}
+        └── {project}[_{subspec}]/       ← {detail_dir}
             ├── requirements.md          # skill develop — spec flow
             ├── design.md                # equivalent to TDD / Detailed Design
             ├── tasks.md
@@ -45,9 +76,11 @@ Every skill in the `aidlc` plugin reads this file before starting work.
 
 | Variable | Value |
 |----------|-------|
+| `{project}` | Project name (kebab-case, no `_`, e.g. `web-admin`, `android-app`, `api`). Same as the directory name in `{steering_dir}/` |
+| `{project_steering_dir}` | `{steering_dir}/{project}` |
 | `{spec}` | Spec directory name (kebab-case, e.g. `article-management`) |
 | `{spec_dir}` | `{specs_dir}/{spec}` |
-| `{detail}` | Detail name: `{platform}` or `{platform}_{subspec}` (e.g. `web`, `android`, `api_comment`) |
+| `{detail}` | Detail name: `{project}` or `{project}_{subspec}` (e.g. `web-admin`, `android-app`, `api_comment`) |
 | `{detail_dir}` | `{spec_dir}/details/{detail}` |
 
 ### Determine `{spec}`
@@ -62,12 +95,12 @@ Every artifact (including review, test case, fix bug, CR) is always tied to a sp
 Applies only to artifacts inside `details/` (requirements, design, tasks, plan, fixbug, CR, review):
 1. The user names the detail → use it.
 2. Not named → list the directories in `{spec_dir}/details/`. Only one and it matches → use it; several → ask the user to choose.
-3. No matching detail yet → propose a new name following `{platform}[_{subspec}]` and ask the user to confirm. Only add `_{subspec}` when that platform is split into several detail sets.
+3. No matching detail yet → propose a new name following `{project}[_{subspec}]` (project name taken from `overview.md`) and ask the user to confirm. Only add `_{subspec}` when that project is split into several detail sets.
 
 ### SRS/BD ↔ detail relationship
 
-- SRS and BD are shared documents for all teams. A spec can have several details: split by platform, or one platform split into several sets for incremental delivery.
-- SRS/BD exist → the detail's `requirements.md` extracts BR/FR from the SRS (keeping trace IDs) for that detail's scope. Platform-specific technical requirements may be added; in that case, mark them clearly as requirements not yet in the SRS and remind the dev to ask the team to update the SRS.
+- SRS and BD are shared documents for all teams. A spec can have several details: split by project, or one project split into several sets for incremental delivery.
+- SRS/BD exist → the detail's `requirements.md` extracts BR/FR from the SRS (keeping trace IDs) for that detail's scope. Project-specific technical requirements may be added; in that case, mark them clearly as requirements not yet in the SRS and remind the dev to ask the team to update the SRS.
 - No SRS/BD (not every project has them) → create `requirements.md` directly in the detail.
 
 ## Perspective (project viewpoint)
@@ -84,7 +117,7 @@ A perspective is **not** a source of requirements: do not add, remove or change 
 |----------|--------------|------------------|
 | Review report | `review` | `{perspective_dir}/review.md` |
 | Test case | `testcase` | `{perspective_dir}/testcase.md` |
-| Steering (`product.md`, `tech.md`, `structure.md`) | `develop` — steering flow | `{perspective_dir}/steering.md` |
+| Steering (`overview.md`, `product.md`, `tech.md`, `structure.md`) | `develop` — steering flow | `{perspective_dir}/steering.md` |
 | SRS | `spec` — SRS mode | `{perspective_dir}/SRS.md` |
 | BD | `spec` — BD mode | `{perspective_dir}/BD.md` |
 | `requirements.md` | `develop` — spec flow | `{perspective_dir}/spec/requirements.md` |
@@ -123,5 +156,5 @@ Full sample file: `aidlc.config.yml` (in the same directory as this file). Only 
 
 ```yaml
 specs_dir: specs
-steering_dir: docs/steering
+steering_dir: docs/steerings
 ```

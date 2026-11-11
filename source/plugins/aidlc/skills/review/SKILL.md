@@ -1,6 +1,6 @@
 ---
 name: review
-version: 4.1.0
+version: 4.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -66,7 +66,7 @@ Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định �
 1. **Scope review:** file/module/PR/feature cần review. Detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng → đọc để lấy danh sách file. Ghi lại commit HEAD hiện tại (dòng **Commit** trong report — dùng khi re-review).
 2. **Spec và detail** (quyết định nơi lưu report): theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
 3. **`{task}`:** theo § Tạo file report.
-4. **Steering** (nếu có): đọc `{steering_dir}/` để nắm convention, kiến trúc, lệnh test/lint. Không có → áp dụng best practice của tech stack.
+4. **Steering** (nếu có): đọc theo `shared/conventions.md` § Đọc steering (`overview.md` + steering của `{project}`) để nắm convention, kiến trúc, lệnh test/lint. Không có → áp dụng best practice của tech stack.
 5. **Tài liệu spec** (nếu có): `{detail_dir}/requirements.md`, `{detail_dir}/design.md`, `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`.
 6. **Perspective** (nếu có): `{perspective_dir}/review.md` — dự án ưu tiên kiểm tra gì, mức nghiêm trọng, lỗi hay gặp. Áp dụng theo `shared/conventions.md` § Perspective; checklist trong perspective bổ sung vào câu hỏi ở bước "Soi code".
 7. **Tải dự kiến:** từ steering `tech.md`, README, deploy config (số replica, cron, serverless…) — một người chạy script, hay nhiều user/process chạy cùng lúc. Không tìm thấy → tự giả định theo loại code. Ghi vào dòng **Tải giả định**; finding performance/concurrency đánh giá theo mức tải này.

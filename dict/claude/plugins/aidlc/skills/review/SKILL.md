@@ -1,6 +1,6 @@
 ---
 name: review
-version: 4.1.0
+version: 4.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -66,7 +66,7 @@ Ask the user one short question if information that cannot be determined on your
 1. **Review scope:** the file/module/PR/feature to review. If the detail has a matching `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` → read it to get the file list. Record the current HEAD commit (the **Commit** line in the report — used when re-reviewing).
 2. **Spec and detail** (decide where the report is stored): per `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`.
 3. **`{task}`:** per § Creating the report file.
-4. **Steering** (if any): read `{steering_dir}/` to learn conventions, architecture, test/lint commands. None → apply the tech stack's best practices.
+4. **Steering** (if any): read per `shared/conventions.md` § Read steering (`overview.md` + the steering of `{project}`) to learn conventions, architecture, test/lint commands. None → apply the tech stack's best practices.
 5. **Spec documents** (if any): `{detail_dir}/requirements.md`, `{detail_dir}/design.md`, `{spec_dir}/SRS.md`, `{spec_dir}/BD.md`.
 6. **Perspective** (if any): `{perspective_dir}/review.md` — what the project prioritizes checking, severity levels, common mistakes. Apply per `shared/conventions.md` § Perspective; the checklist in the perspective supplements the questions in the "Inspect code" step.
 7. **Expected load:** from steering `tech.md`, README, deploy config (replica count, cron, serverless…) — one person running a script, or many users/processes running concurrently. Not found → assume based on the type of code. Record it in the **Assumed load** line; performance/concurrency findings are judged against this load level.

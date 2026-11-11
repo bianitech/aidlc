@@ -18,7 +18,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 ### Tên spec và detail
 
 - `{spec}`: chữ thường nối gạch ngang (`user-auth`, `article-management`), khớp với tên trong `{specs_dir}/` hiện có.
-- `{detail}`: `{platform}` hoặc `{platform}_{subspec}` (`web`, `android`, `api_comment`).
+- `{detail}`: `{project}` hoặc `{project}_{subspec}` (`web-admin`, `android-app`, `api_comment`).
 - Cách xác định: `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
 
 ---
@@ -49,7 +49,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — **tài liệu base-on**: `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`) đã approved, hoặc tài liệu requirement khác đã hoàn thiện (tiêu chí ở blockquote đầu `templates/requirements.md`). Không có base-on → soạn đầy đủ từ yêu cầu của user.
 
-**Có base-on → `requirements.md` dạng delta:** chỉ ghi requirement chưa có trong base-on (`Bổ sung`) hoặc khác base-on (`Khác {ID}`). Phần base-on thuộc detail này giữ nguyên thì chỉ liệt kê ID ở scope slice (Section 1) — không viết lại. Base-on dùng chung cho mọi detail nên điểm `Khác` thường là riêng của platform; điểm `Khác` có thể áp dụng cho cả spec → ghi Open Questions để dev báo team cập nhật base-on.
+**Có base-on → `requirements.md` dạng delta:** chỉ ghi requirement chưa có trong base-on (`Bổ sung`) hoặc khác base-on (`Khác {ID}`). Phần base-on thuộc detail này giữ nguyên thì chỉ liệt kê ID ở scope slice (Section 1) — không viết lại. Base-on dùng chung cho mọi detail nên điểm `Khác` thường là riêng của project; điểm `Khác` có thể áp dụng cho cả spec → ghi Open Questions để dev báo team cập nhật base-on.
 
 **Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 
@@ -94,7 +94,7 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 ### B1. Xác định ngữ cảnh
 
 1. Xác định workspace root.
-2. Đọc **tất cả** `{steering_dir}/*.md` **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
+2. Đọc steering theo `shared/conventions.md` § Đọc steering (`overview.md` + `{project_steering_dir}/*.md`) **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
 3. Mở `{detail_dir}/`; xác định `{spec}` / `{detail}` theo `shared/conventions.md` nếu thiếu.
 4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
 

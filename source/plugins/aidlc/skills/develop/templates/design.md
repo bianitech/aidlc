@@ -14,7 +14,7 @@ status: draft
 
 > **Cách dùng file này:**
 > 
-> - **Input:** `requirements.md` (đã approved) + phần base-on trong scope slice của `requirements.md` (nếu có) + steering files (`product.md`, `tech.md`, `structure.md`).
+> - **Input:** `requirements.md` (đã approved) + phần base-on trong scope slice của `requirements.md` (nếu có) + steering (`overview.md` + `product.md`, `tech.md`, `structure.md` của `{project}`).
 > - **AI generating this file:** Đọc theo thứ tự sau trước khi viết:
 >   1. `requirements.md` — hiểu WHAT cần build. Có base-on → đọc thêm phần base-on trong scope slice (`requirements.md` chỉ ghi phần bổ sung/khác; requirement `Khác` thắng base-on)
 >   2. `product.md` Section 5 (Entity Map) — đối chiếu tên entity, lifecycle state, relationship trước khi thiết kế schema; attribute chi tiết lấy từ requirements/design của feature

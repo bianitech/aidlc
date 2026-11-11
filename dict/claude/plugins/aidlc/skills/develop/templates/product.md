@@ -1,5 +1,5 @@
 ---
-name: product-{project-name, kebab-case}
+name: product-{project name, kebab-case}
 version: 1.0.0
 description: {One-sentence summary of what the product/project is — do not repeat Section 1 Product Overview content}
 based-on: {Document path / URL}
@@ -19,6 +19,7 @@ status: draft
 > - Encounter a term not in **Section 3 (Glossary)** → stop and ask, do not infer.
 > - When naming modules, folders, classes → use the exact terms from **Section 3 (Glossary)**, cross-reference with `structure.md`.
 > - This file describes **WHAT** (domain, entities, general rules) — **HOW** to implement each feature is in spec files (`requirements.md` → `design.md` → `tasks.md`). Do not look for step-by-step instructions here.
+> - This file belongs to one project (`{steering_dir}/{project}/`). Terms and `GBR-XXX` shared by several projects live in `overview.md` — reference them, do not redefine.
 > - Global business rules in this file use IDs `GBR-XXX`. Feature specs express feature-specific rules as acceptance criteria (EARS) and only reference `GBR-XXX`, without duplicating.
 > - `[REQUIRED]` = must be filled completely. `[OPTIONAL]` = only fill when applicable.
 

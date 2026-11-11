@@ -14,7 +14,7 @@ status: draft
 
 > **How to use this file:**
 > 
-> - **Input:** `requirements.md` (approved) + the base-on parts in the scope slice of `requirements.md` (if any) + steering files (`product.md`, `tech.md`, `structure.md`).
+> - **Input:** `requirements.md` (approved) + the base-on parts in the scope slice of `requirements.md` (if any) + steering (`overview.md` + `product.md`, `tech.md`, `structure.md` of `{project}`).
 > - **AI generating this file:** Read in this order before writing:
 >   1. `requirements.md` — understand WHAT to build. With base-on → also read the base-on parts in the scope slice (`requirements.md` only records additions/differences; a `Differs` requirement wins over base-on)
 >   2. `product.md` Section 5 (Entity Map) — cross-reference entity names, lifecycle states, relationships before designing schema; detailed attributes come from feature requirements/design

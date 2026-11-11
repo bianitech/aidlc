@@ -1,5 +1,5 @@
 ---
-name: structure-{project-name, kebab-case}
+name: structure-{project name, kebab-case}
 version: 1.0.0
 description: {One-sentence summary — project type + main architecture pattern, do not repeat Section 1 Architecture Overview content}
 based-on: {Document path / URL}

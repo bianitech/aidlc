@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [4.2.0]
+
+### Changed
+
+- **Đọc steering theo project:** `overview.md` + steering của `{project}` (`shared/conventions.md` § Đọc steering) thay cho đọc toàn bộ `{steering_dir}/`. Tên detail đổi `{platform}[_{subspec}]` → `{project}[_{subspec}]`.
+
 ## [4.1.0]
 
 ### Added

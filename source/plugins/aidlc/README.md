@@ -84,7 +84,7 @@ Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của p
 | Key | Mặc định | Ý nghĩa |
 |-----|----------|---------|
 | `specs_dir` | `docs/specs` | Gốc chứa toàn bộ spec |
-| `steering_dir` | `docs/steering` | Steering cấp dự án: `product.md`, `tech.md`, `structure.md` |
+| `steering_dir` | `docs/steerings` | Steering: `overview.md` (toàn hệ thống, dưới 100 dòng) + `{project}/` (`product.md`, `tech.md`, `structure.md`) |
 | `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm của dự án (xem [mục 6](#6-perspective--quan-điểm-của-dự-án)) |
 | `retro_dir` | `docs/retro` | Retro log và feedback cho plugin owner (xem [mục 6.1](#61-retro--tự-cập-nhật-perspective)) |
@@ -122,7 +122,7 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
         └── api_comment/
 ```
 
-**Đặt tên detail:** `{platform}` hoặc `{platform}_{subspec}`.
+**Đặt tên detail:** `{project}` hoặc `{project}_{subspec}`. `{project}` trùng tên thư mục steering của project (`{steering_dir}/{project}/`), Claude dựa vào đó để đọc đúng steering.
 
 - Một team làm cả tính năng → `web`, `android`, `api`.
 - Một team chia tính năng thành nhiều đợt → thêm `_{subspec}`: `api_post`, `api_comment`.
@@ -132,7 +132,7 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
 - Mọi tài liệu (kể cả test case, review, fix bug) luôn thuộc một spec. Bạn không nêu tên thì Claude tìm spec phù hợp, không có thì tạo spec mới và báo tên.
 - Chưa nêu detail: spec chỉ có một detail thì dùng luôn; có nhiều thì Claude hỏi; chưa có thì Claude đề xuất tên để bạn xác nhận.
 - Dự án không làm SRS/BD vẫn dùng được: `requirements.md` được viết thẳng trong detail.
-- Có SRS: `requirements.md` của từng detail trích BR/FR từ SRS (giữ ID để truy vết). Detail được thêm yêu cầu kỹ thuật riêng của platform; Claude đánh dấu các mục này để dev báo team cập nhật SRS.
+- Có SRS: `requirements.md` của từng detail trích BR/FR từ SRS (giữ ID để truy vết). Detail được thêm yêu cầu kỹ thuật riêng của project; Claude đánh dấu các mục này để dev báo team cập nhật SRS.
 
 ---
 
@@ -201,7 +201,7 @@ Perspective là ghi chú của team về **cách làm** từng loại tài liệ
 
 | File trong `{perspective_dir}/` | Áp dụng cho |
 |---------------------------------|-------------|
-| `steering.md` | `product.md`, `tech.md`, `structure.md` |
+| `steering.md` | `overview.md`, `product.md`, `tech.md`, `structure.md` |
 | `SRS.md`, `BD.md` | SRS, BD |
 | `spec/requirements.md`, `spec/design.md`, `spec/task.md` | requirements, design, tasks |
 | `spec/plan.md`, `spec/cr.md`, `spec/fixbug.md` | Quick Flow |

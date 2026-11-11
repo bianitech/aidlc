@@ -1,5 +1,5 @@
 ---
-name: tech-{project-name, kebab-case}
+name: tech-{project name, kebab-case}
 version: 1.0.0
 description: {One-sentence summary — main language/framework of the stack, do not repeat Core Stack table content}
 based-on: {Document path / URL}

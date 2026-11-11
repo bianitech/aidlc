@@ -2,6 +2,12 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [4.2.0]
+
+### Changed
+
+- **Read steering per project:** `overview.md` + the steering of `{project}` (`shared/conventions.md` § Read steering) instead of all of `{steering_dir}/`. Detail name changed `{platform}[_{subspec}]` → `{project}[_{subspec}]`.
+
 ## [4.1.0]
 
 ### Added

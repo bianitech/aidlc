@@ -15,7 +15,7 @@ status: draft
 > **Cách dùng file này:**
 >
 > - **Dev:** Viết Introduction (Section 1) vài câu, sau đó prompt AI generate toàn bộ file.
-> - **AI generating this file:** Đọc steering files trước khi viết:
+> - **AI generating this file:** Đọc steering trước khi viết — `overview.md` (thuật ngữ, `GBR-XXX` dùng chung) và các file của `{project}`:
 >   - `product.md` Section 2 (Actors) → dùng đúng persona trong User Story
 >   - `product.md` Section 3 (Glossary) → dùng đúng term; term đã có ở đây thì không định nghĩa lại
 >   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate

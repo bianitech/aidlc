@@ -1,5 +1,5 @@
 ---
-name: product-{tên dự án, kebab-case}
+name: product-{tên project, kebab-case}
 version: 1.0.0
 description: {Tóm tắt 1 câu sản phẩm/dự án là gì — không lặp lại nội dung Section 1 Product Overview}
 based-on: {Đường dẫn tài liệu / URL}
@@ -19,6 +19,7 @@ status: draft
 > - Gặp thuật ngữ không có trong **Section 3 (Glossary)** → dừng lại và hỏi, không tự suy diễn.
 > - Khi đặt tên module, folder, class → dùng đúng term từ **Section 3 (Glossary)**, đối chiếu với `structure.md`.
 > - File này mô tả **WHAT** (domain, entities, rules tổng quát) — **HOW** implement từng feature nằm trong spec (`requirements.md` → `design.md` → `tasks.md`). Không tìm step-by-step ở đây.
+> - File này thuộc một project (`{steering_dir}/{project}/`). Thuật ngữ và `GBR-XXX` dùng chung nhiều project nằm ở `overview.md` — trỏ tới, không định nghĩa lại.
 > - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và chỉ reference `GBR-XXX`, không duplicate.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền khi applicable.
 

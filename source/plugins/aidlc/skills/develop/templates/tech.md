@@ -1,5 +1,5 @@
 ---
-name: tech-{tên dự án, kebab-case}
+name: tech-{tên project, kebab-case}
 version: 1.0.0
 description: {Tóm tắt 1 câu — ngôn ngữ/framework chính của stack, không lặp lại nội dung bảng Core Stack}
 based-on: {Đường dẫn tài liệu / URL}

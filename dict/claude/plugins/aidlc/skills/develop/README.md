@@ -21,16 +21,18 @@ A unified skill for creating **steering** (project-level AI guidance), **spec** 
 ### Steering (project-level)
 
 ```
-docs/steering/                 (= steering_dir)
-├── product.md      # Domain, entities, business rules, glossary
-├── tech.md         # Stack, coding standards, forbidden patterns
-└── structure.md    # Architecture, directories, dependency rules
+docs/steerings/                (= steering_dir)
+├── overview.md     # Projects, relationships, shared terms — under 100 lines
+└── {project}/      # One directory per project
+    ├── product.md      # Domain, entities, business rules, glossary
+    ├── tech.md         # Stack, coding standards, forbidden patterns
+    └── structure.md    # Architecture, directories, dependency rules
 ```
 
 ### Spec (feature-level)
 
 ```
-docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {platform}[_{subspec}])
+docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {project}[_{subspec}])
 ├── requirements.md   # What & why
 ├── design.md         # How
 └── tasks.md          # Implementation order

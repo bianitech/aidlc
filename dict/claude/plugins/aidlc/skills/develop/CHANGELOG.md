@@ -2,6 +2,16 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [6.0.0]
+
+### Changed
+
+- **BREAKING — Two-tier steering for multiple projects:** `{steering_dir}/` holds `overview.md` (whole system: project list, code paths, relationships, shared terms and `GBR-XXX` — **under 100 lines**) and `{project}/` with each project's own `product.md`, `tech.md`, `structure.md`. Previously every project shared one set of 3 files. Added template `templates/overview.md`, checklist items for `overview.md` and a right-tier check.
+- **BREAKING — `steering_dir` default:** `docs/steering` → `docs/steerings`.
+- **BREAKING — Detail name `{platform}[_{subspec}]` → `{project}[_{subspec}]`:** one platform can have several projects. `{project}` matches the steering directory name and is used to pick the right steering when writing specs, implementing, and reviewing.
+- **Reading steering:** `overview.md` + `{project_steering_dir}/*.md` per `shared/conventions.md` § Read steering, instead of every file in `{steering_dir}/`. `{project}/` contradicts `overview.md` → `{project}/` wins.
+- **Steering Flow:** Phase 0 determines the project list and `{project}`; Phase A adds step 0 for `overview.md` and repeats steps 1–3 per project; added the cases "add a new project" and "move old flat steering into `{project}/`" (only after the user confirms).
+
 ## [5.0.2]
 
 ### Fixed

@@ -1,12 +1,13 @@
 ---
 name: develop
-version: 5.0.2
+version: 6.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
   Unified AIDLC workflow with three flows: (1) Steering Flow creates/updates
-  {steering_dir}/ (product.md, tech.md, structure.md — project-wide knowledge
-  that guides the AI, default: docs/steering/); (2) Spec Flow drafts
+  {steering_dir}/ (overview.md for the whole system + {project}/product.md,
+  tech.md, structure.md per project — knowledge that guides the AI, default:
+  docs/steerings/); (2) Spec Flow drafts
   {spec_dir}/details/{detail}/ (requirements.md, design.md, tasks.md, default:
   docs/specs/{spec}/details/{detail}/) then implements from tasks.md; (3) Quick Flow creates a
   single plan file (fixbug / cr / plan) for small tasks. Extremely small tasks
@@ -17,7 +18,7 @@ description: >-
   architecture, fix bug, small change request, add a small feature — even when the user
   just says something short like "tạo spec cho X", "viết requirement", "update steering",
   "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash",
-  "hotfix", "tạo steering", "cập nhật product.md/tech.md/structure.md", "triển khai".
+  "hotfix", "tạo steering", "cập nhật overview.md/product.md/tech.md/structure.md", "triển khai".
 ---
 
 # aidlc develop (steering + spec)
@@ -33,13 +34,15 @@ steering → requirements → design → tasks → implementation
 ```
 
 ```
-{steering_dir}/                # Project-level contract
-├── product.md                 # Domain & business
+{steering_dir}/                # System / project-level contract
+├── overview.md                # Big picture: projects and relationships (< 100 lines)
+└── {project}/                 # = {project_steering_dir}
+    ├── product.md                 # Domain & business
 ├── tech.md                    # Tech stack & coding standards
 └── structure.md               # Architecture & directory structure
 
 {spec_dir}/                    # One feature (shared SRS/BD — skill spec)
-└── details/{detail}/          # = {detail_dir}: one implementation set (per platform / phase)
+└── details/{detail}/          # = {detail_dir}: one implementation set (per project / phase)
     ├── requirements.md        # What & why
     ├── design.md              # How (equivalent to TDD / Detailed Design)
     └── tasks.md               # In what order
@@ -51,7 +54,7 @@ steering → requirements → design → tasks → implementation
 
 ### Path configuration
 
-Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{steering_dir}` (steering flow) and `{detail_dir}` (spec flow, quick flow). Before creating an artifact in `details/`, determine `{spec}` and `{detail}` per `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`.
+Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{steering_dir}`, `{project_steering_dir}` (steering flow) and `{detail_dir}` (spec flow, quick flow). Before creating an artifact in `details/`, determine `{spec}` and `{detail}` per `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`. Read steering per `shared/conventions.md` § Read steering (`overview.md` + the steering of `{project}`).
 
 Perspective files are read at the writing step of each flow file (per `shared/conventions.md` § Perspective).
 
@@ -105,7 +108,7 @@ For code requests this is only a provisional flow — it is not confirmed (step 
 
 **1. Clarify intent**
 
-Clarify the objective before reading the project: create the whole steering set or only update one file? What triggered the request (major refactor, onboarding a new AI, new architecture decision)? If unclear, ask at most 2–3 short questions.
+Clarify the objective before reading the project: create the whole steering set, add a new project, or only update one file? For which project? What triggered the request (major refactor, onboarding a new AI, new architecture decision)? If unclear, ask at most 2–3 short questions.
 
 → Then perform **Phase 0 — Discovery** in `steering-flow.md` to explore the project.
 
@@ -224,7 +227,7 @@ A short report, once at the end of the run, per § Report results of the flow fi
 
 > **When to apply:** Whenever unsure "does this content belong in steering or spec?" — check throughout drafting. Quick question: *does this content apply to many features or just one?* If just one feature → it belongs in spec.
 
-| Content | Steering (`{steering_dir}/`) | Spec (`{detail_dir}/`) |
+| Content | Steering (`overview.md` + `{project_steering_dir}/`) | Spec (`{detail_dir}/`) |
 | --- | --- | --- |
 | Domain terms | Canonical project-wide glossary | Feature-specific auxiliary terms if needed; do not change canonical terms |
 | Business rules | Global rules applying to many features, ID `GBR-XXX` | Feature-specific rules → acceptance criteria (EARS) in `requirements.md` |
@@ -277,9 +280,10 @@ Follow all principles in `references/writing-principles.md`.
 ## Templates & References
 
 **Steering** (in `templates/`):
-- `product.md` → `{steering_dir}/product.md`
-- `tech.md` → `{steering_dir}/tech.md`
-- `structure.md` → `{steering_dir}/structure.md`
+- `overview.md` → `{steering_dir}/overview.md`
+- `product.md` → `{project_steering_dir}/product.md`
+- `tech.md` → `{project_steering_dir}/tech.md`
+- `structure.md` → `{project_steering_dir}/structure.md`
 
 **Spec** (in `templates/`):
 - `requirements.md` → `{detail_dir}/requirements.md`

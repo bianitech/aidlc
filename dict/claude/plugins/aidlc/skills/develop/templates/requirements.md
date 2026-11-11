@@ -15,7 +15,7 @@ status: draft
 > **How to use this file:**
 >
 > - **Dev:** Write Introduction (Section 1) in a few sentences, then prompt AI to generate the entire file.
-> - **AI generating this file:** Read steering files before writing:
+> - **AI generating this file:** Read steering before writing — `overview.md` (shared terms, `GBR-XXX`) and the files of `{project}`:
 >   - `product.md` Section 2 (Actors) → use the correct persona in User Story
 >   - `product.md` Section 3 (Glossary) → use the correct terms; do not redefine terms already there
 >   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, do not duplicate

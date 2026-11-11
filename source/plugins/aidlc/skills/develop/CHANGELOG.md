@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [6.0.0]
+
+### Changed
+
+- **BREAKING — Steering hai tầng cho nhiều project:** `{steering_dir}/` gồm `overview.md` (toàn hệ thống: danh sách project, đường dẫn code, quan hệ, thuật ngữ và `GBR-XXX` dùng chung — **dưới 100 dòng**) và `{project}/` chứa `product.md`, `tech.md`, `structure.md` riêng từng project. Trước đây mọi project dùng chung một bộ 3 file. Thêm template `templates/overview.md`, mục checklist cho `overview.md` và kiểm tra đúng tầng.
+- **BREAKING — Mặc định `steering_dir`:** `docs/steering` → `docs/steerings`.
+- **BREAKING — Tên detail `{platform}[_{subspec}]` → `{project}[_{subspec}]`:** một platform có thể có nhiều project. `{project}` trùng tên thư mục steering, dùng để chọn đúng steering khi soạn spec, triển khai, review.
+- **Đọc steering:** `overview.md` + `{project_steering_dir}/*.md` theo `shared/conventions.md` § Đọc steering, thay cho đọc mọi file trong `{steering_dir}/`. `{project}/` mâu thuẫn `overview.md` → `{project}/` thắng.
+- **Steering Flow:** Phase 0 xác định danh sách project và `{project}`; Phase A thêm bước 0 soạn `overview.md`, lặp bước 1–3 cho từng project; thêm tình huống thêm project mới và chuyển steering phẳng cũ vào `{project}/` (chỉ khi user xác nhận).
+
 ## [5.0.2]
 
 ### Fixed

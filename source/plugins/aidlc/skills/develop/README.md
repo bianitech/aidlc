@@ -21,16 +21,18 @@ Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự �
 ### Steering (cấp dự án)
 
 ```
-docs/steering/                 (= steering_dir)
-├── product.md      # Domain, entity, business rules, thuật ngữ
-├── tech.md         # Stack, coding standards, forbidden patterns
-└── structure.md    # Kiến trúc, thư mục, dependency rules
+docs/steerings/                (= steering_dir)
+├── overview.md     # Các project, quan hệ, thuật ngữ chung — dưới 100 dòng
+└── {project}/      # Mỗi project một thư mục
+    ├── product.md      # Domain, entity, business rules, thuật ngữ
+    ├── tech.md         # Stack, coding standards, forbidden patterns
+    └── structure.md    # Kiến trúc, thư mục, dependency rules
 ```
 
 ### Spec (cấp tính năng)
 
 ```
-docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {platform}[_{subspec}])
+docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {project}[_{subspec}])
 ├── requirements.md   # Cái gì & tại sao
 ├── design.md         # Làm thế nào
 └── tasks.md          # Thứ tự triển khai
