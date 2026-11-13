@@ -129,8 +129,11 @@ docs
 │   └── {project}/                  # Theo từng project: product.md, tech.md, structure.md
 ├── perspectives/                   # Perspective của team cho từng loại tài liệu (aidlc)
 ├── templates/                      # Template của dự án (aidlc): testcase.xlsx, testcase.md
-├── reports/                        # Báo cáo dự án
-├── workflows/                      # Quy trình làm việc: tạo tài liệu (SRS, BD), test, code, chạy auto test, git flow
+├── misc/                           # Các tài liệu không thuộc các thư mục khác
+│   ├── RFCs/                       # Đề xuất, trao đổi cần lấy ý kiến (Request for Comments)
+│   ├── meetings/                   # Biên bản họp
+│   └── reports/                    # Báo cáo
+├── workflows/                       # Quy trình làm việc: tạo tài liệu (SRS, BD), test, code, chạy auto test, git flow
 ├── audits/                         # Log các vấn đề của dự án, làm dữ liệu cải tiến chất lượng
 │   ├── bugs/
 │   │   └── {feature}.md
