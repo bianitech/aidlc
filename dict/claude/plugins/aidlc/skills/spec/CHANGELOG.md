@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.5.0]
+
+### Added
+
+- **Viewpoint and readers:** `srs-flow.md` (STEP 0) and `bd-flow.md` (§ BD Mindset) now state whose viewpoint the document is written from, its primary readers (BrSE, customer, leader) and secondary readers, what they use it for, what they already know, and a rule to write for easy translation. `templates/SRS.md`, `templates/BD.md` add an "Intended readers: BrSE, customer, leader" line under the title.
+
 ## [5.4.2]
 
 ### Fixed

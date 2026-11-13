@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.2.0]
+
+### Added
+
+- **`references/writing-principles.md` § 2:** bảng người đọc của từng phần report (AI Review, Dev Self-Review, Tech Review): viết ở góc nhìn của ai, ai đọc, dùng để làm gì, đã biết gì.
+
 ## [5.1.0]
 
 ### Changed

@@ -8,6 +8,10 @@ Read once before starting step 2 (Generate test cases). Apply throughout the ent
 
 Test cases are written for **testers to execute**, not for developers or AI to read. Write as if guiding someone who knows nothing about the code but knows how to use the application.
 
+- **Written from the viewpoint of:** a QA designer, acting as an end user.
+- **The tester uses it to:** follow each step and compare the result pass/fail.
+- **Secondary readers:** devs, the customer doing acceptance.
+
 **Write concisely, naturally, directly in terms of actions and results:**
 - ❌ "Invoke the authentication endpoint with invalid credentials" → ✅ "Nhập sai mật khẩu và nhấn Đăng nhập"
 - ❌ "Verify the DOM element renders with the correct CSS property" → ✅ "Button 'Lưu' hiển thị màu xanh và có thể click được"

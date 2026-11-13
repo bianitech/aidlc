@@ -59,6 +59,13 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 
 **Perspective:** Trước bước 0, đọc `{perspective_dir}/steering.md` (nếu có) và áp dụng cho mọi file steering theo `shared/conventions.md` § Perspective.
 
+**Góc nhìn và người đọc:**
+- Viết ở góc nhìn: tech lead / architect mô tả hiện trạng (`overview.md`, `tech.md`, `structure.md`); BA / PO mô tả nghiệp vụ (`product.md`).
+- Người đọc chính: dev. Phụ: AI agent, tech lead project khác, QA.
+- Dùng để: nắm hệ thống, nghiệp vụ và quy ước để code đúng chuẩn dự án.
+- Đã biết: dev mới vào dự án — biết stack; chưa biết domain, kiến trúc và quy ước của dự án.
+- Mỗi quy ước kèm lý do ngắn. Quy tắc phải cụ thể và kiểm tra được, vì AI agent cũng áp dụng.
+
 | Bước | Hành động của Agent | Hành động của Người dùng |
 |------|---------------------|--------------------------|
 | 0 | Tạo/cập nhật `{steering_dir}/overview.md` (bỏ qua nếu đã có và không cần sửa). | Review danh sách project, quan hệ. **Xác nhận trước khi sang project.** |

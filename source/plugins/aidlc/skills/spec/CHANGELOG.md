@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.5.0]
+
+### Added
+
+- **Góc nhìn và người đọc:** `srs-flow.md` (STEP 0) và `bd-flow.md` (§ Tư duy tạo BD) thêm chỉ dẫn viết ở góc nhìn của ai, người đọc chính (BrSE, khách hàng, leader) và phụ, họ dùng để làm gì, đã biết gì, và quy tắc viết để dễ dịch. `templates/SRS.md`, `templates/BD.md` thêm dòng "Đối tượng đọc: BrSE, khách hàng, leader" dưới tiêu đề.
+
 ## [5.4.2]
 
 ### Fixed

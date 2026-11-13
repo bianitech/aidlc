@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [6.1.0]
+
+### Added
+
+- **Góc nhìn và người đọc:** mỗi artifact có chỉ dẫn viết ở góc nhìn của ai, người đọc chính/phụ, họ dùng để làm gì và đã biết gì — `steering-flow.md` (steering; người đọc chính là dev), `spec-flow.md` (`requirements.md`, `design.md`, `tasks.md`), `quick-flow.md` § Q1 (`plan`, `fixbug`, `cr`).
+
 ## [6.0.0]
 
 ### Changed

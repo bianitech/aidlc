@@ -52,6 +52,12 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 - **Xung đột nguồn:** Khi source code, wireframe, design và tài liệu mâu thuẫn → xác định source of truth theo context project. Chưa xác định được → ưu tiên behavior có bằng chứng từ nhiều nguồn, đánh dấu `[PROVISIONAL]`, đưa vào OQ. Không tự động ưu tiên source code chỉ vì đang reverse-engineering. SRS mô tả behavior hiện tại → phản ánh behavior thực tế; SRS mô tả requirement mục tiêu → phản ánh mục tiêu (ghi rõ trong 1.2 Scope).
 - **Context Ledger:** Khởi tạo bảng trace theo elicit-flow Phase 1.2. Feed vào field `Source` của BR/FR.
 - **Perspective:** Sau khi đọc input, đọc `{perspective_dir}/SRS.md` (nếu có) và áp dụng cho STEP 1–3 theo `shared/conventions.md` § Perspective. Không lấy perspective làm nguồn BR/FR.
+- **Góc nhìn và người đọc:**
+  - Viết ở góc nhìn: BA đứng phía người dùng; hệ thống là hộp đen.
+  - Người đọc chính: BrSE, khách hàng, leader. Phụ: QA, designer, dev.
+  - Dùng để: BrSE chuyển tải và dịch cho khách hàng; khách hàng xác nhận đúng nhu cầu và duyệt; leader nắm phạm vi để ước lượng, chia việc, kiểm soát thay đổi.
+  - Đã biết: nghiệp vụ; không rành kỹ thuật (kiểm ở RG-06); chưa biết giải pháp.
+  - Viết để dễ dịch: câu ngắn, chủ ngữ rõ, một thuật ngữ cho một khái niệm, không dùng thành ngữ hay cách nói tắt nội bộ.
 
 **GATE 0:** Tên MH xác định. Domain = detect hoặc `general`. Customer Request rõ. Requirement Candidates có. Scope = suy luận. Ledger khởi tạo.
 

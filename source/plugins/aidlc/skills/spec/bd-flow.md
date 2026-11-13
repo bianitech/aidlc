@@ -17,7 +17,7 @@ BD trả lời: **Dev đề xuất giải quyết yêu cầu như thế nào?** 
 
 ```
 SRS            = Khách hàng muốn gì
-BD             = Dev hiểu yêu cầu → nhận diện vấn đề → đề xuất giải pháp → chứng minh bằng flow/design
+BD             = Solution architect hiểu yêu cầu → nhận diện vấn đề → đề xuất giải pháp → chứng minh bằng flow/design
 Detailed Design = Dev sẽ code cụ thể như thế nào
 ```
 
@@ -52,6 +52,13 @@ Error Case
 ```
 
 **Không trình bày technical detail trước khi người đọc hiểu được hệ thống đang giải quyết vấn đề gì.**
+
+**Góc nhìn và người đọc:**
+- Viết ở góc nhìn: solution architect; hệ thống ở mức component, luồng xử lý, dữ liệu.
+- Người đọc chính: BrSE, khách hàng, leader. Phụ: dev, QA.
+- Dùng để: BrSE giải thích giải pháp cho khách hàng; khách hàng duyệt giải pháp; leader ước lượng, chia việc cho các team.
+- Đã biết: đã đọc SRS; biết kỹ thuật ở mức tổng quan; chưa biết code hiện tại.
+- Viết để dễ dịch: câu ngắn, chủ ngữ rõ, một thuật ngữ cho một khái niệm, không dùng thành ngữ hay cách nói tắt nội bộ.
 
 ## Ranh giới BD vs Detailed Design
 

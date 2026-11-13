@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-testcase` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [5.3.0]
+
+### Added
+
+- **`references/writing-principles.md` § 0:** added the writing viewpoint (a QA designer acting as an end user), what the tester uses the test case for, and secondary readers.
+
 ## [5.2.1]
 
 ### Changed

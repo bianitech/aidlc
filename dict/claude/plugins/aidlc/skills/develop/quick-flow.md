@@ -35,6 +35,11 @@ The AI stops after creating the plan file and waits for the user to approve befo
 
 Before drafting, read the perspective of the flow being run (if present): `{perspective_dir}/spec/fixbug.md`, `{perspective_dir}/spec/cr.md` or `{perspective_dir}/spec/plan.md` — apply per `shared/conventions.md` § Perspective.
 
+**Viewpoint and readers** per flow:
+- `plan`: written from the viewpoint of a dev proposing an approach. Primary reader: the plan approver (secondary: the AI executing) — used to approve the approach, then execute it. They know the codebase and the request, and do not know the chosen approach.
+- `fixbug`: written from the viewpoint of a dev investigating, following symptom → cause → fix. Primary reader: the tech lead reviewing (secondary: QA retesting) — used to approve the fix; QA knows what to retest and the affected area. They know the system, and do not know this bug and its cause.
+- `cr`: written from the viewpoint of a BA / dev describing the change against the original. Primary reader: the CR approver — PM, customer (secondary: dev, QA) — used to decide on approval; dev and QA know what changes. They know the original spec, and do not know the change.
+
 Fill in the template matching the flow completely. Do not leave placeholders unfilled.
 
 Before presenting to the user, run self-review per `references/cross-model-review.md`, passing `references/plan-quality-checklist.md` as the checklist. If any item does not pass — fix the plan file first, do not present it until it is clean.

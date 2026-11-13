@@ -59,6 +59,13 @@ If existing steering contradicts the current code or documentation, **do not pic
 
 **Perspective:** Before step 0, read `{perspective_dir}/steering.md` (if present) and apply it to every steering file per `shared/conventions.md` § Perspective.
 
+**Viewpoint and readers:**
+- Written from the viewpoint of: a tech lead / architect describing the current state (`overview.md`, `tech.md`, `structure.md`); a BA / PO describing the business (`product.md`).
+- Primary readers: devs. Secondary: AI agents, tech leads of other projects, QA.
+- Used to: understand the system, the business and the conventions to code to the project's standards.
+- Already know: a dev new to the project — knows the stack; does not know the project's domain, architecture and conventions.
+- Each convention carries a short reason. Rules must be specific and checkable, because AI agents apply them too.
+
 | Step | Agent action | User action |
 |------|--------------|-------------|
 | 0 | Create/update `{steering_dir}/overview.md` (skip if it exists and needs no change). | Review the project list and relationships. **Confirm before moving to the projects.** |

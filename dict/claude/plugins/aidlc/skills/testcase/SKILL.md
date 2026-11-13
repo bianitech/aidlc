@@ -1,6 +1,6 @@
 ---
 name: testcase
-version: 5.2.1
+version: 5.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-

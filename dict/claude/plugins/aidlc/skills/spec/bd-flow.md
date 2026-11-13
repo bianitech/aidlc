@@ -17,7 +17,7 @@ BD answers: **How does the dev propose to solve the requirements?** — presente
 
 ```
 SRS             = What the customer wants
-BD              = Dev understands requirements → identifies problems → proposes solution → proves it with flows/design
+BD              = Solution architect understands requirements → identifies problems → proposes solution → proves it with flows/design
 Detailed Design = How the dev will code it specifically
 ```
 
@@ -52,6 +52,13 @@ Error Case
 ```
 
 **Do not present technical details before the reader understands what problem the system is solving.**
+
+**Viewpoint and readers:**
+- Written from the viewpoint of: a solution architect; the system at component, processing-flow and data level.
+- Primary readers: BrSE, customer, leader. Secondary: dev, QA.
+- Used to: BrSE explains the solution to the customer; the customer approves the solution; the leader estimates and assigns work to the teams.
+- Already know: have read the SRS; know technology at an overview level; do not know the current code.
+- Write to be easy to translate: short sentences, explicit subject, one term per concept, no idioms or internal shorthand.
 
 ## BD vs Detailed Design Boundary
 

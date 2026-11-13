@@ -239,6 +239,25 @@ Retro log **không** tự đổi perspective. Muốn áp dụng thì chạy:
 
 Claude đọc các issue chưa xử lý (`status: new`), cập nhật perspective, ghi feedback (đã ẩn dữ liệu dự án), rồi đánh dấu `applied` / `skipped` để lần sau không quét lại. Plugin owner tự thu thập `feedback.md` từ các dự án.
 
+### 6.2. Góc nhìn và người đọc mặc định của từng tài liệu
+
+Mỗi tài liệu được viết từ một góc nhìn, cho một nhóm người đọc, để họ làm một việc cụ thể. Bảng này để tra cứu; chỉ dẫn thật nằm trong flow của từng skill. Dự án có người đọc khác → ghi vào file perspective tương ứng.
+
+| Tài liệu | Viết ở góc nhìn | Người đọc chính | Người đọc phụ | Người đọc dùng để làm gì | Người đọc đã biết gì |
+|----------|-----------------|-----------------|---------------|--------------------------|----------------------|
+| Steering `overview.md`, `tech.md`, `structure.md` | Tech lead / architect mô tả hiện trạng | Dev | AI agent, tech lead project khác | Nắm hệ thống và quy ước để code đúng chuẩn dự án | Dev mới vào dự án: biết stack; chưa biết kiến trúc và quy ước của dự án |
+| Steering `product.md` | BA / PO mô tả nghiệp vụ | Dev | AI agent, QA | Hiểu nghiệp vụ và actor trước khi đọc spec, viết code | Dev mới vào dự án: biết stack; chưa biết domain |
+| SRS | BA đứng phía người dùng; hệ thống là hộp đen | BrSE, khách hàng, leader | QA, designer, dev | BrSE: chuyển tải, dịch cho khách hàng. Khách hàng: xác nhận đúng nhu cầu và duyệt. Leader: nắm phạm vi để ước lượng, chia việc, kiểm soát thay đổi | Biết nghiệp vụ; không rành kỹ thuật; chưa biết giải pháp |
+| BD | Solution architect; hệ thống ở mức component, luồng xử lý, dữ liệu | BrSE, khách hàng, leader | Dev, QA | BrSE: giải thích giải pháp cho khách hàng. Khách hàng: duyệt giải pháp. Leader: ước lượng, chia việc cho các team | Đã đọc SRS; biết kỹ thuật ở mức tổng quan; chưa biết code hiện tại |
+| `requirements.md` | BA của một project; mô tả hành vi quan sát được | Dev / AI thực hiện | QA | Biết chính xác phải làm gì và tiêu chí chấp nhận | Đã đọc steering; chưa biết yêu cầu của feature |
+| `design.md` | Senior dev của project | Dev / AI implement | Tech lead review | Implement đúng thiết kế; tech lead duyệt hướng kỹ thuật | Đã đọc steering và `requirements.md`; biết codebase |
+| `tasks.md` | Tech lead giao việc | AI agent / dev thực thi | — | Làm từng task theo thứ tự, biết khi nào xong | Không có context của phiên soạn; chỉ có steering, `requirements.md`, `design.md` |
+| `plan.md` | Dev đề xuất cách làm | Người duyệt plan | AI thực thi | Duyệt cách làm, sau đó thực thi | Biết codebase và yêu cầu; chưa biết cách làm được chọn |
+| `fixbug_*.md` | Dev điều tra: hiện tượng → nguyên nhân → cách sửa | Tech lead review | QA retest | Duyệt cách sửa; QA biết retest gì và vùng ảnh hưởng | Biết hệ thống; chưa biết bug này và nguyên nhân |
+| `cr_*.md` | BA / dev mô tả thay đổi so với bản gốc | Người duyệt CR (PM, khách hàng) | Dev, QA | Quyết định duyệt; dev, QA biết cái gì đổi | Biết spec gốc; chưa biết nội dung thay đổi |
+| Test case | QA designer; thao tác như người dùng cuối | Tester thực thi | Dev, khách hàng nghiệm thu | Làm từng bước và so kết quả pass/fail | Biết dùng ứng dụng; không biết code |
+| Review report | Theo từng phần: reviewer (AI Review), checklist cho dev (Dev Self-Review), gợi ý cho tech lead (Tech Review) | Dev (AI Review, Dev Self-Review); tech lead (Tech Review) | — | Dev sửa finding và tự kiểm; tech lead biết cần soi gì, quyết định merge | Dev biết code change; tech lead biết hệ thống, chưa đọc diff |
+
 ---
 
 ## 7. Hành vi tự động (hook)

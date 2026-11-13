@@ -239,6 +239,25 @@ The retro log does **not** change perspectives by itself. To apply it, run:
 
 Claude reads the unprocessed issues (`status: new`), updates perspectives, writes feedback (with project data anonymized), then marks them `applied` / `skipped` so they are not scanned again next time. The plugin owner collects `feedback.md` from the projects.
 
+### 6.2. Default viewpoint and readers of each document
+
+Each document is written from one viewpoint, for one group of readers, so they can do one specific job. This table is for lookup; the actual instructions live in each skill's flow. If your project has different readers → write that in the corresponding perspective file.
+
+| Document | Written from the viewpoint of | Primary readers | Secondary readers | What readers use it for | What readers already know |
+|----------|-------------------------------|-----------------|-------------------|-------------------------|---------------------------|
+| Steering `overview.md`, `tech.md`, `structure.md` | Tech lead / architect describing the current state | Dev | AI agent, tech leads of other projects | Understand the system and conventions to code to the project's standards | A dev new to the project: knows the stack; does not know the project's architecture and conventions |
+| Steering `product.md` | BA / PO describing the business | Dev | AI agent, QA | Understand the business and actors before reading specs and writing code | A dev new to the project: knows the stack; does not know the domain |
+| SRS | BA on the user's side; the system is a black box | BrSE, customer, leader | QA, designer, dev | BrSE: relay and translate for the customer. Customer: confirm the need and approve. Leader: know the scope to estimate, assign work and control changes | Know the business; not technical; do not know the solution |
+| BD | Solution architect; the system at component, processing-flow and data level | BrSE, customer, leader | Dev, QA | BrSE: explain the solution to the customer. Customer: approve the solution. Leader: estimate and assign work to the teams | Have read the SRS; know technology at an overview level; do not know the current code |
+| `requirements.md` | BA of one project; describes observable behavior | Dev / AI implementing | QA | Know exactly what to build and the acceptance criteria | Have read steering; do not know the feature's requirements |
+| `design.md` | Senior dev of the project | Dev / AI implementing | Tech lead reviewing | Implement to the design; tech lead approves the technical direction | Have read steering and `requirements.md`; know the codebase |
+| `tasks.md` | Tech lead assigning work | AI agent / dev executing | — | Do each task in order and know when it is done | Have no context from the drafting session; only steering, `requirements.md`, `design.md` |
+| `plan.md` | Dev proposing an approach | Plan approver | AI executing | Approve the approach, then execute it | Know the codebase and the request; do not know the chosen approach |
+| `fixbug_*.md` | Dev investigating: symptom → cause → fix | Tech lead reviewing | QA retesting | Approve the fix; QA knows what to retest and the affected area | Know the system; do not know this bug and its cause |
+| `cr_*.md` | BA / dev describing the change against the original | CR approver (PM, customer) | Dev, QA | Decide on approval; dev and QA know what changes | Know the original spec; do not know the change |
+| Test case | QA designer; acts as an end user | Tester executing | Dev, customer doing acceptance | Follow each step and compare the result pass/fail | Know how to use the application; do not know the code |
+| Review report | Per part: reviewer (AI Review), checklist for the dev (Dev Self-Review), hints for the tech lead (Tech Review) | Dev (AI Review, Dev Self-Review); tech lead (Tech Review) | — | Dev fixes findings and self-checks; tech lead knows what to look at and decides on the merge | Dev knows the code change; tech lead knows the system, has not read the diff |
+
 ---
 
 ## 7. Automatic behavior (hooks)

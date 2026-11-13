@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [6.1.0]
+
+### Added
+
+- **Viewpoint and readers:** each artifact now states whose viewpoint it is written from, its primary/secondary readers, what they use it for and what they already know — `steering-flow.md` (steering; primary readers are devs), `spec-flow.md` (`requirements.md`, `design.md`, `tasks.md`), `quick-flow.md` § Q1 (`plan`, `fixbug`, `cr`).
+
 ## [6.0.0]
 
 ### Changed

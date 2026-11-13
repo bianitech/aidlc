@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.3.0]
+
+### Added
+
+- **`references/writing-principles.md` § 0:** bổ sung góc nhìn viết (QA designer, thao tác như người dùng cuối), tester dùng test case để làm gì, và người đọc phụ.
+
 ## [5.2.1]
 
 ### Changed

@@ -2,6 +2,12 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [5.2.0]
+
+### Added
+
+- **`references/writing-principles.md` § 2:** a table of readers for each report part (AI Review, Dev Self-Review, Tech Review): whose viewpoint, who reads it, what for, what they already know.
+
 ## [5.1.0]
 
 ### Changed

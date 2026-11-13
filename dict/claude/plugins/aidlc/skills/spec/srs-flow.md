@@ -52,6 +52,12 @@ GATE 0     GATE 1                 GATE 2     GATE 3     GATE 4
 - **Source conflicts:** When source code, wireframes, designs and documents contradict each other → determine the source of truth according to the project context. Cannot determine it → prefer the behavior backed by evidence from multiple sources, mark it `[PROVISIONAL]`, add it to OQ. Do not automatically prefer source code just because you are reverse-engineering. An SRS describing current behavior → reflect the actual behavior; an SRS describing target requirements → reflect the target (state this clearly in 1.2 Scope).
 - **Context Ledger:** Initialize the trace table per elicit-flow Phase 1.2. Feeds into the `Source` field of BR/FR.
 - **Perspective:** After reading the input, read `{perspective_dir}/SRS.md` (if present) and apply it to STEP 1–3 per `shared/conventions.md` § Perspective. Do not use the perspective as a source of BR/FR.
+- **Viewpoint and readers:**
+  - Written from the viewpoint of: a BA on the user's side; the system is a black box.
+  - Primary readers: BrSE, customer, leader. Secondary: QA, designer, dev.
+  - Used to: BrSE relays and translates for the customer; the customer confirms the need and approves; the leader knows the scope to estimate, assign work and control changes.
+  - Already know: the business; not technical (checked by RG-06); do not know the solution.
+  - Write to be easy to translate: short sentences, explicit subject, one term per concept, no idioms or internal shorthand.
 
 **GATE 0:** Screen name determined. Domain = detected or `general`. Customer Request clear. Requirement Candidates exist. Scope = inferred. Ledger initialized.
 

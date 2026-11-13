@@ -12,6 +12,8 @@ status: draft
 
 # SRS: {Tên màn hình / chức năng}
 
+> **Đối tượng đọc:** BrSE, khách hàng, leader.
+
 ## 1. Overview
 
 ### 1.1 Customer Request

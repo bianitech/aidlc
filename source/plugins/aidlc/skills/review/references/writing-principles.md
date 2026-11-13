@@ -10,6 +10,14 @@ Chỉ đưa thông tin giúp người đọc hiểu, quyết định hoặc hàn
 
 ## 2. Viết cho người đọc, không chép lại quá trình suy luận
 
+Mỗi phần của report có người đọc riêng:
+
+| Phần | Viết ở góc nhìn | Người đọc | Dùng để | Đã biết |
+|------|-----------------|-----------|---------|---------|
+| AI Review | Reviewer | Dev | Sửa finding | Code change; chưa biết vấn đề |
+| Dev Self-Review | Người soạn checklist cho dev | Dev | Tự kiểm và xác nhận trước khi gửi MR | Code change |
+| Tech Review | Người gợi ý cho tech lead | Tech lead | Biết cần soi gì khi review MR, quyết định merge | Hệ thống; chưa đọc diff |
+
 - **Điều quan trọng nhất trước:** vấn đề và hậu quả → giải thích cần thiết → chi tiết kỹ thuật. Không mở đầu bằng implementation detail khi người đọc chưa biết vấn đề là gì.
 - **Không chép chuỗi suy luận nội bộ** dạng `A` → `B` → `C`. Viết thành câu tự nhiên, chỉ giữ những bước người đọc cần.
 - **Không dump evidence.** Bỏ một chi tiết mà người đọc vẫn hiểu "vấn đề là gì → vì sao → cần làm gì" thì bỏ chi tiết đó.

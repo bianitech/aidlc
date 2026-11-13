@@ -8,6 +8,10 @@
 
 Test case được viết để **tester thực hiện**, không phải để developer hay AI đọc. Viết như đang hướng dẫn một người chưa biết gì về code nhưng biết dùng ứng dụng.
 
+- **Viết ở góc nhìn:** QA designer, thao tác như người dùng cuối.
+- **Tester dùng để:** làm từng bước và so kết quả pass/fail.
+- **Người đọc phụ:** dev, khách hàng nghiệm thu.
+
 **Viết ngắn gọn, tự nhiên, trực tiếp theo hành động và kết quả:**
 - ❌ "Invoke the authentication endpoint with invalid credentials" → ✅ "Nhập sai mật khẩu và nhấn Đăng nhập"
 - ❌ "Verify the DOM element renders with the correct CSS property" → ✅ "Button 'Lưu' hiển thị màu xanh và có thể click được"

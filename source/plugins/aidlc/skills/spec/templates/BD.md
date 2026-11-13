@@ -13,6 +13,8 @@ status: draft
 
 # BD: {Tên màn hình / chức năng}
 
+> **Đối tượng đọc:** BrSE, khách hàng, leader.
+
 ---
 
 # I. Tổng quan

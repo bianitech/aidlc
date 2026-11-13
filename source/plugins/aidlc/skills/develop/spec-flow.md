@@ -45,6 +45,8 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/requirements.md` (nếu có) — áp dụng theo `shared/conventions.md` § Perspective.
 
+**Góc nhìn và người đọc:** Viết ở góc nhìn BA của project, mô tả hành vi quan sát được. Người đọc chính: dev / AI thực hiện (phụ: QA) — dùng để biết chính xác phải làm gì và tiêu chí chấp nhận. Họ đã đọc steering, chưa biết yêu cầu của feature.
+
 **Template:** `templates/requirements.md` — nguồn sự thật duy nhất cho cấu trúc section, thứ tự field, và hướng dẫn từng mục.
 
 **Đầu vào:** Yêu cầu high-level từ người dùng, hoặc — khi có sẵn — **tài liệu base-on**: `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`) đã approved, hoặc tài liệu requirement khác đã hoàn thiện (tiêu chí ở blockquote đầu `templates/requirements.md`). Không có base-on → soạn đầy đủ từ yêu cầu của user.
@@ -65,6 +67,8 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/design.md` (nếu có) — áp dụng theo `shared/conventions.md` § Perspective.
 
+**Góc nhìn và người đọc:** Viết ở góc nhìn senior dev của project. Người đọc chính: dev / AI implement (phụ: tech lead review) — dùng để implement đúng thiết kế và duyệt hướng kỹ thuật. Họ đã đọc steering và `requirements.md`, biết codebase.
+
 **Template:** `templates/design.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
 **Đầu vào:** `requirements.md` đã approved + phần base-on trong scope slice (nếu có) + steering files. Thứ tự đọc chi tiết xem blockquote đầu `templates/design.md`.
@@ -78,6 +82,8 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 **Mục đích:** Checklist sắp thứ tự công việc gắn với requirements/design.
 
 **Perspective:** Ngay trước khi soạn, đọc `{perspective_dir}/spec/task.md` (nếu có) — áp dụng theo `shared/conventions.md` § Perspective.
+
+**Góc nhìn và người đọc:** Viết ở góc nhìn tech lead giao việc. Người đọc chính: AI agent / dev thực thi — dùng để làm từng task theo thứ tự và biết khi nào xong. Họ không có context của phiên soạn; chỉ có steering, `requirements.md`, `design.md`.
 
 **Template:** `templates/tasks.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục. Xem `references/task-sequencing.md` để chọn thứ tự task group phù hợp loại dự án.
 

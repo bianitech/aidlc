@@ -10,6 +10,14 @@ Include only information that helps the reader understand, decide, or act. Do no
 
 ## 2. Write for the reader, do not copy the reasoning process
 
+Each part of the report has its own reader:
+
+| Part | Written from the viewpoint of | Reader | Used to | Already knows |
+|------|-------------------------------|--------|---------|---------------|
+| AI Review | A reviewer | Dev | Fix findings | The code change; not the issue |
+| Dev Self-Review | The author of a checklist for the dev | Dev | Self-check and confirm before sending the MR | The code change |
+| Tech Review | Someone giving hints to the tech lead | Tech lead | Know what to look at when reviewing the MR, decide on the merge | The system; has not read the diff |
+
 - **Most important thing first:** issue and consequence → necessary explanation → technical details. Do not open with implementation details when the reader does not yet know what the issue is.
 - **Do not copy the internal reasoning chain** in the form `A` → `B` → `C`. Write natural sentences, keeping only the steps the reader needs.
 - **Do not dump evidence.** If removing a detail still lets the reader understand "what the issue is → why → what needs to be done", remove that detail.

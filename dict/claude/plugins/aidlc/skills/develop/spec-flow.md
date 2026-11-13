@@ -45,6 +45,8 @@ Each implementation set (detail) of a spec lives in:
 
 **Perspective:** Right before drafting, read `{perspective_dir}/spec/requirements.md` (if present) — apply per `shared/conventions.md` § Perspective.
 
+**Viewpoint and readers:** Written from the viewpoint of the project's BA, describing observable behavior. Primary readers: the dev / AI implementing (secondary: QA) — used to know exactly what to build and the acceptance criteria. They have read steering and do not know the feature's requirements.
+
 **Template:** `templates/requirements.md` — the single source of truth for section structure, field order, and per-section instructions.
 
 **Input:** The high-level request from the user, or — when available — a **base-on document**: an approved `{spec_dir}/SRS.md` / `{spec_dir}/BD.md` (skill `aidlc:spec`), or another finalized requirement document (criteria in the blockquote at the top of `templates/requirements.md`). No base-on → draft in full from the user's request.
@@ -65,6 +67,8 @@ Each implementation set (detail) of a spec lives in:
 
 **Perspective:** Right before drafting, read `{perspective_dir}/spec/design.md` (if present) — apply per `shared/conventions.md` § Perspective.
 
+**Viewpoint and readers:** Written from the viewpoint of a senior dev of the project. Primary readers: the dev / AI implementing (secondary: the tech lead reviewing) — used to implement to the design and approve the technical direction. They have read steering and `requirements.md` and know the codebase.
+
 **Template:** `templates/design.md` — the single source of truth for section structure and per-section instructions.
 
 **Input:** Approved `requirements.md` + the base-on parts in the scope slice (if any) + steering files. For the detailed reading order, see the blockquote at the top of `templates/design.md`.
@@ -78,6 +82,8 @@ Each implementation set (detail) of a spec lives in:
 **Purpose:** An ordered work checklist tied to requirements/design.
 
 **Perspective:** Right before drafting, read `{perspective_dir}/spec/task.md` (if present) — apply per `shared/conventions.md` § Perspective.
+
+**Viewpoint and readers:** Written from the viewpoint of a tech lead assigning work. Primary readers: the AI agent / dev executing — used to do each task in order and know when it is done. They have no context from the drafting session; only steering, `requirements.md`, `design.md`.
 
 **Template:** `templates/tasks.md` — the single source of truth for section structure and per-section instructions. See `references/task-sequencing.md` to choose the task group ordering that fits the project type.
 

@@ -35,6 +35,11 @@ AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước k
 
 Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): `{perspective_dir}/spec/fixbug.md`, `{perspective_dir}/spec/cr.md` hoặc `{perspective_dir}/spec/plan.md` — áp dụng theo `shared/conventions.md` § Perspective.
 
+**Góc nhìn và người đọc** theo luồng:
+- `plan`: viết ở góc nhìn dev đề xuất cách làm. Người đọc chính: người duyệt plan (phụ: AI thực thi) — dùng để duyệt cách làm rồi thực thi. Họ biết codebase và yêu cầu, chưa biết cách làm được chọn.
+- `fixbug`: viết ở góc nhìn dev điều tra, theo mạch hiện tượng → nguyên nhân → cách sửa. Người đọc chính: tech lead review (phụ: QA retest) — dùng để duyệt cách sửa; QA biết retest gì và vùng ảnh hưởng. Họ biết hệ thống, chưa biết bug này và nguyên nhân.
+- `cr`: viết ở góc nhìn BA / dev mô tả thay đổi so với bản gốc. Người đọc chính: người duyệt CR — PM, khách hàng (phụ: dev, QA) — dùng để quyết định duyệt; dev, QA biết cái gì đổi. Họ biết spec gốc, chưa biết nội dung thay đổi.
+
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
 
 Trước khi trình cho người dùng, chạy self-review theo `references/cross-model-review.md`, truyền `references/plan-quality-checklist.md` làm checklist. Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.

@@ -12,6 +12,8 @@ status: draft
 
 # SRS: {Screen / feature name}
 
+> **Intended readers:** BrSE, customer, leader.
+
 ## 1. Overview
 
 ### 1.1 Customer Request
