@@ -1,9 +1,11 @@
 // Self-check cho aidlc-hooks.js. Chạy: node hooks/aidlc-hooks.test.js
-const { execFileSync } = require('child_process');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const assert = require('assert');
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert';
+import { fileURLToPath } from 'node:url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const script = path.join(__dirname, 'aidlc-hooks.js');
 const run = (arg, obj) => execFileSync('node', [script, arg], { input: typeof obj === 'string' ? obj : JSON.stringify(obj) }).toString();
