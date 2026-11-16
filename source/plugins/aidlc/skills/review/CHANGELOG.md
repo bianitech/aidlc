@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.2.1]
+
+### Changed
+
+- **Không đếm file/code test** khi chọn Light review (`shared/light-change.md`) và ở ngưỡng diff > ~1000 dòng đề xuất tách thay đổi.
+
 ## [5.2.0]
 
 ### Added

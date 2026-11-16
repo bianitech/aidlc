@@ -99,6 +99,6 @@ A short report, once at the end of the run — after Q4, or after Q2 if the user
 Use when `fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md` already exists and the user wants to edit the plan, change the requirements, or reports that the fix did not work. Edit in place — do not create a new plan file for the same bug/CR, so the decision history stays in one place.
 
 1. **Read the current plan file** — the steps already `[x]`, `Notes`, `status`.
-2. **Check the threshold** — the change touches § New feature classification criteria (SKILL.md), or the CR exceeds ~30% of existing feature logic → stop, ask whether to switch to Spec Flow.
+2. **Check the threshold** — the change touches § New feature classification criteria (SKILL.md), or the CR exceeds ~30% of existing feature logic (excluding test code) → stop, ask whether to switch to Spec Flow.
 3. **Edit the plan** — affected steps already `[x]` → untick them, record the reason in `Notes`. Bump `version` per `references/output-conventions.md` §2; set `status` back to `draft`.
 4. **Continue the general process** — self-review as in Q1 → Q2 (approval gate) → Q3 from the first unticked step → Q4 → Q5.

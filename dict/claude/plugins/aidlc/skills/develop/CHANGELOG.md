@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [6.1.1]
+
+### Changed
+
+- **Test files/code are not counted** (unit, integration, e2e, fixture, mock…) when classifying: the ≤ 2 files / ≤ ~20 lines threshold of the Light change criteria (`shared/light-change.md`), scope estimation in the Context exploration step, and the ~30% CR threshold (decision tree, `quick-flow.md` threshold check).
+
 ## [6.1.0]
 
 ### Added

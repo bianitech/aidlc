@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.1.0
+version: 6.1.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -124,7 +124,7 @@ When the brief lacks minimum context — main persona/actor, related stack/compo
 
 Read related files/modules before drafting a spec/plan or writing code:
 
-1. Identify files/modules that will be modified or extended (based on the request and steering) — and at the same time estimate the **actual impact scope** (number of files, diff, whether DB/API/business flow/cross-module is touched) to classify the flow. Quick Flow: exploration focus depends on the provisional sub-flow — § Quick Flow by sub-flow.
+1. Identify files/modules that will be modified or extended (based on the request and steering) — and at the same time estimate the **actual impact scope** (number of files, diff — excluding test files/code; whether DB/API/business flow/cross-module is touched) to classify the flow. Quick Flow: exploration focus depends on the provisional sub-flow — § Quick Flow by sub-flow.
 2. Read existing interfaces, exports, patterns, conventions — do not assume structure from the brief or steering alone.
 3. Note surprises (naming, patterns, dependencies) that may affect requirements or design.
 4. If a contradiction with the brief or steering is found, stop and ask the user before continuing.
@@ -161,7 +161,7 @@ Code requests: confirm the flow per § Decision tree — if the actual scope fro
 Check top to bottom, stop at the first matching branch:
 
 1. **Is it a light change** (meets § Light change criteria)? → **Vibe code** (§ Vibe code).
-2. **Is it a bug, small CR, or small new feature** — touches none of § New feature classification criteria, and CR ≤ ~30% of existing feature logic? → **Quick Flow** (`quick-flow.md`). Pick the sub-flow right away:
+2. **Is it a bug, small CR, or small new feature** — touches none of § New feature classification criteria, and CR ≤ ~30% of existing feature logic (excluding test code)? → **Quick Flow** (`quick-flow.md`). Pick the sub-flow right away:
    - Bug / error / crash / wrong behavior → **fixbug** flow (`templates/fixbug.md`)
    - Change to existing functionality, actual scope ≤ ~30% → **cr** flow (`templates/cr.md`)
    - Small new feature, no spec yet → **plan** flow (`templates/plan.md`)

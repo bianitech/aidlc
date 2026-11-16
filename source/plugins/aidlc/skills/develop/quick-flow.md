@@ -99,6 +99,6 @@ Thông báo ngắn, một lần cuối lượt chạy — sau Q4, hoặc sau Q2 
 Dùng khi `fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md` đã tồn tại và người dùng muốn sửa plan, đổi yêu cầu, hoặc báo fix chưa đạt. Sửa tại chỗ — không tạo file plan mới cho cùng bug/CR, để lịch sử quyết định nằm ở một chỗ.
 
 1. **Đọc file plan hiện tại** — các bước đã `[x]`, `Ghi chú`, `status`.
-2. **Kiểm tra ngưỡng** — thay đổi chạm § Tiêu chí phân loại tính năng mới (SKILL.md), hoặc CR vượt ~30% logic chức năng hiện có → dừng, hỏi có chuyển sang Spec Flow không.
+2. **Kiểm tra ngưỡng** — thay đổi chạm § Tiêu chí phân loại tính năng mới (SKILL.md), hoặc CR vượt ~30% logic chức năng hiện có (không tính code test) → dừng, hỏi có chuyển sang Spec Flow không.
 3. **Sửa plan** — bước đã `[x]` bị ảnh hưởng → bỏ tick, ghi lý do vào `Ghi chú`. Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
 4. **Tiếp tục quy trình chung** — self-review như Q1 → Q2 (approval gate) → Q3 từ bước chưa tick đầu tiên → Q4 → Q5.

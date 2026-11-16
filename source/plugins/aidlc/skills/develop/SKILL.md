@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.1.0
+version: 6.1.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -124,7 +124,7 @@ Khi brief thiếu context tối thiểu — persona/actor chính, stack/componen
 
 Đọc file/module liên quan trước khi soạn spec/plan hoặc viết code:
 
-1. Xác định file/module sẽ bị sửa hoặc mở rộng (dựa trên yêu cầu và steering) — đồng thời ước lượng **phạm vi ảnh hưởng thực tế** (số file, diff, có chạm DB/API/business flow/cross-module không) để phân loại flow. Quick Flow: trọng tâm khám phá theo sub-flow tạm — § Quick Flow theo sub-flow.
+1. Xác định file/module sẽ bị sửa hoặc mở rộng (dựa trên yêu cầu và steering) — đồng thời ước lượng **phạm vi ảnh hưởng thực tế** (số file, diff — không tính file/code test; có chạm DB/API/business flow/cross-module không) để phân loại flow. Quick Flow: trọng tâm khám phá theo sub-flow tạm — § Quick Flow theo sub-flow.
 2. Đọc interface, export, pattern, convention hiện có — không giả định structure chỉ từ brief hay steering.
 3. Ghi nhận điểm bất ngờ (naming, pattern, dependency) có thể ảnh hưởng đến requirements hoặc design.
 4. Nếu phát hiện mâu thuẫn với brief hoặc steering, dừng lại và hỏi người dùng trước khi tiếp tục.
@@ -161,7 +161,7 @@ Yêu cầu code: chốt flow theo § Cây quyết định — phạm vi thực t
 Kiểm tra từ trên xuống, dừng ở nhánh khớp đầu tiên:
 
 1. **Là light change** (thỏa § Tiêu chí Light change)? → **Vibe code** (§ Vibe code).
-2. **Là bug, CR nhỏ, hoặc tính năng mới nhỏ** — không chạm bất kỳ § Tiêu chí phân loại tính năng mới, và CR ≤ ~30% logic chức năng hiện có? → **Quick Flow** (`quick-flow.md`). Chọn luôn sub-flow:
+2. **Là bug, CR nhỏ, hoặc tính năng mới nhỏ** — không chạm bất kỳ § Tiêu chí phân loại tính năng mới, và CR ≤ ~30% logic chức năng hiện có (không tính code test)? → **Quick Flow** (`quick-flow.md`). Chọn luôn sub-flow:
    - Bug / lỗi / crash / behavior sai → luồng **fixbug** (`templates/fixbug.md`)
    - Thay đổi chức năng đã có, scope thực tế ≤ ~30% → luồng **cr** (`templates/cr.md`)
    - Tính năng mới nhỏ, chưa có spec → luồng **plan** (`templates/plan.md`)

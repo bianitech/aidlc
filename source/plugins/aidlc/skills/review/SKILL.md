@@ -1,6 +1,6 @@
 ---
 name: review
-version: 5.2.0
+version: 5.2.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -93,7 +93,7 @@ Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định �
 
 1. **Đọc test và chạy kiểm chứng** — có test cho thay đổi không; test kiểm hành vi hay chi tiết implementation; edge case có được cover; nếu code bị sửa sai thì test có bắt được không. Repo có lệnh test/lint (theo steering `tech.md`, `package.json`, `Makefile`…) → chạy, ghi kết quả vào dòng **Kiểm chứng**. Không chạy được (thiếu môi trường, quá lâu) → ghi lý do.
 2. **Phân tích phạm vi ảnh hưởng** — chỉ khi `{review_impact_analysis}` = `true`: làm theo `references/impact-analysis-strategy.md`, điền bảng "Phạm vi ảnh hưởng". `false` → bỏ bước này và bỏ bảng khỏi report.
-3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/ai-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
+3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/ai-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa (không tính file/code test) > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
    Thay đổi đổi signature, giá trị trả về hoặc hành vi của hàm → grep mọi caller, kể cả ngoài scope. Fix ở một caller trong khi hàm dùng chung vẫn sai → ghi finding.
 4. **Kiểm chứng từng finding** — đối chiếu với caller, guard và test liên quan; nếu chúng đã chặn được vấn đề → bỏ finding. Lỗi đã có từ trước, không do thay đổi này gây ra → giữ nhưng gắn `[có sẵn]`.
    Finding ❌ phải nêu được tình huống cụ thể: input/trạng thái nào → kết quả sai nào. Chỉ có câu hỏi, chưa đủ evidence để nêu tình huống → không ghi finding; chuyển thành mục động ở Dev Self-Review (bước 5) hoặc gợi ý Tech Review (bước 6).

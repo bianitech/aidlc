@@ -1,6 +1,6 @@
 ---
 name: review
-version: 5.2.0
+version: 5.2.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -93,7 +93,7 @@ Read `../../shared/light-change.md` (relative to this skill's directory).
 
 1. **Read tests and run verification** — are there tests for the change; do the tests check behavior or implementation details; are edge cases covered; if the code were changed incorrectly, would the tests catch it. If the repo has test/lint commands (per steering `tech.md`, `package.json`, `Makefile`…) → run them and record the results in the **Verification** line. Cannot run them (missing environment, too slow) → record the reason.
 2. **Analyze the impact scope** — only when `{review_impact_analysis}` = `true`: follow `references/impact-analysis-strategy.md` and fill in the "Impact scope" table. `false` → skip this step and remove the table from the report.
-3. **Inspect code** — read each file in scope, using the per-perspective questions in `references/ai-review-criteria.md`. Add context-specific questions when needed (e.g. idempotency for payments, rate limiting for a public API, RBAC for authorization). Meaningful diff > ~1000 lines → add a ⚠️ Consider finding proposing to split the change.
+3. **Inspect code** — read each file in scope, using the per-perspective questions in `references/ai-review-criteria.md`. Add context-specific questions when needed (e.g. idempotency for payments, rate limiting for a public API, RBAC for authorization). Meaningful diff (excluding test files/code) > ~1000 lines → add a ⚠️ Consider finding proposing to split the change.
    A change that alters a function's signature, return value or behavior → grep every caller, including those outside the scope. Fixing one caller while the shared function is still wrong → record a finding.
 4. **Verify each finding** — cross-check against related callers, guards and tests; if they already prevent the issue → drop the finding. A bug that already existed and was not caused by this change → keep it but tag it `[pre-existing]`.
    A ❌ finding must state a concrete scenario: which input/state → which wrong result. Only a question, not enough evidence to state a scenario → do not record a finding; turn it into a dynamic item in Dev Self-Review (step 5) or a Tech Review suggestion (step 6).

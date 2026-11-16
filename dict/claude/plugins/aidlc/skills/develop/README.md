@@ -114,7 +114,7 @@ If the actual scope is larger than expected (touches schema, multiple modules, a
 
 ### Vibe code (light change)
 
-For extremely small, low-risk changes (copy/label edits, a single config, rename, adding a log, a small isolated helper) with scope ≤ 2 files and ≤ ~20 lines, not touching DB/API/business flow (full criteria: [`shared/light-change.md`](../../shared/light-change.md)). The AI edits directly, creates no documentation file, then runs the related lint/test and reports the change.
+For extremely small, low-risk changes (copy/label edits, a single config, rename, adding a log, a small isolated helper) with scope ≤ 2 files and ≤ ~20 lines (excluding test files/code), not touching DB/API/business flow (full criteria: [`shared/light-change.md`](../../shared/light-change.md)). The AI edits directly, creates no documentation file, then runs the related lint/test and reports the change.
 
 ### General process
 

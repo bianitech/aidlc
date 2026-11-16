@@ -2,6 +2,12 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [5.2.1]
+
+### Changed
+
+- **Test files/code are not counted** when choosing Light review (`shared/light-change.md`) and in the > ~1000-line diff threshold for proposing to split the change.
+
 ## [5.2.0]
 
 ### Added
