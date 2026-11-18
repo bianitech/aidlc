@@ -42,7 +42,7 @@ Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): 
 
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
 
-Trước khi trình cho người dùng, chạy self-review theo `references/cross-model-review.md`, truyền `references/plan-quality-checklist.md` làm checklist. Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.
+Trước khi trình cho người dùng, tự đối chiếu file plan với `references/plan-quality-checklist.md` ngay trong session — không spawn sub-agent (file plan nhỏ, chạy thường xuyên). Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.
 
 ---
 

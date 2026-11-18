@@ -42,7 +42,7 @@ Before drafting, read the perspective of the flow being run (if present): `{pers
 
 Fill in the template matching the flow completely. Do not leave placeholders unfilled.
 
-Before presenting to the user, run self-review per `references/cross-model-review.md`, passing `references/plan-quality-checklist.md` as the checklist. If any item does not pass — fix the plan file first, do not present it until it is clean.
+Before presenting to the user, check the plan file against `references/plan-quality-checklist.md` yourself in the same session — do not spawn a sub-agent (plan files are small and run often). If any item does not pass — fix the plan file first, do not present it until it is clean.
 
 ---
 

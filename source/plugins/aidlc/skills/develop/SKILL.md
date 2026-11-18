@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.2.0
+version: 6.2.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-

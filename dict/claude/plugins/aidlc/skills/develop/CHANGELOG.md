@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [6.2.1]
+
+### Changed
+
+- **Quick Flow self-review no longer spawns a sub-agent** (`quick-flow.md` § Q1): plan files (fixbug / cr / plan) are checked against `references/plan-quality-checklist.md` in the same session, without going through `references/cross-model-review.md`. Spec Flow and Steering Flow keep the cross-model gate (mandatory for large, recommended for medium).
+
 ## [6.2.0]
 
 ### Changed

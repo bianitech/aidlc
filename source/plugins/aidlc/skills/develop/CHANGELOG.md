@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [6.2.1]
+
+### Changed
+
+- **Quick Flow self-review không spawn sub-agent** (`quick-flow.md` § Q1): file plan (fixbug / cr / plan) tự đối chiếu `references/plan-quality-checklist.md` ngay trong session, không qua `references/cross-model-review.md`. Spec Flow và Steering Flow giữ nguyên cổng cross-model (bắt buộc large, khuyến nghị medium).
+
 ## [6.2.0]
 
 ### Changed
