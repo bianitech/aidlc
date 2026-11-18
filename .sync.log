@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-11-16T04:50:48Z",
+  "last_sync": "2026-11-18T11:03:11Z",
   "skill_version": "1.1.0",
   "entries": {
     "skills/content-editing": {
@@ -192,8 +192,8 @@
     "plugins/aidlc": {
       "platforms": {
         "claude": {
-          "version": "ef49b0e6e947ba0e142f481b0101a523",
-          "synced_at": "2026-11-16T04:50:48Z"
+          "version": "160980321e396a22dbaf8d7b6d2bdd4d",
+          "synced_at": "2026-11-18T11:03:11Z"
         }
       }
     }

@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.1.1
+version: 6.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -124,6 +124,7 @@ Khi brief thiếu context tối thiểu — persona/actor chính, stack/componen
 
 Đọc file/module liên quan trước khi soạn spec/plan hoặc viết code:
 
+0. **Đọc steering trước tiên** theo `shared/conventions.md` § Đọc steering — bắt buộc với mọi flow, kể cả light change, làm theo mockup hay Vibe code. Không tự đánh giá yêu cầu là "nhỏ" để bỏ qua: steering định hướng cả phân tích và giải pháp, không chỉ lúc code.
 1. Xác định file/module sẽ bị sửa hoặc mở rộng (dựa trên yêu cầu và steering) — đồng thời ước lượng **phạm vi ảnh hưởng thực tế** (số file, diff — không tính file/code test; có chạm DB/API/business flow/cross-module không) để phân loại flow. Quick Flow: trọng tâm khám phá theo sub-flow tạm — § Quick Flow theo sub-flow.
 2. Đọc interface, export, pattern, convention hiện có — không giả định structure chỉ từ brief hay steering.
 3. Ghi nhận điểm bất ngờ (naming, pattern, dependency) có thể ảnh hưởng đến requirements hoặc design.
@@ -207,7 +208,7 @@ Không tạo section, task group, schema, API, test plan, hoặc migration nếu
 
 Áp dụng khi § Cây quyết định chốt light change. Không tạo file plan/spec.
 
-1. **Sửa code** — theo steering và `references/code-criteria.md`.
+1. **Sửa code** — theo steering (đã đọc ở bước 2 Khám phá ngữ cảnh; chưa đọc thì đọc ngay, trước khi chọn giải pháp) và `references/code-criteria.md`.
 2. **Kiểm tra** — chạy lint/test liên quan theo lệnh trong steering (`tech.md`), nếu repo có.
 3. **Báo user** — 2–3 dòng: file đã sửa, thay đổi gì, kết quả lint/test.
 

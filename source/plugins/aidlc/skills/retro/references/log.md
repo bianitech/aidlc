@@ -1,12 +1,14 @@
 # aidlc:retro — Ghi retro log
 
-Stop hook gọi file này khi lượt vừa rồi có sửa file trong phiên dùng skill aidlc. User cũng có thể yêu cầu trực tiếp ("ghi retro").
+Stop hook gọi file này khi lượt vừa rồi có sửa file trong phiên dùng skill aidlc, hoặc có sửa code mà cả phiên chưa đọc steering. User cũng có thể yêu cầu trực tiếp ("ghi retro").
 
 **Ghi im lặng:** không hỏi user, không giải thích. Ghi xong chỉ báo một dòng: `Đã ghi retro: {đường dẫn file}`. Không ghi thì kết thúc, không nói gì.
 
 ## Khi nào ghi
 
 Ghi khi tin nhắn gần nhất của user chỉ ra output (tài liệu hoặc code) do skill aidlc tạo trong phiên này bị sai, thiếu, thừa hoặc không đúng ý, và AI phải sửa.
+
+Stop hook báo **vi phạm steering** (sửa code khi phiên chưa đọc steering) → luôn ghi một issue, không cần user sửa: `skill: steering-rule`, `artifact`: các file code đã sửa, `what: Sửa code khi chưa đọc steering`, `evidence: "Stop hook: chưa đọc steering"`, `root_cause: not-followed`, `target: feedback`. Mục đích là thống kê mức độ vi phạm.
 
 Không ghi khi:
 - User đổi ý hoặc thêm yêu cầu mới. Output không sai, chỉ là yêu cầu khác đi.

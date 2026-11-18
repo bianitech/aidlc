@@ -16,6 +16,6 @@ Khi user yêu cầu phát triển phần mềm (steering, spec, triển khai, fi
 
 ## Steering là project rules
 
-Nếu có thư mục steering (`steering_dir` trong `aidlc.config.yml`, mặc định `docs/steerings`): khi làm việc liên quan đến dự án, đọc `overview.md` và steering của project đang làm (`{steering_dir}/{project}/*.md`; project = phần trước `_` của tên detail, hoặc project có đường dẫn code chứa file đang sửa theo `overview.md`; không rõ → hỏi user), rồi tuân thủ như project rules.
+Nếu có thư mục steering (`steering_dir` trong `aidlc.config.yml`, mặc định `docs/steerings`): **trước khi phân tích, thiết kế, lên giải pháp hoặc sửa code cho dự án, PHẢI đọc steering, kể cả với thay đổi nhỏ, việc làm theo mockup hay Vibe code. Không được tự đánh giá là "nhỏ" để bỏ qua.** Đọc `overview.md` và steering của project đang làm (`{steering_dir}/{project}/*.md`; project = phần trước `_` của tên detail, hoặc project có đường dẫn code chứa file đang sửa theo `overview.md`; không rõ → hỏi user), rồi tuân thủ như project rules.
 
 Khi project rule (CLAUDE.md, rules) và steering cùng đề cập một tiêu chí nhưng khác nhau → project rule thắng; phần steering không xung đột vẫn có hiệu lực.

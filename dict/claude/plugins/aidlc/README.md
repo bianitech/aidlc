@@ -262,13 +262,16 @@ Each document is written from one viewpoint, for one group of readers, so they c
 
 ## 7. Automatic behavior (hooks)
 
-The plugin installs 3 hooks, which run in every Claude Code session with the plugin enabled:
+The plugin installs 5 hooks, which run in every Claude Code session with the plugin enabled:
 
 | When | What the plugin does |
 |------|----------------------|
 | Session starts | Loads rules: prefer the AIDLC process, treat steering files as project rules (CLAUDE.md and the project's rules still win on conflict) |
+| You send a request, the repo has a steering directory and the session has not read it | Injects the content of `overview.md` and the list of steering files into context, reminding Claude to read steering before analyzing, choosing a solution or coding — even for small changes |
+| Claude is about to edit a code file in the repo while the session has not read steering | Blocks that edit (once per session) and lists the steering files to read |
 | Claude has just created `details/*/tasks.md` | Reminds Claude to ask you once: do you want to create test cases |
 | End of a turn that edited code files | If the change is significant, Claude proposes a review and test cases; small changes are skipped |
+| End of a turn that edited code while the whole session has not read steering | Claude writes a violation retro log (without asking), reads steering, re-checks the changes and tells you if anything contradicts steering |
 | End of a turn that edited files, in a session that used an aidlc skill | If you just corrected a skill's output, Claude writes a retro log (without asking) — see [section 6.1](#61-retro--auto-updating-perspective) |
 
 Each proposal is asked only once — if you decline, Claude does not bring it up again. The end-of-turn hook costs Claude an extra short processing turn whenever code is edited, or files are edited in a session that used an aidlc skill.

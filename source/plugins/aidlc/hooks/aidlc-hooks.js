@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// AIDLC plugin hooks. Usage: node aidlc-hooks.js <session-start|post-tool-use|stop>
+// AIDLC plugin hooks. Usage: node aidlc-hooks.js <session-start|user-prompt-submit|pre-tool-use|post-tool-use|stop>
 // Đọc JSON input từ stdin, in JSON output ra stdout. Lỗi bất kỳ → exit 0 im lặng để không chặn phiên.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,9 +13,75 @@ const EDIT_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const norm = (p) => String(p || '').replace(/\\/g, '/');
 const out = (obj) => process.stdout.write(JSON.stringify(obj));
 
-function sessionStart() {
-  const text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
+// Steering của repo đang mở: { abs, files } hoặc null nếu repo không có thư mục steering.
+function steeringInfo(cwd) {
+  if (!cwd) return null;
+  let rel = 'docs/steerings';
+  try {
+    const m = fs.readFileSync(path.join(cwd, 'aidlc.config.yml'), 'utf8').match(/^steering_dir:\s*["']?([^\s"'#]+)/m);
+    if (m) rel = m[1];
+  } catch (_) { /* không có config → mặc định */ }
+  const abs = norm(path.resolve(cwd, rel)).replace(/\/$/, '');
+  if (!fs.existsSync(abs)) return null;
+  const files = [];
+  for (const d of fs.readdirSync(abs, { withFileTypes: true })) {
+    if (d.isFile() && d.name.endsWith('.md')) files.push(`${abs}/${d.name}`);
+    else if (d.isDirectory()) {
+      for (const f of fs.readdirSync(path.join(abs, d.name))) if (f.endsWith('.md')) files.push(`${abs}/${d.name}/${f}`);
+    }
+  }
+  return { abs, files };
+}
+
+const STEERING_RULE =
+  'Trước khi phân tích, thiết kế, lên giải pháp hoặc sửa code cho dự án, PHẢI đọc steering, kể cả với thay đổi nhỏ, ' +
+  'làm theo mockup hay Vibe code. Không được tự đánh giá là "nhỏ" để bỏ qua.';
+
+function sessionStart(input) {
+  let text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
+  const info = steeringInfo(input.cwd);
+  if (info) text += `\nRepo này có steering tại \`${info.abs}\`.\n`;
   out({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } });
+}
+
+// Nạp overview.md + danh sách file steering mỗi lượt, cho tới khi phiên đã đọc steering.
+function userPromptSubmit(input) {
+  const info = steeringInfo(input.cwd);
+  if (!info || steeringRead(readTranscript(input.transcript_path || ''), info)) return;
+  const overviewPath = `${info.abs}/overview.md`;
+  const overview = fs.existsSync(overviewPath) ? fs.readFileSync(overviewPath, 'utf8').slice(0, 8000) : '';
+  const others = info.files.filter((f) => f !== overviewPath);
+  out({
+    hookSpecificOutput: {
+      hookEventName: 'UserPromptSubmit',
+      additionalContext:
+        `AIDLC steering: ${STEERING_RULE} Yêu cầu không liên quan đến code/tài liệu của dự án thì bỏ qua.\n` +
+        `Đọc steering của project đang làm (xác định project theo overview.md) trong: ${others.join(', ') || '(chưa có)'}\n` +
+        (overview ? `\n--- ${overviewPath} ---\n${overview}` : ''),
+    },
+  });
+}
+
+// Chốt chặn cuối: sửa file code trong repo khi phiên chưa đọc steering → chặn một lần mỗi phiên.
+function preToolUse(input) {
+  const info = steeringInfo(input.cwd);
+  const ti = input.tool_input || {};
+  const raw = ti.file_path || ti.notebook_path;
+  if (!info || !raw || !input.session_id || !input.transcript_path) return;
+  const file = norm(path.resolve(input.cwd, raw)).toLowerCase();
+  if (DOC_EXT.has(path.extname(file)) || !file.startsWith(norm(path.resolve(input.cwd)).toLowerCase() + '/')) return;
+  const marker = path.join(os.tmpdir(), `aidlc-steering-gate-${String(input.session_id).replace(/[^\w-]/g, '')}`);
+  if (fs.existsSync(marker) || steeringRead(readTranscript(input.transcript_path), info)) return;
+  fs.writeFileSync(marker, '');
+  out({
+    hookSpecificOutput: {
+      hookEventName: 'PreToolUse',
+      permissionDecision: 'deny',
+      permissionDecisionReason:
+        `AIDLC: chưa đọc steering. ${STEERING_RULE} Đọc ${info.abs}/overview.md và steering của project đang làm ` +
+        `(${info.files.join(', ')}), rà lại giải pháp theo steering rồi mới sửa code.`,
+    },
+  });
 }
 
 function postToolUse(input) {
@@ -36,11 +103,19 @@ const RETRO_LOG_GUIDE = norm(path.join(__dirname, '..', 'skills', 'retro', 'refe
 
 function readTranscript(transcriptPath) {
   const entries = [];
+  if (!fs.existsSync(transcriptPath)) return entries; // lượt đầu: transcript có thể chưa được tạo
   for (const l of fs.readFileSync(transcriptPath, 'utf8').split('\n')) {
     if (!l) continue;
     try { entries.push(JSON.parse(l)); } catch (_) { /* bỏ qua dòng hỏng */ }
   }
   return entries;
+}
+
+// Phiên đã có tool (không phải sửa file) chạm vào thư mục steering: Read, Grep, Glob, Bash cat...
+function steeringRead(entries, info) {
+  const dir = info.abs.toLowerCase();
+  return entries.some((e) => toolUses(e).some((b) =>
+    !EDIT_TOOLS.has(b.name) && JSON.stringify(b.input).replace(/\\+/g, '/').toLowerCase().includes(dir)));
 }
 
 const toolUses = (e) =>
@@ -95,6 +170,14 @@ function stop(input) {
       '(khuyên mở session mới để tránh thiên kiến), và nếu spec chưa có test case cho phần này thì đề xuất aidlc:testcase.'
     );
   }
+  const info = code.length && steeringInfo(input.cwd);
+  if (info && !steeringRead(entries, info)) {
+    tasks.push(
+      `Steering: lượt này đã sửa code nhưng cả phiên chưa đọc steering (${info.abs}). ` +
+      `Đọc ${RETRO_LOG_GUIDE} và ghi retro log vi phạm steering (session ${String(input.session_id || 'unknown').slice(0, 8)}), không hỏi user; ` +
+      'sau đó đọc steering của project, rà lại thay đổi vừa làm và báo user nếu có điểm trái steering.'
+    );
+  }
   if (usedAidlcSkill(entries)) {
     tasks.push(
       'Retro: nếu tin nhắn gần nhất của user sửa, chê hoặc yêu cầu làm lại output (tài liệu/code) do skill aidlc tạo ' +
@@ -108,7 +191,10 @@ function stop(input) {
   });
 }
 
-const handlers = { 'session-start': sessionStart, 'post-tool-use': postToolUse, stop };
+const handlers = {
+  'session-start': sessionStart, 'user-prompt-submit': userPromptSubmit, 'pre-tool-use': preToolUse,
+  'post-tool-use': postToolUse, stop,
+};
 
 let raw = '';
 process.stdin.on('data', (d) => { raw += d; });

@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [6.2.0]
+
+### Changed
+
+- **Reading steering is a mandatory first step** (step 2 Explore context, step 0): applies to every flow, including light change, following a mockup, Vibe code; do not classify a request as "small" to skip it. Vibe code step 1 reminds to read steering before choosing a solution.
+
 ## [6.1.1]
 
 ### Changed

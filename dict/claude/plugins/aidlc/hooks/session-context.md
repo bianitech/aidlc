@@ -16,6 +16,6 @@ When the user asks for software development work (steering, spec, implementation
 
 ## Steering is project rules
 
-If a steering directory exists (`steering_dir` in `aidlc.config.yml`, default `docs/steerings`): when working on anything related to the project, read `overview.md` and the steering of the current project (`{steering_dir}/{project}/*.md`; project = the part of the detail name before `_`, or the project whose code path in `overview.md` contains the files being edited; unclear → ask the user), then follow them as project rules.
+If a steering directory exists (`steering_dir` in `aidlc.config.yml`, default `docs/steerings`): **before analyzing, designing, choosing a solution or editing code for the project, you MUST read steering, even for small changes, following a mockup or Vibe code. Do not judge a request as "small" to skip it.** Read `overview.md` and the steering of the current project (`{steering_dir}/{project}/*.md`; project = the part of the detail name before `_`, or the project whose code path in `overview.md` contains the files being edited; unclear → ask the user), then follow them as project rules.
 
 When a project rule (CLAUDE.md, rules) and steering both address the same criterion but differ → the project rule wins; the non-conflicting parts of steering still apply.

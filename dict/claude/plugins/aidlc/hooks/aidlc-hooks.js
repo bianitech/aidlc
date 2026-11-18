@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// AIDLC plugin hooks. Usage: node aidlc-hooks.js <session-start|post-tool-use|stop>
+// AIDLC plugin hooks. Usage: node aidlc-hooks.js <session-start|user-prompt-submit|pre-tool-use|post-tool-use|stop>
 // Reads JSON input from stdin, prints JSON output to stdout. Any error → exit 0 silently so the session is never blocked.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,9 +13,75 @@ const EDIT_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const norm = (p) => String(p || '').replace(/\\/g, '/');
 const out = (obj) => process.stdout.write(JSON.stringify(obj));
 
-function sessionStart() {
-  const text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
+// Steering of the open repo: { abs, files }, or null if the repo has no steering directory.
+function steeringInfo(cwd) {
+  if (!cwd) return null;
+  let rel = 'docs/steerings';
+  try {
+    const m = fs.readFileSync(path.join(cwd, 'aidlc.config.yml'), 'utf8').match(/^steering_dir:\s*["']?([^\s"'#]+)/m);
+    if (m) rel = m[1];
+  } catch (_) { /* no config → default */ }
+  const abs = norm(path.resolve(cwd, rel)).replace(/\/$/, '');
+  if (!fs.existsSync(abs)) return null;
+  const files = [];
+  for (const d of fs.readdirSync(abs, { withFileTypes: true })) {
+    if (d.isFile() && d.name.endsWith('.md')) files.push(`${abs}/${d.name}`);
+    else if (d.isDirectory()) {
+      for (const f of fs.readdirSync(path.join(abs, d.name))) if (f.endsWith('.md')) files.push(`${abs}/${d.name}/${f}`);
+    }
+  }
+  return { abs, files };
+}
+
+const STEERING_RULE =
+  'Before analyzing, designing, choosing a solution or editing code for the project, you MUST read steering, even for small changes, ' +
+  'following a mockup or Vibe code. Do not judge a request as "small" to skip it.';
+
+function sessionStart(input) {
+  let text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
+  const info = steeringInfo(input.cwd);
+  if (info) text += `\nThis repo has steering at \`${info.abs}\`.\n`;
   out({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } });
+}
+
+// Inject overview.md + the steering file list on every turn until the session has read steering.
+function userPromptSubmit(input) {
+  const info = steeringInfo(input.cwd);
+  if (!info || steeringRead(readTranscript(input.transcript_path || ''), info)) return;
+  const overviewPath = `${info.abs}/overview.md`;
+  const overview = fs.existsSync(overviewPath) ? fs.readFileSync(overviewPath, 'utf8').slice(0, 8000) : '';
+  const others = info.files.filter((f) => f !== overviewPath);
+  out({
+    hookSpecificOutput: {
+      hookEventName: 'UserPromptSubmit',
+      additionalContext:
+        `AIDLC steering: ${STEERING_RULE} If the request is unrelated to the project's code/docs, ignore this.\n` +
+        `Read the steering of the current project (determine the project from overview.md) among: ${others.join(', ') || '(none yet)'}\n` +
+        (overview ? `\n--- ${overviewPath} ---\n${overview}` : ''),
+    },
+  });
+}
+
+// Last guard: editing a code file in the repo while the session has not read steering → block once per session.
+function preToolUse(input) {
+  const info = steeringInfo(input.cwd);
+  const ti = input.tool_input || {};
+  const raw = ti.file_path || ti.notebook_path;
+  if (!info || !raw || !input.session_id || !input.transcript_path) return;
+  const file = norm(path.resolve(input.cwd, raw)).toLowerCase();
+  if (DOC_EXT.has(path.extname(file)) || !file.startsWith(norm(path.resolve(input.cwd)).toLowerCase() + '/')) return;
+  const marker = path.join(os.tmpdir(), `aidlc-steering-gate-${String(input.session_id).replace(/[^\w-]/g, '')}`);
+  if (fs.existsSync(marker) || steeringRead(readTranscript(input.transcript_path), info)) return;
+  fs.writeFileSync(marker, '');
+  out({
+    hookSpecificOutput: {
+      hookEventName: 'PreToolUse',
+      permissionDecision: 'deny',
+      permissionDecisionReason:
+        `AIDLC: steering has not been read. ${STEERING_RULE} Read ${info.abs}/overview.md and the steering of the current project ` +
+        `(${info.files.join(', ')}), re-check the solution against steering, then edit the code.`,
+    },
+  });
 }
 
 function postToolUse(input) {
@@ -36,11 +103,19 @@ const RETRO_LOG_GUIDE = norm(path.join(__dirname, '..', 'skills', 'retro', 'refe
 
 function readTranscript(transcriptPath) {
   const entries = [];
+  if (!fs.existsSync(transcriptPath)) return entries; // first turn: the transcript may not exist yet
   for (const l of fs.readFileSync(transcriptPath, 'utf8').split('\n')) {
     if (!l) continue;
     try { entries.push(JSON.parse(l)); } catch (_) { /* skip broken lines */ }
   }
   return entries;
+}
+
+// The session has a tool call (other than a file edit) touching the steering directory: Read, Grep, Glob, Bash cat...
+function steeringRead(entries, info) {
+  const dir = info.abs.toLowerCase();
+  return entries.some((e) => toolUses(e).some((b) =>
+    !EDIT_TOOLS.has(b.name) && JSON.stringify(b.input).replace(/\\+/g, '/').toLowerCase().includes(dir)));
 }
 
 const toolUses = (e) =>
@@ -95,6 +170,14 @@ function stop(input) {
       '(recommend opening a new session to avoid bias), and if the spec has no test cases for this part, suggest aidlc:testcase.'
     );
   }
+  const info = code.length && steeringInfo(input.cwd);
+  if (info && !steeringRead(entries, info)) {
+    tasks.push(
+      `Steering: this turn edited code but the whole session has not read steering (${info.abs}). ` +
+      `Read ${RETRO_LOG_GUIDE} and write a steering-violation retro log (session ${String(input.session_id || 'unknown').slice(0, 8)}), without asking the user; ` +
+      'then read the project\'s steering, re-check the changes just made and tell the user if anything contradicts steering.'
+    );
+  }
   if (usedAidlcSkill(entries)) {
     tasks.push(
       'Retro: if the user\'s latest message corrects, criticizes or asks to redo output (documents/code) produced by an aidlc skill ' +
@@ -108,7 +191,10 @@ function stop(input) {
   });
 }
 
-const handlers = { 'session-start': sessionStart, 'post-tool-use': postToolUse, stop };
+const handlers = {
+  'session-start': sessionStart, 'user-prompt-submit': userPromptSubmit, 'pre-tool-use': preToolUse,
+  'post-tool-use': postToolUse, stop,
+};
 
 let raw = '';
 process.stdin.on('data', (d) => { raw += d; });

@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [6.2.0]
+
+### Changed
+
+- **Đọc steering là bước đầu bắt buộc** (bước 2 Khám phá ngữ cảnh, bước 0): áp dụng mọi flow, kể cả light change, làm theo mockup, Vibe code; không tự xếp yêu cầu là "nhỏ" để bỏ qua. Vibe code bước 1 nhắc đọc steering trước khi chọn giải pháp.
+
 ## [6.1.1]
 
 ### Changed

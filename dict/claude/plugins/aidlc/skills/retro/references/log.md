@@ -1,12 +1,14 @@
 # aidlc:retro — Write retro log
 
-The Stop hook calls this file when the last turn edited files in a session that used an aidlc skill. The user can also request it directly ("ghi retro").
+The Stop hook calls this file when the last turn edited files in a session that used an aidlc skill, or edited code while the whole session has not read steering. The user can also request it directly ("ghi retro").
 
 **Write silently:** do not ask the user, do not explain. When done, report only one line: `Retro logged: {file path}`. If nothing is written, finish without saying anything.
 
 ## When to write
 
 Write when the user's latest message points out that output (documents or code) produced by an aidlc skill in this session is wrong, missing something, has something extra, or is not what they meant, and the AI has to fix it.
+
+When the Stop hook reports a **steering violation** (code edited while the session has not read steering) → always write one issue, no user correction needed: `skill: steering-rule`, `artifact`: the edited code files, `what: Edited code without reading steering`, `evidence: "Stop hook: steering not read"`, `root_cause: not-followed`, `target: feedback`. The purpose is to track how often this happens.
 
 Do not write when:
 - The user changes their mind or adds a new requirement. The output is not wrong; the request just changed.

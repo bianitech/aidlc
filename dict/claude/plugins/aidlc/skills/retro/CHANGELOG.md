@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-retro` skill. The format is based on [Keep a Changelog](https://keepachangelog.com/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0]
+
+### Added
+
+- **Steering-violation retro log** (`references/log.md`): when the Stop hook reports code edited while the session has not read steering → write an issue `skill: steering-rule`, `root_cause: not-followed`, without needing a user correction, to track how often it happens.
+
 ## [1.0.0]
 
 ### Added

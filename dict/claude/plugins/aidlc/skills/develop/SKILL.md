@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.1.1
+version: 6.2.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -124,6 +124,7 @@ When the brief lacks minimum context — main persona/actor, related stack/compo
 
 Read related files/modules before drafting a spec/plan or writing code:
 
+0. **Read steering first** per `shared/conventions.md` § Read steering — mandatory for every flow, including light change, following a mockup or Vibe code. Do not judge the request as "small" to skip it: steering guides analysis and the solution, not only coding.
 1. Identify files/modules that will be modified or extended (based on the request and steering) — and at the same time estimate the **actual impact scope** (number of files, diff — excluding test files/code; whether DB/API/business flow/cross-module is touched) to classify the flow. Quick Flow: exploration focus depends on the provisional sub-flow — § Quick Flow by sub-flow.
 2. Read existing interfaces, exports, patterns, conventions — do not assume structure from the brief or steering alone.
 3. Note surprises (naming, patterns, dependencies) that may affect requirements or design.
@@ -207,7 +208,7 @@ Read the flow file of the confirmed flow (table in step 1) and follow it up to t
 
 Applies when § Decision tree confirms a light change. Do not create a plan/spec file.
 
-1. **Edit code** — per steering and `references/code-criteria.md`.
+1. **Edit code** — per steering (read in step 2 Explore context; if not read yet, read it now, before choosing a solution) and `references/code-criteria.md`.
 2. **Check** — run the related lint/test using the commands in steering (`tech.md`), if the repo has them.
 3. **Report to the user** — 2–3 lines: files edited, what changed, lint/test results.
 

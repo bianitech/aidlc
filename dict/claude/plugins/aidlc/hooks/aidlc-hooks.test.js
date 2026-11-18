@@ -51,6 +51,39 @@ o = run('stop', { transcript_path: viaCommand });
 assert(o.includes('(1) Review:') && o.includes('(2) Retro:'), 'retro + review: ' + o);
 assert.strictEqual(run('stop', { transcript_path: jsonl([skill('aidlc:retro'), user('x'), tool('Edit', '/p/docs/perspectives/review.md')]) }), '');
 
+// Steering: repo has docs/steerings → inject on user prompt, block code edits once, Stop writes a violation retro log
+const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'aidlc-repo-'));
+fs.mkdirSync(path.join(repo, 'docs', 'steerings', 'web'), { recursive: true });
+fs.writeFileSync(path.join(repo, 'docs', 'steerings', 'overview.md'), 'OVERVIEW-CONTENT');
+fs.writeFileSync(path.join(repo, 'docs', 'steerings', 'web', 'tech.md'), 'x');
+const noSteering = fs.mkdtempSync(path.join(os.tmpdir(), 'aidlc-repo-'));
+const readSteering = { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Read', input: { file_path: path.join(repo, 'docs', 'steerings', 'overview.md') } }] } };
+const empty = jsonl([user('thêm nút')]);
+const afterRead = jsonl([user('thêm nút'), readSteering]);
+
+assert(JSON.parse(run('session-start', { cwd: repo })).hookSpecificOutput.additionalContext.includes('/docs/steerings`'));
+o = run('user-prompt-submit', { cwd: repo, transcript_path: empty });
+assert(o.includes('OVERVIEW-CONTENT') && o.includes('web/tech.md') && o.includes('MUST read steering'), 'ups: ' + o);
+assert(run('user-prompt-submit', { cwd: repo, transcript_path: path.join(repo, 'chua-co.jsonl') }).includes('OVERVIEW-CONTENT'), 'ups first turn');
+assert.strictEqual(run('user-prompt-submit', { cwd: repo, transcript_path: afterRead }), '');
+assert.strictEqual(run('user-prompt-submit', { cwd: noSteering, transcript_path: empty }), '');
+
+const sid = 'test-' + Date.now();
+const pre = (file, transcript, session_id = sid) =>
+  run('pre-tool-use', { cwd: repo, session_id, transcript_path: transcript, tool_name: 'Edit', tool_input: { file_path: path.join(repo, file) } });
+assert.strictEqual(pre('src/a.ts', afterRead, sid + 'r'), '');
+assert.strictEqual(pre('docs/x.md', empty), '');
+o = pre('src/a.ts', empty);
+assert(JSON.parse(o).hookSpecificOutput.permissionDecision === 'deny' && o.includes('overview.md'), 'pre deny: ' + o);
+assert.strictEqual(pre('src/a.ts', empty), '', 'block only once per session');
+assert.strictEqual(run('pre-tool-use', { cwd: repo, session_id: sid + 'o', transcript_path: empty, tool_input: { file_path: path.join(noSteering, 'a.ts') } }), '');
+
+const codeNoRead = jsonl([user('thêm nút'), tool('Edit', path.join(repo, 'src', 'a.ts'))]);
+o = run('stop', { cwd: repo, transcript_path: codeNoRead, session_id: 'abcdef123456' });
+assert(o.includes('Steering:') && o.includes('session abcdef12'), 'stop steering: ' + o);
+const codeAfterRead = jsonl([user('thêm nút'), readSteering, tool('Edit', path.join(repo, 'src', 'a.ts'))]);
+assert(!run('stop', { cwd: repo, transcript_path: codeAfterRead }).includes('Steering:'));
+
 // Broken input / missing file → silent, exit 0
 assert.strictEqual(run('stop', 'not json'), '');
 assert.strictEqual(run('stop', { transcript_path: '/khong/ton/tai.jsonl' }), '');

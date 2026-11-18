@@ -262,13 +262,16 @@ Mỗi tài liệu được viết từ một góc nhìn, cho một nhóm ngườ
 
 ## 7. Hành vi tự động (hook)
 
-Plugin cài 3 hook, chạy trong mọi phiên Claude Code có bật plugin:
+Plugin cài 5 hook, chạy trong mọi phiên Claude Code có bật plugin:
 
 | Khi | Plugin làm gì |
 |-----|---------------|
 | Mở phiên | Nạp quy tắc: ưu tiên quy trình AIDLC, coi file steering là project rule (CLAUDE.md và rule của dự án vẫn thắng khi mâu thuẫn) |
+| Bạn gửi yêu cầu, repo có thư mục steering mà phiên chưa đọc | Nạp nội dung `overview.md` và danh sách file steering vào context, nhắc Claude đọc steering trước khi phân tích, lên giải pháp hay code — kể cả thay đổi nhỏ |
+| Claude sắp sửa file code trong repo mà phiên chưa đọc steering | Chặn lần sửa đó (một lần mỗi phiên) và liệt kê file steering cần đọc |
 | Claude vừa tạo `details/*/tasks.md` | Nhắc Claude hỏi bạn một lần: có muốn tạo test case không |
 | Cuối lượt có sửa file code | Nếu thay đổi đáng kể, Claude đề xuất review và test case; thay đổi nhỏ thì bỏ qua |
+| Cuối lượt có sửa file code mà cả phiên chưa đọc steering | Claude ghi retro log vi phạm (không hỏi), đọc steering rồi rà lại thay đổi và báo bạn nếu có điểm trái steering |
 | Cuối lượt có sửa file, trong phiên có dùng skill aidlc | Nếu bạn vừa sửa output của skill, Claude ghi retro log (không hỏi) — xem [mục 6.1](#61-retro--tự-cập-nhật-perspective) |
 
 Mỗi đề xuất chỉ hỏi một lần — từ chối thì Claude không nhắc lại. Hook cuối lượt tốn thêm một lượt xử lý ngắn của Claude mỗi khi có sửa code, hoặc sửa file trong phiên có dùng skill aidlc.
