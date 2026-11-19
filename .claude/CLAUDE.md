@@ -84,7 +84,5 @@ ai-skills/
 
 ## Quy tắc giao tiếp & ngôn ngữ
 
-- Luôn trao đổi với người dùng bằng **tiếng Việt**, giọng văn tự nhiên, rõ ràng
 - **Thư mục `source/`**: Nội dung skill, rule, steering viết bằng **tiếng Việt**
 - **Thư mục `dict/`**: Các bản dẫn xuất (distribution) sử dụng **tiếng Anh**
-- Tên file, tên thư mục, và các identifier kỹ thuật luôn dùng tiếng Anh (kebab-case)

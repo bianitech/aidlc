@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-11-18T11:39:06Z",
+  "last_sync": "2026-11-19T01:02:11Z",
   "skill_version": "1.1.0",
   "entries": {
     "skills/content-editing": {
@@ -105,8 +105,8 @@
     "rules/communication.md": {
       "platforms": {
         "claude": {
-          "version": "1.1.0",
-          "synced_at": "2026-11-05T00:00:00Z"
+          "version": "1.2.0",
+          "synced_at": "2026-11-19T01:02:11Z"
         },
         "cursor": {
           "version": "1.1.0",
@@ -194,6 +194,14 @@
         "claude": {
           "version": "c15c624c4955b770c78956d99191653d",
           "synced_at": "2026-11-18T11:39:06Z"
+        }
+      }
+    },
+    "rules/context-optimization.md": {
+      "platforms": {
+        "claude": {
+          "version": "1.0.0",
+          "synced_at": "2026-11-19T01:02:11Z"
         }
       }
     }
