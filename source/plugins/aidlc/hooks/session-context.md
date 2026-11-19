@@ -6,10 +6,10 @@ Khi user yêu cầu phát triển phần mềm (steering, spec, triển khai, fi
 
 | Yêu cầu của user | Skill |
 |------------------|-------|
-| Steering, requirements/design/tasks, triển khai theo `tasks.md`, fix bug, CR, tính năng nhỏ | `aidlc:develop` |
+| Steering, requirements/design/tasks, triển khai theo `tasks.md`, fix bug, "lỗi", "crash", hotfix, CR, tính năng nhỏ | `aidlc:develop` |
 | SRS, BD, đặc tả màn hình/chức năng, xuất DOCX | `aidlc:spec` |
-| Test case, test plan, QA, xuất Excel test case | `aidlc:testcase` |
-| Review code (nói thẳng hoặc ngụ ý: "code này ổn không?", chuẩn bị merge/ship) | `aidlc:review` — dùng skill thay vì tự review |
+| Test case, "gen test case", test plan, QA, xuất Excel test case | `aidlc:testcase` |
+| Review code (nói thẳng: "review đi", "check code"; hoặc ngụ ý: "code này ổn không?", chuẩn bị merge/ship/push) | `aidlc:review` — dùng skill thay vì tự review |
 | Tổng hợp retro, cập nhật perspective từ retro log, feedback cho skill | `aidlc:retro` |
 
 - Đề xuất review / test case sau khi code: chỉ hỏi một lần, không nhắc lại nếu user từ chối.

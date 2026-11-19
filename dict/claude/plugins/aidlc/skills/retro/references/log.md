@@ -1,6 +1,6 @@
 # aidlc:retro — Write retro log
 
-The Stop hook calls this file when the last turn edited files in a session that used an aidlc skill, or edited code while the whole session has not read steering. The user can also request it directly ("ghi retro").
+The Stop hook calls this file when the last turn re-edited a file edited in an earlier turn in a session that used an aidlc skill, or edited code while the whole session has not read steering. The user can also request it directly ("ghi retro").
 
 **Write silently:** do not ask the user, do not explain. When done, report only one line: `Retro logged: {file path}`. If nothing is written, finish without saying anything.
 

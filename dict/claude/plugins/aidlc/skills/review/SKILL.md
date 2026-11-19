@@ -1,13 +1,19 @@
 ---
 name: review
-version: 5.2.1
+version: 5.2.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Code review skill that generates a 3-part report: (1) AI Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Dev Self-Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Tech Review — suggestions for the tech lead reviewing the merge request. Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a report-{task}-YYMMDD-HHmm.md file in {detail_dir}/reviews/ (default: docs/specs/{spec}/details/{detail}/reviews/). Always trigger when the user mentions: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — even when phrased briefly like "review đi", "check code", "kiểm tra đi", or "cho tôi xem kết quả review"; or when a review is implied: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
+  Reviews code and generates a 3-part report (AI Review, Dev Self-Review, Tech Review); use when the user asks for a review or implies one before merging.
 ---
 
 # aidlc:review
+
+## When to use
+
+The report contains: (1) AI Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Dev Self-Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Tech Review — suggestions for the tech lead reviewing the merge request. Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a `report-{task}-YYMMDD-HHmm.md` file in `{detail_dir}/reviews/`.
+
+Use when the user mentions: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — even when phrased briefly like "review đi", "check code", "kiểm tra đi", "cho tôi xem kết quả review"; or when a review is implied: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 
 ## Path variables
 

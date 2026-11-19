@@ -1,17 +1,10 @@
 {
-  "description": "AIDLC: nạp quy tắc AIDLC khi mở phiên, nạp steering khi user gửi yêu cầu, chặn sửa code khi chưa đọc steering, nhắc test case khi tạo tasks.md, đề xuất review/test case sau khi sửa code",
+  "description": "AIDLC: nạp quy tắc AIDLC và steering khi mở phiên, chặn sửa code khi chưa đọc steering, nhắc test case khi tạo tasks.md, đề xuất review/test case sau khi sửa code",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" session-start", "timeout": 10 }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" user-prompt-submit", "timeout": 10 }
         ]
       }
     ],

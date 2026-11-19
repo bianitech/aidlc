@@ -1,13 +1,17 @@
 ---
 name: retro
-version: 1.1.0
+version: 1.1.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Skill tự cải tiến của AIDLC. Ghi retro log khi user sửa/chê/yêu cầu làm lại output (tài liệu hoặc code) do skill aidlc tạo (Stop hook tự gọi, không hỏi user); khi user gọi /aidlc:retro thì đưa bài học từ retro log vào file perspective của dự án và ghi feedback cho plugin owner. Kích hoạt khi user nói: "retro", "aidlc retro", "tổng hợp retro", "cập nhật perspective từ retro", "rút kinh nghiệm", "ghi retro", "feedback cho skill".
+  Skill tự cải tiến của AIDLC: ghi retro log khi user sửa/chê output của skill aidlc, và tổng hợp bài học vào perspective khi gọi /aidlc:retro.
 ---
 
 # aidlc:retro
+
+## Khi nào dùng
+
+Ghi retro log khi user sửa/chê/yêu cầu làm lại output (tài liệu hoặc code) do skill aidlc tạo (Stop hook tự gọi, không hỏi user); khi user gọi /aidlc:retro thì đưa bài học từ retro log vào file perspective của dự án và ghi feedback cho plugin owner. Từ khoá: "retro", "aidlc retro", "tổng hợp retro", "cập nhật perspective từ retro", "rút kinh nghiệm", "ghi retro", "feedback cho skill".
 
 ## Biến đường dẫn
 

@@ -1,5 +1,5 @@
 ---
-version: 1.4.1
+version: 1.4.2
 description: >-
   Trigger skill aidlc-review khi user yêu cầu review code trực tiếp, hoặc đề xuất sau khi có code mới —
   bất kể nguồn gốc: implement theo tasks.md, dev tự viết, vibe coding, AI-generated, hay bất kỳ thay đổi code nào.
@@ -14,7 +14,7 @@ alwaysApply: true
 Khi user **chủ động yêu cầu review code** — dù nói thẳng hay ngụ ý — hãy **kích hoạt ngay skill `aidlc-review`** thay vì tự review theo cách thông thường.
 
 Các dạng yêu cầu cần trigger:
-- Yêu cầu trực tiếp: "review code này", "review giúp tôi", "can you review", "please review", "check my code"
+- Yêu cầu trực tiếp: "review code này", "review giúp tôi", "review đi", "review lại", "review PR", "check code", "kiểm tra code", "kiểm tra đi", "can you review", "please review", "check my code"
 - Ngụ ý cần review: "code này có ổn không?", "có vấn đề gì không?", "nhìn qua code này giúp tôi", "code này có lỗi gì không?"
 - Review trước khi merge/ship: "tôi muốn merge cái này", "chuẩn bị ship", "sắp push lên"
 - Dùng `/review`, `/code-review` hoặc lệnh tương tự

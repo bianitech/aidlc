@@ -46,12 +46,18 @@ const skill = (name) => ({ type: 'assistant', message: { content: [{ type: 'tool
 const viaSkill = jsonl([user('viết fixbug'), skill('aidlc:develop'), tool('Write', '/p/fixbug_a.md'), user('thiếu case null, sửa lại'), tool('Edit', '/p/fixbug_a.md')]);
 o = run('stop', { transcript_path: viaSkill, session_id: 'abcdef123456' });
 assert(o.includes('Retro:') && o.includes('session abcdef12') && o.includes('skills/retro/references/log.md') && !o.includes('Review:'), 'retro doc: ' + o);
-const viaCommand = jsonl([user('<command-name>/aidlc:spec</command-name>'), user('sửa lại'), tool('Edit', '/p/src/a.ts')]);
+const viaCommand = jsonl([user('<command-name>/aidlc:spec</command-name>'), tool('Write', '/p/src/a.ts'), user('sửa lại'), tool('Edit', '/p/src/a.ts')]);
 o = run('stop', { transcript_path: viaCommand });
 assert(o.includes('(1) Review:') && o.includes('(2) Retro:'), 'retro + review: ' + o);
 assert.strictEqual(run('stop', { transcript_path: jsonl([skill('aidlc:retro'), user('x'), tool('Edit', '/p/docs/perspectives/review.md')]) }), '');
+// Retro chỉ khi sửa lại file đã sửa ở lượt trước
+assert.strictEqual(run('stop', { transcript_path: jsonl([user('viết fixbug'), skill('aidlc:develop'), tool('Write', '/p/fixbug_a.md'), user('viết tiếp'), tool('Write', '/p/fixbug_b.md')]) }), '');
+// Review chỉ đề xuất một lần mỗi phiên
+const rsid = 'review-' + Date.now();
+assert(run('stop', { transcript_path: withCode, session_id: rsid }).includes('Review:'), 'review lần đầu');
+assert.strictEqual(run('stop', { transcript_path: withCode, session_id: rsid }), '', 'review chỉ một lần');
 
-// Steering: repo có docs/steerings → nạp khi user gửi yêu cầu, chặn sửa code một lần, Stop ghi retro vi phạm
+// Steering: repo có docs/steerings → nạp khi mở phiên, chặn sửa code một lần, Stop ghi retro vi phạm
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'aidlc-repo-'));
 fs.mkdirSync(path.join(repo, 'docs', 'steerings', 'web'), { recursive: true });
 fs.writeFileSync(path.join(repo, 'docs', 'steerings', 'overview.md'), 'OVERVIEW-CONTENT');
@@ -61,12 +67,9 @@ const readSteering = { type: 'assistant', message: { content: [{ type: 'tool_use
 const empty = jsonl([user('thêm nút')]);
 const afterRead = jsonl([user('thêm nút'), readSteering]);
 
-assert(JSON.parse(run('session-start', { cwd: repo })).hookSpecificOutput.additionalContext.includes('/docs/steerings`'));
-o = run('user-prompt-submit', { cwd: repo, transcript_path: empty });
-assert(o.includes('OVERVIEW-CONTENT') && o.includes('web/tech.md') && o.includes('PHẢI đọc steering'), 'ups: ' + o);
-assert(run('user-prompt-submit', { cwd: repo, transcript_path: path.join(repo, 'chua-co.jsonl') }).includes('OVERVIEW-CONTENT'), 'ups lượt đầu');
-assert.strictEqual(run('user-prompt-submit', { cwd: repo, transcript_path: afterRead }), '');
-assert.strictEqual(run('user-prompt-submit', { cwd: noSteering, transcript_path: empty }), '');
+o = JSON.parse(run('session-start', { cwd: repo })).hookSpecificOutput.additionalContext;
+assert(o.includes('/docs/steerings`') && o.includes('OVERVIEW-CONTENT') && o.includes('web/tech.md') && o.includes('PHẢI đọc steering'), 'ss steering: ' + o);
+assert(!JSON.parse(run('session-start', { cwd: noSteering })).hookSpecificOutput.additionalContext.includes('AIDLC steering'));
 
 const sid = 'test-' + Date.now();
 const pre = (file, transcript, session_id = sid) =>

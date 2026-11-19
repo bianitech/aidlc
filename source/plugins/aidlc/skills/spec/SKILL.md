@@ -1,21 +1,17 @@
 ---
 name: spec
-version: 5.5.0
+version: 5.5.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Tạo mới hoặc cập nhật tài liệu đặc tả kỹ thuật (SRS và BD) cho từng màn hình
-  hoặc chức năng cụ thể. Kích hoạt khi user cần: viết SRS, viết BD, đặc tả chức năng,
-  document màn hình, viết functional requirements, viết basic design, viết spec kỹ thuật,
-  update/sửa SRS hoặc BD đã có. Cũng kích hoạt khi user cung cấp wireframe, mockup,
-  Figma và muốn đặc tả thành SRS có cấu trúc. Output theo template chuẩn hóa, áp dụng
-  cho mọi domain và loại ứng dụng. Từ khoá kích hoạt: "SRS", "tạo/viết SRS", "BD",
-  "tạo/viết BD", "basic design", "software requirements", "requirements specification",
-  "functional spec", "screen spec", "spec màn hình", "đặc tả màn hình", "thiết kế kỹ thuật",
-  "technical design", "system design", "sửa/cập nhật SRS/BD", "xuất word", "export docx".
+  Tạo hoặc cập nhật tài liệu đặc tả SRS và BD cho từng màn hình/chức năng, kể cả từ wireframe, mockup, Figma; hỗ trợ xuất DOCX.
 ---
 
 # aidlc:spec (SRS + BD cho từng màn hình / chức năng)
+
+## Khi nào dùng
+
+Dùng khi user cần: viết SRS, viết BD, đặc tả chức năng, document màn hình, viết functional requirements, viết basic design, viết spec kỹ thuật, update/sửa SRS hoặc BD đã có; hoặc cung cấp wireframe, mockup, Figma và muốn đặc tả thành SRS có cấu trúc. Từ khoá: "SRS", "tạo/viết SRS", "BD", "tạo/viết BD", "basic design", "software requirements", "requirements specification", "functional spec", "screen spec", "spec màn hình", "đặc tả màn hình", "thiết kế kỹ thuật", "technical design", "system design", "sửa/cập nhật SRS/BD", "xuất word", "export docx".
 
 ## Mục đích
 

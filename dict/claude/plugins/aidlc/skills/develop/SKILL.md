@@ -1,27 +1,19 @@
 ---
 name: develop
-version: 6.2.1
+version: 6.2.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Unified AIDLC workflow with three flows: (1) Steering Flow creates/updates
-  {steering_dir}/ (overview.md for the whole system + {project}/product.md,
-  tech.md, structure.md per project — knowledge that guides the AI, default:
-  docs/steerings/); (2) Spec Flow drafts
-  {spec_dir}/details/{detail}/ (requirements.md, design.md, tasks.md, default:
-  docs/specs/{spec}/details/{detail}/) then implements from tasks.md; (3) Quick Flow creates a
-  single plan file (fixbug / cr / plan) for small tasks. Extremely small tasks
-  (light change) use Vibe code — edit directly, no documentation file needed. Always use
-  this skill when the user mentions any AIDLC step: write requirement
-  / spec / design / tasks, create steering, update glossary or coding-standard,
-  bootstrap a new project with AI context, implement a feature from spec, update
-  architecture, fix bug, small change request, add a small feature — even when the user
-  just says something short like "tạo spec cho X", "viết requirement", "update steering",
-  "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash",
-  "hotfix", "tạo steering", "cập nhật overview.md/product.md/tech.md/structure.md", "triển khai".
+  AIDLC workflow: create/update steering, draft a spec (requirements/design/tasks) then implement it, or handle a bug fix, CR or small feature via Quick Flow.
 ---
 
 # aidlc develop (steering + spec)
+
+## When to use
+
+Three flows: (1) Steering Flow creates/updates `{steering_dir}/` (overview.md for the whole system + `{project}/product.md`, tech.md, structure.md, default `docs/steerings/`); (2) Spec Flow drafts `{spec_dir}/details/{detail}/` (requirements.md, design.md, tasks.md) then implements from tasks.md; (3) Quick Flow creates a single plan file (fixbug / cr / plan) for small tasks. Extremely small tasks (light change) use Vibe code — edit directly, no documentation file needed.
+
+Use when the user mentions any AIDLC step: write requirement / spec / design / tasks, create steering, update glossary or coding-standard, bootstrap a new project with AI context, implement a feature from spec, update architecture, fix bug, small change request, add a small feature — even when the user just says something short like "tạo spec cho X", "viết requirement", "update steering", "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash", "hotfix", "tạo steering", "cập nhật overview.md/product.md/tech.md/structure.md", "triển khai".
 
 ## Purpose
 

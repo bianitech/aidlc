@@ -1,23 +1,19 @@
 ---
 name: testcase
-version: 5.3.0
+version: 5.3.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Generate professional test cases from requirement/spec: apply 4 design methods
-  (EP/BVA/ST/EG) following a structured 8-group flow, bidirectional requirement ↔ test case
-  traceability, self-checking quality gate, deduplication, and Excel export (with or without
-  template). Accepts diverse inputs: spec markdown, spreadsheet, mockup URL, screenshot, wireframe,
-  or requirements written directly in the prompt. Always use this skill when the user mentions:
-  writing test cases, creating tests, generating test scenarios, testing a feature, QA for a
-  spec/feature, creating a test plan, exporting test cases to Excel — even when the user
-  says only something short like "tạo test cho X", "gen test case", "viết test", or
-  "kiểm thử". Also trigger on: "test case", "sinh test case", "test plan", "QA",
-  "export excel", "xuất excel", "tạo excel", "xlsx" for test cases; after a bug fix
-  (create test cases for the just-fixed bug).
+  Generate test cases from requirements/specs, mockups or a prompt description (EP/BVA/ST/EG, requirement ↔ test case traceability) and export them to Excel.
 ---
 
 # aidlc test case
+
+## When to use
+
+Applies 4 design methods (EP/BVA/ST/EG) following an 8-group flow, bidirectional requirement ↔ test case traceability, a self-checking quality gate, deduplication, and Excel export (with or without template). Inputs: spec markdown, spreadsheet, mockup URL, screenshot, wireframe, or requirements written directly in the prompt.
+
+Use when the user mentions: writing test cases, creating tests, generating test scenarios, testing a feature, QA for a spec/feature, creating a test plan, exporting test cases to Excel — even when the user says only something short like "tạo test cho X", "gen test case", "viết test", "kiểm thử". Also use on: "test case", "sinh test case", "test plan", "QA", "export excel", "xuất excel", "tạo excel", "xlsx" for test cases; after a bug fix (create test cases for the just-fixed bug).
 
 ## Read config
 

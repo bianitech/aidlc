@@ -1,21 +1,17 @@
 ---
 name: spec
-version: 5.5.0
+version: 5.5.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Create or update technical specification documents (SRS and BD) for a specific
-  screen or feature. Activate when the user needs to: write an SRS, write a BD, specify a feature,
-  document a screen, write functional requirements, write a basic design, write a technical spec,
-  update/edit an existing SRS or BD. Also activate when the user provides a wireframe, mockup,
-  or Figma design and wants it specified as a structured SRS. Output follows a standardized template,
-  applicable to any domain and application type. Trigger keywords: "SRS", "tạo/viết SRS", "BD",
-  "tạo/viết BD", "basic design", "software requirements", "requirements specification",
-  "functional spec", "screen spec", "spec màn hình", "đặc tả màn hình", "thiết kế kỹ thuật",
-  "technical design", "system design", "sửa/cập nhật SRS/BD", "xuất word", "export docx".
+  Create or update SRS and BD specification documents for a screen/feature, including from wireframes, mockups or Figma; supports DOCX export.
 ---
 
 # aidlc:spec (SRS + BD for each screen / feature)
+
+## When to use
+
+Use when the user needs to: write an SRS, write a BD, specify a feature, document a screen, write functional requirements, write a basic design, write a technical spec, update/edit an existing SRS or BD; or provides a wireframe, mockup, or Figma design and wants it specified as a structured SRS. Keywords: "SRS", "tạo/viết SRS", "BD", "tạo/viết BD", "basic design", "software requirements", "requirements specification", "functional spec", "screen spec", "spec màn hình", "đặc tả màn hình", "thiết kế kỹ thuật", "technical design", "system design", "sửa/cập nhật SRS/BD", "xuất word", "export docx".
 
 ## Purpose
 

@@ -1,27 +1,19 @@
 ---
 name: develop
-version: 6.2.1
+version: 6.2.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Quy trình AIDLC hợp nhất gồm ba flow: (1) Steering Flow tạo/cập nhật
-  {steering_dir}/ (overview.md toàn hệ thống + {project}/product.md, tech.md,
-  structure.md cho từng project — kiến thức định hướng AI, mặc định:
-  docs/steerings/); (2) Spec Flow soạn thảo
-  {spec_dir}/details/{detail}/ (requirements.md, design.md, tasks.md, mặc định:
-  docs/specs/{spec}/details/{detail}/) rồi triển khai từ tasks.md; (3) Quick Flow tạo một
-  file plan duy nhất (fixbug / cr / plan) cho task nhỏ. Task cực nhỏ
-  (light change) thì Vibe code — sửa thẳng, không cần file tài liệu. Luôn dùng
-  skill này khi người dùng đề cập bất kỳ bước nào trong AIDLC: viết requirement
-  / spec / design / tasks, tạo steering, cập nhật glossary hoặc coding-standard,
-  khởi tạo dự án mới với AI context, triển khai feature từ spec, cập nhật kiến
-  trúc, fix bug, change request nhỏ, thêm tính năng nhỏ — kể cả khi người dùng
-  chỉ nói ngắn như "tạo spec cho X", "viết requirement", "update steering",
-  "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash",
-  "hotfix", "tạo steering", "cập nhật overview.md/product.md/tech.md/structure.md", "triển khai".
+  Quy trình AIDLC: tạo/cập nhật steering, soạn spec (requirements/design/tasks) rồi triển khai, hoặc fix bug, CR, tính năng nhỏ qua Quick Flow.
 ---
 
 # aidlc develop (steering + spec)
+
+## Khi nào dùng
+
+Ba flow: (1) Steering Flow tạo/cập nhật `{steering_dir}/` (overview.md toàn hệ thống + `{project}/product.md`, tech.md, structure.md, mặc định `docs/steerings/`); (2) Spec Flow soạn `{spec_dir}/details/{detail}/` (requirements.md, design.md, tasks.md) rồi triển khai từ tasks.md; (3) Quick Flow tạo một file plan (fixbug / cr / plan) cho task nhỏ. Task cực nhỏ (light change) thì Vibe code — sửa thẳng, không cần file tài liệu.
+
+Dùng khi người dùng đề cập bất kỳ bước nào trong AIDLC: viết requirement / spec / design / tasks, tạo steering, cập nhật glossary hoặc coding-standard, khởi tạo dự án mới với AI context, triển khai feature từ spec, cập nhật kiến trúc, fix bug, change request nhỏ, thêm tính năng nhỏ — kể cả khi chỉ nói ngắn như "tạo spec cho X", "viết requirement", "update steering", "làm theo tasks.md", "bắt đầu feature mới", "fix bug", "CR nhỏ", "lỗi", "crash", "hotfix", "tạo steering", "cập nhật overview.md/product.md/tech.md/structure.md", "triển khai".
 
 ## Mục đích
 

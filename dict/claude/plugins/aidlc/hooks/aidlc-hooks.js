@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AIDLC plugin hooks. Usage: node aidlc-hooks.js <session-start|user-prompt-submit|pre-tool-use|post-tool-use|stop>
+// AIDLC plugin hooks. Usage: node aidlc-hooks.js <session-start|pre-tool-use|post-tool-use|stop>
 // Reads JSON input from stdin, prints JSON output to stdout. Any error → exit 0 silently so the session is never blocked.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -37,29 +37,21 @@ const STEERING_RULE =
   'Before analyzing, designing, choosing a solution or editing code for the project, you MUST read steering, even for small changes, ' +
   'following a mockup or Vibe code. Do not judge a request as "small" to skip it.';
 
+// Inject the AIDLC rules + steering (overview.md, file list) once per session start/compact, not again on every prompt.
 function sessionStart(input) {
   let text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
   const info = steeringInfo(input.cwd);
-  if (info) text += `\nThis repo has steering at \`${info.abs}\`.\n`;
+  if (info) {
+    const overviewPath = `${info.abs}/overview.md`;
+    const overview = fs.existsSync(overviewPath) ? fs.readFileSync(overviewPath, 'utf8').slice(0, 8000) : '';
+    const others = info.files.filter((f) => f !== overviewPath);
+    text +=
+      `\nThis repo has steering at \`${info.abs}\`.\n` +
+      `AIDLC steering: ${STEERING_RULE} If the request is unrelated to the project's code/docs, ignore this.\n` +
+      `Read the steering of the current project (determine the project from overview.md) among: ${others.join(', ') || '(none yet)'}\n` +
+      (overview ? `\n--- ${overviewPath} ---\n${overview}\n` : '');
+  }
   out({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } });
-}
-
-// Inject overview.md + the steering file list on every turn until the session has read steering.
-function userPromptSubmit(input) {
-  const info = steeringInfo(input.cwd);
-  if (!info || steeringRead(readTranscript(input.transcript_path || ''), info)) return;
-  const overviewPath = `${info.abs}/overview.md`;
-  const overview = fs.existsSync(overviewPath) ? fs.readFileSync(overviewPath, 'utf8').slice(0, 8000) : '';
-  const others = info.files.filter((f) => f !== overviewPath);
-  out({
-    hookSpecificOutput: {
-      hookEventName: 'UserPromptSubmit',
-      additionalContext:
-        `AIDLC steering: ${STEERING_RULE} If the request is unrelated to the project's code/docs, ignore this.\n` +
-        `Read the steering of the current project (determine the project from overview.md) among: ${others.join(', ') || '(none yet)'}\n` +
-        (overview ? `\n--- ${overviewPath} ---\n${overview}` : ''),
-    },
-  });
 }
 
 // Last guard: editing a code file in the repo while the session has not read steering → block once per session.
@@ -123,8 +115,8 @@ const toolUses = (e) =>
     ? e.message.content.filter((b) => b.type === 'tool_use' && b.input)
     : [];
 
-// Files written/edited since the user's latest message.
-function filesEditedThisTurn(entries) {
+// Files written/edited: before and since the user's latest message.
+function editedFiles(entries) {
   const isUserPrompt = (e) => {
     if (e.type !== 'user' || e.isMeta || !e.message) return false;
     const c = e.message.content;
@@ -132,15 +124,18 @@ function filesEditedThisTurn(entries) {
   };
   let start = 0;
   for (let i = entries.length - 1; i >= 0; i--) if (isUserPrompt(entries[i])) { start = i + 1; break; }
-  const files = new Set();
-  for (const e of entries.slice(start)) {
-    for (const b of toolUses(e)) {
-      if (!EDIT_TOOLS.has(b.name)) continue;
-      const f = norm(b.input.file_path || b.input.notebook_path);
-      if (f) files.add(f);
+  const collect = (list) => {
+    const files = new Set();
+    for (const e of list) {
+      for (const b of toolUses(e)) {
+        if (!EDIT_TOOLS.has(b.name)) continue;
+        const f = norm(b.input.file_path || b.input.notebook_path);
+        if (f) files.add(f);
+      }
     }
-  }
-  return [...files];
+    return files;
+  };
+  return { before: collect(entries.slice(0, start)), thisTurn: [...collect(entries.slice(start))] };
 }
 
 // The session used an output-producing aidlc skill (develop/spec/testcase/review) — via the Skill tool or a /aidlc:* command.
@@ -157,16 +152,19 @@ function usedAidlcSkill(entries) {
 function stop(input) {
   if (input.stop_hook_active || !input.transcript_path) return; // avoid loops
   const entries = readTranscript(input.transcript_path);
-  const files = filesEditedThisTurn(entries);
+  const { before, thisTurn: files } = editedFiles(entries);
   if (!files.length) return;
+  const sid = String(input.session_id || '').replace(/[^\w-]/g, '');
   const code = files.filter((f) => !DOC_EXT.has(path.extname(f).toLowerCase()));
   const tasks = [];
-  if (code.length) {
+  // Suggest review once per session: marker keyed by session_id, like preToolUse.
+  const reviewMarker = sid && path.join(os.tmpdir(), `aidlc-review-${sid}`);
+  if (code.length && !(reviewMarker && fs.existsSync(reviewMarker))) {
+    if (reviewMarker) fs.writeFileSync(reviewMarker, '');
     const list = code.slice(0, 10).join(', ') + (code.length > 10 ? ` (+${code.length - 10} file)` : '');
     tasks.push(
       `Review: this turn edited code: ${list}. ` +
-      'If the change is significant (not just text/copy, a single config, rename, format, log/comment, typo, or a small isolated function) ' +
-      'and in this session it has not been suggested yet or the user has not declined: add one line suggesting a review with the aidlc:review skill ' +
+      'If the change is significant (not just text/copy, a single config, rename, format, log/comment, typo, or a small isolated function): add one line suggesting a review with the aidlc:review skill ' +
       '(recommend opening a new session to avoid bias), and if the spec has no test cases for this part, suggest aidlc:testcase.'
     );
   }
@@ -178,9 +176,10 @@ function stop(input) {
       'then read the project\'s steering, re-check the changes just made and tell the user if anything contradicts steering.'
     );
   }
-  if (usedAidlcSkill(entries)) {
+  // Retro only when this turn re-edits a file edited in an earlier turn — a sign the user asked to redo the output.
+  if (files.some((f) => before.has(f)) && usedAidlcSkill(entries)) {
     tasks.push(
-      'Retro: if the user\'s latest message corrects, criticizes or asks to redo output (documents/code) produced by an aidlc skill ' +
+      'Retro: this turn re-edited a file edited earlier; if the user\'s latest message corrects, criticizes or asks to redo output (documents/code) produced by an aidlc skill ' +
       `→ read ${RETRO_LOG_GUIDE} and write a retro log (session ${String(input.session_id || 'unknown').slice(0, 8)}), without asking the user.`
     );
   }
@@ -192,7 +191,7 @@ function stop(input) {
 }
 
 const handlers = {
-  'session-start': sessionStart, 'user-prompt-submit': userPromptSubmit, 'pre-tool-use': preToolUse,
+  'session-start': sessionStart, 'pre-tool-use': preToolUse,
   'post-tool-use': postToolUse, stop,
 };
 

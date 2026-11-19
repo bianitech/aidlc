@@ -1,13 +1,17 @@
 ---
 name: retro
-version: 1.1.0
+version: 1.1.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  AIDLC self-improvement skill. Writes a retro log when the user corrects, criticizes, or asks to redo output (documents or code) produced by an aidlc skill (called automatically by the Stop hook, without asking the user); when the user calls /aidlc:retro, it moves lessons from the retro log into the project's perspective files and writes feedback for the plugin owner. Triggers when the user says: "retro", "aidlc retro", "tổng hợp retro", "cập nhật perspective từ retro", "rút kinh nghiệm", "ghi retro", "feedback cho skill".
+  AIDLC self-improvement skill: writes a retro log when the user corrects or criticizes output of an aidlc skill, and moves lessons into perspectives when /aidlc:retro is called.
 ---
 
 # aidlc:retro
+
+## When to use
+
+Writes a retro log when the user corrects, criticizes, or asks to redo output (documents or code) produced by an aidlc skill (called automatically by the Stop hook, without asking the user); when the user calls /aidlc:retro, it moves lessons from the retro log into the project's perspective files and writes feedback for the plugin owner. Keywords: "retro", "aidlc retro", "tổng hợp retro", "cập nhật perspective từ retro", "rút kinh nghiệm", "ghi retro", "feedback cho skill".
 
 ## Path variables
 

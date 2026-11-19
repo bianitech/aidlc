@@ -1,17 +1,10 @@
 {
-  "description": "AIDLC: load AIDLC rules at session start, inject steering when the user sends a request, block code edits until steering is read, remind about test cases when tasks.md is created, suggest review/test cases after code edits",
+  "description": "AIDLC: load AIDLC rules and steering at session start, block code edits until steering is read, remind about test cases when tasks.md is created, suggest review/test cases after code edits",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" session-start", "timeout": 10 }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/aidlc-hooks.js\" user-prompt-submit", "timeout": 10 }
         ]
       }
     ],

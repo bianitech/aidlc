@@ -1,13 +1,19 @@
 ---
 name: review
-version: 5.2.1
+version: 5.2.2
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Skill review code, sinh một report gồm 3 phần: (1) AI Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Dev Self-Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Tech Review — gợi ý để tech lead review trên merge request. Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file report-{task}-YYMMDD-HHmm.md trong {detail_dir}/reviews/ (mặc định: docs/specs/{spec}/details/{detail}/reviews/). Luôn kích hoạt khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", hay "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
+  Review code và sinh report 3 phần (AI Review, Dev Self-Review, Tech Review); dùng khi user yêu cầu review hoặc ngụ ý cần review trước khi merge.
 ---
 
 # aidlc:review
+
+## Khi nào dùng
+
+Report gồm: (1) AI Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Dev Self-Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Tech Review — gợi ý để tech lead review trên merge request. Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file `report-{task}-YYMMDD-HHmm.md` trong `{detail_dir}/reviews/`.
+
+Dùng khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 
 ## Biến đường dẫn
 

@@ -1,6 +1,6 @@
 # aidlc:retro — Ghi retro log
 
-Stop hook gọi file này khi lượt vừa rồi có sửa file trong phiên dùng skill aidlc, hoặc có sửa code mà cả phiên chưa đọc steering. User cũng có thể yêu cầu trực tiếp ("ghi retro").
+Stop hook gọi file này khi lượt vừa rồi sửa lại file đã sửa ở lượt trước trong phiên dùng skill aidlc, hoặc có sửa code mà cả phiên chưa đọc steering. User cũng có thể yêu cầu trực tiếp ("ghi retro").
 
 **Ghi im lặng:** không hỏi user, không giải thích. Ghi xong chỉ báo một dòng: `Đã ghi retro: {đường dẫn file}`. Không ghi thì kết thúc, không nói gì.
 

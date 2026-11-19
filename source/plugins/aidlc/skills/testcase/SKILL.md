@@ -1,23 +1,19 @@
 ---
 name: testcase
-version: 5.3.0
+version: 5.3.1
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Sinh test case chuyên nghiệp từ requirement/spec: áp dụng 4 phương pháp thiết kế
-  (EP/BVA/ST/EG) theo flow 8 nhóm có cấu trúc, truy xuất 2 chiều requirement ↔ test case,
-  quality gate tự kiểm, deduplication, và xuất Excel (có hoặc không có template). Nhận đầu
-  vào đa dạng: spec markdown, spreadsheet, mockup URL, screenshot, wireframe, hoặc yêu cầu
-  viết tay trực tiếp trong prompt. Luôn dùng skill này khi người dùng đề cập đến:
-  viết test case, tạo test, sinh test scenario, kiểm thử tính năng, QA cho
-  spec/feature, tạo test plan, export test case ra Excel — kể cả khi người
-  dùng chỉ nói ngắn như "tạo test cho X", "gen test case", "viết test", hay
-  "kiểm thử". Cũng kích hoạt khi: "test case", "sinh test case", "test plan", "QA",
-  "export excel", "xuất excel", "tạo excel", "xlsx" cho test case; sau khi fix bug
-  (tạo test case cho bug vừa sửa).
+  Sinh test case từ requirement/spec, mockup hoặc mô tả trong prompt (EP/BVA/ST/EG, truy xuất requirement ↔ test case) và xuất Excel.
 ---
 
 # aidlc test case
+
+## Khi nào dùng
+
+Áp dụng 4 phương pháp thiết kế (EP/BVA/ST/EG) theo flow 8 nhóm, truy xuất 2 chiều requirement ↔ test case, quality gate tự kiểm, deduplication, xuất Excel (có hoặc không có template). Đầu vào: spec markdown, spreadsheet, mockup URL, screenshot, wireframe, hoặc yêu cầu viết trực tiếp trong prompt.
+
+Dùng khi người dùng đề cập: viết test case, tạo test, sinh test scenario, kiểm thử tính năng, QA cho spec/feature, tạo test plan, export test case ra Excel — kể cả khi chỉ nói ngắn như "tạo test cho X", "gen test case", "viết test", "kiểm thử". Cũng dùng khi: "test case", "sinh test case", "test plan", "QA", "export excel", "xuất excel", "tạo excel", "xlsx" cho test case; sau khi fix bug (tạo test case cho bug vừa sửa).
 
 ## Đọc config
 
