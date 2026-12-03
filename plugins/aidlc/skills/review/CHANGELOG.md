@@ -2,6 +2,16 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [5.3.0]
+
+### Changed
+
+- **Light review on user request:** the user specifies Light review → run Light review, do not check the light change criteria. Previously the skill relied only on the criteria, so it could switch to Full review on its own and still generate Dev Self-Review / Tech Review.
+
+### Fixed
+
+- **Re-review of a Light report:** step 0 no longer treats Light review placeholders as "still has a placeholder"; step R.5 keeps the flow per the **Flow** line in the report and does not generate Dev Self-Review / Tech Review for a Light report.
+
 ## [5.2.1]
 
 ### Changed

@@ -1,6 +1,6 @@
 ---
 name: review
-version: 5.2.2
+version: 5.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -60,7 +60,7 @@ R. Re-review → update report → ❌ remaining: step 4 · no ❌ left: step 5
 
 Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then find the latest `{detail_dir}/reviews/report-{task}-*.md` by the timestamp in the file name.
 
-- The user reports a fix / asks for a re-review, **and** that report still has ❌ findings not `[x]` or the Dev Self-Review / Tech Review part still has a placeholder → **Re-review** (step R).
+- The user reports a fix / asks for a re-review, **and** that report still has ❌ findings not `[x]` or the Dev Self-Review / Tech Review part still has a placeholder (Light review placeholders do not count) → **Re-review** (step R).
 - Otherwise → **New review** (step 1).
 
 ---
@@ -84,10 +84,10 @@ Ask the user one short question if information that cannot be determined on your
 
 | Flow | When | Report parts |
 |------|------|--------------|
-| **Full review** | Not a light change | AI Review + Dev Self-Review + Tech Review |
-| **Light review** | Light change | AI Review only; the other two parts get the Light review placeholder |
+| **Full review** | Otherwise | AI Review + Dev Self-Review + Tech Review |
+| **Light review** | The user asks for Light review, or it is a light change | AI Review only; the other two parts get the Light review placeholder |
 
-**Light change criteria** — not met → Full review:
+The user has specified the flow → follow it, do not check the criteria. Not specified → check the **light change criteria**, not met → Full review:
 
 Read `../../shared/light-change.md` (relative to this skill's directory).
 
@@ -233,7 +233,7 @@ A short announcement, once at the end of the run:
    - Passed → resolve + History `Round {N} (…): passed`. Not passed → History `Round {N} (…): not passed — {reason}`.
    - New bug → new finding, next sequence number.
    - Update the **Commit**, **Verification**, **Not checked** lines and the summary line.
-5. Unresolved ❌ findings remain → step 4. None left → step 5 (generate the Dev Self-Review / Tech Review parts if they still have placeholders; if already present, keep them unchanged) → step 7.
+5. Unresolved ❌ findings remain → step 4. None left → step 5 (generate the Dev Self-Review / Tech Review parts if they still have placeholders; if already present, keep them unchanged) → step 7. Keep the flow per the **Flow** line in the report: Light review → keep the Light review placeholders, do not generate these two parts.
 
 ---
 
