@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.3.0]
+
+### Changed
+
+- **Light review theo yêu cầu user:** user chỉ định Light review → chạy Light review, không xét tiêu chí light change. Trước đây skill chỉ dựa vào tiêu chí nên có thể tự chuyển sang Full review và vẫn sinh Dev Self-Review / Tech Review.
+
+### Fixed
+
+- **Re-review report Light:** bước 0 không coi placeholder Light review là "còn placeholder"; bước R.5 giữ luồng theo dòng **Luồng** trong report, không sinh Dev Self-Review / Tech Review cho report Light.
+
 ## [5.2.1]
 
 ### Changed

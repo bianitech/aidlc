@@ -1,6 +1,6 @@
 ---
 name: review
-version: 5.2.2
+version: 5.3.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -60,7 +60,7 @@ R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bư�
 
 Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/reviews/report-{task}-*.md` mới nhất theo thời gian trong tên file.
 
-- User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Dev Self-Review / Tech Review còn placeholder → **Re-review** (bước R).
+- User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Dev Self-Review / Tech Review còn placeholder (không tính placeholder Light review) → **Re-review** (bước R).
 - Còn lại → **Review mới** (bước 1).
 
 ---
@@ -84,10 +84,10 @@ Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định �
 
 | Luồng | Khi nào | Phần trong report |
 |-------|---------|-------------------|
-| **Full review** | Không phải light change | AI Review + Dev Self-Review + Tech Review |
-| **Light review** | Light change | Chỉ AI Review; hai phần còn lại ghi placeholder Light review |
+| **Full review** | Còn lại | AI Review + Dev Self-Review + Tech Review |
+| **Light review** | User yêu cầu Light review, hoặc là light change | Chỉ AI Review; hai phần còn lại ghi placeholder Light review |
 
-**Tiêu chí light change** — không thỏa → Full review:
+User đã chỉ định luồng → làm theo, không xét tiêu chí. Không chỉ định → xét **tiêu chí light change**, không thỏa → Full review:
 
 Đọc `../../shared/light-change.md` (tính từ thư mục skill này).
 
@@ -233,7 +233,7 @@ Thông báo ngắn, một lần cuối lượt chạy:
    - Đạt → resolve + History `Lần {N} (…): đạt`. Chưa đạt → History `Lần {N} (…): chưa đạt — {lý do}`.
    - Lỗi mới → finding mới, số thứ tự tiếp theo.
    - Cập nhật dòng **Commit**, **Kiểm chứng**, **Chưa kiểm**, dòng tóm tắt.
-5. Còn finding ❌ chưa resolve → bước 4. Hết → bước 5 (sinh phần Dev Self-Review / Tech Review nếu còn placeholder; đã có thì giữ nguyên) → bước 7.
+5. Còn finding ❌ chưa resolve → bước 4. Hết → bước 5 (sinh phần Dev Self-Review / Tech Review nếu còn placeholder; đã có thì giữ nguyên) → bước 7. Luồng giữ theo dòng **Luồng** trong report: Light review → giữ placeholder Light review, không sinh hai phần này.
 
 ---
 
