@@ -1,0 +1,486 @@
+# aidlc — AI Development Lifecycle cho Claude Code
+
+[English](README.md) | Tiếng Việt
+
+Plugin `aidlc` giúp Claude Code làm theo quy trình AI-DLC: tạo tài liệu → tạo testcase → develop → review. Mọi tài liệu của một feature nằm trong một thư mục spec, nên Leader, Dev, Tester đọc chung một nguồn.
+
+| Skill | Lệnh | Dùng ở phase |
+| --- | --- | --- |
+| `spec` | `/aidlc:spec` | Phase02: viết SRS, BD; xuất DOCX |
+| `develop` | `/aidlc:develop` | Phase02–03: steering; requirements → design → tasks → code; fixbug, CR |
+| `testcase` | `/aidlc:testcase` | Phase03 (Tester): sinh testcase; xuất Excel |
+| `review` | `/aidlc:review` | Phase03–04: review code, tạo report cho dev và tech lead |
+| `retro` | `/aidlc:retro` | Bất kỳ lúc nào: cập nhật perspective từ retro log |
+
+Không bắt buộc gõ lệnh: nói tự nhiên ("viết SRS cho màn hình login", "review code vừa sửa") thì Claude tự chọn skill. Gõ lệnh khi Claude chọn sai skill.
+
+Tài liệu chi tiết của plugin (tiếng Anh): [plugins/aidlc/README.md](plugins/aidlc/README.md).
+
+---
+
+## 1. Quy trình AI-DLC
+
+### 1.1. Quan điểm sử dụng AI
+
+- Việc gì AI làm được thì uỷ nhiệm cho AI: phân tích, gen tài liệu, gen code, gen test script, review sơ bộ.
+- Con người đóng vai trò điều phối, theo mô hình HITL (Human-in-the-loop):
+  - **Trước khi AI làm:** định hướng bằng skill, prompt, khung nội dung. VD: trước khi code phải có TDD / fixbug / CR cho AI gen.
+  - **Sau khi AI làm:** con người là quality gate bắt buộc cho mọi output của AI.
+
+```mermaid
+flowchart LR
+  N0["Người định hướng"]
+  N1["AI thực thi"]
+  N2["Người review (gate)"]
+  N3["Output được duyệt"]
+  N0 --> N1 --> N2 --> N3
+```
+
+Không đạt → feedback cho AI cập nhật lại.
+
+### 1.2. Vai trò
+
+**Leader:** định hướng và là approver cuối cùng.
+
+- Phân công viết HLR; review / approve HLR
+- Quyết định Solution Direction, Infrastructure
+- Review / approve design UI và các tài liệu: SAD, Design DB, Design API, SRS, BD
+- Xác nhận testcase, expected result, test evidence, acceptance criteria
+- Review PR sprint; trả lời Q&A
+
+**Member:** người thực thi.
+
+- Viết HLR, NFR vào `docs/specs/{spec}/HLR.md`
+- Phân tích yêu cầu, design UI bằng AI, tạo tài liệu SAD, Design DB, Design API, SRS, BD, DD, testcase
+- Coding (TDD / tasks, gen code, review), test (script autotest, check evidence), report
+
+> SAD (Software Architecture Document): tài liệu chứa tech stack, coding convention, code structure, ...
+
+### 1.3. Bốn phase
+
+| Phase | Nội dung | Output | Thực hiện |
+| --- | --- | --- | --- |
+| **Phase01:** Định hướng | HLR, NFR, Solution Direction, Infrastructure | `HLR.md` đã duyệt | Member viết, Leader duyệt |
+| **Phase02:** Phân tích & Thiết kế | SAD, Design DB / API, SRS, BD, Design UI | Tài liệu đã approve | Member + AI, Leader approve |
+| **Phase03:** Xây dựng | Tester: testcase. Dev: TDD → code, script autotest | Testcase, PR merged | Member + AI |
+| **Phase04:** Kiểm thử & Bàn giao | Autotest, evidence, fixbug, report, PR sprint | Release | Member, Leader review PR |
+
+**Phase02** (`aidlc:spec`):
+
+```mermaid
+flowchart LR
+  N0["HLR đã duyệt"]
+  N1["Member: Study, làm rõ"]
+  N2["AI skill: Gen tài liệu"]
+  N3["Q&A (nếu cần)"]
+  N4["Gate 1: Self-review"]
+  N5["Gate 2: Peer-review nội bộ"]
+  N6["Gate 3 (Leader): Approve"]
+  N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6
+```
+
+**Phase03 — Tester** (`aidlc:testcase`):
+
+```mermaid
+flowchart LR
+  N0["Approved SRS / BD"]
+  N1["AI: Gen testcase"]
+  N2["Q&A (nếu cần)"]
+  N3["Gate: Self + Peer review"]
+  N4["Gate (Leader): Xác nhận testcase, expected result, acceptance criteria"]
+  N0 --> N1 --> N2 --> N3 --> N4
+```
+
+**Phase03 — Dev** (`aidlc:develop`, `aidlc:review`):
+
+```mermaid
+flowchart LR
+  N0["Approved docs"]
+  N1["AI: Gen TDD + tasks"]
+  N2["Q&A (nếu cần)"]
+  N3["Gate: Review TDD"]
+  N4["AI: Gen code + script autotest"]
+  N5["Review code (3 gate)"]
+  N6["Dev: Self-test"]
+  N7["PR merged"]
+  N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6 --> N7
+```
+
+**Phase04:** chạy autotest → Tester check evidence → Leader xác nhận → fixbug (`aidlc:develop` quick flow) → report → PR sprint → Leader review. Không hoàn toàn tin kết quả autotest: Tester vẫn test thêm (exploratory, manual cho case quan trọng).
+
+### 1.4. Kiểm soát chất lượng code: 3 gate
+
+```mermaid
+flowchart LR
+  N0["AI: Gen code"]
+  N1["Gate 1: AI review"]
+  N2["Gate 2: Dev self-review"]
+  N3["Gate 3: Peer-review"]
+  N4["Merge"]
+  N0 --> N1 --> N2 --> N3 --> N4
+```
+
+| Gate | Người thực hiện | Tập trung vào |
+| --- | --- | --- |
+| AI review | AI agent độc lập (`aidlc:review`) | Convention, style, lỗi phổ biến → báo cáo và tự fix |
+| Dev self-review | Developer | Checklist các điểm AI không tự xác nhận được: tích hợp thực tế, nghiệp vụ ngầm, cross-team |
+| Peer-review | Leader / Dev khác | Dev làm đúng quy trình chưa, TDD và code đã xử lý rủi ro ở mức hệ thống chưa |
+
+### 1.5. Q&A
+
+Giải quyết ở mức thấp nhất: tự tra cứu (docs, AI) → hỏi member khác → hỏi Leader. Mọi câu hỏi và câu trả lời lưu ở `docs/QAs/{feature}.md` để truy vết và làm input cho AI.
+
+### 1.6. Truy vết và quản lý thay đổi
+
+- Mọi tài liệu có `version` và `status` (draft → reviewed → approved → implemented).
+- Tài liệu dựa trên tài liệu khác ghi `based-on` kèm version của file đó.
+- Mọi thay đổi tài liệu ghi vào `CHANGELOG.md`.
+
+Frontmatter do plugin sinh:
+
+```yaml
+---
+name: bd-some-spec
+version: 1.1.0
+description:
+based-on: docs/specs/some-spec/SRS.md version 1.0.0
+author:
+created-at:
+reviewer:
+reviewed-at:
+status: draft # reviewed | approved | implemented
+---
+```
+
+Chuỗi truy vết:
+
+```mermaid
+flowchart LR
+  N0["HLR v1.2.0"]
+  N1["SAD / SRS / BD (based-on HLR)"]
+  N2["requirements, design, tasks (based-on SRS)"]
+  N3["Code, Testcase (ref tasks / SRS)"]
+  N0 --> N1 --> N2 --> N3
+```
+
+- **Requirement thay đổi:** cập nhật `HLR.md` → thông báo team (file thay đổi, tóm tắt) → AI phân tích ảnh hưởng dựa vào chuỗi `based-on` + version → Leader xác nhận phạm vi. Chức năng chưa xong thì cập nhật tài liệu rồi làm tiếp; đã xong thì tạo CR (`aidlc:develop`).
+- **Phát hiện vấn đề muộn** (code / testcase lệch tài liệu): báo Leader → AI + người review cập nhật tài liệu và `CHANGELOG.md`. Tài liệu luôn phải phản ánh đúng hệ thống.
+
+---
+
+## 2. Cài đặt
+
+### 2.1. Yêu cầu
+
+- Claude Code hoặc Claude VS Code extension
+- Node.js (chạy hook của plugin)
+- Python 3, chỉ cần khi xuất file:
+  - DOCX (SRS / BD): `pip install python-docx`
+  - Excel (testcase): `pip install openpyxl`
+  - Đánh dấu wireframe HTML: `pip install beautifulsoup4`
+
+### 2.2. Cài bằng command line
+
+Repo này là marketplace `biani-aidlc` (khai báo ở [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Chạy ở thư mục gốc của dự án sẽ dùng plugin:
+
+```bash
+claude plugin marketplace add https://github.com/bianitech/aidlc.git --scope project
+claude plugin install aidlc@biani-aidlc --scope project
+```
+
+- Cấu hình được ghi vào `.claude/settings.json` của dự án. Commit file này để cả team dùng chung.
+- Dùng git URL, không dùng đường dẫn local: đường dẫn tuyệt đối chỉ chạy được trên máy có đúng đường dẫn đó.
+- Đang mở session Claude thì gõ `/reload-plugins` để nạp plugin, không cần khởi động lại.
+
+### 2.3. Cài bằng UI (VS Code extension)
+
+1. Mở dự án trong VS Code, mở Claude, gõ `/plugins`.
+2. Tab **Marketplaces**: thêm marketplace `https://github.com/bianitech/aidlc.git`.
+3. Tab **Plugins**: chọn `aidlc`, bấm **Install**, chọn scope **project**.
+
+### 2.4. Kiểm tra và cập nhật
+
+- Gõ `/aidlc:` thấy 5 lệnh `develop`, `spec`, `testcase`, `review`, `retro`.
+- Gõ `/hooks` thấy hook của plugin (SessionStart, PostToolUse, Stop).
+- Cập nhật khi plugin có bản mới: `claude plugin marketplace update biani-aidlc`, rồi `/reload-plugins` hoặc mở session mới.
+
+---
+
+## 3. Cấu hình cho dự án
+
+Copy [plugins/aidlc/shared/aidlc.config.yml](plugins/aidlc/shared/aidlc.config.yml) vào thư mục gốc dự án, chỉ giữ các key cần đổi. Không có file thì plugin dùng giá trị mặc định.
+
+| Key | Mặc định | Nội dung |
+| --- | --- | --- |
+| `specs_dir` | `docs/specs` | Mỗi feature một spec: `HLR.md`, SRS, BD, testcase, detail |
+| `steering_dir` | `docs/steerings` | `overview.md` (toàn hệ thống) và `{project}/` (`product.md`, `tech.md`, `structure.md`) |
+| `template_dir` | `docs/templates` | `testcase.xlsx` (template xuất Excel), `testcase.md` |
+| `perspective_dir` | `docs/perspectives` | Perspective cho từng loại tài liệu |
+| `retro_dir` | `docs/retro` | Retro log và feedback cho người phụ trách plugin |
+| `review_impact_analysis` | `false` | `true`: report review có thêm bảng phạm vi ảnh hưởng |
+
+---
+
+## 4. Cấu trúc thư mục khuyến nghị
+
+Toàn bộ cây dưới đây là cấu trúc khuyến nghị, theo giá trị mặc định của `aidlc.config.yml` (đổi đường dẫn thì sửa config, mục 3).
+
+- Mục không ghi chú: plugin aidlc đọc / ghi.
+- `[ngoài aidlc]`: quy ước của quy trình AI-DLC (mục 1), plugin **không** đọc / ghi. Team tự tạo và duy trì; muốn Claude dùng thì nêu đường dẫn trong lệnh (VD: `input: docs/specs/{spec}/HLR.md`).
+- `(tùy chọn)`: không có thì plugin bỏ qua hoặc dùng mặc định.
+
+```text
+project-root/
+├── aidlc.config.yml                       # (tùy chọn) cấu hình plugin, mục 3
+└── docs/
+    ├── CHANGELOG.md                       # [ngoài aidlc] log mọi thay đổi tài liệu
+    ├── GLOSSARY.md                        # [ngoài aidlc] thuật ngữ thống nhất của dự án
+    │
+    ├── steerings/                         # steering_dir — aidlc:develop (steering flow)
+    │   ├── overview.md                    # toàn hệ thống, dưới 100 dòng
+    │   └── {project}/                     # mỗi project một thư mục
+    │       ├── product.md                 # điểm vào: domain, nghiệp vụ + Steering Map (Section 0)
+    │       ├── tech.md                    # tech stack, coding standard
+    │       ├── structure.md               # kiến trúc, cấu trúc thư mục code
+    │       └── details/                   # (tùy chọn) case cụ thể, mỗi file một chủ đề
+    │           ├── entity-map.md
+    │           ├── core-flows.md
+    │           ├── code-examples.md
+    │           └── deployment.md
+    │
+    ├── specs/                             # specs_dir
+    │   └── {spec}/                        # mỗi feature một spec
+    │       ├── HLR.md                     # [ngoài aidlc] member viết (Phase01)
+    │       ├── SRS.md                     # aidlc:spec
+    │       ├── BD.md                      # aidlc:spec
+    │       ├── wireframes/                # aidlc:spec
+    │       ├── testcases/                 # aidlc:testcase
+    │       │   └── {name}.md              # xuất Excel: {name}-{version}.xlsx
+    │       └── details/
+    │           └── {project}[_{subspec}]/ # detail
+    │               ├── requirements.md    # aidlc:develop (spec flow)
+    │               ├── design.md          # tương đương TDD / DD
+    │               ├── tasks.md
+    │               ├── plan.md            # aidlc:develop (quick flow)
+    │               ├── fixbug_{bug}.md
+    │               ├── cr_{cr}.md
+    │               └── reviews/
+    │                   └── report-{scope}-YYMMDD-HHmm.md   # aidlc:review
+    │
+    ├── perspectives/                      # perspective_dir (tùy chọn từng file), mục 7
+    │   ├── steering.md                    # overview, product, tech, structure
+    │   ├── SRS.md
+    │   ├── BD.md
+    │   ├── testcase.md
+    │   ├── review.md
+    │   └── spec/
+    │       ├── requirements.md
+    │       ├── design.md
+    │       ├── task.md
+    │       ├── plan.md
+    │       ├── cr.md
+    │       └── fixbug.md
+    │
+    ├── templates/                         # template_dir
+    │   ├── testcase.xlsx                  # (tùy chọn) template xuất Excel
+    │   └── testcase.md                    # (tùy chọn) cấu trúc file testcase
+    │
+    ├── retro/                             # retro_dir — hook ghi log, aidlc:retro xử lý
+    │   ├── {date}-{session}.yml           # retro log
+    │   └── feedback.md                    # feedback cho người phụ trách plugin
+    │
+    ├── QAs/                               # [ngoài aidlc] Q&A
+    │   ├── {feature}.md
+    │   └── common.md
+    ├── UI/                                # [ngoài aidlc] design UI dạng HTML, input cho AI gen code
+    └── audits/                            # [ngoài aidlc] log vấn đề, dữ liệu cải tiến chất lượng
+        ├── bugs/{feature}.md
+        └── issues/{feature}.md
+```
+
+**Steering:**
+
+- `overview.md`: hệ thống làm gì, danh sách project (tên thư mục `{project}`, vai trò, stack, đường dẫn code), project nào gọi project nào, thuật ngữ và `GBR-XXX` dùng chung. Hệ thống chỉ có một project vẫn dùng cấu trúc này.
+- Claude luôn đọc `overview.md` + `{project}/product.md`; khi viết / sửa code đọc thêm `tech.md`, `structure.md`; file trong `details/` chỉ đọc khi việc đang làm khớp cột "When to read" của Steering Map.
+- `{project}/` mâu thuẫn với `overview.md` → `{project}/` thắng.
+
+**Spec:**
+
+- Mỗi feature là một spec. SRS / BD dùng chung cho mọi team; requirements / design / tasks tách theo **detail** (`{project}` hoặc `{project}_{subspec}`, VD: `dashboard`, `ft-js`, `lambdas_report`). `{project}` trùng tên thư mục `steerings/{project}/` để Claude đọc đúng steering; chỉ thêm `_{subspec}` khi một project chia thành nhiều bộ detail.
+- Không nêu tên spec: Claude tìm spec phù hợp, không có thì tạo spec mới và báo tên.
+- Không nêu detail: spec có một detail thì dùng luôn, có nhiều thì Claude hỏi, chưa có thì Claude đề xuất tên để bạn xác nhận.
+
+---
+
+## 5. Hướng dẫn sử dụng skill
+
+Mọi output của AI phải qua gate review của người. Các skill luôn dừng ở mỗi bước chờ người chạy skill duyệt; chưa đồng ý thì đừng xác nhận bước tiếp theo.
+
+| Phase | Skill | Người chạy skill | Gate review |
+| --- | --- | --- | --- |
+| Chuẩn bị | `aidlc:develop` (steering) | Leader | Leader duyệt từng file |
+| Phase02: Tạo tài liệu | `aidlc:spec` | Member | Self-review → Peer-review nội bộ → Leader approve |
+| Phase03: Tạo testcase | `aidlc:testcase` | Tester | Self + Peer review → Leader xác nhận |
+| Phase03: Develop | `aidlc:develop` | Dev | Review TDD → review code (mục 5.5) |
+| Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer-review |
+
+### 5.1. Chuẩn bị: steering (một lần cho dự án)
+
+Steering là kiến thức chung của dự án mà Claude đọc trước khi làm việc, đặt trong `docs/steerings/`:
+
+- `overview.md`: toàn hệ thống — danh sách project, vị trí và quan hệ giữa các project.
+- `{project}/`: mỗi project một bộ gồm `product.md` (domain), `tech.md` (tech stack), `structure.md` (cấu trúc code).
+
+Khi làm việc trên một detail, Claude đọc `overview.md` và steering của `{project}` tương ứng.
+
+```text
+/aidlc:develop tạo steering cho dự án này
+```
+
+Claude phân tích code / README, soạn `overview.md` trước và dừng để Leader duyệt danh sách project. Sau đó với từng project lần lượt soạn `product.md` → `tech.md` → `structure.md`, dừng ở mỗi file để duyệt.
+
+- Thêm project mới: `/aidlc:develop tạo steering cho project {project}`
+- Dự án thay đổi (thêm stack, đổi kiến trúc): `/aidlc:develop cập nhật tech.md của {project} ...`
+
+### 5.2. Tạo tài liệu (Phase02): `aidlc:spec`
+
+| Người | Hành động |
+| --- | --- |
+| Member | Study, làm rõ HLR; chạy skill; tự review (Gate 1) |
+| Thành viên khác | Peer-review nội bộ (Gate 2) |
+| Leader | Approve (Gate 3), trả lời Q&A |
+
+Input: `docs/specs/{spec}/HLR.md`, Q&A trong `docs/QAs/`, wireframe / HTML trong `docs/UI/`.
+
+```text
+/aidlc:spec viết SRS cho {spec}, input: docs/specs/{spec}/HLR.md, wireframe: docs/UI/{feature}/
+/aidlc:spec viết BD cho {spec}
+/aidlc:spec sửa SRS của {spec}: thêm validate độ dài tiêu đề tối đa 100 ký tự
+/aidlc:spec xuất word SRS của {spec}
+```
+
+- SRS: Claude làm rõ yêu cầu, lập outline và bảng truy vết yêu cầu → FR, sinh SRS theo template, tự kiểm tra checklist rồi trình duyệt.
+- BD: viết sau khi SRS đã duyệt, sinh trong cùng thư mục spec.
+- File đã tồn tại thì skill tự chuyển sang chế độ sửa.
+- Chỉ xuất DOCX sau khi tài liệu đã duyệt.
+
+### 5.3. Tạo testcase (Phase03, Tester): `aidlc:testcase`
+
+| Người | Hành động |
+| --- | --- |
+| Tester | Chạy skill, tự review, đưa Open Questions vào Q&A, xuất Excel |
+| Tester khác / Leader | Peer-review testcase |
+| Leader | Xác nhận testcase, expected result, acceptance criteria |
+
+Input: SRS / BD đã duyệt. Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.md`.
+
+```text
+/aidlc:testcase viết testcase cho {spec}
+/aidlc:testcase viết testcase cho {spec}, detail dashboard
+/aidlc:testcase cập nhật testcase của {spec}: Q&A số 3 đã có câu trả lời
+/aidlc:testcase xuất excel testcase của {spec}
+```
+
+- Output: `{spec}/testcases/{name}.md`. Claude chọn cách tách file (cả spec, theo detail, theo nhóm nghiệp vụ) và báo lại.
+- Testcase chia 8 nhóm (Navigation, Permission, UI, State / Flow, Logic, Performance, Security, Impact), dùng 4 kỹ thuật EP / BVA / ST / EG, có truy vết requirement ↔ testcase.
+- Điểm chưa rõ đưa vào mục **Open Questions**, không sinh testcase cho các điểm đó. Chuyển câu hỏi vào `docs/QAs/{feature}.md`, có câu trả lời thì chạy lệnh cập nhật.
+- Excel: file `{name}-{version}.xlsx`. Có `docs/templates/testcase.xlsx` thì xuất theo template đó.
+- Sau khi fix bug: "tạo testcase cho bug vừa fix" để bổ sung testcase.
+
+### 5.4. Develop (Phase03, Dev): `aidlc:develop`
+
+| Người | Hành động |
+| --- | --- |
+| Dev | Chạy skill, duyệt `requirements.md` → `design.md` → `tasks.md`, cho AI code, self-test |
+| Leader / Dev khác | Review TDD (`design.md`, `tasks.md`) trước khi code |
+
+**Feature mới (spec flow).** Input: SRS / BD đã duyệt.
+
+```text
+/aidlc:develop tạo spec cho {spec}, detail dashboard
+```
+
+Claude lần lượt soạn `requirements.md` → `design.md` → `tasks.md`, **dừng ở mỗi bước để bạn duyệt** (gate review TDD). `requirements.md` trích BR / FR từ SRS, giữ nguyên ID để truy vết; yêu cầu kỹ thuật riêng của platform được đánh dấu để báo team cập nhật SRS.
+
+Sau khi `tasks.md` được duyệt:
+
+```text
+/aidlc:develop triển khai tasks của {spec}/dashboard
+```
+
+Claude code theo thứ tự trong `tasks.md`, tick `[x]` từng task, rồi tự chạy quality gate và sửa code đến khi đạt.
+
+**Fixbug, CR, feature nhỏ (quick flow).**
+
+```text
+fix bug: không lưu được bài viết khi tiêu đề có emoji
+CR nhỏ: thêm nút sao chép link bài viết
+```
+
+Claude soạn một file (`fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`) trong detail tương ứng và chờ duyệt trước khi code. Phạm vi lớn hơn dự kiến thì Claude đề xuất chuyển sang spec flow. Thay đổi rất nhỏ (sửa text, một điều kiện hiển nhiên) thì Claude sửa thẳng, không tạo file.
+
+### 5.5. Review (Phase03–04): `aidlc:review`
+
+| Người | Hành động |
+| --- | --- |
+| Dev | Chạy skill trong session mới (Gate 1: AI review), sửa theo report, làm checklist Dev Self-Review (Gate 2) |
+| Leader / Dev khác | Peer-review PR (Gate 3), dùng phần Tech Review của report |
+
+Nên review trong **session mới**: session vừa viết code khó thấy lỗi của chính nó.
+
+```text
+/aidlc:review review code vừa viết cho {spec}/dashboard
+/aidlc:review review theo fixbug_{bug}.md
+review lại          # sau khi đã sửa theo report
+```
+
+Report có 3 phần:
+
+| Phần | Người dùng | Nội dung |
+| --- | --- | --- |
+| AI Review | Dev | Lỗi AI tìm thấy và đã xác minh, phân loại Critical / Required / Consider / Nit / FYI |
+| Dev Self-Review | Dev | Checklist các điểm AI hay bỏ sót, dev tự kiểm tra |
+| Tech Review | Leader / Dev khác | Gợi ý cho người peer-review khi review PR |
+
+- Output: `{detail}/reviews/report-{scope}-YYMMDD-HHmm.md`. Tên theo phạm vi: `report-{function}`, `report-full`, `report-plan`, `report-cr-{cr}`, `report-fixbug-{bug}`.
+- "Review lại" cập nhật chính report đó và giữ lịch sử từng vòng.
+- Report là input cho 3 gate review code (mục 1.4), không thay thế review của người.
+
+---
+
+## 6. Hành vi tự động (hook)
+
+| Khi nào | Plugin làm gì |
+| --- | --- |
+| Bắt đầu session | Nạp quy tắc AIDLC, coi steering là rule của dự án (CLAUDE.md và `.claude/rules/` vẫn ưu tiên hơn khi mâu thuẫn) |
+| Claude vừa tạo `details/*/tasks.md` | Hỏi một lần: có muốn tạo testcase không |
+| Cuối lượt có sửa code | Thay đổi đáng kể thì đề xuất review và testcase |
+| Cuối lượt, session có dùng skill aidlc | Bạn vừa sửa / chê output của skill thì Claude tự ghi retro log |
+
+Mỗi đề xuất chỉ hỏi một lần; từ chối thì Claude không nhắc lại. Tắt toàn bộ: disable plugin bằng `/plugin`.
+
+---
+
+## 7. Perspective và retro
+
+**Perspective** là ghi chú của team về cách làm từng loại tài liệu (điểm cần tập trung, mức chi tiết, thuật ngữ, lỗi hay gặp), đặt trong `docs/perspectives/` (`SRS.md`, `BD.md`, `testcase.md`, `review.md`, `spec/*.md`, ...). Claude đọc file tương ứng trước khi soạn. Perspective không phải nguồn yêu cầu nghiệp vụ.
+
+**Retro:** khi bạn sửa, chê hoặc bắt Claude làm lại output của skill, Claude tự ghi retro log vào `retro_dir`. Định kỳ chạy:
+
+```text
+/aidlc:retro
+```
+
+Claude đưa bài học vào perspective và ghi feedback cho người phụ trách plugin.
+
+---
+
+## 8. FAQ
+
+**Claude không gọi đúng skill?** Gõ lệnh trực tiếp (`/aidlc:spec`, ...) hoặc nói rõ "dùng skill aidlc:spec".
+
+**Không thấy lệnh `/aidlc:`?** Kiểm tra đã cài theo mục 2.2 và gõ `/reload-plugins`.
+
+**Muốn dừng ở bản nháp, chưa code?** Spec flow và quick flow luôn dừng chờ duyệt. Không xác nhận bước tiếp theo là được.
+
+**Steering mâu thuẫn với CLAUDE.md / rule của dự án?** CLAUDE.md và `.claude/rules/` thắng; phần không mâu thuẫn của steering vẫn áp dụng.
