@@ -2,6 +2,17 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [5.4.0]
+
+### Changed
+
+- **Step 3.4 — Verify and calibrate:** every finding must pass 3 questions (Evidence, Real risk, Worth the reader's time); failing → drop, lower the severity, or move to Dev Self-Review / Tech Review. Reduces unimportant or mis-rated findings.
+- **Step 3.5:** severity is assigned by the real consequence; at most 5 ⚠️ findings (Consider + Nit + FYI).
+
+### Fixed
+
+- **Re-review raising finding severity:** existing findings keep their severity, changed only with new evidence and the reason recorded in History; ⚠️ findings the dev declined with a reasonable justification → count as passed, not re-raised; new findings must pass the 3 questions in step 3.4.
+
 ## [5.3.0]
 
 ### Changed

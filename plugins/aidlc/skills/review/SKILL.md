@@ -1,6 +1,6 @@
 ---
 name: review
-version: 5.3.0
+version: 5.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -101,10 +101,17 @@ Read `../../shared/light-change.md` (relative to this skill's directory).
 2. **Analyze the impact scope** — only when `{review_impact_analysis}` = `true`: follow `references/impact-analysis-strategy.md` and fill in the "Impact scope" table. `false` → skip this step and remove the table from the report.
 3. **Inspect code** — read each file in scope, using the per-perspective questions in `references/ai-review-criteria.md`. Add context-specific questions when needed (e.g. idempotency for payments, rate limiting for a public API, RBAC for authorization). Meaningful diff (excluding test files/code) > ~1000 lines → add a ⚠️ Consider finding proposing to split the change.
    A change that alters a function's signature, return value or behavior → grep every caller, including those outside the scope. Fixing one caller while the shared function is still wrong → record a finding.
-4. **Verify each finding** — cross-check against related callers, guards and tests; if they already prevent the issue → drop the finding. A bug that already existed and was not caused by this change → keep it but tag it `[pre-existing]`.
-   A ❌ finding must state a concrete scenario: which input/state → which wrong result. Only a question, not enough evidence to state a scenario → do not record a finding; turn it into a dynamic item in Dev Self-Review (step 5) or a Tech Review suggestion (step 6).
+4. **Verify and calibrate each finding** — every finding must pass all 3 questions; failing any question → handle per the right column:
+
+   | Question | Fails |
+   |----------|-------|
+   | **Evidence:** can you point to the code line and a concrete scenario (which input/state → which wrong result)? Do related callers, guards and tests fail to prevent the issue? | Drop the finding. High risk but not enough evidence → turn it into a dynamic item in Dev Self-Review (step 5) or a Tech Review suggestion (step 6) |
+   | **Real risk:** under the **Assumed load** and actual usage, does the issue happen; if not fixed, what is the consequence? | Only happens in theory → lower the severity or drop |
+   | **Worth the reader's time:** would a senior on the team want to read and act on this item? | Drop |
+
+   A bug that already existed and was not caused by this change → keep it but tag it `[pre-existing]`.
    Something important that cannot be checked (code outside the workspace, missing environment, missing access) → record it in the **Not checked** line.
-5. **Classify and sort** — assign a severity per the table below. Order: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; within the same level, correctness/security first, then structure, then the rest. Number them `#1`, `#2`… in this order.
+5. **Classify and sort** — assign a severity per the table below, based on the consequence from the **Real risk** question. At most **5 ⚠️ findings** (Consider + Nit + FYI); over that → keep the most valuable ones, drop the rest. Order: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; within the same level, correctness/security first, then structure, then the rest. Number them `#1`, `#2`… in this order.
 6. **Create the report** — per § Creating the report file: header + the AI Review part (findings per § Finding format); the Dev Self-Review and Tech Review parts get the "Not done yet" placeholder (or the Light review placeholder).
 
 **Severity:**
@@ -227,7 +234,9 @@ A short announcement, once at the end of the run:
 2. **Determine what to check** — the diff from the commit recorded in the **Commit** line to HEAD. Report has no Commit line → ask the user for the scope of code that changed.
 3. **Re-check:**
    - ❌ findings not yet `[x]`, and ⚠️ findings that already have an **Action**.
-   - New code in the diff: re-run step 3.1 (test/lint), 3.3–3.5 for this part only.
+   - Existing findings keep their severity. Change it only with new evidence (code changed, a new concrete scenario found) — record the reason in History.
+   - ⚠️ findings whose **Action** declines with a reasonable justification → count as passed; do not raise the severity, do not re-raise them as new findings.
+   - New code in the diff: re-run step 3.1 (test/lint), 3.3–3.5 for this part only — new findings must also pass the 3 questions in step 3.4.
    - Resolved findings and findings unrelated to the diff stay unchanged, not re-checked.
 4. **Update the report** (same file, do not create a new file):
    - Passed → resolve + History `Round {N} (…): passed`. Not passed → History `Round {N} (…): not passed — {reason}`.
