@@ -26,4 +26,6 @@ TestResults.xml
 __pycache__
 tmp
 source/plugins/aidlc/skills/testcase-workspace
+# Nested repo bianitech/aidlc — clone bằng `task dict:init`
+dict/
 
