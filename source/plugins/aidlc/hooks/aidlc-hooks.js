@@ -37,6 +37,10 @@ const STEERING_RULE =
   'Trước khi phân tích, thiết kế, lên giải pháp hoặc sửa code cho dự án, PHẢI đọc steering, kể cả với thay đổi nhỏ, ' +
   'làm theo mockup hay Vibe code. Không được tự đánh giá là "nhỏ" để bỏ qua.';
 
+const STEERING_READ =
+  'Điểm vào là `{project}/product.md` (xác định project theo overview.md); file steering khác của project đọc theo ' +
+  'Section 0 (Bản đồ steering) của product.md — có viết hoặc sửa code thì luôn đọc cả `tech.md` và `structure.md`.';
+
 // Nạp quy tắc AIDLC + steering (overview.md, danh sách file) một lần mỗi lần mở phiên/compact, không chèn lại mỗi prompt.
 function sessionStart(input) {
   let text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
@@ -48,7 +52,7 @@ function sessionStart(input) {
     text +=
       `\nRepo này có steering tại \`${info.abs}\`.\n` +
       `AIDLC steering: ${STEERING_RULE} Yêu cầu không liên quan đến code/tài liệu của dự án thì bỏ qua.\n` +
-      `Đọc steering của project đang làm (xác định project theo overview.md) trong: ${others.join(', ') || '(chưa có)'}\n` +
+      `${STEERING_READ} File steering hiện có: ${others.join(', ') || '(chưa có)'}\n` +
       (overview ? `\n--- ${overviewPath} ---\n${overview}\n` : '');
   }
   out({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } });
@@ -70,8 +74,8 @@ function preToolUse(input) {
       hookEventName: 'PreToolUse',
       permissionDecision: 'deny',
       permissionDecisionReason:
-        `AIDLC: chưa đọc steering. ${STEERING_RULE} Đọc ${info.abs}/overview.md và steering của project đang làm ` +
-        `(${info.files.join(', ')}), rà lại giải pháp theo steering rồi mới sửa code.`,
+        `AIDLC: chưa đọc steering. ${STEERING_RULE} Đọc ${info.abs}/overview.md. ${STEERING_READ} ` +
+        `File steering hiện có: ${info.files.join(', ')}. Rà lại giải pháp theo steering rồi mới sửa code.`,
     },
   });
 }

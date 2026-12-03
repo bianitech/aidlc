@@ -28,9 +28,10 @@ Một bộ tài liệu có thể phục vụ nhiều project (web, mobile, API, 
 {steering_dir}/
 ├── overview.md                  # toàn hệ thống — dưới 100 dòng
 └── {project}/                   ← {project_steering_dir}
-    ├── product.md               # domain & nghiệp vụ của project
+    ├── product.md               # điểm vào: domain & nghiệp vụ + bản đồ steering (Section 0)
     ├── tech.md                  # stack & coding standards
-    └── structure.md             # kiến trúc & cấu trúc thư mục
+    ├── structure.md             # kiến trúc & cấu trúc thư mục
+    └── details/                 # tùy chọn: steering cho case cụ thể, mỗi chủ đề một file
 ```
 
 - **`overview.md`** — bức tranh tổng, **dưới 100 dòng**: hệ thống làm gì, danh sách project (tên thư mục `{project}`, vai trò, stack một dòng, đường dẫn code), project nào gọi project nào, thuật ngữ cốt lõi và `GBR-XXX` dùng chung nhiều project. Chi tiết đưa xuống `{project}/`.
@@ -47,7 +48,7 @@ Một bộ tài liệu có thể phục vụ nhiều project (web, mobile, API, 
 
 ### Đọc steering
 
-Khi skill/flow ghi "đọc steering": đọc `{steering_dir}/overview.md`, rồi mọi file `.md` trong `{project_steering_dir}/`. Chỉ đọc steering của project khác khi việc đang làm chạm tới project đó (vd. đổi API mà project khác gọi).
+Khi skill/flow ghi "đọc steering": đọc `{steering_dir}/overview.md` và `{project_steering_dir}/product.md` (điểm vào). File steering khác của project (`tech.md`, `structure.md`, `details/*.md`) chỉ đọc khi việc đang làm khớp cột "Khi nào đọc" ở `product.md` Section 0 (Bản đồ steering); có viết hoặc sửa code thì luôn đọc `tech.md` và `structure.md`. Chỉ đọc steering của project khác khi việc đang làm chạm tới project đó (vd. đổi API mà project khác gọi).
 
 `{project}/` mâu thuẫn `overview.md` → `{project}/` thắng cho project đó; báo user để sửa một trong hai file.
 

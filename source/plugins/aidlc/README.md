@@ -72,7 +72,7 @@ Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của p
    ```text
    /aidlc:develop tạo steering cho dự án này
    ```
-   Claude phân tích code/README, soạn lần lượt `product.md` → `tech.md` → `structure.md`, dừng chờ bạn duyệt từng file.
+   Claude phân tích code/README, soạn lần lượt `product.md` → `tech.md` → `structure.md` ở mức quy luật (case cụ thể tách vào `details/`), dừng chờ bạn duyệt từng file.
 3. **Làm tính năng đầu tiên** — xem [mục 5](#5-quy-trình-điển-hình).
 
 ---
@@ -84,7 +84,7 @@ Gõ `/aidlc:` để thấy 5 lệnh. Gõ `/hooks` để xác nhận hook của p
 | Key | Mặc định | Ý nghĩa |
 |-----|----------|---------|
 | `specs_dir` | `docs/specs` | Gốc chứa toàn bộ spec |
-| `steering_dir` | `docs/steerings` | Steering: `overview.md` (toàn hệ thống, dưới 100 dòng) + `{project}/` (`product.md`, `tech.md`, `structure.md`) |
+| `steering_dir` | `docs/steerings` | Steering: `overview.md` (toàn hệ thống, dưới 100 dòng) + `{project}/` (`product.md` là điểm vào, `tech.md`, `structure.md`, tùy chọn `details/`) |
 | `template_dir` | `docs/templates` | Template của dự án: `testcase.xlsx` (export Excel), `testcase.md` (cấu trúc file test case) |
 | `perspective_dir` | `docs/perspectives` | File quan điểm của dự án (xem [mục 6](#6-perspective--quan-điểm-của-dự-án)) |
 | `retro_dir` | `docs/retro` | Retro log và feedback cho plugin owner (xem [mục 6.1](#61-retro--tự-cập-nhật-perspective)) |

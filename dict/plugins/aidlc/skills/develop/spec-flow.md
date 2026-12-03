@@ -100,7 +100,7 @@ Use this phase when the goal is to **execute** the checklist, not to draft a spe
 ### B1. Establish context
 
 1. Identify the workspace root.
-2. Read steering per `shared/conventions.md` § Read steering (`overview.md` + `{project_steering_dir}/*.md`) **before** writing code. Steering is the authoritative source for stack, layout, and conventions.
+2. Read steering per `shared/conventions.md` § Read steering (`overview.md` + `product.md`, then the files the Steering Map points to when they match — when writing code always read `tech.md` and `structure.md`) **before** writing code. Steering is the authoritative source for stack, layout, and conventions.
 3. Open `{detail_dir}/`; determine `{spec}` / `{detail}` per `shared/conventions.md` if missing.
 4. If the spec requires breaking steering, or steering/spec conflict, stop and ask before modifying code.
 

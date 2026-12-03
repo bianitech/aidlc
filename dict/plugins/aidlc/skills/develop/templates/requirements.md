@@ -18,7 +18,7 @@ status: draft
 > - **AI generating this file:** Read steering before writing — `overview.md` (shared terms, `GBR-XXX`) and the files of `{project}`:
 >   - `product.md` Section 2 (Actors) → use the correct persona in User Story
 >   - `product.md` Section 3 (Glossary) → use the correct terms; do not redefine terms already there
->   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, do not duplicate
+>   - `product.md` Section 5 (Global Business Rules) → reference `GBR-XXX`, do not duplicate
 >   - `structure.md` Section 0 (Project Type) → identify the project type
 > - **AI generating this file:** This file specifies only **WHAT** and **WHY**. Do not write schema, endpoint contract, component tree, algorithms — those belong in `design.md`.
 > - **AI generating this file:** Each requirement is a self-contained unit: user story + base-on (if any) + acceptance criteria. Do not repeat information across sections.

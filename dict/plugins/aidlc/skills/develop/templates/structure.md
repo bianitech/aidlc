@@ -21,6 +21,7 @@ status: draft
 > - When naming modules/folders → use exact terms from `product.md` Section 3 (Glossary) — do not invent names.
 > - When writing code in files → follow coding standards in `tech.md` Section 3.
 > - This file defines **WHERE** (structure, file locations, dependencies) — business domain is in `product.md`, coding standards are in `tech.md`.
+> - This file describes structural **rules** (module types, layers, placeholders), not a list of existing modules/features. Special cases live in `details/`, listed in `product.md` Section 0 (Steering Map).
 > - `[REQUIRED]` = must be filled completely. `[OPTIONAL]` = only fill when applicable.
 
 ---
@@ -101,6 +102,8 @@ Replace the tree below with the actual project structure — keep `# [descriptio
 - Use `[domain]/` or `[feature]/` as placeholder for feature modules — do not enumerate each feature.
 - Only list files when they are CORE INFRASTRUCTURE files (main.ts, app.tsx, pubspec.yaml...).
 - Feature-specific files (UserController, OrderService...) are products of following this structure — not declared here.
+- Do not list existing feature/module names (auth/, orders/...) — adding a new feature must not make this tree wrong or incomplete.
+- The tree must have room for component types not yet present in the code but reasonable to extend to (e.g. background jobs, external integrations) if the architecture already points that way.
 
 ✅ CORRECT (list folder skeleton + placeholder):
   src/modules/[domain]/       # Each domain has structure: controllers/ services/ repositories/
@@ -219,22 +222,24 @@ project-root/
 ## 3. Module Responsibilities `[REQUIRED]`
 
 <!--
-Agent uses this section to know which module to implement new features in.
+Agent uses this section to know which module type to implement new features in.
+Each row is a module TYPE (feature module, shared, core, app shell...), not each existing module.
+Specific module names = terms in product.md Glossary — no mapping table needed here.
 -->
 
-| Module / Feature | Does                             | Does NOT do            | Dependencies                    |
+| Module type      | Does                             | Does NOT do            | May depend on                   |
 | ---------------- | -------------------------------- | ---------------------- | ------------------------------- |
-| `auth`           |                                  |                        |                                 |
+| `[feature]`      |                                  |                        |                                 |
 | `shared`         | Utilities, shared components     | Domain-specific logic  | Does not depend on any feature  |
 |                  |                                  |                        |                                 |
 
 ### Dependency Graph
 
 <!--
-Rule: dependency must be a DAG — no cycles.
+Rule: dependency must be a DAG — no cycles. Draw by module type / layer.
 
-Backend:  [auth] → [users] → [shared]
-Frontend: [checkout] → [cart] → [shared]
+Backend:  [app] → [feature] → [shared] → [core]
+Frontend: [app shell] → [feature] → [shared]
 Mobile:   [presentation] → [domain] ← [data]
 -->
 
@@ -325,16 +330,16 @@ import { UserService } from '../../../features/users/services/user.service';
 ### Dependency Matrix
 
 <!--
-Fill with actual module/feature names.
+Fill by module type (Section 3), not by individual feature.
 -->
 
 ```
-               feat_A  feat_B  shared  config
-feat_A           -       ?      ✅      ✅
-feat_B           ❌      -      ✅      ✅
-shared           ❌      ❌     -       ✅
+               feature  shared  core  config
+feature          ?       ✅      ✅     ✅
+shared           ❌      -       ✅     ✅
+core             ❌      ❌      -      ✅
 
-✅ can import | ❌ cannot import | ? fill later
+✅ can import | ❌ cannot import | ? special rule (e.g. feature → feature only via public API)
 ```
 
 ```bash
@@ -497,7 +502,7 @@ Checklist must be in plain text, not comments.
 ⚠️ INSTRUCTIONS: Copy the checklist matching your project type outside the comment block below.
 
 ─── Backend API ─────────────────────────────────────────────────
-- [ ] 1. Determine which module it belongs to (`product.md` Section 5 — Entity Map)
+- [ ] 1. Determine which module it belongs to (Section 3 — Module Responsibilities, named per `product.md` Section 3 — Glossary)
 - [ ] 2. Create folder/layer shell per Section 2 and Section 4
 - [ ] 3. Place DTO/entity/repository/service/controller per Section 6 when `design.md` requires
 - [ ] 4. Register module/barrel per project convention
@@ -546,26 +551,7 @@ Checklist must be in plain text, not comments.
 
 ---
 
-## 11. Deployment `[OPTIONAL]`
-
-```
-Backend:  npm run build → dist/ → Docker image
-Frontend: npm run build → dist/ → CDN / static hosting
-Mobile:   flutter build apk/ipa → App store
-Desktop:  npm run make → out/ → Installer
-```
-
-```
-project-root/
-├── Dockerfile
-├── Dockerfile.dev
-├── docker-compose.yml       # Local dev
-└── docker-compose.test.yml  # Test env
-```
-
----
-
-## 12. Quick Reference `[OPTIONAL]`
+## 11. Quick Reference `[OPTIONAL]`
 
 | I want to...              | What to do                                |
 | ------------------------- | ----------------------------------------- |
@@ -576,16 +562,9 @@ project-root/
 | Add a DB table/column     | Migration in `database/migrations/`       |
 | Debug a request           | Find `X-Request-Id` in response header    |
 
-### Module ↔ Business Domain
-
-| Module / Feature | Business Domain (product.md)        |
-| ---------------- | ----------------------------------- |
-| `auth`           | Authentication & Session Management |
-|                  |                                     |
-
 ---
 
-## 13. Open Questions `[REQUIRED]`
+## 12. Open Questions `[REQUIRED]`
 
 <!--
 Questions needing user confirmation before considering structure.md as approved.

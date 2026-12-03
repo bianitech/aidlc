@@ -18,7 +18,7 @@ status: draft
 > - **AI generating this file:** Đọc steering trước khi viết — `overview.md` (thuật ngữ, `GBR-XXX` dùng chung) và các file của `{project}`:
 >   - `product.md` Section 2 (Actors) → dùng đúng persona trong User Story
 >   - `product.md` Section 3 (Glossary) → dùng đúng term; term đã có ở đây thì không định nghĩa lại
->   - `product.md` Section 6 (Global Business Rules) → reference `GBR-XXX`, không duplicate
+>   - `product.md` Section 5 (Global Business Rules) → reference `GBR-XXX`, không duplicate
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án
 > - **AI generating this file:** File này chỉ đặc tả **WHAT** và **WHY**. Không viết schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 > - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): user story + base-on (nếu có) + acceptance criteria. Không lặp thông tin ở section khác.

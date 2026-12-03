@@ -14,7 +14,7 @@ status: draft
 
 > **Agent Instructions:**
 >
-> - Read this file **first**, before writing business logic, naming entities, or implementing flows.
+> - This file is the **entry point** of the project's steering: always read this file; other steering files (`tech.md`, `structure.md`, `details/*.md`) are read only when the current work matches the "When to read" column in **Section 0 (Steering Map)**.
 > - This is the **source of truth** for approved domain language. When conflicting with existing code/documentation → stop, report the mismatch, do not pick a winner.
 > - Encounter a term not in **Section 3 (Glossary)** → stop and ask, do not infer.
 > - When naming modules, folders, classes → use the exact terms from **Section 3 (Glossary)**, cross-reference with `structure.md`.
@@ -22,6 +22,22 @@ status: draft
 > - This file belongs to one project (`{steering_dir}/{project}/`). Terms and `GBR-XXX` shared by several projects live in `overview.md` — reference them, do not redefine.
 > - Global business rules in this file use IDs `GBR-XXX`. Feature specs express feature-specific rules as acceptance criteria (EARS) and only reference `GBR-XXX`, without duplicating.
 > - `[REQUIRED]` = must be filled completely. `[OPTIONAL]` = only fill when applicable.
+
+---
+
+## 0. Steering Map `[REQUIRED]`
+
+<!--
+List every other steering file of the project — tech.md, structure.md and each file in details/.
+"When to read" must be specific so the agent can decide on its own whether it needs to read it.
+Add/remove a details/ file → update this table at the same time.
+-->
+
+| File | Content | When to read |
+| ---- | ------- | ------------ |
+| `tech.md` | Stack, coding standards, forbidden patterns, security, Definition of Done | Writing, changing, reviewing code; adding a dependency |
+| `structure.md` | Architecture, directory structure, layers, import rules, file placement rules | Writing, changing code (file placement, layers, imports); changing architecture |
+| `details/[topic].md` |  |  |
 
 ---
 
@@ -60,6 +76,7 @@ Do not include detailed access control rules (those belong in auth spec for each
 <!--
 This is the MOST IMPORTANT section.
 AI MUST use these exact terms in: variable names, class names, function names, API endpoints, DB columns.
+- Only include core domain terms (used across many features). Terms specific to one feature → glossary in that feature's requirements.md.
 - Use English for code identifiers, Vietnamese for descriptions.
 - When multiple terms exist → pick one canonical term, list banned aliases in the last column.
 -->
@@ -99,43 +116,7 @@ List external integrations so AI knows boundaries when calling/receiving data fr
 
 ---
 
-## 5. Entity Map `[REQUIRED]`
-
-<!--
-Goal: AI knows which entities exist, how they relate, and which states are valid.
-This is a HIGH-LEVEL domain map — not a DB schema, not a per-feature design.
-
-Only include:
-✅ Entity name + short description (1 sentence)
-✅ State lifecycle if entity has states (draft / active / archived...)
-✅ Relationships and cardinality between entities
-
-Do NOT include here:
-❌ Detailed attribute tables → belong in DB schema / feature spec
-❌ Detailed transition rules (who can transition which state, conditions) → belong in feature spec
-❌ Per-attribute validation rules → belong in feature spec
-❌ Business rules specific to 1 feature → belong in Section 6 only when rule spans multiple features
--->
-
-### Entities
-
-| Entity | Description | States (if any) |
-| ------ | ----------- | --------------- |
-|        |             |                 |
-
-### Relationships
-
-<!--
-Use concise ERD notation or a table.
--->
-
-| Relationship | Cardinality | Notes |
-| ------------ | ----------- | ----- |
-|              |             |       |
-
----
-
-## 6. Global Business Rules `[OPTIONAL]`
+## 5. Global Business Rules `[OPTIONAL]`
 
 <!--
 Only include rules that apply ACROSS multiple features — rules AI needs to remember in ALL contexts.
@@ -154,30 +135,7 @@ If a rule only applies to 1 feature → put it in that feature's spec, not here.
 
 ---
 
-## 7. Core Business Flows `[OPTIONAL]`
-
-<!--
-Only fill when a flow is important at the PROJECT-WIDE level — AI needs to know it EXISTS so it doesn't invent a different flow.
-
-Conditions for including here:
-✅ Flow spans multiple modules (AI needs to know boundaries between modules)
-✅ Flow has special preconditions AI needs to remember across all features
-
-Do NOT include here:
-❌ Step-by-step of the flow → belongs in design.md in that feature's spec
-❌ Detailed happy path / exception paths → belongs in design.md in that feature's spec
-❌ Flow only related to 1 feature → belongs in that feature's spec, not here
-
-The "Spec" column points to the spec file where flow details are fully described.
--->
-
-| Flow | Actor | Trigger | Outcome | Spec |
-| ---- | ----- | ------- | ------- | ---- |
-|      |       |         |         |      |
-
----
-
-## 8. Open Questions `[REQUIRED]`
+## 6. Open Questions `[REQUIRED]`
 
 <!--
 Questions needing user confirmation before considering product.md as approved.

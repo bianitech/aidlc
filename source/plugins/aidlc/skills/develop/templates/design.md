@@ -14,11 +14,11 @@ status: draft
 
 > **Cách dùng file này:**
 > 
-> - **Input:** `requirements.md` (đã approved) + phần base-on trong scope slice của `requirements.md` (nếu có) + steering (`overview.md` + `product.md`, `tech.md`, `structure.md` của `{project}`).
+> - **Input:** `requirements.md` (đã approved) + phần base-on trong scope slice của `requirements.md` (nếu có) + steering (`overview.md` + `product.md` của `{project}`, cùng các file `product.md` Section 0 (Bản đồ steering) chỉ tới khi khớp).
 > - **AI generating this file:** Đọc theo thứ tự sau trước khi viết:
 >   1. `requirements.md` — hiểu WHAT cần build. Có base-on → đọc thêm phần base-on trong scope slice (`requirements.md` chỉ ghi phần bổ sung/khác; requirement `Khác` thắng base-on)
->   2. `product.md` Section 5 (Entity Map) — đối chiếu tên entity, lifecycle state, relationship trước khi thiết kế schema; attribute chi tiết lấy từ requirements/design của feature
->   3. `product.md` Section 6 (Global Business Rules) — enforce đúng `GBR-XXX` được requirements reference
+>   2. Entity map trong `details/` (nếu `product.md` Section 0 có liệt kê) — đối chiếu tên entity, lifecycle state, relationship trước khi thiết kế schema; attribute chi tiết lấy từ requirements/design của feature
+>   3. `product.md` Section 5 (Global Business Rules) — enforce đúng `GBR-XXX` được requirements reference
 >   4. `structure.md` Section 6 (File Placement Rules) — đặt file đúng vị trí theo project type
 >   5. `tech.md` Section 1 (Tech Stack) — dùng đúng DB, ORM, framework khi viết schema và API
 > - **AI generating this file:** Mọi design decision phải trace về `Requirement N`, `GBR-XXX`, hoặc ID base-on trong scope slice (VD: `SRS:FR-03`). Không thêm scope không có trong requirements.
@@ -81,7 +81,7 @@ thiết kế QUAN TRỌNG có ≥ 2 phương án thực sự được cân nhắ
 
 <!--
 Schema cụ thể — agent implement theo đúng spec này.
-Trước khi viết schema: đối chiếu với product.md Section 5 (Entity Map) — dùng đúng tên entity, lifecycle state và relationship; attribute chi tiết thuộc requirements/design của feature.
+Trước khi viết schema: đối chiếu với entity map trong steering `details/` (nếu có) — dùng đúng tên entity, lifecycle state và relationship; attribute chi tiết thuộc requirements/design của feature.
 Đặt tên file migration theo convention trong structure.md Section 6 (File Placement Rules).
 -->
 

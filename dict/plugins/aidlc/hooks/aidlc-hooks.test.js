@@ -68,7 +68,7 @@ const empty = jsonl([user('thêm nút')]);
 const afterRead = jsonl([user('thêm nút'), readSteering]);
 
 o = JSON.parse(run('session-start', { cwd: repo })).hookSpecificOutput.additionalContext;
-assert(o.includes('/docs/steerings`') && o.includes('OVERVIEW-CONTENT') && o.includes('web/tech.md') && o.includes('MUST read steering'), 'ss steering: ' + o);
+assert(o.includes('/docs/steerings`') && o.includes('OVERVIEW-CONTENT') && o.includes('web/tech.md') && o.includes('MUST read steering') && o.includes('product.md'), 'ss steering: ' + o);
 assert(!JSON.parse(run('session-start', { cwd: noSteering })).hookSpecificOutput.additionalContext.includes('AIDLC steering'));
 
 const sid = 'test-' + Date.now();
@@ -77,7 +77,7 @@ const pre = (file, transcript, session_id = sid) =>
 assert.strictEqual(pre('src/a.ts', afterRead, sid + 'r'), '');
 assert.strictEqual(pre('docs/x.md', empty), '');
 o = pre('src/a.ts', empty);
-assert(JSON.parse(o).hookSpecificOutput.permissionDecision === 'deny' && o.includes('overview.md'), 'pre deny: ' + o);
+assert(JSON.parse(o).hookSpecificOutput.permissionDecision === 'deny' && o.includes('overview.md') && o.includes('product.md'), 'pre deny: ' + o);
 assert.strictEqual(pre('src/a.ts', empty), '', 'block only once per session');
 assert.strictEqual(run('pre-tool-use', { cwd: repo, session_id: sid + 'o', transcript_path: empty, tool_input: { file_path: path.join(noSteering, 'a.ts') } }), '');
 

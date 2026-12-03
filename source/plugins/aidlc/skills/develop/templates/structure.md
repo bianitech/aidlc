@@ -21,6 +21,7 @@ status: draft
 > - Khi đặt tên module/folder → dùng đúng term từ `product.md` Section 3 (Glossary) — không tự đặt tên.
 > - Khi viết code trong file → tuân theo coding standards trong `tech.md` Section 3.
 > - File này định nghĩa **WHERE** (cấu trúc, vị trí file, dependency) — business domain nằm trong `product.md`, coding standards nằm trong `tech.md`.
+> - File này mô tả **quy luật** cấu trúc (loại module, layer, placeholder), không liệt kê module/feature đang có. Case đặc thù nằm ở `details/`, liệt kê tại `product.md` Section 0 (Bản đồ steering).
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền nếu applicable.
 
 ---
@@ -101,6 +102,8 @@ Thay tree dưới đây bằng cấu trúc thực tế của project — giữ c
 - Dùng `[domain]/` hoặc `[feature]/` làm placeholder cho các feature module — không enumerate từng feature.
 - Chỉ liệt kê file khi đó là file INFRASTRUCTURE CỐT LÕI (main.ts, app.tsx, pubspec.yaml...).
 - File cụ thể của feature (UserController, OrderService...) là sản phẩm của việc tuân theo cấu trúc này — không khai báo ở đây.
+- Không liệt kê tên feature/module đang có (auth/, orders/...) — thêm feature mới không được làm tree này sai hoặc thiếu.
+- Tree phải có chỗ cho loại thành phần chưa xuất hiện trong code nhưng hợp lý khi mở rộng (vd. job nền, tích hợp ngoài) nếu kiến trúc đã định hướng.
 
 ✅ ĐÚNG (liệt kê folder skeleton + placeholder):
   src/modules/[domain]/       # Mỗi domain có cấu trúc: controllers/ services/ repositories/
@@ -219,22 +222,24 @@ project-root/
 ## 3. Module Responsibilities `[REQUIRED]`
 
 <!--
-Agent dùng section này để biết implement feature mới vào module nào.
+Agent dùng section này để biết implement feature mới vào loại module nào.
+Mỗi dòng là một LOẠI module (feature module, shared, core, app shell...), không phải từng module đang có.
+Tên module cụ thể = term trong product.md Glossary — không cần bảng ánh xạ ở đây.
 -->
 
-| Module / Feature | Làm gì                           | KHÔNG làm gì          | Dependencies                    |
+| Loại module      | Làm gì                           | KHÔNG làm gì          | Được phụ thuộc vào              |
 | ---------------- | -------------------------------- | --------------------- | ------------------------------- |
-| `auth`           |                                  |                       |                                 |
+| `[feature]`      |                                  |                       |                                 |
 | `shared`         | Utilities, components dùng chung | Business logic cụ thể | Không depend bất kỳ feature nào |
 |                  |                                  |                       |                                 |
 
 ### Dependency Graph
 
 <!--
-Rule: dependency phải là DAG — không có vòng tròn.
+Rule: dependency phải là DAG — không có vòng tròn. Vẽ theo loại module / layer.
 
-Backend:  [auth] → [users] → [shared]
-Frontend: [checkout] → [cart] → [shared]
+Backend:  [app] → [feature] → [shared] → [core]
+Frontend: [app shell] → [feature] → [shared]
 Mobile:   [presentation] → [domain] ← [data]
 -->
 
@@ -325,16 +330,16 @@ import { UserService } from '../../../features/users/services/user.service';
 ### Dependency Matrix
 
 <!--
-Điền tên modules/features thực tế.
+Điền theo loại module (Section 3), không theo từng feature.
 -->
 
 ```
-               feat_A  feat_B  shared  config
-feat_A           -       ?      ✅      ✅
-feat_B           ❌      -      ✅      ✅
-shared           ❌      ❌     -       ✅
+               feature  shared  core  config
+feature          ?       ✅      ✅     ✅
+shared           ❌      -       ✅     ✅
+core             ❌      ❌      -      ✅
 
-✅ có thể import | ❌ không được import | ? điền sau
+✅ có thể import | ❌ không được import | ? quy tắc riêng (vd. feature → feature chỉ qua public API)
 ```
 
 ```bash
@@ -497,7 +502,7 @@ Checklist phải ở dạng plain text, không comment.
 ⚠️ HƯỚNG DẪN: Copy checklist tương ứng với project type ra ngoài comment block phía dưới.
 
 ─── Backend API ─────────────────────────────────────────────────
-- [ ] 1. Xác định thuộc module nào (`product.md` Section 5 — Entity Map)
+- [ ] 1. Xác định thuộc module nào (Section 3 — Module Responsibilities, tên theo `product.md` Section 3 — Glossary)
 - [ ] 2. Tạo folder/layer shell theo Section 2 và Section 4
 - [ ] 3. Đặt DTO/entity/repository/service/controller theo Section 6 khi `design.md` yêu cầu
 - [ ] 4. Register module/barrel theo convention của project
@@ -546,26 +551,7 @@ Checklist phải ở dạng plain text, không comment.
 
 ---
 
-## 11. Deployment `[OPTIONAL]`
-
-```
-Backend:  npm run build → dist/ → Docker image
-Frontend: npm run build → dist/ → CDN / static hosting
-Mobile:   flutter build apk/ipa → App store
-Desktop:  npm run make → out/ → Installer
-```
-
-```
-project-root/
-├── Dockerfile
-├── Dockerfile.dev
-├── docker-compose.yml       # Local dev
-└── docker-compose.test.yml  # Test env
-```
-
----
-
-## 12. Quick Reference `[OPTIONAL]`
+## 11. Quick Reference `[OPTIONAL]`
 
 | Tôi muốn...           | Làm gì                                   |
 | --------------------- | ---------------------------------------- |
@@ -576,16 +562,9 @@ project-root/
 | Thêm DB table/column  | Migration trong `database/migrations/`   |
 | Debug request         | Tìm `X-Request-Id` trong response header |
 
-### Module ↔ Business Domain
-
-| Module / Feature | Business Domain (product.md)        |
-| ---------------- | ----------------------------------- |
-| `auth`           | Authentication & Session Management |
-|                  |                                     |
-
 ---
 
-## 13. Open Questions `[REQUIRED]`
+## 12. Open Questions `[REQUIRED]`
 
 <!--
 Ghi các câu hỏi cần người dùng xác nhận trước khi coi structure.md là approved.

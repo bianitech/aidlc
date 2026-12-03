@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.2.2
+version: 7.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -29,9 +29,10 @@ steering → requirements → design → tasks → implementation
 {steering_dir}/                # System / project-level contract
 ├── overview.md                # Big picture: projects and relationships (< 100 lines)
 └── {project}/                 # = {project_steering_dir}
-    ├── product.md                 # Domain & business
-├── tech.md                    # Tech stack & coding standards
-└── structure.md               # Architecture & directory structure
+    ├── product.md             # Entry point: domain & business + steering map
+    ├── tech.md                # Tech stack & coding standards
+    ├── structure.md           # Architecture & directory structure
+    └── details/               # Optional: steering for specific cases
 
 {spec_dir}/                    # One feature (shared SRS/BD — skill spec)
 └── details/{detail}/          # = {detail_dir}: one implementation set (per project / phase)

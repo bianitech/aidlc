@@ -2,6 +2,20 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [7.0.0]
+
+### Added
+
+- **Khái quát hóa là tiêu chí quan trọng nhất của steering** (`steering-flow.md` § Khái quát hóa): steering mô tả quy luật, không mô tả hiện trạng từng case. Phép thử: triển khai feature mới theo steering thì steering vẫn đúng, không phải bổ sung. Cấu trúc source code nhìn tổng thể, dài hạn — mô tả theo loại module / layer / placeholder. Thêm mục tương ứng trong `references/steering-quality-checklist.md`.
+- **Steering chi tiết `{project_steering_dir}/details/`:** case cụ thể nhưng quan trọng, danh mục tăng theo feature và chi tiết vận hành tách thành file riêng (mỗi chủ đề một file). Template sẵn trong `templates/details/`: `entity-map.md`, `core-flows.md`, `code-examples.md`, `deployment.md`.
+
+### Changed
+
+- **BREAKING — `product.md` là điểm vào steering:** Section 0 mới (Bản đồ steering) liệt kê `tech.md`, `structure.md`, mọi file `details/` kèm "Khi nào đọc". Agent luôn đọc `overview.md` + `product.md`; viết/sửa code thì luôn đọc thêm `tech.md` và `structure.md`; `details/` chỉ đọc khi khớp (`shared/conventions.md` § Đọc steering, hook `session-context.md`, `spec-flow.md`, `templates/design.md`).
+- **BREAKING — Chuyển section sang `details/`:** `product.md` Entity Map, Core Business Flows; `tech.md` Code Examples; `structure.md` Deployment. Đánh số lại: `product.md` Global Business Rules 6 → 5, Open Questions → 6; `tech.md` Open Questions → 8; `structure.md` Quick Reference → 11, Open Questions → 12.
+- **`templates/product.md` Glossary:** chỉ thuật ngữ cốt lõi dùng xuyên nhiều feature; thuật ngữ riêng feature thuộc `requirements.md`.
+- **`templates/structure.md`:** Module Responsibilities, Dependency Graph, Dependency Matrix theo loại module thay vì từng module; bỏ bảng Module ↔ Business Domain (tên module = term trong Glossary).
+
 ## [6.2.1]
 
 ### Changed

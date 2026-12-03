@@ -14,7 +14,7 @@ status: draft
 
 > **Agent Instructions:**
 >
-> - Read this file **before** a project's steering. Use the table in **Section 2** to determine `{project}`, then read `{project}/product.md`, `tech.md`, `structure.md`.
+> - Read this file **before** a project's steering. Use the table in **Section 2** to determine `{project}`, then read `{project}/product.md` (entry point); the project's other steering files are read per Section 0 (Steering Map) of `product.md`.
 > - This file only holds content true for several projects or the relationships between them. Details of a single project live in `{project}/`.
 > - `{project}/` contradicts this file → `{project}/` wins for that project; tell the user so it gets fixed.
 > - **Limit: under 100 lines** (including frontmatter). Over the limit → move details down into `{project}/`.

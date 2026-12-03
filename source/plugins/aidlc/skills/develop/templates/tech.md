@@ -17,8 +17,8 @@ status: draft
 > - Đọc file này **trước khi generate bất kỳ code nào**.
 > - Mọi code output phải conform **Section 3 (Coding Standards)** và **Section 4 (Forbidden Patterns)**.
 > - Cần thêm package → kiểm tra **Section 2 (Approved Libraries)** trước. Nếu chưa có → hỏi, không tự ý thêm.
-> - Không chắc về pattern → xem **Section 8 (Code Examples)** trước khi tự quyết định.
-> - Trước khi implement business logic → đọc `product.md` Section 6 (Global Business Rules) và feature spec để biết rule cần enforce.
+> - Không chắc về pattern → xem code mẫu ở `details/` nếu `product.md` Section 0 (Bản đồ steering) có liệt kê, trước khi tự quyết định.
+> - Trước khi implement business logic → đọc `product.md` Section 5 (Global Business Rules) và feature spec để biết rule cần enforce.
 > - Trước khi tạo file mới → đọc `structure.md` Section 6 (File Placement Rules) để đặt đúng chỗ.
 > - File này định nghĩa **HOW TO CODE** — business domain và feature spec nằm trong `product.md` và spec files.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền nếu applicable.
@@ -362,49 +362,7 @@ describe('<Unit/Component/Screen name>', () => {
 
 ---
 
-## 8. Code Examples `[OPTIONAL]`
-
-<!--
-Thêm example khi phát hiện agent hay generate sai pattern.
-Đây là "show don't tell" cho agent.
-Điền example phù hợp với ngôn ngữ / framework thực tế của dự án.
-Chỉ dùng ví dụ tối giản hoặc generic để minh họa coding pattern.
-Không dùng endpoint/entity/DTO/schema/flow cụ thể của một feature; các chi tiết đó thuộc design.md của feature spec.
--->
-
-### Service / Business Logic
-
-```typescript
-// [Thêm ví dụ service / use case chuẩn của project]
-```
-
-### UI Component / Screen
-
-```typescript
-// [Thêm ví dụ component / screen chuẩn của project]
-```
-
-### Data Fetching / API Call
-
-```typescript
-// [Thêm ví dụ data fetching chuẩn của project]
-```
-
-### Schema Validation
-
-```typescript
-// [Thêm ví dụ validation chuẩn của project]
-```
-
-### Error Handling
-
-```typescript
-// [Thêm ví dụ error handling chuẩn của project]
-```
-
----
-
-## 9. Open Questions `[REQUIRED]`
+## 8. Open Questions `[REQUIRED]`
 
 <!--
 Ghi các câu hỏi cần người dùng xác nhận trước khi coi tech.md là approved.

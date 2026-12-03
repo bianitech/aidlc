@@ -1,217 +1,30 @@
 {
-  "last_sync": "2026-11-19T15:40:45Z",
-  "skill_version": "1.1.0",
+  "last_sync": "2026-12-03T00:00:00Z",
+  "skill_version": "2.0.0",
   "entries": {
-    "skills/content-editing": {
-      "platforms": {
-        "claude": {
-          "version": "1.0.0",
-          "synced_at": "2026-11-05T00:00:00Z"
-        },
-        "cursor": {
-          "version": "1.0.0",
-          "synced_at": "2026-10-06T00:00:00Z"
-        },
-        "codex": {
-          "version": "1.0.0",
-          "synced_at": "2026-10-06T00:00:00Z"
-        },
-        "kiro": {
-          "version": "1.0.0",
-          "synced_at": "2026-10-06T00:00:00Z"
-        }
-      }
-    },
-    "rules/aidlc-review-trigger.md": {
-      "platforms": {
-        "cursor": {
-          "version": "1.3.0",
-          "synced_at": "2026-09-22T11:00:00Z"
-        },
-        "codex": {
-          "version": "1.3.0",
-          "synced_at": "2026-09-22T11:00:00Z"
-        },
-        "kiro": {
-          "version": "1.3.0",
-          "synced_at": "2026-09-22T11:00:00Z"
-        }
-      }
-    },
-    "skills/aidlc-review": {
-      "platforms": {
-        "cursor": {
-          "version": "1.5.2",
-          "synced_at": "2026-09-28T00:00:00Z"
-        },
-        "codex": {
-          "version": "1.5.2",
-          "synced_at": "2026-09-28T00:00:00Z"
-        },
-        "kiro": {
-          "version": "1.5.2",
-          "synced_at": "2026-09-28T00:00:00Z"
-        }
-      }
-    },
-    "rules/aidlc-spec-trigger.md": {
-      "platforms": {
-        "cursor": {
-          "version": "1.1.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        },
-        "codex": {
-          "version": "1.1.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        },
-        "kiro": {
-          "version": "1.1.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        }
-      }
-    },
-    "rules/aidlc-testcase-trigger.md": {
-      "platforms": {
-        "cursor": {
-          "version": "1.2.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        },
-        "codex": {
-          "version": "1.2.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        },
-        "kiro": {
-          "version": "1.2.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        }
-      }
-    },
-    "rules/aidlc-workflow-trigger.md": {
-      "platforms": {
-        "cursor": {
-          "version": "1.0.0",
-          "synced_at": "2026-09-23T07:30:00Z"
-        },
-        "codex": {
-          "version": "1.0.0",
-          "synced_at": "2026-09-23T07:30:00Z"
-        },
-        "kiro": {
-          "version": "1.0.0",
-          "synced_at": "2026-09-23T07:30:00Z"
-        }
-      }
-    },
-    "rules/communication.md": {
-      "platforms": {
-        "claude": {
-          "version": "1.2.0",
-          "synced_at": "2026-11-19T01:02:11Z"
-        },
-        "cursor": {
-          "version": "1.1.0",
-          "synced_at": "2026-09-23T00:00:00Z"
-        },
-        "codex": {
-          "version": "1.1.0",
-          "synced_at": "2026-09-23T00:00:00Z"
-        },
-        "kiro": {
-          "version": "1.1.0",
-          "synced_at": "2026-09-23T00:00:00Z"
-        }
-      }
-    },
-    "skills/aidlc-spec": {
-      "platforms": {
-        "cursor": {
-          "version": "4.0.0",
-          "synced_at": "2026-09-23T07:00:00Z"
-        },
-        "codex": {
-          "version": "4.0.0",
-          "synced_at": "2026-09-23T07:00:00Z"
-        },
-        "kiro": {
-          "version": "4.0.0",
-          "synced_at": "2026-09-23T07:00:00Z"
-        }
-      }
-    },
-    "skills/aidlc-testcase": {
-      "platforms": {
-        "cursor": {
-          "version": "3.1.0",
-          "synced_at": "2026-09-23T07:00:00Z"
-        },
-        "codex": {
-          "version": "3.1.0",
-          "synced_at": "2026-09-23T07:00:00Z"
-        },
-        "kiro": {
-          "version": "3.1.0",
-          "synced_at": "2026-09-23T07:00:00Z"
-        }
-      }
-    },
-    "skills/aidlc-workflow": {
-      "platforms": {
-        "cursor": {
-          "version": "3.7.1",
-          "synced_at": "2026-10-06T00:00:00Z"
-        },
-        "codex": {
-          "version": "3.7.1",
-          "synced_at": "2026-10-06T00:00:00Z"
-        },
-        "kiro": {
-          "version": "3.7.1",
-          "synced_at": "2026-10-06T00:00:00Z"
-        }
-      }
-    },
-    "aidlc.config.yml": {
-      "platforms": {
-        "cursor": {
-          "version": "1.0.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        },
-        "codex": {
-          "version": "1.0.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        },
-        "kiro": {
-          "version": "1.0.0",
-          "synced_at": "2026-09-22T10:00:00Z"
-        }
-      }
-    },
-    "rules/aidlc-develop-trigger.md": {
-      "platforms": {}
-    },
     "plugins/aidlc": {
-      "platforms": {
-        "claude": {
-          "version": "b62ec47d745b1a0f9013318a817f3f25",
-          "synced_at": "2026-11-19T03:35:43Z"
-        }
-      }
-    },
-    "rules/context-optimization.md": {
-      "platforms": {
-        "claude": {
-          "version": "1.0.0",
-          "synced_at": "2026-11-19T01:02:11Z"
-        }
-      }
+      "version": "4b660976864b292c626e1e76514f49e3",
+      "synced_at": "2026-12-03T00:00:00Z"
     },
     "rules/coding-principles.md": {
-      "platforms": {
-        "claude": {
-          "version": "1.2.0",
-          "synced_at": "2026-11-19T15:40:45Z"
-        }
-      }
+      "version": "1.2.0",
+      "synced_at": "2026-11-19T15:40:45Z"
+    },
+    "rules/communication.md": {
+      "version": "1.2.0",
+      "synced_at": "2026-11-19T01:02:11Z"
+    },
+    "rules/context-optimization.md": {
+      "version": "1.0.0",
+      "synced_at": "2026-11-19T01:02:11Z"
+    },
+    "skills/clear-sessions": {
+      "version": "3bb9ca6287570f421d5446cdc394754e",
+      "synced_at": "2026-12-03T00:00:00Z"
+    },
+    "skills/content-editing": {
+      "version": "1.0.0",
+      "synced_at": "2026-11-05T00:00:00Z"
     }
   }
 }

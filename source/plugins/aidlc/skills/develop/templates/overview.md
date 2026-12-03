@@ -14,7 +14,7 @@ status: draft
 
 > **Agent Instructions:**
 >
-> - Đọc file này **trước** steering của project. Dùng bảng **Section 2** để xác định `{project}` rồi đọc `{project}/product.md`, `tech.md`, `structure.md`.
+> - Đọc file này **trước** steering của project. Dùng bảng **Section 2** để xác định `{project}` rồi đọc `{project}/product.md` (điểm vào); file steering khác của project đọc theo Section 0 (Bản đồ steering) của `product.md`.
 > - File chỉ chứa nội dung đúng cho nhiều project hoặc quan hệ giữa chúng. Chi tiết của một project nằm trong `{project}/`.
 > - `{project}/` mâu thuẫn file này → `{project}/` thắng cho project đó; báo user để sửa.
 > - **Giới hạn: dưới 100 dòng** (tính cả frontmatter). Vượt → đưa chi tiết xuống `{project}/`.

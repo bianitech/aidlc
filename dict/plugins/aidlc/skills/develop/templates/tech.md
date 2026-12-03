@@ -17,8 +17,8 @@ status: draft
 > - Read this file **before generating any code**.
 > - All code output must conform to **Section 3 (Coding Standards)** and **Section 4 (Forbidden Patterns)**.
 > - Need to add a package → check **Section 2 (Approved Libraries)** first. If not listed → ask, do not add on your own.
-> - Unsure about a pattern → check **Section 8 (Code Examples)** before deciding.
-> - Before implementing business logic → read `product.md` Section 6 (Global Business Rules) and feature spec to know which rules to enforce.
+> - Unsure about a pattern → check the code samples in `details/` if `product.md` Section 0 (Steering Map) lists them, before deciding.
+> - Before implementing business logic → read `product.md` Section 5 (Global Business Rules) and feature spec to know which rules to enforce.
 > - Before creating a new file → read `structure.md` Section 6 (File Placement Rules) to place it correctly.
 > - This file defines **HOW TO CODE** — business domain and feature spec reside in `product.md` and spec files.
 > - `[REQUIRED]` = must be filled completely. `[OPTIONAL]` = only fill when applicable.
@@ -362,49 +362,7 @@ describe('<Unit/Component/Screen name>', () => {
 
 ---
 
-## 8. Code Examples `[OPTIONAL]`
-
-<!--
-Add examples when you find the agent frequently generates wrong patterns.
-This is "show don't tell" for the agent.
-Fill examples matching the actual project language / framework.
-Only use minimal or generic examples to illustrate coding patterns.
-Do not use specific endpoint/entity/DTO/schema/flow of a particular feature; those details belong in that feature's design.md.
--->
-
-### Service / Business Logic
-
-```typescript
-// [Add standard service / use case example for the project]
-```
-
-### UI Component / Screen
-
-```typescript
-// [Add standard component / screen example for the project]
-```
-
-### Data Fetching / API Call
-
-```typescript
-// [Add standard data fetching example for the project]
-```
-
-### Schema Validation
-
-```typescript
-// [Add standard validation example for the project]
-```
-
-### Error Handling
-
-```typescript
-// [Add standard error handling example for the project]
-```
-
----
-
-## 9. Open Questions `[REQUIRED]`
+## 8. Open Questions `[REQUIRED]`
 
 <!--
 Questions needing user confirmation before considering tech.md as approved.

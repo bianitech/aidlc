@@ -14,11 +14,11 @@ status: draft
 
 > **How to use this file:**
 > 
-> - **Input:** `requirements.md` (approved) + the base-on parts in the scope slice of `requirements.md` (if any) + steering (`overview.md` + `product.md`, `tech.md`, `structure.md` of `{project}`).
+> - **Input:** `requirements.md` (approved) + the base-on parts in the scope slice of `requirements.md` (if any) + steering (`overview.md` + `product.md` of `{project}`, plus the files that `product.md` Section 0 (Steering Map) points to when they match).
 > - **AI generating this file:** Read in this order before writing:
 >   1. `requirements.md` — understand WHAT to build. With base-on → also read the base-on parts in the scope slice (`requirements.md` only records additions/differences; a `Differs` requirement wins over base-on)
->   2. `product.md` Section 5 (Entity Map) — cross-reference entity names, lifecycle states, relationships before designing schema; detailed attributes come from feature requirements/design
->   3. `product.md` Section 6 (Global Business Rules) — enforce the correct `GBR-XXX` referenced by requirements
+>   2. Entity map in `details/` (if listed in `product.md` Section 0) — cross-reference entity names, lifecycle states, relationships before designing schema; detailed attributes come from feature requirements/design
+>   3. `product.md` Section 5 (Global Business Rules) — enforce the correct `GBR-XXX` referenced by requirements
 >   4. `structure.md` Section 6 (File Placement Rules) — place files in correct locations per project type
 >   5. `tech.md` Section 1 (Tech Stack) — use correct DB, ORM, framework when writing schema and API
 > - **AI generating this file:** Every design decision must trace to `Requirement N`, `GBR-XXX`, or a base-on ID in the scope slice (e.g.: `SRS:FR-03`). Do not add scope not in requirements.
@@ -81,7 +81,7 @@ to compare) can still be noted as a single line:
 
 <!--
 Specific schema — agent implements exactly per this spec.
-Before writing schema: cross-reference with product.md Section 5 (Entity Map) — use correct entity names, lifecycle states and relationships; detailed attributes belong to feature requirements/design.
+Before writing schema: cross-reference with the entity map in steering `details/` (if any) — use correct entity names, lifecycle states and relationships; detailed attributes belong to feature requirements/design.
 Name migration files per convention in structure.md Section 6 (File Placement Rules).
 -->
 

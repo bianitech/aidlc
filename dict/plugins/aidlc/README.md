@@ -72,7 +72,7 @@ Type `/aidlc:` to see the 5 commands. Type `/hooks` to confirm the plugin's hook
    ```text
    /aidlc:develop create steering for this project
    ```
-   Claude analyzes the code/README, drafts `product.md` → `tech.md` → `structure.md` in turn, and stops for you to approve each file.
+   Claude analyzes the code/README, drafts `product.md` → `tech.md` → `structure.md` in turn at the rule level (specific cases split into `details/`), and stops for you to approve each file.
 3. **Build your first feature** — see [section 5](#5-typical-workflow).
 
 ---
@@ -84,7 +84,7 @@ Place it at the project root. All paths are relative to the project root.
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `specs_dir` | `docs/specs` | Root containing all specs |
-| `steering_dir` | `docs/steerings` | Steering: `overview.md` (whole system, under 100 lines) + `{project}/` (`product.md`, `tech.md`, `structure.md`) |
+| `steering_dir` | `docs/steerings` | Steering: `overview.md` (whole system, under 100 lines) + `{project}/` (`product.md` as the entry point, `tech.md`, `structure.md`, optional `details/`) |
 | `template_dir` | `docs/templates` | Project templates: `testcase.xlsx` (Excel export), `testcase.md` (test case file structure) |
 | `perspective_dir` | `docs/perspectives` | The project's perspective files (see [section 6](#6-perspective--project-viewpoint)) |
 | `retro_dir` | `docs/retro` | Retro log and feedback for the plugin owner (see [section 6.1](#61-retro--auto-updating-perspective)) |

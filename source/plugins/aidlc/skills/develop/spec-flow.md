@@ -100,7 +100,7 @@ Dùng phase này khi mục tiêu là **thực hiện** checklist, không phải 
 ### B1. Xác định ngữ cảnh
 
 1. Xác định workspace root.
-2. Đọc steering theo `shared/conventions.md` § Đọc steering (`overview.md` + `{project_steering_dir}/*.md`) **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
+2. Đọc steering theo `shared/conventions.md` § Đọc steering (`overview.md` + `product.md`, rồi các file Bản đồ steering chỉ tới khi khớp — viết code thì luôn đọc `tech.md` và `structure.md`) **trước** khi viết code. Steering là nguồn quyền uy cho stack, layout, và quy ước.
 3. Mở `{detail_dir}/`; xác định `{spec}` / `{detail}` theo `shared/conventions.md` nếu thiếu.
 4. Nếu spec yêu cầu phá steering, hoặc steering/spec mâu thuẫn, dừng lại và hỏi trước khi sửa code.
 

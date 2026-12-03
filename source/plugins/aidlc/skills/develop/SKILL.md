@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 6.2.2
+version: 7.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -29,9 +29,10 @@ steering → requirements → design → tasks → triển khai
 {steering_dir}/                # Hợp đồng cấp hệ thống / project
 ├── overview.md                # Bức tranh tổng: các project và quan hệ (< 100 dòng)
 └── {project}/                 # = {project_steering_dir}
-    ├── product.md             # Domain & nghiệp vụ
+    ├── product.md             # Điểm vào: domain & nghiệp vụ + bản đồ steering
     ├── tech.md                # Tech stack & coding standards
-    └── structure.md           # Kiến trúc & cấu trúc thư mục
+    ├── structure.md           # Kiến trúc & cấu trúc thư mục
+    └── details/               # Tùy chọn: steering cho case cụ thể
 
 {spec_dir}/                    # Một feature (SRS/BD dùng chung — skill spec)
 └── details/{detail}/          # = {detail_dir}: một bộ triển khai (theo project / giai đoạn)

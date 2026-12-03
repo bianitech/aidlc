@@ -14,7 +14,7 @@ status: draft
 
 > **Agent Instructions:**
 >
-> - Đọc file này **trước tiên**, trước khi viết business logic, đặt tên entity, hoặc implement flow.
+> - File này là **điểm vào** steering của project: luôn đọc file này; các file steering khác (`tech.md`, `structure.md`, `details/*.md`) chỉ đọc khi việc đang làm khớp cột "Khi nào đọc" ở **Section 0 (Bản đồ steering)**.
 > - Đây là **source of truth** cho domain language đã được duyệt. Khi conflict với code/tài liệu hiện hữu → dừng lại, báo mismatch, không tự chọn bên thắng.
 > - Gặp thuật ngữ không có trong **Section 3 (Glossary)** → dừng lại và hỏi, không tự suy diễn.
 > - Khi đặt tên module, folder, class → dùng đúng term từ **Section 3 (Glossary)**, đối chiếu với `structure.md`.
@@ -22,6 +22,22 @@ status: draft
 > - File này thuộc một project (`{steering_dir}/{project}/`). Thuật ngữ và `GBR-XXX` dùng chung nhiều project nằm ở `overview.md` — trỏ tới, không định nghĩa lại.
 > - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và chỉ reference `GBR-XXX`, không duplicate.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền khi applicable.
+
+---
+
+## 0. Bản đồ steering `[REQUIRED]`
+
+<!--
+Liệt kê mọi file steering khác của project — tech.md, structure.md và từng file trong details/.
+"Khi nào đọc" phải cụ thể để agent tự quyết định có cần đọc hay không.
+Thêm/bỏ file details/ → cập nhật bảng này cùng lúc.
+-->
+
+| File | Nội dung | Khi nào đọc |
+| ---- | -------- | ----------- |
+| `tech.md` | Stack, coding standards, forbidden patterns, security, Definition of Done | Viết, sửa, review code; thêm dependency |
+| `structure.md` | Kiến trúc, cấu trúc thư mục, layer, import rule, quy tắc đặt file | Viết, sửa code (đặt file, layer, import); đổi kiến trúc |
+| `details/[topic].md` |  |  |
 
 ---
 
@@ -60,6 +76,7 @@ Không ghi access control rule chi tiết (thuộc auth spec của từng featur
 <!--
 Đây là section QUAN TRỌNG NHẤT.
 AI PHẢI dùng đúng các term này trong: tên biến, class, function, API endpoint, DB column.
+- Chỉ ghi thuật ngữ cốt lõi của domain (dùng xuyên nhiều feature). Thuật ngữ chỉ của một feature → glossary trong requirements.md của feature đó.
 - Dùng tiếng Anh cho code identifier, tiếng Việt cho mô tả.
 - Khi có nhiều cách gọi → chọn một canonical term, ghi alias bị cấm vào cột cuối.
 -->
@@ -99,43 +116,7 @@ Ghi external integrations để AI biết boundary khi gọi/nhận data từ h�
 
 ---
 
-## 5. Entity Map `[REQUIRED]`
-
-<!--
-Mục tiêu: AI biết entity nào tồn tại, chúng liên quan nhau thế nào, và state nào là hợp lệ.
-Đây là bản đồ domain ở mức CAO — không phải DB schema, không phải design của từng feature.
-
-Chỉ ghi:
-✅ Tên entity + mô tả ngắn (1 câu)
-✅ State lifecycle nếu entity có trạng thái (draft / active / archived...)
-✅ Relationship và cardinality giữa các entity
-
-Không ghi ở đây:
-❌ Attribute table chi tiết → thuộc DB schema / feature spec
-❌ Transition rule chi tiết (ai được chuyển state nào, điều kiện gì) → thuộc feature spec
-❌ Validation rule per attribute → thuộc feature spec
-❌ Business rule đặc thù của 1 feature → thuộc Section 6 chỉ khi rule đó span nhiều feature
--->
-
-### Entities
-
-| Entity | Mô tả | States (nếu có) |
-| ------ | ----- | --------------- |
-|        |       |                 |
-
-### Relationships
-
-<!--
-Dùng ký hiệu ERD ngắn gọn hoặc bảng.
--->
-
-| Relationship | Cardinality | Ghi chú |
-| ------------ | ----------- | ------- |
-|              |             |         |
-
----
-
-## 6. Global Business Rules `[OPTIONAL]`
+## 5. Global Business Rules `[OPTIONAL]`
 
 <!--
 Chỉ ghi ở đây các rule áp dụng XUYÊN SUỐT nhiều feature — rule mà AI cần nhớ ở MỌI context.
@@ -154,30 +135,7 @@ Nếu rule chỉ áp dụng cho 1 feature → ghi trong spec của feature đó,
 
 ---
 
-## 7. Core Business Flows `[OPTIONAL]`
-
-<!--
-Chỉ điền khi flow đó quan trọng ở mức TOÀN DỰ ÁN — AI cần biết nó TỒN TẠI để không tự sáng tạo flow khác.
-
-Điều kiện để ghi ở đây:
-✅ Flow span nhiều module (AI cần biết boundary giữa các module)
-✅ Flow có precondition đặc biệt mà AI cần nhớ xuyên suốt tất cả các feature
-
-Không ghi ở đây:
-❌ Step-by-step của flow → thuộc design.md trong spec của feature đó
-❌ Happy path / exception path chi tiết → thuộc design.md trong spec của feature đó
-❌ Flow chỉ liên quan đến 1 feature → thuộc spec của feature đó, không phải ở đây
-
-Cột "Spec" trỏ đến file spec nơi detail của flow được mô tả đầy đủ.
--->
-
-| Flow | Actor | Trigger | Kết quả | Spec |
-| ---- | ----- | ------- | ------- | ---- |
-|      |       |         |         |      |
-
----
-
-## 8. Open Questions `[REQUIRED]`
+## 6. Open Questions `[REQUIRED]`
 
 <!--
 Ghi các câu hỏi cần người dùng xác nhận trước khi coi product.md là approved.

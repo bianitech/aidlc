@@ -10,10 +10,13 @@ Steering files ghi lại kiến thức xuyên feature giúp định hướng hà
 {steering_dir}/
 ├── overview.md        # Toàn hệ thống — dưới 100 dòng
 └── {project}/         # = {project_steering_dir}, một thư mục cho mỗi project
-    ├── product.md     # Kiến thức domain & nghiệp vụ
-    ├── tech.md        # Tech stack & tiêu chuẩn coding
-    └── structure.md   # Kiến trúc & cấu trúc thư mục
+    ├── product.md     # Điểm vào: domain & nghiệp vụ + bản đồ steering (Section 0)
+    ├── tech.md        # Tech stack & tiêu chuẩn coding — đọc khi cần
+    ├── structure.md   # Kiến trúc & cấu trúc thư mục — đọc khi cần
+    └── details/       # Tùy chọn: steering cho case cụ thể (§ Steering chi tiết) — đọc khi cần
 ```
+
+**Điểm vào là `product.md`:** `tech.md`, `structure.md` và `details/` là các phần tách ra từ `product.md`. Agent luôn đọc `overview.md` + `product.md`; file khác chỉ đọc khi việc đang làm khớp cột "Khi nào đọc" ở `product.md` Section 0 (Bản đồ steering). Bảng này phải liệt kê đủ mọi file steering của project.
 
 **Phạm vi nội dung:** Đúng cho mọi project (hoặc là quan hệ giữa các project) → `overview.md`. Chỉ đúng cho một project → `{project}/`. Không chép cùng nội dung vào nhiều `{project}/` — nếu nhiều project dùng chung, đưa lên `overview.md` dạng một dòng.
 
@@ -33,6 +36,27 @@ Kết thúc mọi phase bằng § Thông báo kết quả.
 
 ---
 
+## Khái quát hóa — tiêu chí quan trọng nhất
+
+Steering mô tả **quy luật**, không mô tả **hiện trạng từng case**. Phép thử: triển khai một feature mới theo đúng steering thì steering **vẫn đúng mà không phải bổ sung**. Feature mới buộc phải sửa steering để có chỗ đứng → steering chưa khái quát hóa, viết lại ở mức quy luật.
+
+- **Viết bằng pattern, không liệt kê:** mô tả loại thành phần (feature module, shared, core, layer…), vai trò, quy tắc đặt tên, chiều dependency. Không liệt kê từng feature, module, màn hình, file đang có. Dùng placeholder (`[feature]/`, `[domain]/`); tên thật chỉ dùng làm ví dụ minh họa cho một quy luật.
+- **Cấu trúc source code nhìn tổng thể, dài hạn:** phải trả lời được "thêm feature / module / loại thành phần mới thì đặt ở đâu, được phụ thuộc vào gì" — kể cả loại chưa xuất hiện trong code hiện tại. Không mô tả cấu trúc dựa trên các case đang có.
+- **Suy quy luật từ code, không chép code:** đọc nhiều case để rút ra điểm chung. Case lệch quy luật không được nâng thành quy luật: ngoại lệ có chủ đích → § Steering chi tiết; nghi là nợ kỹ thuật → Open Questions.
+- **Code chưa có pattern rõ hoặc chưa nhất quán:** đề xuất quy luật theo hướng mở rộng, ghi giả định vào Open Questions để user chốt.
+
+### Steering chi tiết — `{project_steering_dir}/details/`
+
+Case cụ thể nhưng là hướng dẫn quan trọng (thiếu thì AI làm sai) — vd. cơ chế đặc thù của một module, tích hợp hệ thống ngoài, ngoại lệ có chủ đích so với quy luật — tách thành file riêng trong `details/`, không đưa vào file chính.
+
+- Một file một chủ đề, tên kebab-case theo chủ đề (vd. `payment-gateway.md`). Frontmatter như file steering chính; `description` nêu rõ khi nào cần đọc.
+- Danh mục tăng theo số feature (entity, flow, code mẫu…) hoặc chi tiết vận hành (deployment) cũng thuộc `details/`, không để ở file chính. Template sẵn trong `templates/details/`: `entity-map.md`, `core-flows.md`, `code-examples.md`, `deployment.md` — chỉ tạo file khi project có nội dung tương ứng.
+- Mỗi file được liệt kê ở `product.md` Section 0 (file + nội dung + khi nào đọc); file chính chỉ trỏ tới, không chép nội dung.
+- Nội dung `details/` không mâu thuẫn quy luật ở file chính; ngoại lệ ghi rõ là ngoại lệ, kèm lý do.
+- Không dùng `details/` cho chi tiết của một feature (endpoint, DTO, file list, thứ tự task) — phần đó thuộc spec.
+
+---
+
 ## Phase 0 — Discovery
 
 Trước khi tạo hoặc cập nhật steering, xác định **workspace root** (root repo hiện tại) và **project** đang làm:
@@ -44,7 +68,7 @@ Rồi đọc tối thiểu, **trong đường dẫn code của project** đang l
 
 - `README*`, docs tổng quan, package/config files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, v.v.)
 - Cấu trúc thư mục cấp cao (`src/`, `lib/`, `app/`, `server/`, `test/`, `docs/`, v.v.)
-- `{steering_dir}/overview.md` và `{project_steering_dir}/*.md` hiện có nếu có
+- `{steering_dir}/overview.md`, `{project_steering_dir}/*.md` và `{project_steering_dir}/details/*.md` hiện có nếu có
 - Các spec trong `{specs_dir}/` khi cần đối chiếu thuật ngữ hoặc flow đã được duyệt
 
 Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữu, **không tự chọn bên thắng**. Ghi nhận mismatch, nêu bằng chứng ngắn gọn, rồi hỏi người dùng hoặc cập nhật steering khi người dùng đã xác nhận hướng đúng.
@@ -75,6 +99,8 @@ Nếu steering hiện có mâu thuẫn với code hoặc tài liệu hiện hữ
 
 Nhiều project → lặp bước 1–3 cho từng project, theo thứ tự trong `overview.md` trừ khi user chỉ định khác.
 
+Bước nào có case cần tách theo § Steering chi tiết → tạo file `details/` trong cùng bước, trình cùng file chính, và thêm dòng vào `product.md` Section 0.
+
 > **Cổng chất lượng (sau mỗi bước):** Chạy self-review theo `references/cross-model-review.md`, truyền `references/steering-quality-checklist.md` làm checklist. Bắt buộc với large complexity, khuyến nghị với medium. Ghi chú issues đã giải quyết trước khi trình người dùng.
 
 ---
@@ -91,11 +117,11 @@ Nhiều project → lặp bước 1–3 cho từng project, theo thứ tự tron
 
 ### product.md — *cái gì* và *tại sao*
 
-**Mục đích:** Business domain, entities, actors và ngôn ngữ thống nhất mà AI phải dùng trong project. Steering ở mức project — không đi vào detail của từng tính năng. Thuật ngữ và `GBR-XXX` đã có ở `overview.md` thì trỏ tới, không định nghĩa lại.
+**Mục đích:** Điểm vào steering của project (Section 0 — Bản đồ steering) và business domain, actors, ngôn ngữ thống nhất mà AI phải dùng trong project. Steering ở mức project — không đi vào detail của từng tính năng. Thuật ngữ và `GBR-XXX` đã có ở `overview.md` thì trỏ tới, không định nghĩa lại.
 
 **Template:** `templates/product.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-**Tiêu chuẩn chất lượng:** Bảng thuật ngữ là chuẩn duy nhất; entity map chỉ có tên, lifecycle state và relationship; global rules (`GBR-XXX`) áp dụng xuyên suốt nhiều feature — không ghi rule chỉ áp dụng cho một feature.
+**Tiêu chuẩn chất lượng:** Bản đồ steering liệt kê đủ mọi file steering khác của project; bảng thuật ngữ là chuẩn duy nhất, chỉ chứa thuật ngữ cốt lõi; entity map, core flow (nếu có) nằm ở `details/`; global rules (`GBR-XXX`) áp dụng xuyên suốt nhiều feature — không ghi rule chỉ áp dụng cho một feature.
 
 ---
 
@@ -115,7 +141,7 @@ Nhiều project → lặp bước 1–3 cho từng project, theo thứ tự tron
 
 **Template:** `templates/structure.md` — nguồn sự thật duy nhất cho cấu trúc section và hướng dẫn từng mục.
 
-**Tiêu chuẩn chất lượng:** Liệt kê folder skeleton và file infrastructure cốt lõi — không liệt kê file của từng feature. Feature scaffolding là placement pattern, không phải implementation plan; `tasks.md` là source of truth cho công việc cụ thể.
+**Tiêu chuẩn chất lượng:** Đạt § Khái quát hóa — đây là file dễ sa vào chi tiết nhất. Mô tả cấu trúc bằng loại module / layer / placeholder và quy tắc đặt file, không liệt kê module hay feature đang có; chỉ liệt kê file infrastructure cốt lõi. Feature scaffolding là placement pattern, không phải implementation plan; `tasks.md` là source of truth cho công việc cụ thể.
 
 ---
 
@@ -125,6 +151,8 @@ Dùng khi steering đã tồn tại và cần cập nhật do refactor, tính n�
 
 1. **Đọc hiện trạng** — `overview.md` và cả ba file của `{project}` liên quan, `version` và `status` của từng file. Xác định thay đổi thuộc `overview.md` hay `{project}/` theo § Phạm vi.
 2. **Xác định thay đổi** — phạm vi **nhỏ** (thêm thuật ngữ/rule/command) hay **lớn** (kiến trúc mới/tái cấu trúc lớn). Phân loại từng điểm: sửa item có sẵn · thêm mới · bỏ. Điểm chưa rõ → hỏi một lượt, hoặc ghi Open Questions.
+   - Cần sửa steering vì có feature mới → xét lại § Khái quát hóa: ưu tiên nâng quy luật cho bao được feature đó, không thêm case vào file chính. Case quan trọng cần ghi riêng → § Steering chi tiết.
+   - Thêm/bỏ/đổi tên file `details/` → cập nhật `product.md` Section 0 cùng lượt.
 3. **Sửa tại chỗ** — chỉ section liên quan, giữ nguyên dialect hiện có. Hỏi trước khi xoá nội dung steering.
    - Giữ nguyên số `GBR-XXX`; item mới đánh số nối tiếp; item bỏ giữ số, ghi `[REMOVED] — {lý do}`, không đánh số lại item phía sau.
    - Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.

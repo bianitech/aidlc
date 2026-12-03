@@ -10,10 +10,13 @@ Steering files capture cross-feature knowledge that guides AI behavior. One docu
 {steering_dir}/
 ├── overview.md        # Whole system — under 100 lines
 └── {project}/         # = {project_steering_dir}, one directory per project
-    ├── product.md     # Domain & business knowledge
-    ├── tech.md        # Tech stack & coding standards
-    └── structure.md   # Architecture & directory structure
+    ├── product.md     # Entry point: domain & business knowledge + steering map (Section 0)
+    ├── tech.md        # Tech stack & coding standards — read when needed
+    ├── structure.md   # Architecture & directory structure — read when needed
+    └── details/       # Optional: steering for specific cases (§ Detailed steering) — read when needed
 ```
+
+**The entry point is `product.md`:** `tech.md`, `structure.md` and `details/` are parts split out from `product.md`. The agent always reads `overview.md` + `product.md`; other files are read only when the current work matches the "When to read" column in `product.md` Section 0 (Steering Map). This table must list every steering file of the project.
 
 **Content scope:** True for every project (or describes relationships between projects) → `overview.md`. True for only one project → `{project}/`. Do not copy the same content into several `{project}/` — if several projects share it, lift it to `overview.md` as a single line.
 
@@ -33,6 +36,27 @@ End every phase with § Report results.
 
 ---
 
+## Generalization — the most important criterion
+
+Steering describes **rules**, not the **current state of each case**. Test: implementing a new feature by following the steering leaves the steering **still correct without additions**. If a new feature forces a steering edit to find its place → the steering is not generalized; rewrite it at the rule level.
+
+- **Write in patterns, do not enumerate:** describe component types (feature module, shared, core, layer…), roles, naming rules, dependency direction. Do not list each existing feature, module, screen, file. Use placeholders (`[feature]/`, `[domain]/`); real names are only used as illustrative examples of a rule.
+- **Source code structure seen as a whole, long term:** must answer "where does a new feature / module / component type go, and what may it depend on" — including types not yet present in the current code. Do not describe the structure based on the existing cases.
+- **Derive rules from code, do not copy code:** read many cases to extract what they have in common. A case that deviates from the rule must not be promoted into a rule: intentional exception → § Detailed steering; suspected technical debt → Open Questions.
+- **Code without a clear or consistent pattern:** propose a rule oriented toward extension, record the assumption in Open Questions for the user to settle.
+
+### Detailed steering — `{project_steering_dir}/details/`
+
+Specific cases that are nonetheless important guidance (without them the AI gets it wrong) — e.g. a module's special mechanism, integration with an external system, an intentional exception to a rule — are split into separate files in `details/`, not put into the main files.
+
+- One file per topic, kebab-case name by topic (e.g. `payment-gateway.md`). Frontmatter as in the main steering files; `description` states clearly when it needs to be read.
+- Catalogs that grow with the number of features (entities, flows, code samples…) or operational details (deployment) also belong in `details/`, not in the main files. Ready-made templates in `templates/details/`: `entity-map.md`, `core-flows.md`, `code-examples.md`, `deployment.md` — only create a file when the project has the corresponding content.
+- Each file is listed in `product.md` Section 0 (file + content + when to read); main files only point to it, do not copy its content.
+- `details/` content does not contradict the rules in the main files; exceptions are explicitly marked as exceptions, with the reason.
+- Do not use `details/` for a single feature's details (endpoints, DTOs, file lists, task order) — those belong in the spec.
+
+---
+
 ## Phase 0 — Discovery
 
 Before creating or updating steering, identify the **workspace root** (root of the current repo) and the **project** being worked on:
@@ -44,7 +68,7 @@ Then read at minimum, **within the code path of the project** being worked on (d
 
 - `README*`, overview docs, package/config files (`package.json`, `pubspec.yaml`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.)
 - High-level directory structure (`src/`, `lib/`, `app/`, `server/`, `test/`, `docs/`, etc.)
-- Existing `{steering_dir}/overview.md` and `{project_steering_dir}/*.md`, if any
+- Existing `{steering_dir}/overview.md`, `{project_steering_dir}/*.md` and `{project_steering_dir}/details/*.md`, if any
 - Specs in `{specs_dir}/` when terminology or approved flows need cross-checking
 
 If existing steering contradicts the current code or documentation, **do not pick a winner on your own**. Record the mismatch, state the evidence briefly, then ask the user, or update steering once the user has confirmed the correct direction.
@@ -75,6 +99,8 @@ If existing steering contradicts the current code or documentation, **do not pic
 
 Several projects → repeat steps 1–3 for each project, in the order listed in `overview.md` unless the user specifies otherwise.
 
+A step that has cases to split out per § Detailed steering → create the `details/` file in the same step, present it together with the main file, and add a row to `product.md` Section 0.
+
 > **Quality gate (after each step):** Run self-review per `references/cross-model-review.md`, passing `references/steering-quality-checklist.md` as the checklist. Mandatory for large complexity, recommended for medium. Note resolved issues before presenting to the user.
 
 ---
@@ -91,11 +117,11 @@ Several projects → repeat steps 1–3 for each project, in the order listed in
 
 ### product.md — *what* and *why*
 
-**Purpose:** Business domain, entities, actors, and the unified language the AI must use within the project. Steering at the project level — does not go into the details of individual features. Terms and `GBR-XXX` already in `overview.md` are referenced, not redefined.
+**Purpose:** The project's steering entry point (Section 0 — Steering Map) and business domain, actors, and the unified language the AI must use within the project. Steering at the project level — does not go into the details of individual features. Terms and `GBR-XXX` already in `overview.md` are referenced, not redefined.
 
 **Template:** `templates/product.md` — the single source of truth for section structure and per-section instructions.
 
-**Quality standards:** The glossary is the single standard; the entity map only has names, lifecycle states, and relationships; global rules (`GBR-XXX`) apply across many features — do not record rules that apply to only one feature.
+**Quality standards:** The steering map lists every other steering file of the project; the glossary is the single standard, containing only core terms; entity map and core flows (if any) live in `details/`; global rules (`GBR-XXX`) apply across many features — do not record rules that apply to only one feature.
 
 ---
 
@@ -115,7 +141,7 @@ Several projects → repeat steps 1–3 for each project, in the order listed in
 
 **Template:** `templates/structure.md` — the single source of truth for section structure and per-section instructions.
 
-**Quality standards:** List the folder skeleton and core infrastructure files — do not list each feature's files. Feature scaffolding is a placement pattern, not an implementation plan; `tasks.md` is the source of truth for specific work.
+**Quality standards:** Meet § Generalization — this is the file most prone to sliding into detail. Describe the structure with module types / layers / placeholders and file placement rules, do not list existing modules or features; only list core infrastructure files. Feature scaffolding is a placement pattern, not an implementation plan; `tasks.md` is the source of truth for specific work.
 
 ---
 
@@ -125,6 +151,8 @@ Use when steering already exists and needs updating due to a refactor, a new fea
 
 1. **Read the current state** — `overview.md` and all three files of the relevant `{project}`, the `version` and `status` of each file. Decide whether each change belongs to `overview.md` or `{project}/` per § Scope.
 2. **Identify the changes** — **small** scope (add a term/rule/command) or **large** (new architecture/major restructuring). Classify each point: edit an existing item · add new · remove. Unclear points → ask in one pass, or record in Open Questions.
+   - Steering needs an edit because of a new feature → revisit § Generalization: prefer raising the rule so it covers that feature, do not add the case to the main files. Important case that needs its own record → § Detailed steering.
+   - Add/remove/rename a `details/` file → update `product.md` Section 0 in the same pass.
 3. **Edit in place** — only the relevant sections, preserving the existing dialect. Ask before deleting steering content.
    - Keep `GBR-XXX` numbers unchanged; new items continue the numbering; removed items keep their number, marked `[REMOVED] — {reason}`, without renumbering the items after them.
    - Bump `version` per `references/output-conventions.md` §2; set `status` back to `draft`.

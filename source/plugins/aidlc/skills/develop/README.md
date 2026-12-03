@@ -24,10 +24,15 @@ Skill hợp nhất quy trình tạo **steering** (hướng dẫn AI cấp dự �
 docs/steerings/                (= steering_dir)
 ├── overview.md     # Các project, quan hệ, thuật ngữ chung — dưới 100 dòng
 └── {project}/      # Mỗi project một thư mục
-    ├── product.md      # Domain, entity, business rules, thuật ngữ
+    ├── product.md      # Điểm vào: domain, business rules, thuật ngữ + bản đồ steering
     ├── tech.md         # Stack, coding standards, forbidden patterns
-    └── structure.md    # Kiến trúc, thư mục, dependency rules
+    ├── structure.md    # Kiến trúc, thư mục, dependency rules
+    └── details/        # Tùy chọn: case cụ thể nhưng quan trọng (entity map, tích hợp ngoài, code mẫu...)
 ```
+
+Steering viết ở mức **quy luật**, không liệt kê hiện trạng: thêm feature mới theo đúng steering thì steering vẫn đúng, không phải bổ sung. Case cụ thể cần ghi lại thì tách vào `details/`, mỗi chủ đề một file.
+
+AI luôn đọc `overview.md` + `product.md`; viết/sửa code thì đọc thêm `tech.md`, `structure.md`; file `details/` chỉ đọc khi việc đang làm khớp cột "Khi nào đọc" trong Bản đồ steering (`product.md` Section 0).
 
 ### Spec (cấp tính năng)
 
@@ -71,7 +76,7 @@ Tạo steering cho dự án này.
 
 Hoặc attach tài liệu PRD/overview nếu có, kèm câu: "Tạo steering dựa trên tài liệu này."
 
-**Pipeline:** `product.md` → `tech.md` → `structure.md` (mỗi bước dừng chờ bạn xác nhận)
+**Pipeline:** `product.md` → `tech.md` → `structure.md` (mỗi bước dừng chờ bạn xác nhận; file `details/` nếu có được tạo cùng bước liên quan)
 
 ### Spec Flow
 

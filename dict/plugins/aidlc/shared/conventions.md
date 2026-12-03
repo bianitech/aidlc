@@ -28,9 +28,10 @@ One documentation set can serve several projects (web, mobile, API, admin…). S
 {steering_dir}/
 ├── overview.md                  # whole system — under 100 lines
 └── {project}/                   ← {project_steering_dir}
-    ├── product.md               # domain & business of the project
+    ├── product.md               # entry point: domain & business + steering map (Section 0)
     ├── tech.md                  # stack & coding standards
-    └── structure.md             # architecture & directory structure
+    ├── structure.md             # architecture & directory structure
+    └── details/                 # optional: steering for specific cases, one file per topic
 ```
 
 - **`overview.md`** — the big picture, **under 100 lines**: what the system does, the list of projects (`{project}` directory name, role, one-line stack, code path), which project calls which, core terms and `GBR-XXX` shared by several projects. Details go down into `{project}/`.
@@ -47,7 +48,7 @@ One documentation set can serve several projects (web, mobile, API, admin…). S
 
 ### Read steering
 
-When a skill/flow says "read steering": read `{steering_dir}/overview.md`, then every `.md` file in `{project_steering_dir}/`. Only read another project's steering when the current work touches that project (e.g. changing an API another project calls).
+When a skill/flow says "read steering": read `{steering_dir}/overview.md` and `{project_steering_dir}/product.md` (entry point). The project's other steering files (`tech.md`, `structure.md`, `details/*.md`) are read only when the current work matches the "When to read" column in `product.md` Section 0 (Steering Map); when writing or changing code, always read `tech.md` and `structure.md`. Only read another project's steering when the current work touches that project (e.g. changing an API another project calls).
 
 `{project}/` contradicts `overview.md` → `{project}/` wins for that project; tell the user so one of the two files gets fixed.
 

@@ -24,10 +24,15 @@ A unified skill for creating **steering** (project-level AI guidance), **spec** 
 docs/steerings/                (= steering_dir)
 ├── overview.md     # Projects, relationships, shared terms — under 100 lines
 └── {project}/      # One directory per project
-    ├── product.md      # Domain, entities, business rules, glossary
+    ├── product.md      # Entry point: domain, business rules, glossary + steering map
     ├── tech.md         # Stack, coding standards, forbidden patterns
-    └── structure.md    # Architecture, directories, dependency rules
+    ├── structure.md    # Architecture, directories, dependency rules
+    └── details/        # Optional: specific but important cases (entity map, external integrations, code samples...)
 ```
+
+Steering is written at the **rule** level, not as a listing of the current state: adding a new feature that follows the steering leaves the steering correct, with no additions needed. Specific cases that need recording are split into `details/`, one file per topic.
+
+The AI always reads `overview.md` + `product.md`; when writing/changing code it also reads `tech.md`, `structure.md`; `details/` files are read only when the current work matches the "When to read" column in the Steering Map (`product.md` Section 0).
 
 ### Spec (feature-level)
 
@@ -71,7 +76,7 @@ Create steering for this project.
 
 Or attach a PRD/overview document if you have one, with: "Create steering based on this document."
 
-**Pipeline:** `product.md` → `tech.md` → `structure.md` (each step pauses for your confirmation)
+**Pipeline:** `product.md` → `tech.md` → `structure.md` (each step pauses for your confirmation; `details/` files, if any, are created in the related step)
 
 ### Spec Flow
 

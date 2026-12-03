@@ -2,6 +2,20 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [7.0.0]
+
+### Added
+
+- **Generalization is the most important steering criterion** (`steering-flow.md` § Generalization): steering describes rules, not the current state of each case. Test: implementing a new feature by following the steering leaves the steering correct, with no additions needed. Source code structure is seen as a whole, long term — described by module type / layer / placeholder. Added the matching item to `references/steering-quality-checklist.md`.
+- **Detailed steering `{project_steering_dir}/details/`:** specific but important cases, catalogs that grow with features, and operational details are split into separate files (one topic per file). Ready-made templates in `templates/details/`: `entity-map.md`, `core-flows.md`, `code-examples.md`, `deployment.md`.
+
+### Changed
+
+- **BREAKING — `product.md` is the steering entry point:** new Section 0 (Steering Map) lists `tech.md`, `structure.md`, every `details/` file with "When to read". The agent always reads `overview.md` + `product.md`; when writing/changing code it always also reads `tech.md` and `structure.md`; `details/` is read only when it matches (`shared/conventions.md` § Read steering, hook `session-context.md`, `spec-flow.md`, `templates/design.md`).
+- **BREAKING — Sections moved to `details/`:** `product.md` Entity Map, Core Business Flows; `tech.md` Code Examples; `structure.md` Deployment. Renumbered: `product.md` Global Business Rules 6 → 5, Open Questions → 6; `tech.md` Open Questions → 8; `structure.md` Quick Reference → 11, Open Questions → 12.
+- **`templates/product.md` Glossary:** only core terms used across many features; feature-specific terms belong in `requirements.md`.
+- **`templates/structure.md`:** Module Responsibilities, Dependency Graph, Dependency Matrix by module type instead of per module; removed the Module ↔ Business Domain table (module name = Glossary term).
+
 ## [6.2.1]
 
 ### Changed

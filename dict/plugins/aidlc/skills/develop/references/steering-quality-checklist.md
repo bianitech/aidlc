@@ -7,6 +7,9 @@
 - [ ] `{project}` names are kebab-case, contain no `_`, and match between the steering directories and the Projects table.
 - [ ] Required sections are filled; inapplicable optional sections are removed.
 - [ ] Boundaries are correct; global rules use `GBR-XXX`.
+- [ ] **Generalization** (`steering-flow.md` § Generalization): written as rules/patterns, not listing existing features, modules, screens. Test: adding a new feature that follows the steering requires no edits to the main files.
+- [ ] Specific but important cases and catalogs that grow with features live in `details/`; they do not contradict the rules in the main files.
+- [ ] `product.md` Section 0 (Steering Map) lists `tech.md`, `structure.md` and every `details/` file, each with a specific "When to read".
 - [ ] Contains no endpoint/DTO/schema/EARS acceptance criteria or feature-only rules.
 - [ ] Right tier: content for only one project lives in `{project}/`; content shared by several projects is not copied into several `{project}/`.
 - [ ] No leftover placeholders or template comments.
@@ -31,17 +34,20 @@
 ## 4. Specific checklist — product.md
 
 - [ ] Glossary (Section 3) is the single standard, with no internal conflicts
-- [ ] Entity map (Section 5) only has name/state/relationship — no detailed attributes
-- [ ] Global business rules (Section 6) apply to ≥ 2 features, with a stable GBR-XXX ID
+- [ ] Glossary only contains core terms used across many features
+- [ ] Global business rules (Section 5) apply to ≥ 2 features, with a stable GBR-XXX ID
+- [ ] `details/entity-map.md` (if any) only has name/state/relationship — no detailed attributes
 
 ## 5. Specific checklist — tech.md
 
-- [ ] All code examples are generic patterns, not the design of 1 specific feature
+- [ ] All code examples (including `details/code-examples.md`) are generic patterns, not the design of 1 specific feature
 - [ ] Forbidden patterns do not conflict with Coding Standards
 - [ ] Approved Libraries do not list multiple choices for the same purpose
 
 ## 6. Specific checklist — structure.md
 
+- [ ] Directory Structure, Module Responsibilities, Dependency Matrix are described by module type / layer / placeholder — not listing each existing module, feature
+- [ ] Answers "where does a new component type (not yet in the code) go, and what does it depend on"
 - [ ] Feature scaffolding (Section 10) is a placement pattern — not an implementation plan
 - [ ] Dependency Matrix has no cycles (circular dependency)
 - [ ] File Placement Rules match the declared Directory Structure (Section 2)

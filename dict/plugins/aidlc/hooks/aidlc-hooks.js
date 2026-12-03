@@ -37,6 +37,10 @@ const STEERING_RULE =
   'Before analyzing, designing, choosing a solution or editing code for the project, you MUST read steering, even for small changes, ' +
   'following a mockup or Vibe code. Do not judge a request as "small" to skip it.';
 
+const STEERING_READ =
+  'The entry point is `{project}/product.md` (determine the project from overview.md); read the other steering files of the project per ' +
+  'Section 0 (Steering Map) of product.md — when writing or changing code, always read both `tech.md` and `structure.md`.';
+
 // Inject the AIDLC rules + steering (overview.md, file list) once per session start/compact, not again on every prompt.
 function sessionStart(input) {
   let text = fs.readFileSync(path.join(__dirname, 'session-context.md'), 'utf8');
@@ -48,7 +52,7 @@ function sessionStart(input) {
     text +=
       `\nThis repo has steering at \`${info.abs}\`.\n` +
       `AIDLC steering: ${STEERING_RULE} If the request is unrelated to the project's code/docs, ignore this.\n` +
-      `Read the steering of the current project (determine the project from overview.md) among: ${others.join(', ') || '(none yet)'}\n` +
+      `${STEERING_READ} Existing steering files: ${others.join(', ') || '(none yet)'}\n` +
       (overview ? `\n--- ${overviewPath} ---\n${overview}\n` : '');
   }
   out({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } });
@@ -70,8 +74,8 @@ function preToolUse(input) {
       hookEventName: 'PreToolUse',
       permissionDecision: 'deny',
       permissionDecisionReason:
-        `AIDLC: steering has not been read. ${STEERING_RULE} Read ${info.abs}/overview.md and the steering of the current project ` +
-        `(${info.files.join(', ')}), re-check the solution against steering, then edit the code.`,
+        `AIDLC: steering has not been read. ${STEERING_RULE} Read ${info.abs}/overview.md. ${STEERING_READ} ` +
+        `Existing steering files: ${info.files.join(', ')}. Re-check the solution against steering, then edit the code.`,
     },
   });
 }
