@@ -24,7 +24,7 @@ Tài liệu chi tiết của plugin (tiếng Anh): [plugins/aidlc/README.md](plu
 
 - Việc gì AI làm được thì uỷ nhiệm cho AI: phân tích, gen tài liệu, gen code, gen test script, review sơ bộ.
 - Con người đóng vai trò điều phối, theo mô hình HITL (Human-in-the-loop):
-  - **Trước khi AI làm:** định hướng bằng skill, prompt, khung nội dung. VD: trước khi code phải có TDD / fixbug / CR cho AI gen.
+  - **Trước khi AI làm:** định hướng bằng skill, prompt, khung nội dung. VD: trước khi code phải có DD / fixbug / CR cho AI gen.
   - **Sau khi AI làm:** con người là quality gate bắt buộc cho mọi output của AI.
 
 ```mermaid
@@ -43,26 +43,28 @@ Không đạt → feedback cho AI cập nhật lại.
 **Leader:** định hướng và là approver cuối cùng.
 
 - Phân công viết HLR; review / approve HLR
-- Quyết định Solution Direction, Infrastructure
-- Review / approve design UI và các tài liệu: SAD, Design DB, Design API, SRS, BD
+- Quyết định Solution Direction, Infrastructure → SAD, TDD
+- Review / approve các tài liệu: Design DB, Design API, Design UI, SRS, BD
 - Xác nhận testcase, expected result, test evidence, acceptance criteria
 - Review PR sprint; trả lời Q&A
 
 **Member:** người thực thi.
 
 - Viết HLR, NFR vào `docs/specs/{spec}/HLR.md`
-- Phân tích yêu cầu, design UI bằng AI, tạo tài liệu SAD, Design DB, Design API, SRS, BD, DD, testcase
-- Coding (TDD / tasks, gen code, review), test (script autotest, check evidence), report
+- Phân tích yêu cầu, tạo tài liệu bằng AI: Design DB, Design API, Design UI, SRS, BD, DD, testcase
+- Coding (DD / tasks, gen code, review), test (script autotest, check evidence), report
 
-> SAD (Software Architecture Document): tài liệu chứa tech stack, coding convention, code structure, ...
+> - SAD (Software Architecture Document), phạm vi toàn hệ thống: kiến trúc tổng thể, tương tác giữa các module, giao thức giao tiếp, hạ tầng (network, message broker, database / cache), luồng dữ liệu và xử lý lỗi liên service, bảo mật, observability.
+> - TDD (Technical Design Document), phạm vi từng module / service: tech stack, thư viện bắt buộc, cấu trúc mã nguồn, naming, cross-cutting, coding convention, NFR, unit test. Trong plugin, nội dung này nằm ở steering `tech.md`, `structure.md` của `{project}` (mục 5.1).
+> - DD (Detail Design), phạm vi class / function: chi tiết hóa giải pháp từ BD xuống class diagram, sequence mức hàm, pseudocode / thuật toán, tối ưu query / cache, danh sách unit test. Trong plugin tương ứng `requirements.md`, `design.md` của detail.
 
 ### 1.3. Bốn phase
 
 | Phase | Nội dung | Output | Thực hiện |
 | --- | --- | --- | --- |
 | **Phase01:** Định hướng | HLR, NFR, Solution Direction, Infrastructure | `HLR.md` đã duyệt | Member viết, Leader duyệt |
-| **Phase02:** Phân tích & Thiết kế | SAD, Design DB / API, SRS, BD, Design UI | Tài liệu đã approve | Member + AI, Leader approve |
-| **Phase03:** Xây dựng | Tester: testcase. Dev: TDD → code, script autotest | Testcase, PR merged | Member + AI |
+| **Phase02:** Phân tích & Thiết kế | Design DB / API, SRS, BD, Design UI | Tài liệu đã approve | Member + AI, Leader approve |
+| **Phase03:** Xây dựng | Tester: testcase. Dev: DD → code, script autotest | Testcase, PR merged | Member + AI |
 | **Phase04:** Kiểm thử & Bàn giao | Autotest, evidence, fixbug, report, PR sprint | Release | Member, Leader review PR |
 
 **Phase02** (`aidlc:spec`):
@@ -96,9 +98,9 @@ flowchart LR
 ```mermaid
 flowchart LR
   N0["Approved docs"]
-  N1["AI: Gen TDD + tasks"]
+  N1["AI: Gen DD + tasks"]
   N2["Q&A (nếu cần)"]
-  N3["Gate: Review TDD"]
+  N3["Gate: Review DD"]
   N4["AI: Gen code + script autotest"]
   N5["Review code (3 gate)"]
   N6["Dev: Self-test"]
@@ -124,7 +126,7 @@ flowchart LR
 | --- | --- | --- |
 | AI review | AI agent độc lập (`aidlc:review`) | Convention, style, lỗi phổ biến → báo cáo và tự fix |
 | Dev self-review | Developer | Checklist các điểm AI không tự xác nhận được: tích hợp thực tế, nghiệp vụ ngầm, cross-team |
-| Peer-review | Leader / Dev khác | Dev làm đúng quy trình chưa, TDD và code đã xử lý rủi ro ở mức hệ thống chưa |
+| Peer-review | Leader / Dev khác | Dev làm đúng quy trình chưa, DD và code đã xử lý rủi ro ở mức hệ thống chưa |
 
 ### 1.5. Q&A
 
@@ -157,7 +159,7 @@ Chuỗi truy vết:
 ```mermaid
 flowchart LR
   N0["HLR v1.2.0"]
-  N1["SAD / SRS / BD (based-on HLR)"]
+  N1["SAD / TDD / SRS / BD (based-on HLR)"]
   N2["requirements, design, tasks (based-on SRS)"]
   N3["Code, Testcase (ref tasks / SRS)"]
   N0 --> N1 --> N2 --> N3
@@ -234,10 +236,9 @@ project-root/
 ├── aidlc.config.yml                       # (tùy chọn) cấu hình plugin, mục 3
 └── docs/
     ├── CHANGELOG.md                       # [ngoài aidlc] log mọi thay đổi tài liệu
-    ├── GLOSSARY.md                        # [ngoài aidlc] thuật ngữ thống nhất của dự án
     │
     ├── steerings/                         # steering_dir — aidlc:develop (steering flow)
-    │   ├── overview.md                    # toàn hệ thống, dưới 100 dòng
+    │   ├── overview.md                    # toàn hệ thống + thuật ngữ thống nhất, dưới 100 dòng
     │   └── {project}/                     # mỗi project một thư mục
     │       ├── product.md                 # điểm vào: domain, nghiệp vụ + Steering Map (Section 0)
     │       ├── tech.md                    # tech stack, coding standard
@@ -259,7 +260,7 @@ project-root/
     │       └── details/
     │           └── {project}[_{subspec}]/ # detail
     │               ├── requirements.md    # aidlc:develop (spec flow)
-    │               ├── design.md          # tương đương TDD / DD
+    │               ├── design.md          # tương đương DD
     │               ├── tasks.md
     │               ├── plan.md            # aidlc:develop (quick flow)
     │               ├── fixbug_{bug}.md
@@ -300,7 +301,7 @@ project-root/
 
 **Steering:**
 
-- `overview.md`: hệ thống làm gì, danh sách project (tên thư mục `{project}`, vai trò, stack, đường dẫn code), project nào gọi project nào, thuật ngữ và `GBR-XXX` dùng chung. Hệ thống chỉ có một project vẫn dùng cấu trúc này.
+- `overview.md`: hệ thống làm gì, danh sách project (tên thư mục `{project}`, vai trò, stack, đường dẫn code), project nào gọi project nào, thuật ngữ thống nhất của dự án và `GBR-XXX` dùng chung. Hệ thống chỉ có một project vẫn dùng cấu trúc này.
 - Claude luôn đọc `overview.md` + `{project}/product.md`; khi viết / sửa code đọc thêm `tech.md`, `structure.md`; file trong `details/` chỉ đọc khi việc đang làm khớp cột "When to read" của Steering Map.
 - `{project}/` mâu thuẫn với `overview.md` → `{project}/` thắng.
 
@@ -321,7 +322,7 @@ Mọi output của AI phải qua gate review của người. Các skill luôn d�
 | Chuẩn bị | `aidlc:develop` (steering) | Leader | Leader duyệt từng file |
 | Phase02: Tạo tài liệu | `aidlc:spec` | Member | Self-review → Peer-review nội bộ → Leader approve |
 | Phase03: Tạo testcase | `aidlc:testcase` | Tester | Self + Peer review → Leader xác nhận |
-| Phase03: Develop | `aidlc:develop` | Dev | Review TDD → review code (mục 5.5) |
+| Phase03: Develop | `aidlc:develop` | Dev | Review DD → review code (mục 5.5) |
 | Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer-review |
 
 ### 5.1. Chuẩn bị: steering (một lần cho dự án)
@@ -392,7 +393,7 @@ Input: SRS / BD đã duyệt. Claude đọc theo thứ tự `SRS.md` → `BD.md`
 | Người | Hành động |
 | --- | --- |
 | Dev | Chạy skill, duyệt `requirements.md` → `design.md` → `tasks.md`, cho AI code, self-test |
-| Leader / Dev khác | Review TDD (`design.md`, `tasks.md`) trước khi code |
+| Leader / Dev khác | Review DD (`requirements.md`, `design.md`), code trước khi merge |
 
 **Feature mới (spec flow).** Input: SRS / BD đã duyệt.
 
@@ -400,7 +401,7 @@ Input: SRS / BD đã duyệt. Claude đọc theo thứ tự `SRS.md` → `BD.md`
 /aidlc:develop tạo spec cho {spec}, detail dashboard
 ```
 
-Claude lần lượt soạn `requirements.md` → `design.md` → `tasks.md`, **dừng ở mỗi bước để bạn duyệt** (gate review TDD). `requirements.md` trích BR / FR từ SRS, giữ nguyên ID để truy vết; yêu cầu kỹ thuật riêng của platform được đánh dấu để báo team cập nhật SRS.
+Claude lần lượt soạn `requirements.md` → `design.md` → `tasks.md`, **dừng ở mỗi bước để bạn duyệt** (gate review DD). `requirements.md` trích BR / FR từ SRS, giữ nguyên ID để truy vết; yêu cầu kỹ thuật riêng của platform được đánh dấu để báo team cập nhật SRS.
 
 Sau khi `tasks.md` được duyệt:
 

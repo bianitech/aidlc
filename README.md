@@ -24,7 +24,7 @@ Detailed plugin documentation: [plugins/aidlc/README.md](plugins/aidlc/README.md
 
 - Whatever AI can do is delegated to AI: analysis, document generation, code generation, test script generation, first-pass review.
 - Humans orchestrate, following the HITL (Human-in-the-loop) model:
-  - **Before AI works:** steer it with skills, prompts, content outlines. E.g. before coding there must be a TDD / fixbug / CR document for AI to generate from.
+  - **Before AI works:** steer it with skills, prompts, content outlines. E.g. before coding there must be a DD / fixbug / CR document for AI to generate from.
   - **After AI works:** humans are the mandatory quality gate for every AI output.
 
 ```mermaid
@@ -43,26 +43,28 @@ Not accepted → feedback to AI to update.
 **Leader:** sets direction and is the final approver.
 
 - Assigns HLR writing; reviews / approves HLR
-- Decides Solution Direction, Infrastructure
-- Reviews / approves UI design and documents: SAD, Design DB, Design API, SRS, BD
+- Decides Solution Direction, Infrastructure → SAD, TDD
+- Reviews / approves documents: Design DB, Design API, Design UI, SRS, BD
 - Confirms test cases, expected results, test evidence, acceptance criteria
 - Reviews sprint PRs; answers Q&A
 
 **Member:** executes.
 
 - Writes HLR, NFR in `docs/specs/{spec}/HLR.md`
-- Analyzes requirements, designs UI with AI, creates SAD, Design DB, Design API, SRS, BD, DD, test cases
-- Coding (TDD / tasks, code generation, review), testing (autotest scripts, evidence checks), reporting
+- Analyzes requirements, creates documents with AI: Design DB, Design API, Design UI, SRS, BD, DD, test cases
+- Coding (DD / tasks, code generation, review), testing (autotest scripts, evidence checks), reporting
 
-> SAD (Software Architecture Document): the document holding the tech stack, coding conventions, code structure, ...
+> - SAD (Software Architecture Document), whole-system scope: overall architecture, interaction between modules, communication protocols, infrastructure (network, message broker, database / cache), data flows and cross-service error handling, security, observability.
+> - TDD (Technical Design Document), per module / service: tech stack, required libraries, source code structure, naming, cross-cutting concerns, coding conventions, NFR, unit tests. In the plugin, this content lives in the steering `tech.md`, `structure.md` of `{project}` (section 5.1).
+> - DD (Detail Design), class / function scope: details the BD solution down to class diagrams, function-level sequences, pseudocode / algorithms, query / cache optimization, unit test list. In the plugin it corresponds to the detail's `requirements.md`, `design.md`.
 
 ### 1.3. Four phases
 
 | Phase | Content | Output | Done by |
 | --- | --- | --- | --- |
 | **Phase01:** Direction | HLR, NFR, Solution Direction, Infrastructure | Approved `HLR.md` | Member writes, Leader approves |
-| **Phase02:** Analysis & Design | SAD, Design DB / API, SRS, BD, UI design | Approved documents | Member + AI, Leader approves |
-| **Phase03:** Build | Tester: test cases. Dev: TDD → code, autotest scripts | Test cases, merged PR | Member + AI |
+| **Phase02:** Analysis & Design | Design DB / API, SRS, BD, UI design | Approved documents | Member + AI, Leader approves |
+| **Phase03:** Build | Tester: test cases. Dev: DD → code, autotest scripts | Test cases, merged PR | Member + AI |
 | **Phase04:** Test & Handover | Autotest, evidence, fixbug, report, sprint PR | Release | Member, Leader reviews PR |
 
 **Phase02** (`aidlc:spec`):
@@ -96,9 +98,9 @@ flowchart LR
 ```mermaid
 flowchart LR
   N0["Approved docs"]
-  N1["AI: Generate TDD + tasks"]
+  N1["AI: Generate DD + tasks"]
   N2["Q&A (if needed)"]
-  N3["Gate: Review TDD"]
+  N3["Gate: Review DD"]
   N4["AI: Generate code + autotest scripts"]
   N5["Code review (3 gates)"]
   N6["Dev: Self-test"]
@@ -124,7 +126,7 @@ flowchart LR
 | --- | --- | --- |
 | AI review | Independent AI agent (`aidlc:review`) | Conventions, style, common mistakes → report and auto-fix |
 | Dev self-review | Developer | Checklist of what AI cannot verify on its own: real integration, implicit business rules, cross-team |
-| Peer review | Leader / another Dev | Whether the Dev followed the process, whether TDD and code handle system-level risks |
+| Peer review | Leader / another Dev | Whether the Dev followed the process, whether DD and code handle system-level risks |
 
 ### 1.5. Q&A
 
@@ -157,7 +159,7 @@ Traceability chain:
 ```mermaid
 flowchart LR
   N0["HLR v1.2.0"]
-  N1["SAD / SRS / BD (based-on HLR)"]
+  N1["SAD / TDD / SRS / BD (based-on HLR)"]
   N2["requirements, design, tasks (based-on SRS)"]
   N3["Code, Test cases (ref tasks / SRS)"]
   N0 --> N1 --> N2 --> N3
@@ -234,10 +236,9 @@ project-root/
 ├── aidlc.config.yml                       # (optional) plugin configuration, section 3
 └── docs/
     ├── CHANGELOG.md                       # [outside aidlc] log of every document change
-    ├── GLOSSARY.md                        # [outside aidlc] the project's agreed terminology
     │
     ├── steerings/                         # steering_dir — aidlc:develop (steering flow)
-    │   ├── overview.md                    # whole system, under 100 lines
+    │   ├── overview.md                    # whole system + agreed terminology, under 100 lines
     │   └── {project}/                     # one directory per project
     │       ├── product.md                 # entry point: domain, business + Steering Map (Section 0)
     │       ├── tech.md                    # tech stack, coding standards
@@ -259,7 +260,7 @@ project-root/
     │       └── details/
     │           └── {project}[_{subspec}]/ # detail
     │               ├── requirements.md    # aidlc:develop (spec flow)
-    │               ├── design.md          # equivalent to TDD / DD
+    │               ├── design.md          # equivalent to DD
     │               ├── tasks.md
     │               ├── plan.md            # aidlc:develop (quick flow)
     │               ├── fixbug_{bug}.md
@@ -300,7 +301,7 @@ project-root/
 
 **Steering:**
 
-- `overview.md`: what the system does, the project list (`{project}` directory name, role, stack, code path), which project calls which, shared terms and `GBR-XXX`. A system with a single project still uses this structure.
+- `overview.md`: what the system does, the project list (`{project}` directory name, role, stack, code path), which project calls which, the project's agreed terminology and shared `GBR-XXX`. A system with a single project still uses this structure.
 - Claude always reads `overview.md` + `{project}/product.md`; when writing / changing code it also reads `tech.md`, `structure.md`; files in `details/` are read only when the current work matches the "When to read" column of the Steering Map.
 - `{project}/` contradicts `overview.md` → `{project}/` wins.
 
@@ -321,7 +322,7 @@ Every AI output must pass a human review gate. The skills always stop at each st
 | Preparation | `aidlc:develop` (steering) | Leader | Leader approves each file |
 | Phase02: Create documents | `aidlc:spec` | Member | Self-review → Internal peer review → Leader approves |
 | Phase03: Create test cases | `aidlc:testcase` | Tester | Self + Peer review → Leader confirms |
-| Phase03: Develop | `aidlc:develop` | Dev | Review TDD → code review (section 5.5) |
+| Phase03: Develop | `aidlc:develop` | Dev | Review DD → code review (section 5.5) |
 | Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer review |
 
 ### 5.1. Preparation: steering (once per project)
@@ -392,7 +393,7 @@ Input: approved SRS / BD. Claude reads in the order `SRS.md` → `BD.md` → `de
 | Who | Action |
 | --- | --- |
 | Dev | Run the skill, approve `requirements.md` → `design.md` → `tasks.md`, have AI code, self-test |
-| Leader / another Dev | Review the TDD (`design.md`, `tasks.md`) before coding |
+| Leader / another Dev | Review the DD (`requirements.md`, `design.md`), and the code before merging |
 
 **New feature (spec flow).** Input: approved SRS / BD.
 
@@ -400,7 +401,7 @@ Input: approved SRS / BD. Claude reads in the order `SRS.md` → `BD.md` → `de
 /aidlc:develop create spec for {spec}, detail dashboard
 ```
 
-Claude drafts `requirements.md` → `design.md` → `tasks.md` in turn, **stopping at each step for your approval** (TDD review gate). `requirements.md` extracts BR / FR from the SRS, keeping their IDs for traceability; platform-specific technical requirements are flagged so the team can update the SRS.
+Claude drafts `requirements.md` → `design.md` → `tasks.md` in turn, **stopping at each step for your approval** (DD review gate). `requirements.md` extracts BR / FR from the SRS, keeping their IDs for traceability; platform-specific technical requirements are flagged so the team can update the SRS.
 
 After `tasks.md` is approved:
 
