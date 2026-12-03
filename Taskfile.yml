@@ -1,6 +1,14 @@
 version: '3'
 
 tasks:
+  dict:init:
+    desc: Máy mới - clone bianitech/aidlc vào dict/ bằng gh và đăng ký submodule
+    status:
+      - test -e dict/.git
+    cmds:
+      - gh repo clone bianitech/aidlc dict
+      - git submodule init dict
+
   dict:push:
     desc: Commit + push dict/ lên bianitech/aidlc, rồi commit con trỏ submodule ở repo cha
     summary: |
