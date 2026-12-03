@@ -101,10 +101,17 @@ User đã chỉ định luồng → làm theo, không xét tiêu chí. Không ch
 2. **Phân tích phạm vi ảnh hưởng** — chỉ khi `{review_impact_analysis}` = `true`: làm theo `references/impact-analysis-strategy.md`, điền bảng "Phạm vi ảnh hưởng". `false` → bỏ bước này và bỏ bảng khỏi report.
 3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/ai-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa (không tính file/code test) > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
    Thay đổi đổi signature, giá trị trả về hoặc hành vi của hàm → grep mọi caller, kể cả ngoài scope. Fix ở một caller trong khi hàm dùng chung vẫn sai → ghi finding.
-4. **Kiểm chứng từng finding** — đối chiếu với caller, guard và test liên quan; nếu chúng đã chặn được vấn đề → bỏ finding. Lỗi đã có từ trước, không do thay đổi này gây ra → giữ nhưng gắn `[có sẵn]`.
-   Finding ❌ phải nêu được tình huống cụ thể: input/trạng thái nào → kết quả sai nào. Chỉ có câu hỏi, chưa đủ evidence để nêu tình huống → không ghi finding; chuyển thành mục động ở Dev Self-Review (bước 5) hoặc gợi ý Tech Review (bước 6).
+4. **Kiểm chứng và hiệu chỉnh từng finding** — mỗi finding phải đạt cả 3 câu hỏi; không đạt câu nào → xử lý theo cột bên phải:
+
+   | Câu hỏi | Không đạt |
+   |---------|-----------|
+   | **Evidence:** chỉ ra được dòng code và tình huống cụ thể (input/trạng thái nào → kết quả sai nào)? Caller, guard, test liên quan không chặn được vấn đề? | Bỏ finding. Rủi ro cao nhưng chưa đủ evidence → chuyển thành mục động ở Dev Self-Review (bước 5) hoặc gợi ý Tech Review (bước 6) |
+   | **Rủi ro thật:** với **Tải giả định** và cách dùng thực tế, vấn đề có xảy ra không; không sửa thì hậu quả là gì? | Chỉ xảy ra trên lý thuyết → hạ mức hoặc bỏ |
+   | **Đáng thời gian người đọc:** một senior trong team có muốn đọc và xử lý mục này không? | Bỏ |
+
+   Lỗi đã có từ trước, không do thay đổi này gây ra → giữ nhưng gắn `[có sẵn]`.
    Điều quan trọng nhưng không kiểm được (code ngoài workspace, thiếu môi trường, thiếu quyền truy cập) → ghi vào dòng **Chưa kiểm**.
-5. **Phân loại và sắp xếp** — gán mức độ theo bảng dưới. Thứ tự: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; trong cùng mức, correctness/security trước, rồi cấu trúc, rồi còn lại. Đánh số `#1`, `#2`… theo thứ tự này.
+5. **Phân loại và sắp xếp** — gán mức độ theo bảng dưới, dựa trên hậu quả ở câu **Rủi ro thật**. Tối đa **5 finding ⚠️** (Consider + Nit + FYI); vượt → giữ mục giá trị nhất, bỏ phần còn lại. Thứ tự: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; trong cùng mức, correctness/security trước, rồi cấu trúc, rồi còn lại. Đánh số `#1`, `#2`… theo thứ tự này.
 6. **Tạo report** — theo § Tạo file report: header + phần AI Review (finding theo § Format finding); phần Dev Self-Review và Tech Review ghi placeholder "Chưa thực hiện" (hoặc placeholder Light review).
 
 **Mức độ:**
