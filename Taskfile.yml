@@ -1,0 +1,16 @@
+version: '3'
+
+tasks:
+  dict:push:
+    desc: Commit + push dict/ lên bianitech/aidlc, rồi commit con trỏ submodule ở repo cha
+    summary: |
+      Dùng: task dict:push MSG="feat: ..."
+      Không push repo cha.
+    vars:
+      MSG: '{{.MSG | default "chore: sync dict from source"}}'
+    cmds:
+      - git -C dict add -A
+      - git -C dict diff --cached --quiet || git -C dict commit -m "{{.MSG}}"
+      # HEAD:main để push được cả khi submodule đang ở detached HEAD (sau `git submodule update`)
+      - git -C dict push origin HEAD:main
+      - 'git diff --quiet -- dict || git commit -m "chore: bump dict submodule" -- dict'
