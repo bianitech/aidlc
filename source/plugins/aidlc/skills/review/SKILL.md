@@ -1,6 +1,6 @@
 ---
 name: review
-version: 5.3.0
+version: 5.4.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -234,7 +234,9 @@ Thông báo ngắn, một lần cuối lượt chạy:
 2. **Xác định phần cần kiểm** — diff từ commit ghi ở dòng **Commit** tới HEAD. Report không có dòng Commit → hỏi user phạm vi code đã đổi.
 3. **Kiểm tra lại:**
    - Các finding ❌ chưa `[x]`, và finding ⚠️ đã có **Action**.
-   - Phần code mới trong diff: chạy lại bước 3.1 (test/lint), 3.3–3.5 cho riêng phần này.
+   - Finding cũ giữ nguyên mức. Chỉ đổi mức khi có evidence mới (code đổi, phát hiện tình huống cụ thể mới) — ghi lý do vào History.
+   - Finding ⚠️ có **Action** từ chối kèm lý do hợp lý → coi là đạt; không nâng mức, không nêu lại dưới dạng finding mới.
+   - Phần code mới trong diff: chạy lại bước 3.1 (test/lint), 3.3–3.5 cho riêng phần này — finding mới cũng phải đạt 3 câu hỏi ở bước 3.4.
    - Finding đã resolve và finding không liên quan tới diff giữ nguyên, không kiểm lại.
 4. **Cập nhật report** (cùng file, không tạo file mới):
    - Đạt → resolve + History `Lần {N} (…): đạt`. Chưa đạt → History `Lần {N} (…): chưa đạt — {lý do}`.

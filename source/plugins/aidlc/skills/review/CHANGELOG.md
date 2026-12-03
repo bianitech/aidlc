@@ -2,6 +2,17 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [5.4.0]
+
+### Changed
+
+- **Bước 3.4 — Kiểm chứng và hiệu chỉnh:** mỗi finding phải đạt 3 câu hỏi (Evidence, Rủi ro thật, Đáng thời gian người đọc); không đạt → bỏ, hạ mức hoặc chuyển sang Dev Self-Review / Tech Review. Giảm finding không quan trọng hoặc bị đánh giá sai mức.
+- **Bước 3.5:** mức độ gán theo hậu quả thật; tối đa 5 finding ⚠️ (Consider + Nit + FYI).
+
+### Fixed
+
+- **Re-review nâng mức finding:** finding cũ giữ nguyên mức, chỉ đổi khi có evidence mới và ghi lý do vào History; finding ⚠️ dev đã từ chối kèm lý do hợp lý → coi là đạt, không nêu lại; finding mới phải đạt 3 câu hỏi ở bước 3.4.
+
 ## [5.3.0]
 
 ### Changed
