@@ -425,8 +425,8 @@ Claude drafts one file (`fixbug_{bug}.md`, `cr_{cr}.md` or `plan.md`) in the mat
 
 | Who | Action |
 | --- | --- |
-| Dev | Run the skill in a new session (Gate 1: AI review), fix per the report, go through the Dev Self-Review checklist (Gate 2) |
-| Leader / another Dev | Peer review the PR (Gate 3), using the report's Tech Review section |
+| Dev | Run the skill in a new session (Gate 1: AI review), fix per the report, go through the Domain Review checklist (Gate 2) |
+| Leader / another Dev | Peer review the PR (Gate 3), using the report's Architecture Review section |
 
 Review in a **new session**: the session that wrote the code has a hard time seeing its own mistakes.
 
@@ -440,9 +440,9 @@ The report has 3 sections:
 
 | Section | Used by | Content |
 | --- | --- | --- |
-| AI Review | Dev | Issues found and verified by AI, classified Critical / Required / Consider / Nit / FYI |
-| Dev Self-Review | Dev | Checklist of points AI often misses, for the dev to check |
-| Tech Review | Leader / another Dev | Hints for the peer reviewer when reviewing the PR |
+| Code Review | Dev | Issues found and verified by AI, classified Critical / Required / Consider / Nit / FYI |
+| Domain Review | Dev | Checklist of points AI often misses, for the dev to check |
+| Architecture Review | Leader / another Dev | Checklist of system-level questions for the peer reviewer, ticked `[x]` once considered |
 
 - Output: `{detail}/reviews/report-{scope}-YYMMDD-HHmm.md`. Named by scope: `report-{function}`, `report-full`, `report-plan`, `report-cr-{cr}`, `report-fixbug-{bug}`.
 - "Review again" updates the same report and keeps the history of each round.

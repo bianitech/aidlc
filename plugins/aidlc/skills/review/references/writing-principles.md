@@ -14,9 +14,9 @@ Each part of the report has its own reader:
 
 | Part | Written from the viewpoint of | Reader | Used to | Already knows |
 |------|-------------------------------|--------|---------|---------------|
-| AI Review | A reviewer | Dev | Fix findings | The code change; not the issue |
-| Dev Self-Review | The author of a checklist for the dev | Dev | Self-check and confirm before sending the MR | The code change |
-| Tech Review | Someone giving hints to the tech lead | Tech lead | Know what to look at when reviewing the MR, decide on the merge | The system; has not read the diff |
+| Code Review | A reviewer | Dev | Fix findings | The code change; not the issue |
+| Domain Review | The author of a checklist for the dev | Dev | Self-check and confirm before creating the MR or merging | The code change |
+| Architecture Review | Someone giving hints to the reviewer | Tech lead on the MR, or the dev when not using MRs | Know what to look at from a system-level perspective, decide on the merge | The system; may not have read the diff |
 
 - **Most important thing first:** issue and consequence → necessary explanation → technical details. Do not open with implementation details when the reader does not yet know what the issue is.
 - **Do not copy the internal reasoning chain** in the form `A` → `B` → `C`. Write natural sentences, keeping only the steps the reader needs.
@@ -50,7 +50,7 @@ Each part of the report has its own reader:
 - **Do not call it a bug when the behavior is not wrong.** Code that is correct but hard to read is ⚠️ Nit/Consider; say clearly "không sai behavior, nhưng…".
 - **Consequence** answers "if this happens, what changes?", not a restatement of the implementation ("query nhiều page nên query nhiều page").
 - **A good question** has all of: the condition under which it happens + the worrying behavior + the criterion to confirm.
-- **A ❌ finding must have a fact and a concrete scenario** (which input/state → which wrong result). Only a question, no fact → not an AI Review finding; put it in Dev Self-Review or Tech Review (SKILL.md step 3.4).
+- **A ❌ finding must have a fact and a concrete scenario** (which input/state → which wrong result). Only a question, no fact → not an Code Review finding; put it in Domain Review or Architecture Review (SKILL.md step 3.4).
 
 ## 6. Fix suggestions
 
