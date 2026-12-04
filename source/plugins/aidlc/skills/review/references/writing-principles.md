@@ -14,9 +14,9 @@ Mỗi phần của report có người đọc riêng:
 
 | Phần | Viết ở góc nhìn | Người đọc | Dùng để | Đã biết |
 |------|-----------------|-----------|---------|---------|
-| AI Review | Reviewer | Dev | Sửa finding | Code change; chưa biết vấn đề |
-| Dev Self-Review | Người soạn checklist cho dev | Dev | Tự kiểm và xác nhận trước khi gửi MR | Code change |
-| Tech Review | Người gợi ý cho tech lead | Tech lead | Biết cần soi gì khi review MR, quyết định merge | Hệ thống; chưa đọc diff |
+| Code Review | Reviewer | Dev | Sửa finding | Code change; chưa biết vấn đề |
+| Domain Review | Người soạn checklist cho dev | Dev | Tự kiểm và xác nhận trước khi tạo MR hoặc merge | Code change |
+| Architecture Review | Người gợi ý cho người review | Tech lead trên MR, hoặc dev khi không dùng MR | Biết cần soi gì ở góc nhìn hệ thống, quyết định merge | Hệ thống; có thể chưa đọc diff |
 
 - **Điều quan trọng nhất trước:** vấn đề và hậu quả → giải thích cần thiết → chi tiết kỹ thuật. Không mở đầu bằng implementation detail khi người đọc chưa biết vấn đề là gì.
 - **Không chép chuỗi suy luận nội bộ** dạng `A` → `B` → `C`. Viết thành câu tự nhiên, chỉ giữ những bước người đọc cần.
@@ -50,7 +50,7 @@ Mỗi phần của report có người đọc riêng:
 - **Đừng gọi là bug khi behavior không sai.** Code đúng nhưng khó đọc là ⚠️ Nit/Consider, nói rõ "không sai behavior, nhưng…".
 - **Hậu quả** trả lời "nếu chuyện này xảy ra thì điều gì thay đổi?", không lặp lại implementation ("query nhiều page nên query nhiều page").
 - **Câu hỏi tốt** có đủ: điều kiện xảy ra + hành vi đáng lo + tiêu chí cần xác nhận.
-- **Finding ❌ phải có fact và tình huống cụ thể** (input/trạng thái nào → kết quả sai nào). Chỉ có câu hỏi, không có fact → không phải finding AI Review; đưa vào Dev Self-Review hoặc Tech Review (SKILL.md bước 3.4).
+- **Finding ❌ phải có fact và tình huống cụ thể** (input/trạng thái nào → kết quả sai nào). Chỉ có câu hỏi, không có fact → không phải finding Code Review; đưa vào Domain Review hoặc Architecture Review (SKILL.md bước 3.4).
 
 ## 6. Đề xuất sửa
 

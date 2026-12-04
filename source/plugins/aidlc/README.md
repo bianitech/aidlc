@@ -182,7 +182,7 @@ Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.m
 /aidlc:review review code vừa làm cho article-management/web
 ```
 
-Report gồm 3 phần: **AI Review** (lỗi AI tìm thấy), **Dev Self-Review** (checklist cho dev tự kiểm), **Tech Review** (gợi ý cho tech lead khi review MR). Fix xong, nói "review lại" → Claude cập nhật đúng report đó và giữ lịch sử từng lần. Phân tích phạm vi ảnh hưởng tắt mặc định; bật bằng `review_impact_analysis: true` trong `aidlc.config.yml`. Tên file theo phạm vi review:
+Report gồm 3 phần: **Code Review** (lỗi AI tìm thấy), **Domain Review** (checklist cho dev tự kiểm), **Architecture Review** (checklist góc nhìn hệ thống cho tech lead, hoặc dev khi không dùng MR). Fix xong, nói "review lại" → Claude cập nhật đúng report đó và giữ lịch sử từng lần. Phân tích phạm vi ảnh hưởng tắt mặc định; bật bằng `review_impact_analysis: true` trong `aidlc.config.yml`. Tên file theo phạm vi review:
 
 | Phạm vi | Tên file |
 |---------|----------|
@@ -256,7 +256,7 @@ Mỗi tài liệu được viết từ một góc nhìn, cho một nhóm ngườ
 | `fixbug_*.md` | Dev điều tra: hiện tượng → nguyên nhân → cách sửa | Tech lead review | QA retest | Duyệt cách sửa; QA biết retest gì và vùng ảnh hưởng | Biết hệ thống; chưa biết bug này và nguyên nhân |
 | `cr_*.md` | BA / dev mô tả thay đổi so với bản gốc | Người duyệt CR (PM, khách hàng) | Dev, QA | Quyết định duyệt; dev, QA biết cái gì đổi | Biết spec gốc; chưa biết nội dung thay đổi |
 | Test case | QA designer; thao tác như người dùng cuối | Tester thực thi | Dev, khách hàng nghiệm thu | Làm từng bước và so kết quả pass/fail | Biết dùng ứng dụng; không biết code |
-| Review report | Theo từng phần: reviewer (AI Review), checklist cho dev (Dev Self-Review), gợi ý cho tech lead (Tech Review) | Dev (AI Review, Dev Self-Review); tech lead (Tech Review) | — | Dev sửa finding và tự kiểm; tech lead biết cần soi gì, quyết định merge | Dev biết code change; tech lead biết hệ thống, chưa đọc diff |
+| Review report | Theo từng phần: reviewer (Code Review), checklist cho dev (Domain Review), gợi ý góc nhìn hệ thống (Architecture Review) | Dev (Code Review, Domain Review); tech lead, hoặc dev khi không dùng MR (Architecture Review) | — | Dev sửa finding và tự kiểm; người review biết cần soi gì, quyết định merge | Dev biết code change; người review biết hệ thống, có thể chưa đọc diff |
 
 ---
 

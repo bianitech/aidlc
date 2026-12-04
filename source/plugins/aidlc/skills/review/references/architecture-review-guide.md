@@ -1,17 +1,17 @@
-# Tech Review Guide — Tech Lead
+# Architecture Review Guide
 
-> Gợi ý **focus point** cho tech lead khi review merge request. Đây là góc nhìn **chiến lược và hệ thống** — bổ sung điều dev không thể tự thấy được, không phải xác nhận lại những gì dev đã làm.
+> Gợi ý **focus point** cho người review: tech lead trên merge request, hoặc dev khi dự án không dùng MR. Đây là góc nhìn **chiến lược và hệ thống** — bổ sung điều dễ bỏ sót khi chỉ nhìn trong phạm vi task, không phải xác nhận lại những gì đã làm ở phần Domain Review.
 >
-> Feedback nên được comment trực tiếp trên MR, không tick vào file report.
+> Người review tick `[x]` và ghi **Action** cho từng mục trong report; feedback cần dev sửa thì comment trên MR (nếu có).
 
 ---
 
 ## 0. Gate — Kiểm trước khi review code
 
-_Bắt buộc. Nếu chưa đủ, trả lại dev hoàn thiện — không review tiếp._
+_Bắt buộc. Nếu chưa đủ, hoàn thiện trước — không review tiếp._
 
-- MR đã bao gồm đầy đủ deliverable theo quy định team (changelog, migration script, config update, tài liệu liên quan…).
-- Dev đã hoàn thành phần Dev Self-Review và CI pass.
+- Thay đổi đã bao gồm đầy đủ deliverable theo quy định team (changelog, migration script, config update, tài liệu liên quan…).
+- Dev đã hoàn thành phần Domain Review và CI pass.
 - Các bên liên quan đã được thông báo và xác nhận (tham chiếu DEV-A04).
 
 ---
@@ -22,7 +22,7 @@ AI đọc diff của PR này và chọn **2–4 câu hỏi cụ thể** từ dan
 
 **Câu hỏi phải cụ thể và có thể trả lời ngay khi nhìn vào code** — tránh câu hỏi chung chung như "security đã ổn chưa?" mà không chỉ rõ chỗ nào.
 
-**Không lặp lại những gì dev đã xác nhận ở phần Dev Self-Review.** Nếu phần đó đã xong, tech lead không cần kiểm lại: test pass (DEV-A01), nghiệp vụ đúng (DEV-A02/A03), thông báo các bên (DEV-A04), DB safety (DEV-B), đặt tên (DEV-C).
+**Không lặp lại những gì đã xác nhận ở phần Domain Review.** Nếu phần đó đã xong, người review không cần kiểm lại: test pass (DEV-A01), nghiệp vụ đúng (DEV-A02/A03), thông báo các bên (DEV-A04), DB safety (DEV-B), đặt tên (DEV-C).
 
 ---
 

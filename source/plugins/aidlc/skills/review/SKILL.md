@@ -1,17 +1,17 @@
 ---
 name: review
-version: 5.4.0
+version: 6.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Review code và sinh report 3 phần (AI Review, Dev Self-Review, Tech Review); dùng khi user yêu cầu review hoặc ngụ ý cần review trước khi merge.
+  Review code và sinh report 3 phần (Code Review, Domain Review, Architecture Review); dùng khi user yêu cầu review hoặc ngụ ý cần review trước khi merge.
 ---
 
 # aidlc:review
 
 ## Khi nào dùng
 
-Report gồm: (1) AI Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Dev Self-Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Tech Review — gợi ý để tech lead review trên merge request. Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file `report-{task}-YYMMDD-HHmm.md` trong `{detail_dir}/reviews/`.
+Report gồm: (1) Code Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Domain Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Architecture Review — checklist câu hỏi ở góc nhìn hệ thống cho người review (tech lead trên merge request, hoặc dev khi dự án không dùng MR). Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file `report-{task}-YYMMDD-HHmm.md` trong `{detail_dir}/reviews/`.
 
 Dùng khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 
@@ -27,9 +27,9 @@ Report gồm 3 phần. AI sinh cả 3 phần trong một lượt chạy; con ng�
 
 | Phần trong report | AI làm | Con người làm |
 |-------------------|--------|---------------|
-| **AI Review** | Review code, ghi finding | Dev/agent fix finding ❌, ghi **Action** |
-| **Dev Self-Review** | Sinh checklist những điểm chỉ người xác nhận được | Dev tick `[x]` và ghi **Action** — điều kiện để tạo MR |
-| **Tech Review** | Gợi ý 2–4 câu hỏi cho tech lead | Tech lead review MR, comment trực tiếp trên MR (không tick file) |
+| **Code Review** | Review code, ghi finding | Dev/agent fix finding ❌, ghi **Action** |
+| **Domain Review** | Sinh checklist những điểm chỉ người xác nhận được | Dev tick `[x]` và ghi **Action** — điều kiện trước khi tạo MR hoặc merge |
+| **Architecture Review** | Sinh checklist 2–4 câu hỏi ở góc nhìn hệ thống | Người review (tech lead trên MR, hoặc dev khi dự án không dùng MR) tick `[x]` và ghi **Action** |
 
 Review được code bất kỳ, nhưng report luôn gắn với một spec và một detail (tìm spec phù hợp, không có thì tạo mới — xem `shared/conventions.md`).
 
@@ -43,12 +43,12 @@ Mỗi bước dưới đây có section chi tiết cùng số.
 0. Xác định mode → Review mới (bước 1) hoặc Re-review (bước R)
 1. Thu thập context và hiểu ý định
 2. Chọn Full / Light review
-3. AI Review → tạo report
+3. Code Review → tạo report
 4. Xử lý finding ❌            (áp dụng cả Light review)
    - Dev tự fix → bước 7 → DỪNG
    - AI fix / không có ❌ → bước 5
-5. Light → bước 7 · Full → sinh phần Dev Self-Review
-6. Sinh phần Tech Review
+5. Light → bước 7 · Full → sinh phần Domain Review
+6. Sinh phần Architecture Review
 7. Thông báo kết quả           (một lần, cuối lượt chạy)
 
 R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bước 5
@@ -60,7 +60,7 @@ R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bư�
 
 Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/reviews/report-{task}-*.md` mới nhất theo thời gian trong tên file.
 
-- User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Dev Self-Review / Tech Review còn placeholder (không tính placeholder Light review) → **Re-review** (bước R).
+- User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Domain Review / Architecture Review còn placeholder (không tính placeholder Light review) → **Re-review** (bước R).
 - Còn lại → **Review mới** (bước 1).
 
 ---
@@ -84,8 +84,8 @@ Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định �
 
 | Luồng | Khi nào | Phần trong report |
 |-------|---------|-------------------|
-| **Full review** | Còn lại | AI Review + Dev Self-Review + Tech Review |
-| **Light review** | User yêu cầu Light review, hoặc là light change | Chỉ AI Review; hai phần còn lại ghi placeholder Light review |
+| **Full review** | Còn lại | Code Review + Domain Review + Architecture Review |
+| **Light review** | User yêu cầu Light review, hoặc là light change | Chỉ Code Review; hai phần còn lại ghi placeholder Light review |
 
 User đã chỉ định luồng → làm theo, không xét tiêu chí. Không chỉ định → xét **tiêu chí light change**, không thỏa → Full review:
 
@@ -93,26 +93,26 @@ User đã chỉ định luồng → làm theo, không xét tiêu chí. Không ch
 
 ---
 
-## 3. AI Review
+## 3. Code Review
 
 > **Mục tiêu:** AI tự review code trước khi dev tốn thời gian đọc. Chỉ báo vấn đề đã kiểm chứng; vấn đề quan trọng lên trước. Không có finding nào là kết quả hợp lệ — không tạo finding để báo cho đủ.
 
 1. **Đọc test và chạy kiểm chứng** — có test cho thay đổi không; test kiểm hành vi hay chi tiết implementation; edge case có được cover; nếu code bị sửa sai thì test có bắt được không. Repo có lệnh test/lint (theo steering `tech.md`, `package.json`, `Makefile`…) → chạy, ghi kết quả vào dòng **Kiểm chứng**. Không chạy được (thiếu môi trường, quá lâu) → ghi lý do.
 2. **Phân tích phạm vi ảnh hưởng** — chỉ khi `{review_impact_analysis}` = `true`: làm theo `references/impact-analysis-strategy.md`, điền bảng "Phạm vi ảnh hưởng". `false` → bỏ bước này và bỏ bảng khỏi report.
-3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/ai-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa (không tính file/code test) > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
+3. **Soi code** — đọc từng file trong scope, dùng câu hỏi theo từng góc nhìn trong `references/code-review-criteria.md`. Bổ sung câu hỏi đặc thù nếu ngữ cảnh cần (VD: idempotency cho payment, rate limiting cho public API, RBAC cho phân quyền). Diff có nghĩa (không tính file/code test) > ~1000 dòng → thêm finding ⚠️ Consider đề xuất tách thay đổi.
    Thay đổi đổi signature, giá trị trả về hoặc hành vi của hàm → grep mọi caller, kể cả ngoài scope. Fix ở một caller trong khi hàm dùng chung vẫn sai → ghi finding.
 4. **Kiểm chứng và hiệu chỉnh từng finding** — mỗi finding phải đạt cả 3 câu hỏi; không đạt câu nào → xử lý theo cột bên phải:
 
    | Câu hỏi | Không đạt |
    |---------|-----------|
-   | **Evidence:** chỉ ra được dòng code và tình huống cụ thể (input/trạng thái nào → kết quả sai nào)? Caller, guard, test liên quan không chặn được vấn đề? | Bỏ finding. Rủi ro cao nhưng chưa đủ evidence → chuyển thành mục động ở Dev Self-Review (bước 5) hoặc gợi ý Tech Review (bước 6) |
+   | **Evidence:** chỉ ra được dòng code và tình huống cụ thể (input/trạng thái nào → kết quả sai nào)? Caller, guard, test liên quan không chặn được vấn đề? | Bỏ finding. Rủi ro cao nhưng chưa đủ evidence → chuyển thành mục động ở Domain Review (bước 5) hoặc gợi ý Architecture Review (bước 6) |
    | **Rủi ro thật:** với **Tải giả định** và cách dùng thực tế, vấn đề có xảy ra không; không sửa thì hậu quả là gì? | Chỉ xảy ra trên lý thuyết → hạ mức hoặc bỏ |
    | **Đáng thời gian người đọc:** một senior trong team có muốn đọc và xử lý mục này không? | Bỏ |
 
    Lỗi đã có từ trước, không do thay đổi này gây ra → giữ nhưng gắn `[có sẵn]`.
    Điều quan trọng nhưng không kiểm được (code ngoài workspace, thiếu môi trường, thiếu quyền truy cập) → ghi vào dòng **Chưa kiểm**.
 5. **Phân loại và sắp xếp** — gán mức độ theo bảng dưới, dựa trên hậu quả ở câu **Rủi ro thật**. Tối đa **5 finding ⚠️** (Consider + Nit + FYI); vượt → giữ mục giá trị nhất, bỏ phần còn lại. Thứ tự: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; trong cùng mức, correctness/security trước, rồi cấu trúc, rồi còn lại. Đánh số `#1`, `#2`… theo thứ tự này.
-6. **Tạo report** — theo § Tạo file report: header + phần AI Review (finding theo § Format finding); phần Dev Self-Review và Tech Review ghi placeholder "Chưa thực hiện" (hoặc placeholder Light review).
+6. **Tạo report** — theo § Tạo file report: header + phần Code Review (finding theo § Format finding); phần Domain Review và Architecture Review ghi placeholder "Chưa thực hiện" (hoặc placeholder Light review).
 
 **Mức độ:**
 
@@ -157,7 +157,7 @@ Finding đã resolve: `[ ]` → `[x]`, icon → ✅, giữ nguyên nhãn và n�
 
 - **Không có finding ❌ chưa resolve** → bước 5.
 - **Có** → hỏi dev: _"Có {N} lỗi cần fix trước khi merge. Bạn muốn tôi fix luôn hay tự fix?"_
-  - **Dev tự fix:** phần Dev Self-Review và Tech Review giữ placeholder "dev đang tự fix" → bước 7 → dừng.
+  - **Dev tự fix:** phần Domain Review và Architecture Review giữ placeholder "dev đang tự fix" → bước 7 → dừng.
   - **AI fix:**
     1. Sửa các finding ❌. Code trở thành không dùng nữa (hàm, biến, file) → liệt kê và **hỏi user trước khi xoá**.
     2. Chạy lại test/lint như bước 3.1, cập nhật dòng **Kiểm chứng**.
@@ -166,13 +166,13 @@ Finding đã resolve: `[ ]` → `[x]`, icon → ✅, giữ nguyên nhãn và n�
 
 ---
 
-## 5. Dev Self-Review
+## 5. Domain Review
 
-Light review → ghi placeholder Light review cho phần này và phần Tech Review → bước 7.
+Light review → ghi placeholder Light review cho phần này và phần Architecture Review → bước 7.
 
 > **Mục tiêu:** checklist cho dev tự verify những điểm **chỉ con người mới xác nhận được** — đặc biệt là điểm AI thường bỏ sót hoặc làm sai.
 
-Đọc `references/dev-review-guide.md`. Chỉ đưa vào mục phù hợp với scope:
+Đọc `references/domain-review-guide.md`. Chỉ đưa vào mục phù hợp với scope:
 
 | Nhóm | Chỉ đưa vào khi |
 |------|----------------|
@@ -183,7 +183,7 @@ Light review → ghi placeholder Light review cho phần này và phần Tech Re
 
 - **Tối đa 10 mục** (cả tĩnh và động). Vượt 10 → giữ mục rủi ro cao nhất, bỏ mục ít khả năng AI sai với feature này.
 - **Mục động:** chỉ thêm khi còn ngân sách; ưu tiên rủi ro cụ thể quan sát được ở bước 3 (kể cả câu hỏi chưa đủ evidence chuyển từ bước 3.4), không thêm mục chung chung đã có trong nhóm tĩnh.
-- Số thứ tự tiếp nối phần AI Review (không reset về #1).
+- Số thứ tự tiếp nối phần Code Review (không reset về #1).
 
 ```
 - [ ] #{n}: {điều dev cần xác nhận}
@@ -195,11 +195,19 @@ Link chỉ khi xác định được vị trí cụ thể.
 
 ---
 
-## 6. Tech Review
+## 6. Architecture Review
 
-> **Mục tiêu:** gợi ý focus point cho tech lead khi review merge request — góc nhìn hệ thống mà dev không tự thấy, không xác nhận lại những gì dev đã làm ở phần Dev Self-Review.
+> **Mục tiêu:** gợi ý focus point ở góc nhìn hệ thống cho người review (tech lead trên MR, hoặc dev khi dự án không dùng MR) — điều dễ bỏ sót khi chỉ nhìn trong phạm vi task, không xác nhận lại những gì đã làm ở phần Domain Review.
 
-Đọc `references/tech-review-guide.md`. Đọc diff → chọn **2–4 câu hỏi cụ thể** từ các lens liên quan đến thay đổi thực tế; không chọn đều mọi lens. Format: danh sách gạch đầu dòng (`- câu hỏi cụ thể`) — gợi ý cho tech lead, không phải checklist cần tick.
+Đọc `references/architecture-review-guide.md`. Đọc diff → chọn **2–4 câu hỏi cụ thể** từ các lens liên quan đến thay đổi thực tế; không chọn đều mọi lens. Số thứ tự tiếp nối phần Domain Review.
+
+```
+- [ ] #{n}: {câu hỏi cụ thể}
+  {Điều AI thấy trong diff khiến câu hỏi này đáng hỏi.} · [{file}:{line}]({url})
+  **Action:** _(người review ghi: kết luận — lý do)_
+```
+
+Link chỉ khi xác định được vị trí cụ thể.
 
 ---
 
@@ -211,14 +219,14 @@ Thông báo ngắn, một lần cuối lượt chạy:
 2. Dòng tóm tắt (số finding chưa resolve theo mức), kết quả kiểm chứng (test/lint) và dòng **Chưa kiểm** nếu có.
 3. Finding ❌ chưa resolve: liệt kê ngắn (`#{n}` + title). Dev đang tự fix → thêm _"Fix xong thì chạy lại review nhé."_
 4. ⚠️ Consider: liệt kê ngắn (`#{n}` + title) và **đề xuất user đánh giá lại từng mục để quyết định có fix không trước khi merge**. ⚠️ Nit/FYI chỉ nêu số lượng.
-5. Full review: nhắc dev tick `[x]` và ghi **Action** cho từng mục ở phần Dev Self-Review — **xong hết mới được tạo MR**.
+5. Full review: nhắc dev tick `[x]` và ghi **Action** cho từng mục ở phần Domain Review — **xong hết mới được tạo MR hoặc merge**.
 6. AI đã fix finding ❌ **Critical** trong lượt này → khuyến nghị chạy re-review ở **một phiên mới** để có lượt kiểm độc lập.
 
 ---
 
 ## R. Re-review
 
-1. **Đọc report** đã chọn ở bước 0. Report format cũ (bản skill < 3.0: nhãn ❌ Fail / ⚠️ Warning, entry 5 field) → chuyển các entry sang § Format finding trước:
+1. **Đọc report** đã chọn ở bước 0. Report dùng tên phần cũ (bản skill < 6.0) → đổi heading: AI Review → Code Review, Dev Self-Review → Domain Review, Tech Review → Architecture Review; gợi ý Architecture Review dạng gạch đầu dòng giữ nguyên. Report format cũ (bản skill < 3.0: nhãn ❌ Fail / ⚠️ Warning, entry 5 field) → chuyển các entry sang § Format finding trước:
 
    | Format cũ | Format mới |
    |-----------|------------|
@@ -242,13 +250,13 @@ Thông báo ngắn, một lần cuối lượt chạy:
    - Đạt → resolve + History `Lần {N} (…): đạt`. Chưa đạt → History `Lần {N} (…): chưa đạt — {lý do}`.
    - Lỗi mới → finding mới, số thứ tự tiếp theo.
    - Cập nhật dòng **Commit**, **Kiểm chứng**, **Chưa kiểm**, dòng tóm tắt.
-5. Còn finding ❌ chưa resolve → bước 4. Hết → bước 5 (sinh phần Dev Self-Review / Tech Review nếu còn placeholder; đã có thì giữ nguyên) → bước 7. Luồng giữ theo dòng **Luồng** trong report: Light review → giữ placeholder Light review, không sinh hai phần này.
+5. Còn finding ❌ chưa resolve → bước 4. Hết → bước 5 (sinh phần Domain Review / Architecture Review nếu còn placeholder; đã có thì giữ nguyên) → bước 7. Luồng giữ theo dòng **Luồng** trong report: Light review → giữ placeholder Light review, không sinh hai phần này.
 
 ---
 
 ## Quy tắc viết output
 
-Áp dụng cho mọi nội dung trong report — finding AI Review, checklist Dev Self-Review, gợi ý Tech Review.
+Áp dụng cho mọi nội dung trong report — finding Code Review, checklist Domain Review, gợi ý Architecture Review.
 
 **Diễn đạt:** theo `references/writing-principles.md`. Giọng đồng nghiệp giải thích cho nhau: thẳng thắn, không nói giảm vấn đề thật, không phóng đại khi chưa có evidence.
 
@@ -284,12 +292,12 @@ Thông báo ngắn, một lần cuối lượt chạy:
 | Code theo `cr_{cr}.md` | `cr-{cr}` | `report-cr-add-tag-filter-260920-1435.md` |
 | Code theo `fixbug_{bug}.md` | `fixbug-{bug}` | `report-fixbug-login-timeout-260920-1435.md` |
 
-**Placeholder** cho phần Dev Self-Review và Tech Review (thay toàn bộ nội dung phần đó):
+**Placeholder** cho phần Domain Review và Architecture Review (thay toàn bộ nội dung phần đó):
 
 | Khi nào | Nội dung |
 |---------|----------|
 | Vừa tạo report ở bước 3, chưa tới bước 5–6 | `_(Chưa thực hiện.)_` |
 | Dev tự fix (bước 4) | `_(Chưa thực hiện — dev đang tự fix. Chạy lại review sau khi fix xong.)_` |
-| Light review | `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần AI Review là đủ để merge.)_` |
+| Light review | `_(Bỏ qua — Light review: thay đổi nhỏ, rủi ro thấp. Chỉ cần Code Review là đủ để merge.)_` |
 
 Trước khi thông báo (bước 7), mọi phần trong report phải có nội dung thật hoặc một placeholder ở bảng trên.

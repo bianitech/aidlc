@@ -4,12 +4,12 @@
 **Commit:** `{hash HEAD lúc review — cập nhật mỗi lần re-review}`
 **Ngày review:** {YYYY-MM-DD HH:MM}
 **AI Reviewer:** {model-name}
-**Luồng:** {Full review | Light review — Dev Self-Review và Tech Review bỏ qua (thay đổi nhỏ, rủi ro thấp).}
+**Luồng:** {Full review | Light review — Domain Review và Architecture Review bỏ qua (thay đổi nhỏ, rủi ro thấp).}
 **Tải giả định:** {VD: một người chạy script | API nhiều user, 3 replica — nguồn: `tech.md` / deploy config / AI tự giả định}
 
 ---
 
-## AI Review
+## Code Review
 
 **Kiểm chứng:** {VD: `npm test` pass (124 test) · `npm run lint` pass | Không chạy: {lý do}}
 **Chưa kiểm:** {điều quan trọng nhưng không kiểm được — VD: caller ở repo `billing-service` nằm ngoài workspace. Không có → xoá dòng này.}
@@ -18,7 +18,7 @@
 
 _{Chỉ có khi `review_impact_analysis: true`; `false` → xoá cả mục này.}_
 
-> AI phân tích dựa trên evidence từ codebase. Dev xác nhận ở phần Dev Self-Review.
+> AI phân tích dựa trên evidence từ codebase. Dev xác nhận ở phần Domain Review.
 
 | # | Chức năng bị ảnh hưởng | Refer |
 |---|------------------------|-------|
@@ -43,34 +43,33 @@ _{Finding theo SKILL.md § Format finding, sắp theo mức độ (❌ Critical 
 
 ---
 
-## Dev Self-Review
+## Domain Review
 
 _{Nội dung thật, hoặc một placeholder theo SKILL.md § Tạo file report.}_
 
-> Tick **[x]** khi bạn đã verify từng mục. Đây là điều kiện để tạo MR.
+> Tick **[x]** khi bạn đã verify từng mục. Đây là điều kiện trước khi tạo MR hoặc merge.
 
 ### Xác nhận phạm vi ảnh hưởng
 
 _{Chỉ có khi `review_impact_analysis: true`; `false` → xoá cả mục này.}_
 
-- [ ] Phạm vi ảnh hưởng AI phân tích ở phần AI Review là chính xác và đầy đủ
+- [ ] Phạm vi ảnh hưởng AI phân tích ở phần Code Review là chính xác và đầy đủ
   - **Đính chính:** _{để trống nếu đồng ý}_
 
-_{Checklist theo SKILL.md § 5. Dev Self-Review — lọc theo scope, tối đa 10 mục, số thứ tự tiếp nối phần AI Review.}_
+_{Checklist theo SKILL.md § 5. Domain Review — lọc theo scope, tối đa 10 mục, số thứ tự tiếp nối phần Code Review.}_
 
 {checklist}
 
 ---
 
-## Tech Review
+## Architecture Review
 
 _{Nội dung thật, hoặc một placeholder theo SKILL.md § Tạo file report.}_
 
-> Gợi ý focus point cho tech lead khi review MR. Feedback comment trực tiếp trên MR — không cần tick vào file này.
+> Gợi ý focus point ở góc nhìn hệ thống cho người review. Tick **[x]** và ghi **Action** khi đã xem xét từng mục.
 
-**Gate (kiểm trước):** MR đủ deliverable theo quy định team, workflow đúng (CI pass, Dev Self-Review xong, linked ticket…), các bên liên quan đã xác nhận. Nếu chưa đủ → trả lại dev, không review tiếp.
+**Gate (kiểm trước):** thay đổi đủ deliverable theo quy định team, CI pass, Domain Review xong, các bên liên quan đã xác nhận (có MR → thêm workflow MR theo quy định team, VD linked ticket). Nếu chưa đủ → hoàn thiện trước, không review tiếp.
 
-_{AI chọn 2–4 câu hỏi cụ thể dựa trên diff — xem `references/tech-review-guide.md`}_
+_{AI chọn 2–4 câu hỏi cụ thể dựa trên diff — xem `references/architecture-review-guide.md`. Format theo SKILL.md § 6. Architecture Review, số thứ tự tiếp nối phần Domain Review.}_
 
-- {Gợi ý 1}
-- {Gợi ý 2}
+{checklist}

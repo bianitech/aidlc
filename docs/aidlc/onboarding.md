@@ -230,8 +230,8 @@ Claude soạn một file (`fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`) tron
 
 | Người | Hành động |
 | --- | --- |
-| Dev | Chạy skill trong session mới (Gate 1: AI review), sửa theo report, làm checklist Dev Self-Review (Gate 2) |
-| Leader / Dev khác | Peer-review PR (Gate 3), dùng phần Tech Review của report |
+| Dev | Chạy skill trong session mới (Gate 1: AI review), sửa theo report, làm checklist Domain Review (Gate 2) |
+| Leader / Dev khác | Peer-review PR (Gate 3), dùng phần Architecture Review của report |
 
 Nên review trong **session mới**: session vừa viết code khó thấy lỗi của chính nó.
 
@@ -245,9 +245,9 @@ Report có 3 phần:
 
 | Phần | Người dùng | Nội dung |
 | --- | --- | --- |
-| AI Review | Dev | Lỗi AI tìm thấy và đã xác minh, phân loại Critical / Required / Consider / Nit / FYI |
-| Dev Self-Review | Dev | Checklist các điểm AI hay bỏ sót, dev tự kiểm tra |
-| Tech Review | Leader / Dev khác | Gợi ý cho người peer-review khi review PR |
+| Code Review | Dev | Lỗi AI tìm thấy và đã xác minh, phân loại Critical / Required / Consider / Nit / FYI |
+| Domain Review | Dev | Checklist các điểm AI hay bỏ sót, dev tự kiểm tra |
+| Architecture Review | Leader / Dev khác | Gợi ý cho người peer-review khi review PR |
 
 - Output: `{detail}/reviews/report-{scope}-YYMMDD-HHmm.md`. Tên theo phạm vi: `report-{function}`, `report-full`, `report-plan`, `report-cr-{cr}`, `report-fixbug-{bug}`.
 - "Review lại" cập nhật chính report đó và giữ lịch sử từng vòng.

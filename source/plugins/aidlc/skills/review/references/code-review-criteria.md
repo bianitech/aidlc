@@ -1,6 +1,6 @@
-# Câu hỏi soi code — AI Review
+# Câu hỏi soi code — Code Review
 
-> Dùng ở bước "Soi code" của AI Review. Đây là câu hỏi gợi ý, không phải checklist để chấm đủ: chỉ ghi finding cho điều tìm thấy và đã kiểm chứng. Steering (`{steering_dir}/`) có quy ước riêng → ưu tiên steering hơn best practice mặc định.
+> Dùng ở bước "Soi code" của Code Review. Đây là câu hỏi gợi ý, không phải checklist để chấm đủ: chỉ ghi finding cho điều tìm thấy và đã kiểm chứng. Steering (`{steering_dir}/`) có quy ước riêng → ưu tiên steering hơn best practice mặc định.
 >
 > Mỗi góc nhìn có một dòng **AI hay sai ở đâu** — chỗ code do AI viết thường lệch, nên soi kỹ hơn.
 

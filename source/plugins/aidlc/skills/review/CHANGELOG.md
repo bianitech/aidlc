@@ -2,6 +2,15 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [6.0.0]
+
+### Changed
+
+- **BREAKING — Đổi tên 3 phần report theo nội dung review, không theo người làm** (dự án không có MR thì dev làm cả phần 2 và 3): AI Review → **Code Review**, Dev Self-Review → **Domain Review**, Tech Review → **Architecture Review**. Đổi tên file: `references/ai-review-criteria.md` → `code-review-criteria.md`, `dev-review-guide.md` → `domain-review-guide.md`, `tech-review-guide.md` → `architecture-review-guide.md`. Re-review report cũ: đổi heading sang tên mới.
+- **Architecture Review dùng checkbox** giống Code Review và Domain Review: `- [ ] #{n}: {câu hỏi}` + **Action**, số thứ tự tiếp nối. Người review (tech lead hoặc dev) tick `[x]` thay vì chỉ comment trên MR.
+- **Architecture Review không gắn với tech lead / MR:** mô tả, bảng người đọc, guide và dòng Gate viết cho "người review" — tech lead trên MR, hoặc dev khi dự án không dùng MR.
+- **Domain Review không gắn với MR:** điều kiện hoàn thành là "trước khi tạo MR hoặc merge" thay cho "để tạo MR".
+
 ## [5.4.0]
 
 ### Changed
