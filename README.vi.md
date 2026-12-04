@@ -7,8 +7,8 @@ Plugin `aidlc` giúp Claude Code làm theo quy trình AI-DLC: tạo tài liệu 
 | Skill | Lệnh | Dùng ở phase |
 | --- | --- | --- |
 | `spec` | `/aidlc:spec` | Phase02: viết SRS, BD; xuất DOCX |
-| `develop` | `/aidlc:develop` | Phase02–03: steering; requirements → design → tasks → code; fixbug, CR |
-| `testcase` | `/aidlc:testcase` | Phase03 (Tester): sinh testcase; xuất Excel |
+| `develop` | `/aidlc:develop` | Phase01 (steering / TDD), Phase03–04: requirements → design → tasks → code; fixbug, CR |
+| `testcase` | `/aidlc:testcase` | Phase02 (Tester): sinh testcase; xuất Excel |
 | `review` | `/aidlc:review` | Phase03–04: review code, tạo report cho dev và tech lead |
 | `retro` | `/aidlc:retro` | Bất kỳ lúc nào: cập nhật perspective từ retro log |
 
@@ -42,7 +42,7 @@ Không đạt → feedback cho AI cập nhật lại.
 
 **Leader:** định hướng và là approver cuối cùng.
 
-- Phân công viết HLR; review / approve HLR
+- Tiếp nhận BRD từ khách hàng; phân công viết HLR; review / approve HLR
 - Quyết định Solution Direction, Infrastructure → SAD, TDD
 - Review / approve các tài liệu: Design DB, Design API, Design UI, SRS, BD
 - Xác nhận testcase, expected result, test evidence, acceptance criteria
@@ -50,29 +50,29 @@ Không đạt → feedback cho AI cập nhật lại.
 
 **Member:** người thực thi.
 
-- Viết HLR, NFR vào `docs/specs/{spec}/HLR.md`
+- Viết HLR, NFR dựa trên BRD (Phase02) vào `docs/specs/{spec}/HLR.md` (Phase02)
 - Phân tích yêu cầu, tạo tài liệu bằng AI: Design DB, Design API, Design UI, SRS, BD, DD, testcase
 - Coding (DD / tasks, gen code, review), test (script autotest, check evidence), report
 
 > - SAD (Software Architecture Document), phạm vi toàn hệ thống: kiến trúc tổng thể, tương tác giữa các module, giao thức giao tiếp, hạ tầng (network, message broker, database / cache), luồng dữ liệu và xử lý lỗi liên service, bảo mật, observability.
 > - TDD (Technical Design Document), phạm vi từng module / service: tech stack, thư viện bắt buộc, cấu trúc mã nguồn, naming, cross-cutting, coding convention, NFR, unit test. Trong plugin, nội dung này nằm ở steering `tech.md`, `structure.md` của `{project}` (mục 5.1).
-> - DD (Detail Design), phạm vi class / function: chi tiết hóa giải pháp từ BD xuống class diagram, sequence mức hàm, pseudocode / thuật toán, tối ưu query / cache, danh sách unit test. Trong plugin tương ứng `requirements.md`, `design.md` của detail.
+> - DD (Detail Design), phạm vi class / function: chi tiết hóa giải pháp từ BD xuống class diagram, sequence mức hàm, pseudocode / thuật toán, tối ưu query / cache, danh sách unit test. Trong plugin tương ứng `design.md` của detail.
 
 ### 1.3. Bốn phase
 
 | Phase | Nội dung | Output | Thực hiện |
 | --- | --- | --- | --- |
-| **Phase01:** Định hướng | HLR, NFR, Solution Direction, Infrastructure | `HLR.md` đã duyệt | Member viết, Leader duyệt |
-| **Phase02:** Phân tích & Thiết kế | Design DB / API, SRS, BD, Design UI | Tài liệu đã approve | Member + AI, Leader approve |
-| **Phase03:** Xây dựng | Tester: testcase. Dev: DD → code, script autotest | Testcase, PR merged | Member + AI |
+| **Phase01:** Định hướng | BRD, SAD, TDD | Tài liệu đã duyệt | Khách hàng cung cấp BRD; Leader viết SAD, TDD (steering) |
+| **Phase02:** Phân tích & Thiết kế | Design DB / API, HLR + NFR -> SRS, BD, Design UI, Testcase | Tài liệu đã approve | Member + AI, Leader approve |
+| **Phase03:** Develop | DD → code, script autotest | PR merged | Member + AI |
 | **Phase04:** Kiểm thử & Bàn giao | Autotest, evidence, fixbug, report, PR sprint | Release | Member, Leader review PR |
 
 **Phase02** (`aidlc:spec`):
 
 ```mermaid
 flowchart LR
-  N0["HLR đã duyệt"]
-  N1["Member: Study, làm rõ"]
+  N0["BRD, SAD, TDD đã duyệt"]
+  N1["Member: Viết HLR, NFR, study, làm rõ"]
   N2["AI skill: Gen tài liệu"]
   N3["Q&A (nếu cần)"]
   N4["Gate 1: Self-review"]
@@ -81,7 +81,7 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6
 ```
 
-**Phase03 — Tester** (`aidlc:testcase`):
+**Phase02 — Tester** (`aidlc:testcase`):
 
 ```mermaid
 flowchart LR
@@ -93,7 +93,7 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4
 ```
 
-**Phase03 — Dev** (`aidlc:develop`, `aidlc:review`):
+**Phase03** (`aidlc:develop`, `aidlc:review`):
 
 ```mermaid
 flowchart LR
@@ -158,11 +158,12 @@ Chuỗi truy vết:
 
 ```mermaid
 flowchart LR
-  N0["HLR v1.2.0"]
-  N1["SAD / TDD / SRS / BD (based-on HLR)"]
-  N2["requirements, design, tasks (based-on SRS)"]
-  N3["Code, Testcase (ref tasks / SRS)"]
-  N0 --> N1 --> N2 --> N3
+  N0["BRD (khách hàng cung cấp)"]
+  N1["HLR v1.2.0"]
+  N2["SRS / BD (based-on HLR)"]
+  N3["requirements, design, tasks (based-on SRS)"]
+  N4["Code, Testcase (ref tasks / SRS)"]
+  N0 --> N1 --> N2 --> N3 --> N4
 ```
 
 - **Requirement thay đổi:** cập nhật `HLR.md` → thông báo team (file thay đổi, tóm tắt) → AI phân tích ảnh hưởng dựa vào chuỗi `based-on` + version → Leader xác nhận phạm vi. Chức năng chưa xong thì cập nhật tài liệu rồi làm tiếp; đã xong thì tạo CR (`aidlc:develop`).
@@ -251,7 +252,7 @@ project-root/
     │
     ├── specs/                             # specs_dir
     │   └── {spec}/                        # mỗi feature một spec
-    │       ├── HLR.md                     # [ngoài aidlc] member viết (Phase01)
+    │       ├── HLR.md                     # [ngoài aidlc] member viết (Phase02)
     │       ├── SRS.md                     # aidlc:spec
     │       ├── BD.md                      # aidlc:spec
     │       ├── wireframes/                # aidlc:spec
@@ -319,13 +320,13 @@ Mọi output của AI phải qua gate review của người. Các skill luôn d�
 
 | Phase | Skill | Người chạy skill | Gate review |
 | --- | --- | --- | --- |
-| Chuẩn bị | `aidlc:develop` (steering) | Leader | Leader duyệt từng file |
+| Phase01: Steering (TDD) | `aidlc:develop` (steering) | Leader | Leader duyệt từng file |
 | Phase02: Tạo tài liệu | `aidlc:spec` | Member | Self-review → Peer-review nội bộ → Leader approve |
-| Phase03: Tạo testcase | `aidlc:testcase` | Tester | Self + Peer review → Leader xác nhận |
+| Phase02: Tạo testcase | `aidlc:testcase` | Tester | Self + Peer review → Leader xác nhận |
 | Phase03: Develop | `aidlc:develop` | Dev | Review DD → review code (mục 5.5) |
 | Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer-review |
 
-### 5.1. Chuẩn bị: steering (một lần cho dự án)
+### 5.1. Steering (Phase01, một lần cho dự án)
 
 Steering là kiến thức chung của dự án mà Claude đọc trước khi làm việc, đặt trong `docs/steerings/`:
 
@@ -365,7 +366,7 @@ Input: `docs/specs/{spec}/HLR.md`, Q&A trong `docs/QAs/`, wireframe / HTML trong
 - File đã tồn tại thì skill tự chuyển sang chế độ sửa.
 - Chỉ xuất DOCX sau khi tài liệu đã duyệt.
 
-### 5.3. Tạo testcase (Phase03, Tester): `aidlc:testcase`
+### 5.3. Tạo testcase (Phase02, Tester): `aidlc:testcase`
 
 | Người | Hành động |
 | --- | --- |
@@ -388,12 +389,12 @@ Input: SRS / BD đã duyệt. Claude đọc theo thứ tự `SRS.md` → `BD.md`
 - Excel: file `{name}-{version}.xlsx`. Có `docs/templates/testcase.xlsx` thì xuất theo template đó.
 - Sau khi fix bug: "tạo testcase cho bug vừa fix" để bổ sung testcase.
 
-### 5.4. Develop (Phase03, Dev): `aidlc:develop`
+### 5.4. Develop (Phase03): `aidlc:develop`
 
 | Người | Hành động |
 | --- | --- |
 | Dev | Chạy skill, duyệt `requirements.md` → `design.md` → `tasks.md`, cho AI code, self-test |
-| Leader / Dev khác | Review DD (`requirements.md`, `design.md`), code trước khi merge |
+| Leader / Dev khác | Review `requirements.md`, DD (`design.md`), code trước khi merge |
 
 **Feature mới (spec flow).** Input: SRS / BD đã duyệt.
 
