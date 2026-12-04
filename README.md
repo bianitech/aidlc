@@ -7,8 +7,8 @@ The `aidlc` plugin helps Claude Code follow the AI-DLC process: create documents
 | Skill | Command | Phase |
 | --- | --- | --- |
 | `spec` | `/aidlc:spec` | Phase02: write SRS, BD; export DOCX |
-| `develop` | `/aidlc:develop` | Phase02–03: steering; requirements → design → tasks → code; fixbug, CR |
-| `testcase` | `/aidlc:testcase` | Phase03 (Tester): generate test cases; export Excel |
+| `develop` | `/aidlc:develop` | Phase01 (steering / TDD), Phase03–04: requirements → design → tasks → code; fixbug, CR |
+| `testcase` | `/aidlc:testcase` | Phase02 (Tester): generate test cases; export Excel |
 | `review` | `/aidlc:review` | Phase03–04: review code, generate a report for devs and tech leads |
 | `retro` | `/aidlc:retro` | Any time: update perspectives from the retro log |
 
@@ -42,7 +42,7 @@ Not accepted → feedback to AI to update.
 
 **Leader:** sets direction and is the final approver.
 
-- Assigns HLR writing; reviews / approves HLR
+- Receives the BRD from the customer; assigns HLR writing; reviews / approves HLR
 - Decides Solution Direction, Infrastructure → SAD, TDD
 - Reviews / approves documents: Design DB, Design API, Design UI, SRS, BD
 - Confirms test cases, expected results, test evidence, acceptance criteria
@@ -50,29 +50,29 @@ Not accepted → feedback to AI to update.
 
 **Member:** executes.
 
-- Writes HLR, NFR in `docs/specs/{spec}/HLR.md`
+- Writes HLR, NFR based on the BRD (Phase02) in `docs/specs/{spec}/HLR.md` (Phase02)
 - Analyzes requirements, creates documents with AI: Design DB, Design API, Design UI, SRS, BD, DD, test cases
 - Coding (DD / tasks, code generation, review), testing (autotest scripts, evidence checks), reporting
 
 > - SAD (Software Architecture Document), whole-system scope: overall architecture, interaction between modules, communication protocols, infrastructure (network, message broker, database / cache), data flows and cross-service error handling, security, observability.
 > - TDD (Technical Design Document), per module / service: tech stack, required libraries, source code structure, naming, cross-cutting concerns, coding conventions, NFR, unit tests. In the plugin, this content lives in the steering `tech.md`, `structure.md` of `{project}` (section 5.1).
-> - DD (Detail Design), class / function scope: details the BD solution down to class diagrams, function-level sequences, pseudocode / algorithms, query / cache optimization, unit test list. In the plugin it corresponds to the detail's `requirements.md`, `design.md`.
+> - DD (Detail Design), class / function scope: details the BD solution down to class diagrams, function-level sequences, pseudocode / algorithms, query / cache optimization, unit test list. In the plugin it corresponds to the detail's `design.md`.
 
 ### 1.3. Four phases
 
 | Phase | Content | Output | Done by |
 | --- | --- | --- | --- |
-| **Phase01:** Direction | HLR, NFR, Solution Direction, Infrastructure | Approved `HLR.md` | Member writes, Leader approves |
-| **Phase02:** Analysis & Design | Design DB / API, SRS, BD, UI design | Approved documents | Member + AI, Leader approves |
-| **Phase03:** Build | Tester: test cases. Dev: DD → code, autotest scripts | Test cases, merged PR | Member + AI |
+| **Phase01:** Direction | BRD, SAD, TDD | Approved documents | Customer provides the BRD; Leader writes SAD, TDD (steering) |
+| **Phase02:** Analysis & Design | Design DB / API, HLR + NFR -> SRS, BD, UI design, test cases | Approved documents | Member + AI, Leader approves |
+| **Phase03:** Develop | DD → code, autotest scripts | Merged PR | Member + AI |
 | **Phase04:** Test & Handover | Autotest, evidence, fixbug, report, sprint PR | Release | Member, Leader reviews PR |
 
 **Phase02** (`aidlc:spec`):
 
 ```mermaid
 flowchart LR
-  N0["Approved HLR"]
-  N1["Member: Study, clarify"]
+  N0["Approved BRD, SAD, TDD"]
+  N1["Member: Write HLR, NFR, study, clarify"]
   N2["AI skill: Generate documents"]
   N3["Q&A (if needed)"]
   N4["Gate 1: Self-review"]
@@ -81,7 +81,7 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6
 ```
 
-**Phase03 — Tester** (`aidlc:testcase`):
+**Phase02 — Tester** (`aidlc:testcase`):
 
 ```mermaid
 flowchart LR
@@ -93,7 +93,7 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4
 ```
 
-**Phase03 — Dev** (`aidlc:develop`, `aidlc:review`):
+**Phase03** (`aidlc:develop`, `aidlc:review`):
 
 ```mermaid
 flowchart LR
@@ -158,11 +158,12 @@ Traceability chain:
 
 ```mermaid
 flowchart LR
-  N0["HLR v1.2.0"]
-  N1["SAD / TDD / SRS / BD (based-on HLR)"]
-  N2["requirements, design, tasks (based-on SRS)"]
-  N3["Code, Test cases (ref tasks / SRS)"]
-  N0 --> N1 --> N2 --> N3
+  N0["BRD (provided by the customer)"]
+  N1["HLR v1.2.0"]
+  N2["SRS / BD (based-on HLR)"]
+  N3["requirements, design, tasks (based-on SRS)"]
+  N4["Code, Test cases (ref tasks / SRS)"]
+  N0 --> N1 --> N2 --> N3 --> N4
 ```
 
 - **Requirement changes:** update `HLR.md` → notify the team (changed files, summary) → AI analyzes impact from the `based-on` chain + versions → Leader confirms scope. Unfinished features: update the documents and continue; finished features: create a CR (`aidlc:develop`).
@@ -251,7 +252,7 @@ project-root/
     │
     ├── specs/                             # specs_dir
     │   └── {spec}/                        # one spec per feature
-    │       ├── HLR.md                     # [outside aidlc] written by a member (Phase01)
+    │       ├── HLR.md                     # [outside aidlc] written by a member (Phase02)
     │       ├── SRS.md                     # aidlc:spec
     │       ├── BD.md                      # aidlc:spec
     │       ├── wireframes/                # aidlc:spec
@@ -319,13 +320,13 @@ Every AI output must pass a human review gate. The skills always stop at each st
 
 | Phase | Skill | Run by | Review gate |
 | --- | --- | --- | --- |
-| Preparation | `aidlc:develop` (steering) | Leader | Leader approves each file |
+| Phase01: Steering (TDD) | `aidlc:develop` (steering) | Leader | Leader approves each file |
 | Phase02: Create documents | `aidlc:spec` | Member | Self-review → Internal peer review → Leader approves |
-| Phase03: Create test cases | `aidlc:testcase` | Tester | Self + Peer review → Leader confirms |
+| Phase02: Create test cases | `aidlc:testcase` | Tester | Self + Peer review → Leader confirms |
 | Phase03: Develop | `aidlc:develop` | Dev | Review DD → code review (section 5.5) |
 | Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer review |
 
-### 5.1. Preparation: steering (once per project)
+### 5.1. Steering (Phase01, once per project)
 
 Steering is the shared project knowledge Claude reads before working, stored in `docs/steerings/`:
 
@@ -365,7 +366,7 @@ Input: `docs/specs/{spec}/HLR.md`, Q&A in `docs/QAs/`, wireframes / HTML in `doc
 - If the file already exists, the skill switches to edit mode.
 - Export DOCX only after the document is approved.
 
-### 5.3. Create test cases (Phase03, Tester): `aidlc:testcase`
+### 5.3. Create test cases (Phase02, Tester): `aidlc:testcase`
 
 | Who | Action |
 | --- | --- |
@@ -388,12 +389,12 @@ Input: approved SRS / BD. Claude reads in the order `SRS.md` → `BD.md` → `de
 - Excel: file `{name}-{version}.xlsx`. If `docs/templates/testcase.xlsx` exists, the export uses that template.
 - After a bug fix: "create test cases for the bug just fixed" to add test cases.
 
-### 5.4. Develop (Phase03, Dev): `aidlc:develop`
+### 5.4. Develop (Phase03): `aidlc:develop`
 
 | Who | Action |
 | --- | --- |
 | Dev | Run the skill, approve `requirements.md` → `design.md` → `tasks.md`, have AI code, self-test |
-| Leader / another Dev | Review the DD (`requirements.md`, `design.md`), and the code before merging |
+| Leader / another Dev | Review `requirements.md`, the DD (`design.md`), and the code before merging |
 
 **New feature (spec flow).** Input: approved SRS / BD.
 
