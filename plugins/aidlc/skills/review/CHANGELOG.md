@@ -2,6 +2,15 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [6.0.0]
+
+### Changed
+
+- **BREAKING — Rename the 3 report parts by what is reviewed, not by who does it** (in projects without MRs the dev does both parts 2 and 3): AI Review → **Code Review**, Dev Self-Review → **Domain Review**, Tech Review → **Architecture Review**. File renames: `references/ai-review-criteria.md` → `code-review-criteria.md`, `dev-review-guide.md` → `domain-review-guide.md`, `tech-review-guide.md` → `architecture-review-guide.md`. Re-reviewing an old report: rename the headings to the new names.
+- **Architecture Review uses checkboxes** like Code Review and Domain Review: `- [ ] #{n}: {question}` + **Action**, numbering continues. The reviewer (tech lead or dev) ticks `[x]` instead of only commenting on the MR.
+- **Architecture Review is not tied to the tech lead / MR:** the description, reader table, guide and Gate line are written for "the reviewer" — the tech lead on the MR, or the dev when the project does not use MRs.
+- **Domain Review is not tied to MRs:** the completion condition is "before creating the MR or merging" instead of "to create the MR".
+
 ## [5.4.0]
 
 ### Changed

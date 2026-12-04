@@ -182,7 +182,7 @@ Claude reads in the order `SRS.md` → `BD.md` → `details/*/requirements.md` a
 /aidlc:review review the code just written for article-management/web
 ```
 
-The report has 3 parts: **AI Review** (issues the AI found), **Dev Self-Review** (a checklist for the dev to self-check), **Tech Review** (hints for the tech lead when reviewing the MR). After fixing, say "review again" → Claude updates that same report and keeps the history of each round. Impact scope analysis is off by default; turn it on with `review_impact_analysis: true` in `aidlc.config.yml`. File names follow the review scope:
+The report has 3 parts: **Code Review** (issues the AI found), **Domain Review** (a checklist for the dev to self-check), **Architecture Review** (a system-level checklist for the tech lead, or the dev when not using MRs). After fixing, say "review again" → Claude updates that same report and keeps the history of each round. Impact scope analysis is off by default; turn it on with `review_impact_analysis: true` in `aidlc.config.yml`. File names follow the review scope:
 
 | Scope | File name |
 |-------|-----------|
@@ -256,7 +256,7 @@ Each document is written from one viewpoint, for one group of readers, so they c
 | `fixbug_*.md` | Dev investigating: symptom → cause → fix | Tech lead reviewing | QA retesting | Approve the fix; QA knows what to retest and the affected area | Know the system; do not know this bug and its cause |
 | `cr_*.md` | BA / dev describing the change against the original | CR approver (PM, customer) | Dev, QA | Decide on approval; dev and QA know what changes | Know the original spec; do not know the change |
 | Test case | QA designer; acts as an end user | Tester executing | Dev, customer doing acceptance | Follow each step and compare the result pass/fail | Know how to use the application; do not know the code |
-| Review report | Per part: reviewer (AI Review), checklist for the dev (Dev Self-Review), hints for the tech lead (Tech Review) | Dev (AI Review, Dev Self-Review); tech lead (Tech Review) | — | Dev fixes findings and self-checks; tech lead knows what to look at and decides on the merge | Dev knows the code change; tech lead knows the system, has not read the diff |
+| Review report | Per part: reviewer (Code Review), checklist for the dev (Domain Review), system-level hints (Architecture Review) | Dev (Code Review, Domain Review); tech lead, or the dev when not using MRs (Architecture Review) | — | Dev fixes findings and self-checks; the reviewer knows what to look at and decides on the merge | Dev knows the code change; the reviewer knows the system, may not have read the diff |
 
 ---
 

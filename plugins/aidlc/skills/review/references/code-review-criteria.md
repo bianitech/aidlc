@@ -1,6 +1,6 @@
-# Code inspection questions — AI Review
+# Code inspection questions — Code Review
 
-> Used in the "Inspect code" step of AI Review. These are suggested questions, not a checklist to score in full: record findings only for things found and verified. If steering (`{steering_dir}/`) has its own conventions → prefer steering over default best practices.
+> Used in the "Inspect code" step of Code Review. These are suggested questions, not a checklist to score in full: record findings only for things found and verified. If steering (`{steering_dir}/`) has its own conventions → prefer steering over default best practices.
 >
 > Each perspective has a **Where AI often goes wrong** line — places where AI-written code often deviates, so inspect them more closely.
 

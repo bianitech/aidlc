@@ -1,10 +1,10 @@
-# Dev Self-Review Guide
+# Domain Review Guide
 
 > These are the points **only a human can confirm** — either because they require running the real app, or because they require business context the AI does not have. They are also the places AI often gets wrong, so the dev must check them personally.
 
 **How to use:**
-- Not every group applies. Groups A and C are always checked; B only when there is a DB change (the AI has pre-filtered — see the filter table in SKILL.md § 5. Dev Self-Review).
-- When `{review_impact_analysis}` = `true`: before all groups, the Dev Self-Review part opens with **confirming the impact scope** the AI analyzed: compare it and correct it if wrong or incomplete.
+- Not every group applies. Groups A and C are always checked; B only when there is a DB change (the AI has pre-filtered — see the filter table in SKILL.md § 5. Domain Review).
+- When `{review_impact_analysis}` = `true`: before all groups, the Domain Review part opens with **confirming the impact scope** the AI analyzed: compare it and correct it if wrong or incomplete.
 - The AI may add 1–3 dynamic items depending on the risk of the code under review.
 
 ## Group A — Business correctness & integration

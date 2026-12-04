@@ -1,8 +1,8 @@
-# Tech Review Guide — Tech Lead
+# Architecture Review Guide
 
-> Suggested **focus points** for the tech lead when reviewing a merge request. This is a **strategic and system-level** perspective — adding what the dev cannot see on their own, not re-confirming what the dev has already done.
+> Suggested **focus points** for the reviewer: the tech lead on a merge request, or the dev when the project does not use MRs. This is a **strategic and system-level** perspective — adding what is easy to miss when looking only within the task scope, not re-confirming what was already done in the Domain Review part.
 >
-> Feedback should be commented directly on the MR, not ticked in the report file.
+> The reviewer ticks `[x]` and records **Action** for each item in the report; feedback the dev needs to fix goes as comments on the MR (if any).
 
 ---
 
@@ -10,8 +10,8 @@
 
 _Mandatory. If not satisfied, return it to the dev to complete — do not continue reviewing._
 
-- The MR includes all deliverables required by team rules (changelog, migration script, config update, related documentation…).
-- The dev has completed the Dev Self-Review part and CI passes.
+- The change includes all deliverables required by team rules (changelog, migration script, config update, related documentation…).
+- The dev has completed the Domain Review part and CI passes.
 - Relevant stakeholders have been notified and have confirmed (see DEV-A04).
 
 ---
@@ -22,7 +22,7 @@ The AI reads this PR's diff and chooses **2–4 specific questions** from the le
 
 **Questions must be specific and answerable right away by looking at the code** — avoid generic questions like "is security OK?" without pointing out where.
 
-**Do not repeat what the dev has confirmed in the Dev Self-Review part.** If that part is done, the tech lead does not need to re-check: tests pass (DEV-A01), business correctness (DEV-A02/A03), stakeholder notification (DEV-A04), DB safety (DEV-B), naming (DEV-C).
+**Do not repeat what has been confirmed in the Domain Review part.** If that part is done, the reviewer does not need to re-check: tests pass (DEV-A01), business correctness (DEV-A02/A03), stakeholder notification (DEV-A04), DB safety (DEV-B), naming (DEV-C).
 
 ---
 

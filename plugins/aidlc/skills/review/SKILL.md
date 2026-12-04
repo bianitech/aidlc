@@ -1,17 +1,17 @@
 ---
 name: review
-version: 5.4.0
+version: 6.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
-  Reviews code and generates a 3-part report (AI Review, Dev Self-Review, Tech Review); use when the user asks for a review or implies one before merging.
+  Reviews code and generates a 3-part report (Code Review, Domain Review, Architecture Review); use when the user asks for a review or implies one before merging.
 ---
 
 # aidlc:review
 
 ## When to use
 
-The report contains: (1) AI Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Dev Self-Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Tech Review — suggestions for the tech lead reviewing the merge request. Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a `report-{task}-YYMMDD-HHmm.md` file in `{detail_dir}/reviews/`.
+The report contains: (1) Code Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Domain Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Architecture Review — a checklist of system-level questions for the reviewer (the tech lead on the merge request, or the dev when the project does not use MRs). Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a `report-{task}-YYMMDD-HHmm.md` file in `{detail_dir}/reviews/`.
 
 Use when the user mentions: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — even when phrased briefly like "review đi", "check code", "kiểm tra đi", "cho tôi xem kết quả review"; or when a review is implied: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 
@@ -27,9 +27,9 @@ The report has 3 parts. The AI generates all 3 parts in a single run; humans han
 
 | Report part | AI does | Humans do |
 |-------------|---------|-----------|
-| **AI Review** | Reviews code, records findings | Dev/agent fixes ❌ findings, records **Action** |
-| **Dev Self-Review** | Generates a checklist of points only a human can confirm | Dev ticks `[x]` and records **Action** — required before creating the MR |
-| **Tech Review** | Suggests 2–4 questions for the tech lead | Tech lead reviews the MR, comments directly on the MR (does not tick the file) |
+| **Code Review** | Reviews code, records findings | Dev/agent fixes ❌ findings, records **Action** |
+| **Domain Review** | Generates a checklist of points only a human can confirm | Dev ticks `[x]` and records **Action** — required before creating the MR or merging |
+| **Architecture Review** | Generates a checklist of 2–4 system-level questions | The reviewer (tech lead on the MR, or the dev when the project does not use MRs) ticks `[x]` and records **Action** |
 
 Any code can be reviewed, but the report is always tied to a spec and a detail (find a matching spec; if none exists, create one — see `shared/conventions.md`).
 
@@ -43,12 +43,12 @@ Each step below has a detailed section with the same number.
 0. Determine mode → New review (step 1) or Re-review (step R)
 1. Gather context and understand intent
 2. Choose Full / Light review
-3. AI Review → create report
+3. Code Review → create report
 4. Handle ❌ findings            (also applies to Light review)
    - Dev fixes themselves → step 7 → STOP
    - AI fixes / no ❌ → step 5
-5. Light → step 7 · Full → generate the Dev Self-Review part
-6. Generate the Tech Review part
+5. Light → step 7 · Full → generate the Domain Review part
+6. Generate the Architecture Review part
 7. Announce results              (once, at the end of the run)
 
 R. Re-review → update report → ❌ remaining: step 4 · no ❌ left: step 5
@@ -60,7 +60,7 @@ R. Re-review → update report → ❌ remaining: step 4 · no ❌ left: step 5
 
 Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then find the latest `{detail_dir}/reviews/report-{task}-*.md` by the timestamp in the file name.
 
-- The user reports a fix / asks for a re-review, **and** that report still has ❌ findings not `[x]` or the Dev Self-Review / Tech Review part still has a placeholder (Light review placeholders do not count) → **Re-review** (step R).
+- The user reports a fix / asks for a re-review, **and** that report still has ❌ findings not `[x]` or the Domain Review / Architecture Review part still has a placeholder (Light review placeholders do not count) → **Re-review** (step R).
 - Otherwise → **New review** (step 1).
 
 ---
@@ -84,8 +84,8 @@ Ask the user one short question if information that cannot be determined on your
 
 | Flow | When | Report parts |
 |------|------|--------------|
-| **Full review** | Otherwise | AI Review + Dev Self-Review + Tech Review |
-| **Light review** | The user asks for Light review, or it is a light change | AI Review only; the other two parts get the Light review placeholder |
+| **Full review** | Otherwise | Code Review + Domain Review + Architecture Review |
+| **Light review** | The user asks for Light review, or it is a light change | Code Review only; the other two parts get the Light review placeholder |
 
 The user has specified the flow → follow it, do not check the criteria. Not specified → check the **light change criteria**, not met → Full review:
 
@@ -93,26 +93,26 @@ Read `../../shared/light-change.md` (relative to this skill's directory).
 
 ---
 
-## 3. AI Review
+## 3. Code Review
 
 > **Goal:** the AI reviews the code itself before the dev spends time reading it. Report only verified issues; important issues come first. Having no findings is a valid result — do not create findings just to fill the report.
 
 1. **Read tests and run verification** — are there tests for the change; do the tests check behavior or implementation details; are edge cases covered; if the code were changed incorrectly, would the tests catch it. If the repo has test/lint commands (per steering `tech.md`, `package.json`, `Makefile`…) → run them and record the results in the **Verification** line. Cannot run them (missing environment, too slow) → record the reason.
 2. **Analyze the impact scope** — only when `{review_impact_analysis}` = `true`: follow `references/impact-analysis-strategy.md` and fill in the "Impact scope" table. `false` → skip this step and remove the table from the report.
-3. **Inspect code** — read each file in scope, using the per-perspective questions in `references/ai-review-criteria.md`. Add context-specific questions when needed (e.g. idempotency for payments, rate limiting for a public API, RBAC for authorization). Meaningful diff (excluding test files/code) > ~1000 lines → add a ⚠️ Consider finding proposing to split the change.
+3. **Inspect code** — read each file in scope, using the per-perspective questions in `references/code-review-criteria.md`. Add context-specific questions when needed (e.g. idempotency for payments, rate limiting for a public API, RBAC for authorization). Meaningful diff (excluding test files/code) > ~1000 lines → add a ⚠️ Consider finding proposing to split the change.
    A change that alters a function's signature, return value or behavior → grep every caller, including those outside the scope. Fixing one caller while the shared function is still wrong → record a finding.
 4. **Verify and calibrate each finding** — every finding must pass all 3 questions; failing any question → handle per the right column:
 
    | Question | Fails |
    |----------|-------|
-   | **Evidence:** can you point to the code line and a concrete scenario (which input/state → which wrong result)? Do related callers, guards and tests fail to prevent the issue? | Drop the finding. High risk but not enough evidence → turn it into a dynamic item in Dev Self-Review (step 5) or a Tech Review suggestion (step 6) |
+   | **Evidence:** can you point to the code line and a concrete scenario (which input/state → which wrong result)? Do related callers, guards and tests fail to prevent the issue? | Drop the finding. High risk but not enough evidence → turn it into a dynamic item in Domain Review (step 5) or a Architecture Review suggestion (step 6) |
    | **Real risk:** under the **Assumed load** and actual usage, does the issue happen; if not fixed, what is the consequence? | Only happens in theory → lower the severity or drop |
    | **Worth the reader's time:** would a senior on the team want to read and act on this item? | Drop |
 
    A bug that already existed and was not caused by this change → keep it but tag it `[pre-existing]`.
    Something important that cannot be checked (code outside the workspace, missing environment, missing access) → record it in the **Not checked** line.
 5. **Classify and sort** — assign a severity per the table below, based on the consequence from the **Real risk** question. At most **5 ⚠️ findings** (Consider + Nit + FYI); over that → keep the most valuable ones, drop the rest. Order: ❌ Critical → ❌ Required → ⚠️ Consider → ⚠️ Nit → ⚠️ FYI; within the same level, correctness/security first, then structure, then the rest. Number them `#1`, `#2`… in this order.
-6. **Create the report** — per § Creating the report file: header + the AI Review part (findings per § Finding format); the Dev Self-Review and Tech Review parts get the "Not done yet" placeholder (or the Light review placeholder).
+6. **Create the report** — per § Creating the report file: header + the Code Review part (findings per § Finding format); the Domain Review and Architecture Review parts get the "Not done yet" placeholder (or the Light review placeholder).
 
 **Severity:**
 
@@ -157,7 +157,7 @@ Resolved finding: `[ ]` → `[x]`, icon → ✅, keep the label and content unch
 
 - **No unresolved ❌ findings** → step 5.
 - **There are some** → ask the dev: _"There are {N} issues to fix before merging. Do you want me to fix them now, or will you fix them yourself?"_
-  - **Dev fixes themselves:** the Dev Self-Review and Tech Review parts keep the "dev is fixing" placeholder → step 7 → stop.
+  - **Dev fixes themselves:** the Domain Review and Architecture Review parts keep the "dev is fixing" placeholder → step 7 → stop.
   - **AI fixes:**
     1. Fix the ❌ findings. Code that becomes unused (functions, variables, files) → list it and **ask the user before deleting**.
     2. Re-run test/lint as in step 3.1, update the **Verification** line.
@@ -166,13 +166,13 @@ Resolved finding: `[ ]` → `[x]`, icon → ✅, keep the label and content unch
 
 ---
 
-## 5. Dev Self-Review
+## 5. Domain Review
 
-Light review → write the Light review placeholder for this part and the Tech Review part → step 7.
+Light review → write the Light review placeholder for this part and the Architecture Review part → step 7.
 
 > **Goal:** a checklist for the dev to verify points that **only a human can confirm** — especially points AI often misses or gets wrong.
 
-Read `references/dev-review-guide.md`. Include only items relevant to the scope:
+Read `references/domain-review-guide.md`. Include only items relevant to the scope:
 
 | Group | Include only when |
 |-------|-------------------|
@@ -183,7 +183,7 @@ Read `references/dev-review-guide.md`. Include only items relevant to the scope:
 
 - **At most 10 items** (static and dynamic combined). Over 10 → keep the highest-risk items, drop items AI is least likely to get wrong for this feature.
 - **Dynamic items:** add only when budget remains; prioritize concrete risks observed in step 3 (including questions without enough evidence moved over from step 3.4); do not add generic items already covered by the static groups.
-- Sequence numbers continue from the AI Review part (do not reset to #1).
+- Sequence numbers continue from the Code Review part (do not reset to #1).
 
 ```
 - [ ] #{n}: {what the dev needs to confirm}
@@ -195,11 +195,19 @@ Link only when a specific location can be identified.
 
 ---
 
-## 6. Tech Review
+## 6. Architecture Review
 
-> **Goal:** suggest focus points for the tech lead when reviewing the merge request — a system-level perspective the dev cannot see on their own, not re-confirming what the dev already did in the Dev Self-Review part.
+> **Goal:** suggest system-level focus points for the reviewer (the tech lead on the MR, or the dev when the project does not use MRs) — what is easy to miss when looking only within the task scope, not re-confirming what was already done in the Domain Review part.
 
-Read `references/tech-review-guide.md`. Read the diff → choose **2–4 specific questions** from the lenses relevant to the actual change; do not pick evenly across all lenses. Format: a bullet list (`- specific question`) — suggestions for the tech lead, not a checklist to tick.
+Read `references/architecture-review-guide.md`. Read the diff → choose **2–4 specific questions** from the lenses relevant to the actual change; do not pick evenly across all lenses. Numbering continues from the Domain Review part.
+
+```
+- [ ] #{n}: {specific question}
+  {What the AI saw in the diff that makes this question worth asking.} · [{file}:{line}]({url})
+  **Action:** _(reviewer records: conclusion — reason)_
+```
+
+Link only when a specific location can be identified.
 
 ---
 
@@ -211,14 +219,14 @@ A short announcement, once at the end of the run:
 2. The summary line (number of unresolved findings per level), the verification result (test/lint) and the **Not checked** line if any.
 3. Unresolved ❌ findings: list briefly (`#{n}` + title). Dev is fixing themselves → add _"Once you've fixed them, run the review again."_
 4. ⚠️ Consider: list briefly (`#{n}` + title) and **suggest the user re-evaluate each item to decide whether to fix it before merging**. ⚠️ Nit/FYI: state only the count.
-5. Full review: remind the dev to tick `[x]` and record **Action** for each item in the Dev Self-Review part — **only once all are done may the MR be created**.
+5. Full review: remind the dev to tick `[x]` and record **Action** for each item in the Domain Review part — **only once all are done may the MR be created or the change merged**.
 6. The AI fixed a ❌ **Critical** finding in this run → recommend running the re-review in **a new session** for an independent check.
 
 ---
 
 ## R. Re-review
 
-1. **Read the report** selected in step 0. Old report format (skill version < 3.0: labels ❌ Fail / ⚠️ Warning, 5-field entries) → convert the entries to § Finding format first:
+1. **Read the report** selected in step 0. Report using the old part names (skill version < 6.0) → rename the headings: AI Review → Code Review, Dev Self-Review → Domain Review, Tech Review → Architecture Review; keep bullet-style Architecture Review suggestions as they are. Old report format (skill version < 3.0: labels ❌ Fail / ⚠️ Warning, 5-field entries) → convert the entries to § Finding format first:
 
    | Old format | New format |
    |------------|------------|
@@ -242,13 +250,13 @@ A short announcement, once at the end of the run:
    - Passed → resolve + History `Round {N} (…): passed`. Not passed → History `Round {N} (…): not passed — {reason}`.
    - New bug → new finding, next sequence number.
    - Update the **Commit**, **Verification**, **Not checked** lines and the summary line.
-5. Unresolved ❌ findings remain → step 4. None left → step 5 (generate the Dev Self-Review / Tech Review parts if they still have placeholders; if already present, keep them unchanged) → step 7. Keep the flow per the **Flow** line in the report: Light review → keep the Light review placeholders, do not generate these two parts.
+5. Unresolved ❌ findings remain → step 4. None left → step 5 (generate the Domain Review / Architecture Review parts if they still have placeholders; if already present, keep them unchanged) → step 7. Keep the flow per the **Flow** line in the report: Light review → keep the Light review placeholders, do not generate these two parts.
 
 ---
 
 ## Output writing rules
 
-Applies to all content in the report — AI Review findings, the Dev Self-Review checklist, Tech Review suggestions.
+Applies to all content in the report — Code Review findings, the Domain Review checklist, Architecture Review suggestions.
 
 **Phrasing:** per `references/writing-principles.md`. The voice of a colleague explaining to another: direct, not downplaying real problems, not exaggerating without evidence.
 
@@ -284,12 +292,12 @@ Applies to all content in the report — AI Review findings, the Dev Self-Review
 | Code per `cr_{cr}.md` | `cr-{cr}` | `report-cr-add-tag-filter-260920-1435.md` |
 | Code per `fixbug_{bug}.md` | `fixbug-{bug}` | `report-fixbug-login-timeout-260920-1435.md` |
 
-**Placeholders** for the Dev Self-Review and Tech Review parts (replace the whole content of that part):
+**Placeholders** for the Domain Review and Architecture Review parts (replace the whole content of that part):
 
 | When | Content |
 |------|---------|
 | Report just created in step 3, steps 5–6 not reached yet | `_(Not done yet.)_` |
 | Dev fixes themselves (step 4) | `_(Not done yet — dev is fixing. Run the review again once the fix is done.)_` |
-| Light review | `_(Skipped — Light review: small change, low risk. AI Review alone is sufficient to merge.)_` |
+| Light review | `_(Skipped — Light review: small change, low risk. Code Review alone is sufficient to merge.)_` |
 
 Before announcing (step 7), every part of the report must have real content or one of the placeholders in the table above.
