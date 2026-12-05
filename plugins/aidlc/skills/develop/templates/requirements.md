@@ -22,7 +22,7 @@ status: draft
 >   - `structure.md` Section 0 (Project Type) → identify the project type
 > - **AI generating this file:** This file specifies only **WHAT** and **WHY**. Do not write schema, endpoint contract, component tree, algorithms — those belong in `design.md`.
 > - **AI generating this file:** Each requirement is a self-contained unit: user story + base-on (if any) + acceptance criteria. Do not repeat information across sections.
-> - **AI generating this file:** Acceptance criteria are written in **EARS** format (pattern table in Section 4), as numbered lists — **not wrapped in code blocks**. Non-English documents: translate EARS keywords into the document's language, in ALL CAPS (`references/ears-patterns.md` § 2).
+> - **AI generating this file:** User Stories and Acceptance Criteria are written per `references/requirements-criteria.md`. Criteria are a numbered list — **not wrapped in code blocks**.
 > - **AI generating this file — Base-on document (delta form):** If the project has an SRS/BD (skill `aidlc:spec`) or another requirement document that is **complete** — approved/stable, with fixed IDs or headings to point to, fully specifying actors, flows, rules, validation and errors for this detail's scope — then this file **only records requirements not yet in base-on or differing from base-on**:
 >   - Parts already fully specified in base-on: only list their IDs/headings in the scope slice (Section 1). **Do not** rewrite them as requirements, user stories or acceptance criteria.
 >   - Each delta requirement has a `**Base-on:**` line stating its type — `Added` (not in base-on) or `Differs {ID}` (briefly state what base-on says → what it changes to here). Point to IDs in the form `SRS:FR-03`, `BD:SCR-02`, or `{file name} > {heading}` for documents without codes.
@@ -99,35 +99,34 @@ With base-on: the scope slice in Section 1 already is the scope — only record 
 <!--
 STRUCTURE OF EACH REQUIREMENT (in this exact order):
   ### Requirement N: <title>
-  **User Story:**       ← As a / I want to / so that
+  **User Story:**       ← actor + what they want + what they achieve, natural sentence
   **Base-on:**          ← only when base-on exists: `Added` or `Differs {ID}`; omit this line entirely if none
-  #### Acceptance Criteria  ← numbered list, EARS, NOT wrapped in code block
+  #### Acceptance Criteria  ← numbered list, NOT wrapped in code block
 
 With base-on: only record requirements added to/differing from base-on. A `Differs` requirement writes
 criteria for the changed part, do not copy the base-on parts that stay unchanged.
 
-See EARS pattern table and edge case suggestions at `references/ears-patterns.md`.
-The example below uses the original English keywords; documents in other languages use
-the keyword set per `references/ears-patterns.md` § 2.
+Criteria for writing User Stories, Acceptance Criteria, and edge case suggestions:
+`references/requirements-criteria.md`. The example below uses English markers;
+documents in other languages use that language's markers (criteria C5–C6, C20).
 
-<component> uses the exact name defined in Section 2 (Glossary).
-
-Each criterion must be verifiable without guessing: state the condition, component,
-and observable result clearly. Include field-level validation (required, format,
-min/max) — write directly in the criterion, do not create a separate section.
+Include field-level validation (required, format, min/max) — write directly
+in the criterion, do not create a separate section.
 -->
 
 ### Requirement 1: [Requirement title]
 
-**User Story:** As a [persona from product.md], I want to [specific action], so that [value delivered].
+**User Story:** [Persona from product.md] wants to [specific action], so that [value delivered].
 
 **Base-on:** <!-- ONLY when base-on exists (Section 1). E.g.: `Added` · `Differs SRS:FR-03 — SRS: lock after 5 failed attempts → here: 3 attempts (mobile app security requirement)`. Omit this line entirely if no base-on. -->
 
 #### Acceptance Criteria
 
-1. WHEN [event], THE [component] SHALL [observable behavior]
-2. WHILE [state], THE [component] SHALL [behavior]
-3. IF [error condition], THEN THE [component] SHALL [error handling]
+1. When [event], [component] [observable outcome, emphasizing the **PHRASE TO VERIFY**].
+2. While [state], [component] [outcome].
+3. If [error condition], [component] [error handling].
+4. With [configuration], [component] [outcome].
+5. [Component] [outcome that always holds, no condition].
 
 **UI/UX notes:** *(remove this line if none)*
 

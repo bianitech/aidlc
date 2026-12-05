@@ -318,7 +318,7 @@ Refs: design.md Section 10
 <!--
 Different from Checkpoint (confirms CODE is written): this section confirms the actual BEHAVIOR
 of the feature is correct per spec when running — test via real requests/tests, not by reading code.
-Copy each acceptance criterion (EARS) from requirements.md Section 4 (Requirements) — one group per requirement.
+Copy each acceptance criterion from requirements.md Section 4 (Requirements) — one group per requirement.
 With base-on: one line per ID in the scope slice `- [ ] [SRS:FR-03] {one-line summary} — per base-on`, do not copy criteria from base-on.
 Agent self-checks this entire list after completing all tasks.
 Dev verifies one final time before merging.

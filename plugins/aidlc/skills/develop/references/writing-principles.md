@@ -13,7 +13,7 @@
 * **Distinguish fact from inference:** Do not present assumptions/inferences/recommendations as facts.
 * **Solutions must have reasons:** Every solution should be clearly tied to the problem it solves.
 * **Keep common IT terms as-is:** Do not mechanically translate terms like `API`, `database`, `cache`, `deployment`, `endpoint`, `branch`, `commit`, `queue`, `worker`, `pipeline`, `latency`.
-* **Don't over-localize:** Use the user's natural language, but keep specialized terms, technical terms, and expressions common in the field as-is; do not mechanically translate or localize terms that are normally used in their original language. Exception: EARS keywords in acceptance criteria are translated per `references/ears-patterns.md` § 2.
+* **Don't over-localize:** Use the user's natural language, but keep specialized terms, technical terms, and expressions common in the field as-is; do not mechanically translate or localize terms that are normally used in their original language.
 * **Avoid overly academic wording**: Use plain, easy-to-understand words, avoid overly lofty, academic words like "ngữ nghĩa", "tiền đề dữ liệu", "hàm ý", "kiến tạo".
 * **Consistent terminology:** One concept uses only one name throughout.
 * **Consistent abstraction level:** Do not jump abruptly between business, architecture, and implementation detail.

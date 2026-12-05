@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 7.1.0
+version: 8.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -224,7 +224,7 @@ A short report, once at the end of the run, per § Report results of the flow fi
 | Content | Steering (`overview.md` + `{project_steering_dir}/`) | Spec (`{detail_dir}/`) |
 | --- | --- | --- |
 | Domain terms | Canonical project-wide glossary | Feature-specific auxiliary terms if needed; do not change canonical terms |
-| Business rules | Global rules applying to many features, ID `GBR-XXX` | Feature-specific rules → acceptance criteria (EARS) in `requirements.md` |
+| Business rules | Global rules applying to many features, ID `GBR-XXX` | Feature-specific rules → acceptance criteria in `requirements.md` |
 | Entities | Name, lifecycle state, high-level relationships | Attributes, schema, validation, migration, transition detail |
 | Flows | Flow name, actor, trigger, outcome, spec link | Step-by-step, happy/error paths, edge cases |
 | Architecture | Layer, folder pattern, dependency direction | Specific file list, API contract, data design for the feature |
@@ -264,7 +264,7 @@ Follow all principles in `references/writing-principles.md`.
 - Each file starts with agent instructions in a blockquote.
 - Frontmatter and output versioning: see `references/output-conventions.md`.
 - Before presenting for review: remove unfilled placeholders, template comments, unused blocks, empty rows, and inapplicable optional sections. The final output must not contain `[path/to/file]`, `[Fill ...]`, `[Name ...]`, `[command]`, or `<!-- ... -->`.
-- **Steering only:** Must not contain specific endpoints, DTO/schema/table columns, screen UI behavior, EARS acceptance criteria, feature task plans, or business rules that apply to only one feature.
+- **Steering only:** Must not contain specific endpoints, DTO/schema/table columns, screen UI behavior, acceptance criteria, feature task plans, or business rules that apply to only one feature.
 
 **Quick Flow** — applies a subset: consistent language within the folder, correct frontmatter (`references/output-conventions.md`), and remove placeholders before presenting. Rules on requirement IDs, traceability, and Open Questions are not mandatory.
 
@@ -296,7 +296,7 @@ Follow all principles in `references/writing-principles.md`.
 
 **References:**
 - `references/output-conventions.md` — frontmatter, versioning
-- `references/ears-patterns.md` — EARS patterns for acceptance criteria
+- `references/requirements-criteria.md` — criteria for writing User Stories, acceptance criteria, and edge case suggestions
 - `references/task-sequencing.md` — task group ordering by project type
 - `references/design-criteria.md` — criteria for drafting `design.md`
 - `references/code-criteria.md` — criteria for writing and reviewing code

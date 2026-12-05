@@ -10,7 +10,7 @@
 - [ ] **Generalization** (`steering-flow.md` § Generalization): written as rules/patterns, not listing existing features, modules, screens. Test: adding a new feature that follows the steering requires no edits to the main files.
 - [ ] Specific but important cases and catalogs that grow with features live in `details/`; they do not contradict the rules in the main files.
 - [ ] `product.md` Section 0 (Steering Map) lists `tech.md`, `structure.md` and every `details/` file, each with a specific "When to read".
-- [ ] Contains no endpoint/DTO/schema/EARS acceptance criteria or feature-only rules.
+- [ ] Contains no endpoint/DTO/schema/acceptance criteria or feature-only rules.
 - [ ] Right tier: content for only one project lives in `{project}/`; content shared by several projects is not copied into several `{project}/`.
 - [ ] No leftover placeholders or template comments.
 - [ ] Cross-model quality gate applied (if complexity requires it).

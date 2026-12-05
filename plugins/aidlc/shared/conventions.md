@@ -134,7 +134,7 @@ A perspective is **not** a source of requirements: do not add, remove or change 
 - Flows that create several artifacts (e.g. `requirements.md` → `design.md` → `tasks.md`): read the perspective file of **each** artifact right before that artifact.
 - Updating an existing artifact: still read the perspective, but apply it only to the part being edited — do not rewrite other parts just to match the perspective.
 - File does not exist → skip it, do not ask the user, do not create an empty file.
-- A skill may create/edit a perspective when needed (e.g. `retro` writes lessons from retro logs, `develop` writes the EARS keyword set). A new file starts with the heading `# Perspective — {artifact}`. After writing, tell the user the file and what was written.
+- A skill may create/edit a perspective when needed (e.g. `retro` writes lessons from retro logs). A new file starts with the heading `# Perspective — {artifact}`. After writing, tell the user the file and what was written.
 
 ### Priority order on conflict
 

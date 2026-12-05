@@ -2,6 +2,16 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [8.0.0]
+
+### Changed
+
+- **BREAKING — Dropped EARS; non-English documents drop the "As a / I want to / so that" template:** User Stories and Acceptance Criteria are written as natural sentences in the document's language, following the new content criteria `references/requirements-criteria.md` (replaces `references/ears-patterns.md`): User Story U1–U5 (actor + what they want + what they achieve, WHY mandatory and self-checkable); Acceptance Criteria C1–C20 (condition → subject → outcome; one condition/subject/outcome; one marker word per condition type, placed per the language's grammar, lowercase; the condition is a full clause; observable outcome; no "PHẢI/SHALL"; emphasize (bold ALL CAPS) only phrases carrying one unit of meaning to verify within the outcome, usually 1–3 phrases, with signs of over-emphasis). Edge case suggestions kept in § 3. Updated `templates/requirements.md`, `references/spec-quality-checklist.md`, `spec-flow.md`, `SKILL.md`.
+
+### Removed
+
+- **BREAKING — EARS keyword set in perspective:** no longer reads/writes the `EARS keywords` section in `{perspective_dir}/spec/requirements.md`; consistency comes from the project's existing `requirements.md` files (criterion C20). Removed the "Perspectives written" item in `spec-flow.md` § Result report, the keyword translation exception in `references/writing-principles.md`, the corresponding example in `shared/conventions.md` and README section 6.
+
 ## [7.1.0]
 
 ### Added
