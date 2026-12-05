@@ -2,6 +2,12 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [7.0.0]
+
+### Changed
+
+- **BREAKING — Report file name drops the `report-` prefix:** `{detail_dir}/reviews/report-{task}-YYMMDD-HHmm.md` → `{detail_dir}/reviews/{task}-YYMMDD-HHmm.md`. Old reports with the prefix are no longer found on re-review.
+
 ## [6.0.0]
 
 ### Changed

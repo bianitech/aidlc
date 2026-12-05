@@ -117,7 +117,7 @@ Each feature is one spec directory. Shared business documents sit at the spec le
         │   ├── fixbug_{bug}.md          # quick flow: fix bug
         │   ├── cr_{cr}.md               # quick flow: change request
         │   └── reviews/
-        │       └── report-{task}-YYMMDD-HHmm.md   #                  (aidlc:review)
+        │       └── {task}-YYMMDD-HHmm.md          #                  (aidlc:review)
         ├── android/
         └── api_comment/
 ```
@@ -186,10 +186,10 @@ The report has 3 parts: **Code Review** (issues the AI found), **Domain Review**
 
 | Scope | File name |
 |-------|-----------|
-| One function | `report-{function-name}-YYMMDD-HHmm.md` |
-| Whole detail | `report-full-...` |
-| Per `plan.md` | `report-plan-...` |
-| Per CR / fix bug | `report-cr-{cr}-...` / `report-fixbug-{bug}-...` |
+| One function | `{function-name}-YYMMDD-HHmm.md` |
+| Whole detail | `full-...` |
+| Per `plan.md` | `plan-...` |
+| Per CR / fix bug | `cr-{cr}-...` / `fixbug-{bug}-...` |
 
 It is best to review in **a new session**: the session that just wrote the code usually has a hard time seeing its own mistakes.
 

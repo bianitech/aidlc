@@ -1,6 +1,6 @@
 ---
 name: review
-version: 6.0.0
+version: 7.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -11,7 +11,7 @@ description: >-
 
 ## When to use
 
-The report contains: (1) Code Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Domain Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Architecture Review — a checklist of system-level questions for the reviewer (the tech lead on the merge request, or the dev when the project does not use MRs). Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a `report-{task}-YYMMDD-HHmm.md` file in `{detail_dir}/reviews/`.
+The report contains: (1) Code Review — the AI reads tests, runs test/lint, inspects code from each perspective, reports only verified findings, classifies them as Critical/Required/Consider/Nit/FYI, and can analyze the impact scope (enabled via config); (2) Domain Review — a checklist for the dev to verify points AI often misses or gets wrong; (3) Architecture Review — a checklist of system-level questions for the reviewer (the tech lead on the merge request, or the dev when the project does not use MRs). Supports re-review after fixes (updates the same report, keeps history). Works with any codebase — does not require the AIDLC process. Output is a `{task}-YYMMDD-HHmm.md` file in `{detail_dir}/reviews/`.
 
 Use when the user mentions: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — even when phrased briefly like "review đi", "check code", "kiểm tra đi", "cho tôi xem kết quả review"; or when a review is implied: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 
@@ -58,7 +58,7 @@ R. Re-review → update report → ❌ remaining: step 4 · no ❌ left: step 5
 
 ## 0. Determine mode
 
-Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then find the latest `{detail_dir}/reviews/report-{task}-*.md` by the timestamp in the file name.
+Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then find the latest `{detail_dir}/reviews/{task}-*.md` by the timestamp in the file name.
 
 - The user reports a fix / asks for a re-review, **and** that report still has ❌ findings not `[x]` or the Domain Review / Architecture Review part still has a placeholder (Light review placeholders do not count) → **Re-review** (step R).
 - Otherwise → **New review** (step 1).
@@ -280,17 +280,17 @@ Applies to all content in the report — Code Review findings, the Domain Review
 
 **Template:** `templates/review-report.md`
 
-**Location:** `{detail_dir}/reviews/report-{task}-YYMMDD-HHmm.md` — create the directory if it does not exist.
+**Location:** `{detail_dir}/reviews/{task}-YYMMDD-HHmm.md` — create the directory if it does not exist.
 
 **Determine `{task}`** (kebab-case). Scope unclear → ask one short question.
 
 | Review scope | `{task}` | Example file name |
 |--------------|----------|-------------------|
-| One specific feature | Feature name | `report-comment-moderation-260920-1435.md` |
-| The whole detail | `full` | `report-full-260920-1435.md` |
-| Code per `plan.md` | `plan` | `report-plan-260920-1435.md` |
-| Code per `cr_{cr}.md` | `cr-{cr}` | `report-cr-add-tag-filter-260920-1435.md` |
-| Code per `fixbug_{bug}.md` | `fixbug-{bug}` | `report-fixbug-login-timeout-260920-1435.md` |
+| One specific feature | Feature name | `comment-moderation-260920-1435.md` |
+| The whole detail | `full` | `full-260920-1435.md` |
+| Code per `plan.md` | `plan` | `plan-260920-1435.md` |
+| Code per `cr_{cr}.md` | `cr-{cr}` | `cr-add-tag-filter-260920-1435.md` |
+| Code per `fixbug_{bug}.md` | `fixbug-{bug}` | `fixbug-login-timeout-260920-1435.md` |
 
 **Placeholders** for the Domain Review and Architecture Review parts (replace the whole content of that part):
 
