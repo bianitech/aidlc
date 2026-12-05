@@ -1,10 +1,10 @@
 {
-  "last_sync": "2026-12-05T02:56:14Z",
+  "last_sync": "2026-12-05T06:57:25Z",
   "skill_version": "2.0.0",
   "entries": {
     "plugins/aidlc": {
-      "version": "8652cdd2fb3587811aa708643a952493",
-      "synced_at": "2026-12-05T02:56:14Z"
+      "version": "1e99507f0e1cfa1112bae10067e95ba9",
+      "synced_at": "2026-12-05T06:57:25Z"
     },
     "rules/coding-principles.md": {
       "version": "1.2.0",

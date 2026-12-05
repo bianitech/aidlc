@@ -21,8 +21,8 @@ status: draft
 
 ## Yêu cầu
 
-{Danh sách yêu cầu ngắn gọn — những gì tính năng PHẢI làm. Không cần EARS
-đầy đủ như requirements.md, nhưng phải đủ để verify.}
+{Danh sách yêu cầu ngắn gọn — những gì tính năng PHẢI làm. Không cần đầy đủ
+như acceptance criteria của requirements.md, nhưng phải đủ để verify.}
 
 - {Yêu cầu 1}
 - {Yêu cầu 2}

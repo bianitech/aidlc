@@ -10,7 +10,7 @@
 - [ ] **Khái quát hóa** (`steering-flow.md` § Khái quát hóa): viết bằng quy luật/pattern, không liệt kê feature, module, màn hình đang có. Phép thử: thêm một feature mới theo đúng steering thì không phải sửa file chính.
 - [ ] Case cụ thể nhưng quan trọng và danh mục tăng theo feature nằm ở `details/`; không mâu thuẫn quy luật ở file chính.
 - [ ] `product.md` Section 0 (Bản đồ steering) liệt kê đủ `tech.md`, `structure.md` và mọi file `details/`, mỗi file có "Khi nào đọc" cụ thể.
-- [ ] Không chứa endpoint/DTO/schema/acceptance criteria EARS hoặc rule chỉ của feature.
+- [ ] Không chứa endpoint/DTO/schema/acceptance criteria hoặc rule chỉ của feature.
 - [ ] Đúng tầng: nội dung chỉ của một project nằm trong `{project}/`; nội dung nhiều project dùng chung không bị chép lặp vào nhiều `{project}/`.
 - [ ] Không còn placeholder hoặc comment template.
 - [ ] Cổng chất lượng cross-model đã áp dụng (nếu complexity yêu cầu).

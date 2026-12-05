@@ -10,8 +10,7 @@
 
 ## 2. Exit criteria — requirements.md
 
-- [ ] Mỗi acceptance criterion viết theo đúng 1 pattern EARS trong `references/ears-patterns.md`, không bọc code block. Từ khóa đúng ngôn ngữ tài liệu, viết HOA (hoặc in đậm nếu ngôn ngữ không có chữ hoa), khớp bộ từ khóa trong perspective (`references/ears-patterns.md` § 2).
-- [ ] Component gọi tên đúng Glossary (Section 2 `requirements.md` hoặc `product.md` Section 3).
+- [ ] User Story và acceptance criteria đạt tiêu chí U1–U5, C1–C20 trong `references/requirements-criteria.md`; criteria không bọc code block.
 - [ ] Không có requirement mâu thuẫn nhau (rà tay qua toàn bộ Section 4).
 - [ ] Có tài liệu base-on hoàn thiện: chỉ có requirement chưa có trong base-on hoặc khác base-on, mỗi cái có dòng `Base-on` (`Bổ sung` / `Khác {ID}`) trỏ đúng ID; phần base-on giữ nguyên chỉ liệt kê ID ở scope slice.
 - [ ] `requirements.md` không chứa schema/endpoint contract/component tree (thuộc `design.md`).
@@ -32,7 +31,7 @@
 
 ## 5. Soạn thảo Spec — checklist thao tác
 
-- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự User Story → Base-on (nếu có) → Acceptance Criteria. Criteria viết theo EARS dạng list đánh số (không bọc code block), component gọi tên theo Glossary. `GBR-XXX` chỉ reference global rules.
+- [ ] Requirements đánh số `Requirement N` và kiểm tra được; mỗi requirement theo đúng thứ tự User Story → Base-on (nếu có) → Acceptance Criteria. Criteria dạng list đánh số (không bọc code block), theo `references/requirements-criteria.md`. `GBR-XXX` chỉ reference global rules.
 - [ ] Có tài liệu base-on hoàn thiện: `requirements.md` chỉ chứa requirement `Bổ sung` / `Khác {ID}`; phần base-on giữ nguyên chỉ có ID ở scope slice, không bị viết lại. Không có base-on thì bỏ hẳn block base-on và dòng `Base-on`.
 - [ ] Design truy vết đến requirements/GBR; tasks sắp thứ tự và truy vết.
 - [ ] Độ sâu phù hợp complexity; không sinh section/task không có bằng chứng.

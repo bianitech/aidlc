@@ -55,7 +55,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 
 **Phạm vi tài liệu:** Chỉ WHAT và WHY. Không chứa schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 
-**Tiêu chuẩn chất lượng:** Mỗi acceptance criterion kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được); kể cả field-level validation trừ khi đã đặc tả đủ ở base-on. Component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section. Xem bảng EARS pattern tại `references/ears-patterns.md`.
+**Tiêu chuẩn chất lượng:** Mỗi acceptance criterion kiểm tra được mà không cần đoán (nêu rõ điều kiện, component, kết quả quan sát được); kể cả field-level validation trừ khi đã đặc tả đủ ở base-on. Component gọi tên theo Glossary; thuật ngữ theo `product.md`; không duplicate thông tin giữa các section. User Story và acceptance criteria viết theo `references/requirements-criteria.md`.
 
 **Truy vết:** `design.md` / `tasks.md` trỏ về `Requirement N`, `Requirement N.M` khi cần chỉ đúng một acceptance criterion, hoặc ID base-on trong scope slice.
 
@@ -157,9 +157,8 @@ Kết thúc bằng § Thông báo kết quả.
 Thông báo ngắn, một lần cuối lượt chạy — sau gate cuối của lượt (Phase A, Mode Cập nhật) hoặc sau Phase B — B5:
 
 1. File đã tạo/sửa kèm `status`. Mode Cập nhật: version mới, file phía sau đã chuyển về `draft`, task bị bỏ tick.
-2. Perspective đã ghi trong lượt (vd. bộ từ khóa EARS): file và nội dung đã ghi.
-3. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).
-4. Open Questions còn mở.
-5. Gợi ý bước tiếp, chỉ nêu bước chưa làm:
+2. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).
+3. Open Questions còn mở.
+4. Gợi ý bước tiếp, chỉ nêu bước chưa làm:
    - Xong Phase A → triển khai (Phase B).
    - Xong Phase B → review bằng `aidlc:review` (nếu có trong project) ở **phiên mới** — cùng một session vừa code vừa review khó phát hiện lỗi khách quan; sinh hoặc cập nhật test case bằng `aidlc:testcase`.

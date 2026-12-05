@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [8.0.0]
+
+### Changed
+
+- **BREAKING — Bỏ EARS; tài liệu không phải tiếng Anh bỏ khuôn "As a / I want to / so that":** User Story và Acceptance Criteria viết câu tự nhiên của ngôn ngữ tài liệu, theo bộ tiêu chí nội dung mới `references/requirements-criteria.md` (thay `references/ears-patterns.md`): User Story U1–U5 (actor + muốn gì + để đạt được gì, WHY bắt buộc và tự kiểm được); Acceptance Criteria C1–C20 (điều kiện → chủ thể → kết quả; một điều kiện/chủ thể/kết quả; mỗi loại điều kiện một từ đánh dấu đặt theo ngữ pháp ngôn ngữ, viết thường; điều kiện là mệnh đề đầy đủ; kết quả quan sát được; bỏ "PHẢI/SHALL"; chỉ nhấn mạnh (VIẾT HOA in đậm) cụm mang một đơn vị nghĩa cần kiểm tra trong phần kết quả, mật độ thường 1–3 cụm kèm dấu hiệu nhận biết nhấn mạnh tràn lan). Gợi ý edge case giữ nguyên ở § 3. Cập nhật `templates/requirements.md`, `references/spec-quality-checklist.md`, `spec-flow.md`, `SKILL.md`.
+
+### Removed
+
+- **BREAKING — Bộ từ khóa EARS trong perspective:** không còn đọc/ghi mục `Từ khóa EARS` trong `{perspective_dir}/spec/requirements.md`; tính nhất quán lấy từ `requirements.md` đã có của dự án (tiêu chí C20). Bỏ mục "Perspective đã ghi" trong `spec-flow.md` § Thông báo kết quả, ngoại lệ dịch từ khóa trong `references/writing-principles.md`, ví dụ tương ứng trong `shared/conventions.md` và README mục 6.
+
 ## [7.1.0]
 
 ### Added

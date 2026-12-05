@@ -20,7 +20,7 @@ status: draft
 > - Khi đặt tên module, folder, class → dùng đúng term từ **Section 3 (Glossary)**, đối chiếu với `structure.md`.
 > - File này mô tả **WHAT** (domain, entities, rules tổng quát) — **HOW** implement từng feature nằm trong spec (`requirements.md` → `design.md` → `tasks.md`). Không tìm step-by-step ở đây.
 > - File này thuộc một project (`{steering_dir}/{project}/`). Thuật ngữ và `GBR-XXX` dùng chung nhiều project nằm ở `overview.md` — trỏ tới, không định nghĩa lại.
-> - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs diễn đạt rule riêng của feature thành acceptance criteria (EARS) và chỉ reference `GBR-XXX`, không duplicate.
+> - Global business rules trong file này dùng ID `GBR-XXX`. Feature specs diễn đạt rule riêng của feature thành acceptance criteria và chỉ reference `GBR-XXX`, không duplicate.
 > - `[REQUIRED]` = phải điền đầy đủ. `[OPTIONAL]` = chỉ điền khi applicable.
 
 ---
@@ -121,7 +121,7 @@ Ghi external integrations để AI biết boundary khi gọi/nhận data từ h�
 <!--
 Chỉ ghi ở đây các rule áp dụng XUYÊN SUỐT nhiều feature — rule mà AI cần nhớ ở MỌI context.
 Mỗi rule phải có ID ổn định `GBR-XXX`.
-Feature specs trong `{specs_dir}/{spec}/details/{detail}/` diễn đạt rule riêng của feature thành acceptance criteria (EARS) và reference `GBR-XXX` khi cần.
+Feature specs trong `{specs_dir}/{spec}/details/{detail}/` diễn đạt rule riêng của feature thành acceptance criteria và reference `GBR-XXX` khi cần.
 
 Ví dụ đúng: "Mọi entity đều phải có createdBy và updatedBy", "Soft delete áp dụng toàn hệ thống"
 Ví dụ sai: "Email phải unique khi đăng ký" (thuộc auth spec), "Order không thể hủy sau khi SHIPPED" (thuộc order spec)

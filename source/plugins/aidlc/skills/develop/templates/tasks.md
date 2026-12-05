@@ -318,7 +318,7 @@ Refs: design.md Section 10
 <!--
 Khác với Checkpoint (xác nhận CODE đã viết xong): mục này xác nhận HÀNH VI thật của
 feature đúng theo spec khi chạy — thử bằng request/test thật, không phải đọc code.
-Copy từng acceptance criterion (EARS) từ requirements.md Section 4 (Requirements) — mỗi requirement một nhóm criterion.
+Copy từng acceptance criterion từ requirements.md Section 4 (Requirements) — mỗi requirement một nhóm criterion.
 Có base-on: mỗi ID trong scope slice một dòng `- [ ] [SRS:FR-03] {tóm tắt 1 dòng} — đúng theo base-on`, không chép criteria từ base-on.
 Agent tự check toàn bộ list này sau khi hoàn thành tất cả tasks.
 Dev verify lần cuối trước khi merge.

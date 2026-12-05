@@ -22,7 +22,7 @@ status: draft
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án
 > - **AI generating this file:** File này chỉ đặc tả **WHAT** và **WHY**. Không viết schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 > - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): user story + base-on (nếu có) + acceptance criteria. Không lặp thông tin ở section khác.
-> - **AI generating this file:** Acceptance criteria viết theo **EARS** (bảng pattern ở Section 4), dạng danh sách đánh số — **không bọc trong code block**. Tài liệu không phải tiếng Anh: dịch từ khóa EARS sang ngôn ngữ tài liệu, viết HOA (`references/ears-patterns.md` § 2).
+> - **AI generating this file:** User Story và Acceptance Criteria viết theo `references/requirements-criteria.md`. Criteria là danh sách đánh số — **không bọc trong code block**.
 > - **AI generating this file — Tài liệu base-on (dạng delta):** Dự án có SRS/BD (skill `aidlc:spec`) hoặc tài liệu requirement khác **đã hoàn thiện** — đã approved/ổn định, có ID hoặc heading cố định để trỏ tới, đặc tả đủ actor, flow, rule, validation, lỗi cho phạm vi detail này — thì file này **chỉ ghi requirement chưa có trong base-on hoặc khác base-on**:
 >   - Phần base-on đã đặc tả đủ: chỉ liệt kê ID/heading ở scope slice (Section 1). **Không** viết lại thành requirement, user story hay acceptance criteria.
 >   - Mỗi requirement delta có dòng `**Base-on:**` ghi loại — `Bổ sung` (base-on chưa có) hoặc `Khác {ID}` (nêu ngắn base-on ghi gì → ở đây đổi thành gì). Trỏ ID dạng `SRS:FR-03`, `BD:SCR-02`, hoặc `{tên file} > {heading}` với tài liệu không có mã.
@@ -99,35 +99,34 @@ Có base-on: scope slice ở Section 1 đã là scope — chỉ ghi phần ngoà
 <!--
 CẤU TRÚC MỖI REQUIREMENT (đúng thứ tự):
   ### Requirement N: <tiêu đề>
-  **User Story:**       ← As a / I want to / so that
+  **User Story:**       ← actor + muốn gì + để đạt được gì, câu tự nhiên
   **Base-on:**          ← chỉ khi có base-on: `Bổ sung` hoặc `Khác {ID}`; bỏ dòng này nếu không có
-  #### Acceptance Criteria  ← list đánh số, EARS, KHÔNG bọc code block
+  #### Acceptance Criteria  ← list đánh số, KHÔNG bọc code block
 
 Có base-on: chỉ ghi requirement bổ sung/khác base-on. Requirement `Khác` viết
 criteria cho phần đổi, không chép lại phần base-on giữ nguyên.
 
-Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.
-Ví dụ bên dưới dùng từ khóa gốc tiếng Anh; tài liệu ngôn ngữ khác dùng bộ từ khóa
-theo `references/ears-patterns.md` § 2.
+Tiêu chí viết User Story, Acceptance Criteria và gợi ý edge case:
+`references/requirements-criteria.md`. Ví dụ bên dưới dùng từ đánh dấu tiếng Việt;
+tài liệu ngôn ngữ khác dùng từ đánh dấu của ngôn ngữ đó (tiêu chí C5–C6, C20).
 
-<component> lấy đúng tên đã định nghĩa ở Section 2 (Glossary).
-
-Mỗi criterion phải kiểm tra được mà không cần đoán: nêu rõ điều kiện, component,
-và kết quả quan sát được. Bao gồm cả field-level validation (required, format,
-min/max) — viết trực tiếp trong criterion, không tách section riêng.
+Bao gồm cả field-level validation (required, format, min/max) — viết trực tiếp
+trong criterion, không tách section riêng.
 -->
 
 ### Requirement 1: [Tiêu đề requirement]
 
-**User Story:** As a [persona từ product.md], I want to [hành động cụ thể], so that [giá trị mang lại].
+**User Story:** [Persona từ product.md] muốn [hành động cụ thể], để [giá trị mang lại].
 
 **Base-on:** <!-- CHỈ khi có base-on (Section 1). VD: `Bổ sung` · `Khác SRS:FR-03 — SRS: khóa sau 5 lần sai → ở đây: 3 lần (yêu cầu bảo mật app mobile)`. Bỏ hẳn dòng này nếu không có base-on. -->
 
 #### Acceptance Criteria
 
-1. WHEN [sự kiện], THE [component] SHALL [hành vi quan sát được]
-2. WHILE [trạng thái], THE [component] SHALL [hành vi]
-3. IF [điều kiện lỗi], THEN THE [component] SHALL [xử lý lỗi]
+1. Khi [sự kiện], [component] [kết quả quan sát được, nhấn mạnh **CỤM CẦN KIỂM TRA**].
+2. Trong lúc [trạng thái], [component] [kết quả].
+3. Nếu [điều kiện lỗi], [component] [cách xử lý lỗi].
+4. Với [cấu hình], [component] [kết quả].
+5. [Component] [kết quả luôn đúng, không điều kiện].
 
 **UI/UX notes:** *(bỏ dòng này nếu không có)*
 

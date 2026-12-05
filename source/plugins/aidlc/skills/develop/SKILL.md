@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 7.1.0
+version: 8.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -224,7 +224,7 @@ Thông báo ngắn, một lần cuối lượt chạy, theo § Thông báo kết
 | Nội dung | Steering (`overview.md` + `{project_steering_dir}/`) | Spec (`{detail_dir}/`) |
 | --- | --- | --- |
 | Domain terms | Canonical glossary toàn dự án | Term phụ của feature nếu cần; không đổi canonical term |
-| Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature → acceptance criteria (EARS) trong `requirements.md` |
+| Business rules | Global rules áp dụng nhiều feature, ID `GBR-XXX` | Rule riêng feature → acceptance criteria trong `requirements.md` |
 | Entities | Tên, lifecycle state, relationship cấp cao | Attributes, schema, validation, migration, transition detail |
 | Flows | Tên flow, actor, trigger, outcome, link spec | Step-by-step, happy/error paths, edge cases |
 | Architecture | Layer, folder pattern, dependency direction | File list cụ thể, API contract, data design cho feature |
@@ -264,7 +264,7 @@ Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 - Mỗi file mở đầu bằng hướng dẫn agent trong blockquote.
 - Frontmatter và output versioning: xem `references/output-conventions.md`.
 - Trước khi trình review: xóa placeholder chưa điền, comment template, block không dùng, row trống, section optional không áp dụng. Output cuối không được còn `[path/to/file]`, `[Điền ...]`, `[Tên ...]`, `[command]`, hoặc `<!-- ... -->`.
-- **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria dạng EARS, task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
+- **Chỉ steering:** Không được chứa endpoint cụ thể, DTO/schema/table columns, UI behavior của screen, acceptance criteria, task plan cho feature, hoặc business rule chỉ áp dụng cho một feature.
 
 **Quick Flow** — áp dụng tập con: ngôn ngữ nhất quán trong folder, frontmatter đúng chuẩn (`references/output-conventions.md`), và xóa placeholder trước khi trình. Các rule về requirement ID, truy vết, và Open Questions không bắt buộc.
 
@@ -296,7 +296,7 @@ Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 
 **References:**
 - `references/output-conventions.md` — frontmatter, versioning
-- `references/ears-patterns.md` — pattern EARS cho acceptance criteria
+- `references/requirements-criteria.md` — tiêu chí viết User Story, acceptance criteria và gợi ý edge case
 - `references/task-sequencing.md` — thứ tự task group theo loại dự án
 - `references/design-criteria.md` — tiêu chí soạn `design.md`
 - `references/code-criteria.md` — tiêu chí viết và review code
