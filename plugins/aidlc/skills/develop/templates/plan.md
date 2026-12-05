@@ -21,8 +21,8 @@ status: draft
 
 ## Requirements
 
-{Short list of requirements — what the feature MUST do. No need for full EARS
-like requirements.md, but must be specific enough to verify.}
+{Short list of requirements — what the feature MUST do. No need to be as complete
+as the acceptance criteria in requirements.md, but must be specific enough to verify.}
 
 - {Requirement 1}
 - {Requirement 2}

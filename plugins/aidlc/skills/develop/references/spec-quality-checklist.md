@@ -10,8 +10,7 @@
 
 ## 2. Exit criteria — requirements.md
 
-- [ ] Each acceptance criterion follows exactly 1 EARS pattern from `references/ears-patterns.md`, not wrapped in a code block. Keywords are in the document's language, in ALL CAPS (or bold if the language has no letter case), matching the keyword set in the perspective (`references/ears-patterns.md` § 2).
-- [ ] Components are named per the Glossary (`requirements.md` Section 2 or `product.md` Section 3).
+- [ ] User Stories and acceptance criteria meet criteria U1–U5, C1–C20 in `references/requirements-criteria.md`; criteria are not wrapped in a code block.
 - [ ] No conflicting requirements (manually scan all of Section 4).
 - [ ] With a finalized base-on document: only requirements not in the base-on or different from it are present, each with a `Base-on` line (`Added` / `Differs {ID}`) pointing to the correct ID; unchanged base-on parts are only listed by ID in the scope slice.
 - [ ] `requirements.md` does not contain schema/endpoint contracts/component trees (they belong in `design.md`).
@@ -32,7 +31,7 @@
 
 ## 5. Spec drafting — operation checklist
 
-- [ ] Requirements are numbered `Requirement N` and testable; each requirement follows the exact order User Story → Base-on (if any) → Acceptance Criteria. Criteria are written in EARS as a numbered list (not wrapped in a code block), components named per the Glossary. `GBR-XXX` only references global rules.
+- [ ] Requirements are numbered `Requirement N` and testable; each requirement follows the exact order User Story → Base-on (if any) → Acceptance Criteria. Criteria as a numbered list (not wrapped in a code block), per `references/requirements-criteria.md`. `GBR-XXX` only references global rules.
 - [ ] With a finalized base-on document: `requirements.md` only contains `Added` / `Differs {ID}` requirements; unchanged base-on parts only have their IDs in the scope slice, not rewritten. Without base-on, drop the base-on block and the `Base-on` line entirely.
 - [ ] Design traces to requirements/GBR; tasks are ordered and traceable.
 - [ ] Depth matches complexity; no sections/tasks generated without evidence.
