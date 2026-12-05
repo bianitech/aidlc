@@ -1,6 +1,6 @@
 ---
 name: review
-version: 6.0.0
+version: 7.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -11,7 +11,7 @@ description: >-
 
 ## Khi nào dùng
 
-Report gồm: (1) Code Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Domain Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Architecture Review — checklist câu hỏi ở góc nhìn hệ thống cho người review (tech lead trên merge request, hoặc dev khi dự án không dùng MR). Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file `report-{task}-YYMMDD-HHmm.md` trong `{detail_dir}/reviews/`.
+Report gồm: (1) Code Review — AI đọc test, chạy test/lint, soi code theo từng góc nhìn, chỉ báo finding đã kiểm chứng, phân mức Critical/Required/Consider/Nit/FYI, có thể phân tích phạm vi ảnh hưởng (bật bằng config); (2) Domain Review — checklist cho dev tự verify những điểm AI thường bỏ sót hoặc làm sai; (3) Architecture Review — checklist câu hỏi ở góc nhìn hệ thống cho người review (tech lead trên merge request, hoặc dev khi dự án không dùng MR). Hỗ trợ review lại sau khi fix (cập nhật cùng report, giữ lịch sử). Dùng được với bất kỳ codebase nào — không yêu cầu quy trình AIDLC. Output là file `{task}-YYMMDD-HHmm.md` trong `{detail_dir}/reviews/`.
 
 Dùng khi người dùng đề cập: "review code", "quality gate", "kiểm tra code", "báo cáo review", "aidlc review", "code review", "verify output", "gen review report", "review PR", "review feature", "review lại", "fix xong rồi" — kể cả khi nói ngắn như "review đi", "check code", "kiểm tra đi", "cho tôi xem kết quả review"; hoặc ngụ ý cần review: "code này có ổn không?", "có lỗi gì không?", "nhìn qua code này giúp tôi", "chuẩn bị merge/ship/push".
 
@@ -58,7 +58,7 @@ R. Re-review → cập nhật report → còn ❌: bước 4 · hết ❌: bư�
 
 ## 0. Xác định mode
 
-Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/reviews/report-{task}-*.md` mới nhất theo thời gian trong tên file.
+Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trước, rồi tìm `{detail_dir}/reviews/{task}-*.md` mới nhất theo thời gian trong tên file.
 
 - User báo đã fix / yêu cầu review lại, **và** report đó còn finding ❌ chưa `[x]` hoặc phần Domain Review / Architecture Review còn placeholder (không tính placeholder Light review) → **Re-review** (bước R).
 - Còn lại → **Review mới** (bước 1).
@@ -280,17 +280,17 @@ Thông báo ngắn, một lần cuối lượt chạy:
 
 **Template:** `templates/review-report.md`
 
-**Vị trí:** `{detail_dir}/reviews/report-{task}-YYMMDD-HHmm.md` — tạo thư mục nếu chưa có.
+**Vị trí:** `{detail_dir}/reviews/{task}-YYMMDD-HHmm.md` — tạo thư mục nếu chưa có.
 
 **Xác định `{task}`** (kebab-case). Không rõ phạm vi → hỏi một câu ngắn.
 
 | Phạm vi review | `{task}` | Ví dụ tên file |
 |----------------|----------|----------------|
-| Một chức năng cụ thể | Tên chức năng | `report-comment-moderation-260920-1435.md` |
-| Toàn bộ detail | `full` | `report-full-260920-1435.md` |
-| Code theo `plan.md` | `plan` | `report-plan-260920-1435.md` |
-| Code theo `cr_{cr}.md` | `cr-{cr}` | `report-cr-add-tag-filter-260920-1435.md` |
-| Code theo `fixbug_{bug}.md` | `fixbug-{bug}` | `report-fixbug-login-timeout-260920-1435.md` |
+| Một chức năng cụ thể | Tên chức năng | `comment-moderation-260920-1435.md` |
+| Toàn bộ detail | `full` | `full-260920-1435.md` |
+| Code theo `plan.md` | `plan` | `plan-260920-1435.md` |
+| Code theo `cr_{cr}.md` | `cr-{cr}` | `cr-add-tag-filter-260920-1435.md` |
+| Code theo `fixbug_{bug}.md` | `fixbug-{bug}` | `fixbug-login-timeout-260920-1435.md` |
 
 **Placeholder** cho phần Domain Review và Architecture Review (thay toàn bộ nội dung phần đó):
 

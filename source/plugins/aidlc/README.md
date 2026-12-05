@@ -117,7 +117,7 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
         │   ├── fixbug_{bug}.md          # quick flow: fix bug
         │   ├── cr_{cr}.md               # quick flow: change request
         │   └── reviews/
-        │       └── report-{task}-YYMMDD-HHmm.md   #                  (aidlc:review)
+        │       └── {task}-YYMMDD-HHmm.md          #                  (aidlc:review)
         ├── android/
         └── api_comment/
 ```
@@ -186,10 +186,10 @@ Report gồm 3 phần: **Code Review** (lỗi AI tìm thấy), **Domain Review**
 
 | Phạm vi | Tên file |
 |---------|----------|
-| Một chức năng | `report-{tên-chức-năng}-YYMMDD-HHmm.md` |
-| Toàn bộ detail | `report-full-...` |
-| Theo `plan.md` | `report-plan-...` |
-| Theo CR / fix bug | `report-cr-{cr}-...` / `report-fixbug-{bug}-...` |
+| Một chức năng | `{tên-chức-năng}-YYMMDD-HHmm.md` |
+| Toàn bộ detail | `full-...` |
+| Theo `plan.md` | `plan-...` |
+| Theo CR / fix bug | `cr-{cr}-...` / `fixbug-{bug}-...` |
 
 Nên review trong **một phiên mới**: phiên vừa viết code thường khó thấy lỗi của chính nó.
 

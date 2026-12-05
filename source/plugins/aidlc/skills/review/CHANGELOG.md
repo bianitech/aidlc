@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [7.0.0]
+
+### Changed
+
+- **BREAKING — Tên file report bỏ prefix `report-`:** `{detail_dir}/reviews/report-{task}-YYMMDD-HHmm.md` → `{detail_dir}/reviews/{task}-YYMMDD-HHmm.md`. Report cũ có prefix không còn được tìm thấy khi re-review.
+
 ## [6.0.0]
 
 ### Changed
