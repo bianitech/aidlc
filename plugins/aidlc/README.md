@@ -199,6 +199,8 @@ It is best to review in **a new session**: the session that just wrote the code 
 
 A perspective is the team's notes on **how to produce** each type of document: where to focus, level of detail, terminology, common mistakes. Claude reads the corresponding file right before drafting that document. No file → skipped.
 
+Besides `retro` (section 6.1), a skill may write to a perspective itself when needed and always tells you what it wrote. Example: `develop` saves the translated EARS keyword set (KHI, PHẢI...) to `spec/requirements.md` so non-English requirement documents use it consistently.
+
 | File in `{perspective_dir}/` | Applies to |
 |------------------------------|------------|
 | `steering.md` | `overview.md`, `product.md`, `tech.md`, `structure.md` |

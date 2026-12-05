@@ -22,7 +22,7 @@ status: draft
 >   - `structure.md` Section 0 (Project Type) → identify the project type
 > - **AI generating this file:** This file specifies only **WHAT** and **WHY**. Do not write schema, endpoint contract, component tree, algorithms — those belong in `design.md`.
 > - **AI generating this file:** Each requirement is a self-contained unit: user story + base-on (if any) + acceptance criteria. Do not repeat information across sections.
-> - **AI generating this file:** Acceptance criteria are written in **EARS** format (pattern table in Section 4), as numbered lists — **not wrapped in code blocks**.
+> - **AI generating this file:** Acceptance criteria are written in **EARS** format (pattern table in Section 4), as numbered lists — **not wrapped in code blocks**. Non-English documents: translate EARS keywords into the document's language, in ALL CAPS (`references/ears-patterns.md` § 2).
 > - **AI generating this file — Base-on document (delta form):** If the project has an SRS/BD (skill `aidlc:spec`) or another requirement document that is **complete** — approved/stable, with fixed IDs or headings to point to, fully specifying actors, flows, rules, validation and errors for this detail's scope — then this file **only records requirements not yet in base-on or differing from base-on**:
 >   - Parts already fully specified in base-on: only list their IDs/headings in the scope slice (Section 1). **Do not** rewrite them as requirements, user stories or acceptance criteria.
 >   - Each delta requirement has a `**Base-on:**` line stating its type — `Added` (not in base-on) or `Differs {ID}` (briefly state what base-on says → what it changes to here). Point to IDs in the form `SRS:FR-03`, `BD:SCR-02`, or `{file name} > {heading}` for documents without codes.
@@ -107,6 +107,8 @@ With base-on: only record requirements added to/differing from base-on. A `Diffe
 criteria for the changed part, do not copy the base-on parts that stay unchanged.
 
 See EARS pattern table and edge case suggestions at `references/ears-patterns.md`.
+The example below uses the original English keywords; documents in other languages use
+the keyword set per `references/ears-patterns.md` § 2.
 
 <component> uses the exact name defined in Section 2 (Glossary).
 
