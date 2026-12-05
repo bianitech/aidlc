@@ -2,6 +2,16 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [7.1.0]
+
+### Added
+
+- **EARS keywords by document language** (`references/ears-patterns.md` § 2): non-English documents translate EARS keywords into the document's language, in ALL CAPS (bold if the language has no letter case), without mixing in English keywords. The keyword set lives in the `EARS keywords` section of `{perspective_dir}/spec/requirements.md`; if missing, take it from the project's existing `requirements.md` files and adjust it per the keyword selection rules, otherwise the AI chooses them; if the user specifies different keywords, follow the user — then write it to the perspective and tell the user in § Report results. Updated `templates/requirements.md`, `references/spec-quality-checklist.md`, `references/writing-principles.md` (exception for EARS keywords), `spec-flow.md` § Report results.
+
+### Changed
+
+- **`shared/conventions.md` § Perspective:** skills may create/edit perspectives when needed (not only `retro`); a new file uses the heading `# Perspective — {artifact}`; after writing, the user must be told. README section 6 updated accordingly.
+
 ## [7.0.0]
 
 ### Added

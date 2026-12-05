@@ -157,8 +157,9 @@ Finish with § Report results.
 A short report, once at the end of the run — after the run's final gate (Phase A, Update mode) or after Phase B — B5:
 
 1. Files created/edited with their `status`. Update mode: new version, later files moved back to `draft`, tasks unticked.
-2. Phase B: tasks done / remaining, lint/test results, deviations from the spec (if any).
-3. Open Questions still open.
-4. Suggested next steps, listing only steps not yet done:
+2. Perspectives written during the run (e.g. the EARS keyword set): the file and what was written.
+3. Phase B: tasks done / remaining, lint/test results, deviations from the spec (if any).
+4. Open Questions still open.
+5. Suggested next steps, listing only steps not yet done:
    - Phase A done → implement (Phase B).
    - Phase B done → review with `aidlc:review` (if available in the project) in a **new session** — coding and reviewing in the same session makes it hard to catch errors objectively; generate or update test cases with `aidlc:testcase`.

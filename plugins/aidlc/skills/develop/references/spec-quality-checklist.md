@@ -10,7 +10,7 @@
 
 ## 2. Exit criteria — requirements.md
 
-- [ ] Each acceptance criterion follows exactly 1 EARS pattern from `references/ears-patterns.md`, not wrapped in a code block.
+- [ ] Each acceptance criterion follows exactly 1 EARS pattern from `references/ears-patterns.md`, not wrapped in a code block. Keywords are in the document's language, in ALL CAPS (or bold if the language has no letter case), matching the keyword set in the perspective (`references/ears-patterns.md` § 2).
 - [ ] Components are named per the Glossary (`requirements.md` Section 2 or `product.md` Section 3).
 - [ ] No conflicting requirements (manually scan all of Section 4).
 - [ ] With a finalized base-on document: only requirements not in the base-on or different from it are present, each with a `Base-on` line (`Added` / `Differs {ID}`) pointing to the correct ID; unchanged base-on parts are only listed by ID in the scope slice.
