@@ -133,7 +133,8 @@ Perspective **không phải** nguồn requirement: không thêm, bớt hay sửa
 - Đọc **ngay trước khi soạn** artifact, sau khi đã đọc input (requirement, spec, steering, code cần review). Không đọc từ đầu phiên.
 - Flow tạo nhiều artifact (vd. `requirements.md` → `design.md` → `tasks.md`): đọc file perspective của **từng** artifact ngay trước artifact đó.
 - Cập nhật artifact đã có: vẫn đọc perspective, nhưng chỉ áp dụng cho phần đang sửa — không viết lại phần khác chỉ để khớp perspective.
-- File không tồn tại → bỏ qua, không hỏi user, không tự tạo. Chỉ skill `retro` được tạo/sửa perspective (từ retro log).
+- File không tồn tại → bỏ qua, không hỏi user, không tạo file rỗng.
+- Skill được tạo/sửa perspective khi cần (vd. `retro` ghi lesson từ retro log, `develop` ghi bộ từ khóa EARS). File mới mở đầu bằng heading `# Perspective — {artifact}`. Sau khi ghi, báo user file và nội dung đã ghi.
 
 ### Thứ tự ưu tiên khi mâu thuẫn
 

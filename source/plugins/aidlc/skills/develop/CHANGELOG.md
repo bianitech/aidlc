@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [7.1.0]
+
+### Added
+
+- **Từ khóa EARS theo ngôn ngữ tài liệu** (`references/ears-patterns.md` § 2): tài liệu không phải tiếng Anh dịch từ khóa EARS sang ngôn ngữ tài liệu, viết HOA (in đậm nếu ngôn ngữ không có chữ hoa), không trộn từ khóa tiếng Anh. Bộ từ khóa lưu ở mục `Từ khóa EARS` của `{perspective_dir}/spec/requirements.md`; chưa có thì lấy từ `requirements.md` đã có của dự án và điều chỉnh lại theo quy tắc chọn từ khóa, không có nữa thì AI tự chọn; user chỉ định từ khóa khác thì sửa theo user — sau đó ghi vào perspective và báo user trong § Thông báo kết quả. Cập nhật `templates/requirements.md`, `references/spec-quality-checklist.md`, `references/writing-principles.md` (ngoại lệ cho từ khóa EARS), `spec-flow.md` § Thông báo kết quả.
+
+### Changed
+
+- **`shared/conventions.md` § Perspective:** skill được tạo/sửa perspective khi cần (không chỉ `retro`); file mới dùng heading `# Perspective — {artifact}`; sau khi ghi phải báo user. README mục 6 cập nhật tương ứng.
+
 ## [7.0.0]
 
 ### Added

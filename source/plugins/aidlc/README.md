@@ -199,6 +199,8 @@ Nên review trong **một phiên mới**: phiên vừa viết code thường kh�
 
 Perspective là ghi chú của team về **cách làm** từng loại tài liệu: tập trung vào đâu, mức chi tiết, thuật ngữ, lỗi hay gặp. Claude đọc file tương ứng ngay trước khi soạn tài liệu đó. Không có file → bỏ qua.
 
+Ngoài `retro` (mục 6.1), skill có thể tự ghi perspective khi cần và luôn báo bạn nội dung đã ghi. Ví dụ: `develop` lưu bộ từ khóa EARS đã dịch (KHI, PHẢI...) vào `spec/requirements.md` để các tài liệu requirement không phải tiếng Anh dùng thống nhất.
+
 | File trong `{perspective_dir}/` | Áp dụng cho |
 |---------------------------------|-------------|
 | `steering.md` | `overview.md`, `product.md`, `tech.md`, `structure.md` |

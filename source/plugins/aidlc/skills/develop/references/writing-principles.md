@@ -13,7 +13,7 @@
 * **Phân biệt Fact và suy luận:** Không trình bày assumption/inference/recommendation như fact.
 * **Giải pháp phải có lý do:** Mọi solution nên gắn rõ với problem mà nó giải quyết.
 * **Giữ nguyên thuật ngữ IT phổ biến:** Không dịch máy móc các thuật ngữ như `API`, `database`, `cache`, `deployment`, `endpoint`, `branch`, `commit`, `queue`, `worker`, `pipeline`, `latency`.
-* **Không bản địa hóa quá mức:** Sử dụng ngôn ngữ tự nhiên của người dùng, nhưng giữ nguyên các thuật ngữ chuyên ngành, technical terms và cách diễn đạt phổ biến trong lĩnh vực; không dịch máy móc hoặc bản địa hóa những thuật ngữ vốn thường được sử dụng bằng ngôn ngữ gốc.
+* **Không bản địa hóa quá mức:** Sử dụng ngôn ngữ tự nhiên của người dùng, nhưng giữ nguyên các thuật ngữ chuyên ngành, technical terms và cách diễn đạt phổ biến trong lĩnh vực; không dịch máy móc hoặc bản địa hóa những thuật ngữ vốn thường được sử dụng bằng ngôn ngữ gốc. Ngoại lệ: từ khóa EARS trong acceptance criteria dịch theo `references/ears-patterns.md` § 2.
 * **Tránh từ ngữ hàm lâm**: Sử dụng ngôn từ phổ thông, dễ hiểu, tránh các từ quá hàm lâm, học thuật như "ngữ nghĩa", "tiền đề dữ liệu", "hàm ý", "kiến tạo".
 * **Nhất quán terminology:** Một concept chỉ dùng một cách gọi xuyên suốt.
 * **Nhất quán abstraction level:** Không nhảy đột ngột giữa business, architecture và implementation detail.

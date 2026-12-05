@@ -22,7 +22,7 @@ status: draft
 >   - `structure.md` Section 0 (Project Type) → xác định loại dự án
 > - **AI generating this file:** File này chỉ đặc tả **WHAT** và **WHY**. Không viết schema, endpoint contract, component tree, thuật toán — những nội dung đó thuộc `design.md`.
 > - **AI generating this file:** Mỗi requirement là đơn vị tự chứa (self-contained): user story + base-on (nếu có) + acceptance criteria. Không lặp thông tin ở section khác.
-> - **AI generating this file:** Acceptance criteria viết theo **EARS** (bảng pattern ở Section 4), dạng danh sách đánh số — **không bọc trong code block**.
+> - **AI generating this file:** Acceptance criteria viết theo **EARS** (bảng pattern ở Section 4), dạng danh sách đánh số — **không bọc trong code block**. Tài liệu không phải tiếng Anh: dịch từ khóa EARS sang ngôn ngữ tài liệu, viết HOA (`references/ears-patterns.md` § 2).
 > - **AI generating this file — Tài liệu base-on (dạng delta):** Dự án có SRS/BD (skill `aidlc:spec`) hoặc tài liệu requirement khác **đã hoàn thiện** — đã approved/ổn định, có ID hoặc heading cố định để trỏ tới, đặc tả đủ actor, flow, rule, validation, lỗi cho phạm vi detail này — thì file này **chỉ ghi requirement chưa có trong base-on hoặc khác base-on**:
 >   - Phần base-on đã đặc tả đủ: chỉ liệt kê ID/heading ở scope slice (Section 1). **Không** viết lại thành requirement, user story hay acceptance criteria.
 >   - Mỗi requirement delta có dòng `**Base-on:**` ghi loại — `Bổ sung` (base-on chưa có) hoặc `Khác {ID}` (nêu ngắn base-on ghi gì → ở đây đổi thành gì). Trỏ ID dạng `SRS:FR-03`, `BD:SCR-02`, hoặc `{tên file} > {heading}` với tài liệu không có mã.
@@ -107,6 +107,8 @@ Có base-on: chỉ ghi requirement bổ sung/khác base-on. Requirement `Khác` 
 criteria cho phần đổi, không chép lại phần base-on giữ nguyên.
 
 Xem bảng pattern EARS và gợi ý edge case tại `references/ears-patterns.md`.
+Ví dụ bên dưới dùng từ khóa gốc tiếng Anh; tài liệu ngôn ngữ khác dùng bộ từ khóa
+theo `references/ears-patterns.md` § 2.
 
 <component> lấy đúng tên đã định nghĩa ở Section 2 (Glossary).
 

@@ -157,8 +157,9 @@ Kết thúc bằng § Thông báo kết quả.
 Thông báo ngắn, một lần cuối lượt chạy — sau gate cuối của lượt (Phase A, Mode Cập nhật) hoặc sau Phase B — B5:
 
 1. File đã tạo/sửa kèm `status`. Mode Cập nhật: version mới, file phía sau đã chuyển về `draft`, task bị bỏ tick.
-2. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).
-3. Open Questions còn mở.
-4. Gợi ý bước tiếp, chỉ nêu bước chưa làm:
+2. Perspective đã ghi trong lượt (vd. bộ từ khóa EARS): file và nội dung đã ghi.
+3. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).
+4. Open Questions còn mở.
+5. Gợi ý bước tiếp, chỉ nêu bước chưa làm:
    - Xong Phase A → triển khai (Phase B).
    - Xong Phase B → review bằng `aidlc:review` (nếu có trong project) ở **phiên mới** — cùng một session vừa code vừa review khó phát hiện lỗi khách quan; sinh hoặc cập nhật test case bằng `aidlc:testcase`.

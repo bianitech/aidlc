@@ -10,7 +10,7 @@
 
 ## 2. Exit criteria — requirements.md
 
-- [ ] Mỗi acceptance criterion viết theo đúng 1 pattern EARS trong `references/ears-patterns.md`, không bọc code block.
+- [ ] Mỗi acceptance criterion viết theo đúng 1 pattern EARS trong `references/ears-patterns.md`, không bọc code block. Từ khóa đúng ngôn ngữ tài liệu, viết HOA (hoặc in đậm nếu ngôn ngữ không có chữ hoa), khớp bộ từ khóa trong perspective (`references/ears-patterns.md` § 2).
 - [ ] Component gọi tên đúng Glossary (Section 2 `requirements.md` hoặc `product.md` Section 3).
 - [ ] Không có requirement mâu thuẫn nhau (rà tay qua toàn bộ Section 4).
 - [ ] Có tài liệu base-on hoàn thiện: chỉ có requirement chưa có trong base-on hoặc khác base-on, mỗi cái có dòng `Base-on` (`Bổ sung` / `Khác {ID}`) trỏ đúng ID; phần base-on giữ nguyên chỉ liệt kê ID ở scope slice.
