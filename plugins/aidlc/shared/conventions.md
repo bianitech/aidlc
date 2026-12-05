@@ -70,7 +70,7 @@ When a skill/flow says "read steering": read `{steering_dir}/overview.md` and `{
             ├── fixbug_{bug}.md          # skill develop — quick flow fixbug
             ├── cr_{cr}.md               # skill develop — quick flow cr
             └── reviews/
-                └── report-{task}-YYMMDD-HHmm.md   # skill review
+                └── {task}-YYMMDD-HHmm.md          # skill review
 ```
 
 ### Derived variables
