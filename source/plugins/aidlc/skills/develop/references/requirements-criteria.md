@@ -60,10 +60,10 @@ Ví dụ từ đánh dấu cho tiếng Việt:
 
 | # | Tiêu chí |
 |---|---|
-| C14 | Nhấn mạnh bằng **VIẾT HOA và in đậm**; ngôn ngữ không có chữ hoa thì chỉ in đậm |
+| C14 | Nhấn mạnh chỉ bằng **in đậm**, không viết hoa |
 | C15 | Mỗi cụm nhấn mạnh mang trọn **một đơn vị nghĩa** (một trạng thái, một thành phần, một giá trị…), không phải cả mệnh đề. Hai đơn vị nghĩa đứng cạnh nhau thì tách thành hai cụm, không gộp thành một cụm dài |
 | C16 | **Chỉ nhấn mạnh trong phần kết quả.** Điều kiện (kể cả từ đánh dấu), chủ thể, từ nối và dẫn chiếu viết bình thường |
-| C17 | Nhấn mạnh cụm mang thông tin phải kiểm tra, phân biệt kết quả này với hiện trạng hoặc kết quả khác: hành động / trạng thái kết quả (**ĐÓNG**, **NỔI ĐÈ**, **CUỘN TỚI**); hình thức, vị trí, thành phần (**NGĂN KÉO**, **MÉP TRÁI**, **NÚT ĐÓNG**); thông số định lượng: giá trị đo, số lượng, thời gian (**16PX**, **TỐI ĐA 3**, **5 GIÂY**); phủ định, mặc định, phạm vi (**KHÔNG BỊ ĐẨY**, **MẶC ĐỊNH**, **CHỈ**, **DUY NHẤT**). Không nhấn mạnh từ mô tả phụ ("phía sau", "theo chiều ngang") hay động từ nối ("mở ra dạng") |
+| C17 | Nhấn mạnh cụm mang thông tin phải kiểm tra, phân biệt kết quả này với hiện trạng hoặc kết quả khác: hành động / trạng thái kết quả (**đóng**, **nổi đè**, **cuộn tới**); hình thức, vị trí, thành phần (**ngăn kéo**, **mép trái**, **nút đóng**); thông số định lượng: giá trị đo, số lượng, thời gian (**16px**, **tối đa 3**, **5 giây**); phủ định, mặc định, phạm vi (**không bị đẩy**, **mặc định**, **chỉ**, **duy nhất**). Không nhấn mạnh từ mô tả phụ ("phía sau", "theo chiều ngang") hay động từ nối ("mở ra dạng") |
 | C18 | **Mật độ:** mỗi criterion thường có 1–3 cụm nhấn mạnh. Có thể nhiều hơn khi mọi cụm đều là chi tiết phải kiểm tra của cùng một kết quả (C4) và đều qua phép thử C19; không bỏ nhấn mạnh thông tin cần kiểm tra chỉ để giữ số lượng. Dấu hiệu nhấn mạnh tràn lan, cần xem lại: phần nhấn mạnh dài hơn phần viết thường của kết quả; từ nối hoặc giới từ cũng được nhấn để nối các cụm thành mệnh đề; nhiều cụm nhấn mạnh thuộc các kết quả khác nhau (tách criterion theo C4) |
 | C19 | **Phép thử:** chỉ đọc các cụm nhấn mạnh trong criterion phải nắm được điều cần kiểm tra; thiếu thì nhấn thêm. Bỏ nhấn mạnh một cụm mà vẫn nắm được thì cụm đó nhấn thừa |
 
@@ -77,12 +77,12 @@ Ví dụ từ đánh dấu cho tiếng Việt:
 
 > **User Story:** Người dùng muốn mở Outline khi cần, để màn hình hẹp vẫn dành chỗ cho nội dung.
 >
-> 1. Trong lúc viewport rộng ≤ 960px, Outline **MẶC ĐỊNH** **ĐÓNG**.
-> 2. Khi người dùng mở Outline trong lúc viewport rộng ≤ 960px, Outline **NỔI ĐÈ** lên nội dung kèm **LỚP NỀN MỜ** phía sau, vùng Document **KHÔNG BỊ ĐẨY** sang bên.
-> 3. Trong lúc viewport rộng ≤ 640px, Outline mở ra dạng **BẢNG NỔI**, **CĂN GIỮA** theo chiều ngang, mép trên cách Tab bar **16PX**, có **NÚT ĐÓNG** ở đầu bảng.
-> 4. Khi người dùng chạm lớp nền mờ, Outline **ĐÓNG**.
-> 5. Khi người dùng chạm nút đóng, Outline **ĐÓNG**.
-> 6. Khi người dùng nhấn Esc, Outline **ĐÓNG**.
+> 1. Trong lúc viewport rộng ≤ 960px, Outline **mặc định** **đóng**.
+> 2. Khi người dùng mở Outline trong lúc viewport rộng ≤ 960px, Outline **nổi đè** lên nội dung kèm **lớp nền mờ** phía sau, vùng Document **không bị đẩy** sang bên.
+> 3. Trong lúc viewport rộng ≤ 640px, Outline mở ra dạng **bảng nổi**, **căn giữa** theo chiều ngang, mép trên cách Tab bar **16px**, có **nút đóng** ở đầu bảng.
+> 4. Khi người dùng chạm lớp nền mờ, Outline **đóng**.
+> 5. Khi người dùng chạm nút đóng, Outline **đóng**.
+> 6. Khi người dùng nhấn Esc, Outline **đóng**.
 
 ## 3. Gợi ý edge case
 

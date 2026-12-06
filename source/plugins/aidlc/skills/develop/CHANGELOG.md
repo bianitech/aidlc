@@ -2,6 +2,12 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [8.0.1]
+
+### Changed
+
+- **Nhấn mạnh trong Acceptance Criteria chỉ in đậm, không viết hoa** (`references/requirements-criteria.md` C14): cập nhật ví dụ ở C17, § 2.7 và `templates/requirements.md`.
+
 ## [8.0.0]
 
 ### Changed

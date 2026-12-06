@@ -122,7 +122,7 @@ trong criterion, không tách section riêng.
 
 #### Acceptance Criteria
 
-1. Khi [sự kiện], [component] [kết quả quan sát được, nhấn mạnh **CỤM CẦN KIỂM TRA**].
+1. Khi [sự kiện], [component] [kết quả quan sát được, nhấn mạnh **cụm cần kiểm tra**].
 2. Trong lúc [trạng thái], [component] [kết quả].
 3. Nếu [điều kiện lỗi], [component] [cách xử lý lỗi].
 4. Với [cấu hình], [component] [kết quả].
