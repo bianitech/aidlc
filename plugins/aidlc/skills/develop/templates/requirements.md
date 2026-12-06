@@ -122,7 +122,7 @@ in the criterion, do not create a separate section.
 
 #### Acceptance Criteria
 
-1. When [event], [component] [observable outcome, emphasizing the **PHRASE TO VERIFY**].
+1. When [event], [component] [observable outcome, emphasizing the **phrase to verify**].
 2. While [state], [component] [outcome].
 3. If [error condition], [component] [error handling].
 4. With [configuration], [component] [outcome].

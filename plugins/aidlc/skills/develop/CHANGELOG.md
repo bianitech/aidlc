@@ -2,6 +2,12 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [8.0.1]
+
+### Changed
+
+- **Emphasis in Acceptance Criteria is bold only, no capitalization** (`references/requirements-criteria.md` C14): updated the examples in C17, § 2.7 and `templates/requirements.md`.
+
 ## [8.0.0]
 
 ### Changed

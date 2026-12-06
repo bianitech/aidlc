@@ -60,10 +60,10 @@ Example markers for Vietnamese:
 
 | # | Criterion |
 |---|---|
-| C14 | Emphasize with **ALL CAPS and bold**; for languages without letter case, bold only |
+| C14 | Emphasize with **bold** only, no capitalization |
 | C15 | Each emphasized phrase carries exactly **one unit of meaning** (one state, one element, one value…), not a whole clause. Two adjacent units of meaning are split into two phrases, not merged into one long phrase |
 | C16 | **Emphasize only within the outcome.** The condition (including its marker), subject, connectors and references are written normally |
-| C17 | Emphasize phrases carrying information that must be verified, distinguishing this outcome from the current state or other outcomes: resulting action / state (**ĐÓNG**, **NỔI ĐÈ**, **CUỘN TỚI**); form, position, element (**NGĂN KÉO**, **MÉP TRÁI**, **NÚT ĐÓNG**); quantitative parameters: measured values, counts, durations (**16PX**, **TỐI ĐA 3**, **5 GIÂY**); negation, default, scope (**KHÔNG BỊ ĐẨY**, **MẶC ĐỊNH**, **CHỈ**, **DUY NHẤT**). Do not emphasize secondary descriptive words ("phía sau", "theo chiều ngang") or linking verbs ("mở ra dạng") |
+| C17 | Emphasize phrases carrying information that must be verified, distinguishing this outcome from the current state or other outcomes: resulting action / state (**đóng**, **nổi đè**, **cuộn tới**); form, position, element (**ngăn kéo**, **mép trái**, **nút đóng**); quantitative parameters: measured values, counts, durations (**16px**, **tối đa 3**, **5 giây**); negation, default, scope (**không bị đẩy**, **mặc định**, **chỉ**, **duy nhất**). Do not emphasize secondary descriptive words ("phía sau", "theo chiều ngang") or linking verbs ("mở ra dạng") |
 | C18 | **Density:** each criterion usually has 1–3 emphasized phrases. More is fine when every phrase is a detail to verify of the same outcome (C4) and passes the C19 test; do not drop emphasis on information to verify just to keep the count. Signs of over-emphasis to review: the emphasized part is longer than the plain part of the outcome; connectors or prepositions are also emphasized to join phrases into a clause; several emphasized phrases belong to different outcomes (split the criterion per C4) |
 | C19 | **Test:** reading only the emphasized phrases of a criterion must convey what to verify; if something is missing, emphasize more. If removing emphasis from a phrase still conveys it, that phrase is over-emphasized |
 
@@ -77,12 +77,12 @@ Example markers for Vietnamese:
 
 > **User Story:** Người dùng muốn mở Outline khi cần, để màn hình hẹp vẫn dành chỗ cho nội dung.
 >
-> 1. Trong lúc viewport rộng ≤ 960px, Outline **MẶC ĐỊNH** **ĐÓNG**.
-> 2. Khi người dùng mở Outline trong lúc viewport rộng ≤ 960px, Outline **NỔI ĐÈ** lên nội dung kèm **LỚP NỀN MỜ** phía sau, vùng Document **KHÔNG BỊ ĐẨY** sang bên.
-> 3. Trong lúc viewport rộng ≤ 640px, Outline mở ra dạng **BẢNG NỔI**, **CĂN GIỮA** theo chiều ngang, mép trên cách Tab bar **16PX**, có **NÚT ĐÓNG** ở đầu bảng.
-> 4. Khi người dùng chạm lớp nền mờ, Outline **ĐÓNG**.
-> 5. Khi người dùng chạm nút đóng, Outline **ĐÓNG**.
-> 6. Khi người dùng nhấn Esc, Outline **ĐÓNG**.
+> 1. Trong lúc viewport rộng ≤ 960px, Outline **mặc định** **đóng**.
+> 2. Khi người dùng mở Outline trong lúc viewport rộng ≤ 960px, Outline **nổi đè** lên nội dung kèm **lớp nền mờ** phía sau, vùng Document **không bị đẩy** sang bên.
+> 3. Trong lúc viewport rộng ≤ 640px, Outline mở ra dạng **bảng nổi**, **căn giữa** theo chiều ngang, mép trên cách Tab bar **16px**, có **nút đóng** ở đầu bảng.
+> 4. Khi người dùng chạm lớp nền mờ, Outline **đóng**.
+> 5. Khi người dùng chạm nút đóng, Outline **đóng**.
+> 6. Khi người dùng nhấn Esc, Outline **đóng**.
 
 ## 3. Edge case suggestions
 
