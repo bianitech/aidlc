@@ -39,7 +39,7 @@ The `aidlc` plugin helps Claude Code follow the AI-DLC process: create documents
 
 The `aidlc` plugin targets a general problem: a system usually consists of several smaller projects owned by several teams. E.g. starting from the requirements for a sales system, the team may have to build an API, an admin dashboard, a storefront and a mobile app. One feature (e.g. ordering) touches several projects at once, so each team easily understands the requirements differently, documents end up scattered, and changes are hard to trace. The plugin handles this as follows:
 
-- Each feature has **one** spec directory: the SRS, BD and test cases are shared by all teams, so Leaders, Devs and Testers read from the same source.
+- Each feature has **one** spec directory: the SRS, BD and test cases are shared by all teams, so BrSE / BA, Tech Lead, Devs and Testers read from the same source.
 - Implementation is split per project (detail), e.g. `api`, `dashboard`, `shop`, `mobile`. Each team has its own requirements / design / tasks, all traced back to the same SRS.
 - Each project has its own steering (tech stack, code structure), plus one `overview.md` describing how the projects relate, so Claude codes according to each project's conventions.
 
@@ -85,21 +85,20 @@ Not accepted → feedback to AI to update.
 
 ### 1.2. Roles
 
-The process assumes a project team with separate roles: Leader, Member (Dev, Tester, ...). In a small project where one person holds several roles (or even all of them), you carry out every activity described in this document for the roles you hold.
+The process assumes a project team with the separate roles below. In a small project where one person holds several roles (or even all of them), you carry out every activity described in this document for the roles you hold.
 
-**Leader:** sets direction and is the final approver.
+| Role | Responsibilities |
+| --- | --- |
+| **Customer** | Provides the BRD; confirms the HLR and UI design; answers business Q&A; performs acceptance (UAT) |
+| **PM** | Scope, planning, task assignment; settles scope on requirement changes / CRs; reports; decides on releases |
+| **BrSE / BA** | Bridge to the customer: receives the BRD, writes the HLR / NFR, writes the SRS; clarifies Q&A with the customer |
+| **Tech Lead** | Decides Solution Direction, Infrastructure → writes SAD, TDD (steering); approves SRS, Design DB / API, BD, DD; peer reviews PRs (Gate 3) |
+| **Dev** | Writes Design DB / API, BD, DD; codes, self-reviews, self-tests, fixes bugs; writes autotest scripts when the team has no Tester with automation skills |
+| **Designer** | UI design, wireframes / HTML in `docs/UI/` |
+| **QA Lead** | Builds the test plan; confirms test cases, expected results, acceptance criteria, test evidence; test report |
+| **Tester** | Generates test cases; writes autotest scripts (if skilled in automation); runs tests, checks evidence, exploratory testing, reports bugs |
 
-- Receives the BRD from the customer; assigns HLR writing; reviews / approves HLR
-- Decides Solution Direction, Infrastructure → SAD, TDD
-- Reviews / approves documents: Design DB, Design API, Design UI, SRS, BD
-- Confirms test cases, expected results, test evidence, acceptance criteria
-- Reviews sprint PRs; answers Q&A
-
-**Member** (Dev, Tester, ...): executes.
-
-- Writes HLR, NFR based on the BRD (Phase02) in `docs/specs/{spec}/HLR.md` (Phase02)
-- Analyzes requirements, creates documents with AI: Design DB, Design API, Design UI, SRS, BD, DD, test cases
-- Coding (DD / tasks, code generation, review), testing (autotest scripts, evidence checks), reporting
+Peer review is not a separate role: the reviewer is a member **with the same expertise who is not the author** (e.g., another Dev reviews a Dev's code, another Tester reviews test cases). This document writes them as "Dev (peer)", "Tester (peer)", "BrSE / BA (peer)".
 
 > - SAD (Software Architecture Document), whole-system scope: overall architecture, interaction between modules, communication protocols, infrastructure (network, message broker, database / cache), data flows and cross-service error handling, security, observability.
 > - TDD (Technical Design Document), per module / service: tech stack, required libraries, source code structure, naming, cross-cutting concerns, coding conventions, NFR, unit tests. In the plugin, this content lives in the steering `tech.md`, `structure.md` of `{project}` (section 5.1).
@@ -111,22 +110,22 @@ A feature goes through 4 phases; each phase ends with output approved by a human
 
 | Phase | Content | Output | Done by |
 | --- | --- | --- | --- |
-| **Phase01:** Direction | BRD, SAD, TDD | Approved documents | Customer provides the BRD; Leader writes SAD, TDD (steering) |
-| **Phase02:** Analysis & Design | Design DB / API, HLR + NFR -> SRS, BD, UI design, test cases | Approved documents | Member + AI, Leader approves |
-| **Phase03:** Develop | DD → code, autotest scripts | Merged PR | Member + AI |
-| **Phase04:** Test & Handover | Autotest, evidence, fixbug, report, sprint PR | Release | Member, Leader reviews PR |
+| **Phase01:** Direction | BRD, SAD, TDD | Approved documents | Customer provides the BRD; Tech Lead writes SAD, TDD (steering); PM plans |
+| **Phase02:** Analysis & Design | Design DB / API, HLR + NFR -> SRS, BD, UI design, test cases | Approved documents | BrSE / BA: HLR, SRS; Dev: Design DB / API, BD; Designer: UI design; Tester: test cases. Tech Lead, QA Lead approve |
+| **Phase03:** Develop | DD → code, autotest scripts | Merged PR | Dev + AI; autotest scripts: Tester or Dev (section 1.2). Tech Lead reviews |
+| **Phase04:** Test & Handover | Autotest, evidence, fixbug, report, sprint PR | Release | Tester tests, Dev fixes bugs, QA Lead confirms; Tech Lead reviews PR; PM releases; customer accepts |
 
 **Phase02** (`aidlc:spec`):
 
 ```mermaid
 flowchart LR
   N0["Approved BRD, SAD, TDD"]
-  N1["Member: Write HLR, NFR, study, clarify"]
-  N2["AI skill: Generate documents"]
+  N1["BrSE / BA: Write HLR, NFR, study, clarify"]
+  N2["AI skill: Generate documents (SRS: BrSE / BA, BD: Dev)"]
   N3["Q&A (if needed)"]
   N4["Gate 1: Self-review"]
   N5["Gate 2: Internal peer review"]
-  N6["Gate 3 (Leader): Approve"]
+  N6["Gate 3 (Tech Lead): Approve"]
   N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6
 ```
 
@@ -137,8 +136,8 @@ flowchart LR
   N0["Approved SRS / BD"]
   N1["AI: Generate test cases"]
   N2["Q&A (if needed)"]
-  N3["Gate: Self + Peer review"]
-  N4["Gate (Leader): Confirm test cases, expected results, acceptance criteria"]
+  N3["Gate: Self-review + Tester (peer)"]
+  N4["Gate (QA Lead): Confirm test cases, expected results, acceptance criteria"]
   N0 --> N1 --> N2 --> N3 --> N4
 ```
 
@@ -149,7 +148,7 @@ flowchart LR
   N0["Approved docs"]
   N1["AI: Generate DD + tasks"]
   N2["Q&A (if needed)"]
-  N3["Gate: Review DD"]
+  N3["Gate (Tech Lead): Review DD"]
   N4["AI: Generate code + autotest scripts"]
   N5["Code review (3 gates)"]
   N6["Dev: Self-test"]
@@ -157,7 +156,7 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6 --> N7
 ```
 
-**Phase04:** run autotests → Tester checks evidence → Leader confirms → fixbug (`aidlc:develop` quick flow) → report → sprint PR → Leader reviews. Do not fully trust autotest results: Testers still apply other strategies (exploratory, manual for important cases).
+**Phase04:** run autotests → Tester checks evidence → QA Lead confirms → Dev fixes bugs (`aidlc:develop` quick flow) → QA Lead test report → sprint PR → Tech Lead reviews → PM releases → customer acceptance. Do not fully trust autotest results: Testers still apply other strategies (exploratory, manual for important cases).
 
 ### 1.4. Code quality control: 3 gates
 
@@ -177,11 +176,11 @@ flowchart LR
 | --- | --- | --- |
 | AI review | Independent AI agent (`aidlc:review`) | Conventions, style, common mistakes → report and auto-fix |
 | Dev self-review | Developer | Checklist of what AI cannot verify on its own: real integration, implicit business rules, cross-team |
-| Peer review | Leader / another Dev | Whether the Dev followed the process, whether DD and code handle system-level risks |
+| Peer review | Tech Lead / Dev (peer) | Whether the Dev followed the process, whether DD and code handle system-level risks |
 
 ### 1.5. Q&A
 
-Resolve at the lowest level: self-research (docs, AI) → ask another member → ask the Leader. All questions and answers are stored in `docs/QAs/{feature}.md` for traceability and as AI input.
+Resolve at the lowest level: self-research (docs, AI) → ask another team member → ask the Lead of that expertise (Tech Lead / QA Lead) → business questions go to the BrSE / BA, who asks the customer when needed. All questions and answers are stored in `docs/QAs/{feature}.md` for traceability and as AI input.
 
 ### 1.6. Traceability and change management
 
@@ -217,8 +216,8 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4
 ```
 
-- **Requirement changes:** update `HLR.md` → notify the team (changed files, summary) → AI analyzes impact from the `based-on` chain + versions → Leader confirms scope. Unfinished features: update the documents and continue; finished features: create a CR (`aidlc:develop`).
-- **Late-found issues** (code / test cases diverge from documents): report to the Leader → AI + reviewer update the documents and `CHANGELOG.md`. Documents must always reflect the actual system.
+- **Requirement changes:** BrSE / BA updates `HLR.md` → notify the team (changed files, summary) → AI analyzes impact from the `based-on` chain + versions → Tech Lead assesses impact → PM settles scope. Unfinished features: update the documents and continue; finished features: create a CR (`aidlc:develop`).
+- **Late-found issues** (code / test cases diverge from documents): report to the Tech Lead (code) / QA Lead (test cases) → AI + reviewer update the documents and `CHANGELOG.md`. Documents must always reflect the actual system.
 
 ---
 
@@ -237,7 +236,7 @@ Follow these steps in order: check the requirements (2.1) → install the plugin
 
 ### 2.2. Install the plugin
 
-This repo is set up as a Claude marketplace. The instructions below install the plugin in the user scope, available in every project on the machine. You can choose another scope when installing. Each member installs it on their own machine. Choose **one** of the following three options:
+This repo is set up as a Claude marketplace. The instructions below install the plugin in the user scope, available in every project on the machine. You can choose another scope when installing. Each team member installs it on their own machine. Choose **one** of the following three options:
 
 #### Option 1: Command line
 
@@ -347,7 +346,7 @@ project-root/
     │
     ├── specs/                             # specs_dir
     │   └── {spec}/                        # one spec per feature
-    │       ├── HLR.md                     # [outside aidlc] written by a member (Phase02)
+    │       ├── HLR.md                     # [outside aidlc] written by the BrSE / BA (Phase02)
     │       ├── SRS.md                     # aidlc:spec
     │       ├── BD.md                      # aidlc:spec
     │       ├── wireframes/                # aidlc:spec
@@ -415,10 +414,10 @@ Every AI output must pass a human review gate. The skills always stop at each st
 
 | Phase | Skill | Run by | Review gate |
 | --- | --- | --- | --- |
-| Phase01: Steering (TDD) | `aidlc:develop` (steering) | Leader | Leader approves each file |
-| Phase02: Create documents | `aidlc:spec` | Member | Self-review → Internal peer review → Leader approves |
-| Phase02: Create test cases | `aidlc:testcase` | Tester | Self + Peer review → Leader confirms |
-| Phase03: Develop | `aidlc:develop` | Dev | Review DD → code review (section 5.5) |
+| Phase01: Steering (TDD) | `aidlc:develop` (steering) | Tech Lead | Tech Lead approves each file |
+| Phase02: Create documents | `aidlc:spec` | SRS: BrSE / BA; BD: Dev | Self-review → Internal peer review → Tech Lead approves |
+| Phase02: Create test cases | `aidlc:testcase` | Tester | Self-review → Tester (peer) → QA Lead confirms |
+| Phase03: Develop | `aidlc:develop` | Dev | Tech Lead reviews DD → code review (section 5.5) |
 | Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer review |
 
 ### 5.1. Steering (Phase01, once per project)
@@ -434,7 +433,7 @@ When working on a detail, Claude reads `overview.md` and the steering of the mat
 /aidlc:develop create steering for this project
 ```
 
-Claude analyzes the code / README, drafts `overview.md` first and stops for the Leader to approve the project list. Then, for each project, it drafts `product.md` → `tech.md` → `structure.md` in turn, stopping at each file for approval.
+Claude analyzes the code / README, drafts `overview.md` first and stops for the Tech Lead to approve the project list. Then, for each project, it drafts `product.md` → `tech.md` → `structure.md` in turn, stopping at each file for approval.
 
 - Add a new project: `/aidlc:develop create steering for project {project}`
 - Project changes (new stack, architecture change): `/aidlc:develop update tech.md of {project} ...`
@@ -445,9 +444,10 @@ Responsibilities:
 
 | Who | Action |
 | --- | --- |
-| Member | Study, clarify the HLR; run the skill; self-review (Gate 1) |
-| Other team members | Internal peer review (Gate 2) |
-| Leader | Approve (Gate 3), answer Q&A |
+| BrSE / BA | SRS: study, clarify the HLR; run the skill; self-review (Gate 1); answer business Q&A |
+| Dev | BD: run the skill once the SRS is approved; self-review (Gate 1) |
+| BrSE / BA (peer), Dev (peer) | Internal peer review of the SRS / BD (Gate 2) |
+| Tech Lead | Approve (Gate 3), answer technical Q&A |
 
 Input: `docs/specs/{spec}/HLR.md`, Q&A in `docs/QAs/`, wireframes / HTML in `docs/UI/`.
 
@@ -470,8 +470,8 @@ Responsibilities:
 | Who | Action |
 | --- | --- |
 | Tester | Run the skill, self-review, move Open Questions to Q&A, export Excel |
-| Another Tester / Leader | Peer review test cases |
-| Leader | Confirm test cases, expected results, acceptance criteria |
+| Tester (peer) | Peer review test cases |
+| QA Lead | Confirm test cases, expected results, acceptance criteria |
 
 Input: approved SRS / BD. Claude reads in the order `SRS.md` → `BD.md` → `details/*/requirements.md`.
 
@@ -495,7 +495,7 @@ Responsibilities:
 | Who | Action |
 | --- | --- |
 | Dev | Run the skill, approve `requirements.md` → `design.md` → `tasks.md`, have AI code, self-test |
-| Leader / another Dev | Review `requirements.md`, the DD (`design.md`), and the code before merging |
+| Tech Lead / Dev (peer) | Review `requirements.md`, the DD (`design.md`), and the code before merging |
 
 **New feature (spec flow).** Input: approved SRS / BD.
 
@@ -529,7 +529,7 @@ Responsibilities:
 | Who | Action |
 | --- | --- |
 | Dev | Run the skill in a new session (Gate 1: AI review), fix per the report, go through the Domain Review checklist (Gate 2) |
-| Leader / another Dev | Peer review the PR (Gate 3), using the report's Architecture Review section |
+| Tech Lead / Dev (peer) | Peer review the PR (Gate 3), using the report's Architecture Review section |
 
 Review in a **new session**: the session that wrote the code has a hard time seeing its own mistakes.
 
@@ -545,7 +545,7 @@ The report has 3 sections, each for a different reader:
 | --- | --- | --- |
 | Code Review | Dev | Issues found and verified by AI, classified Critical / Required / Consider / Nit / FYI |
 | Domain Review | Dev | Checklist of points AI often misses, for the dev to check |
-| Architecture Review | Leader / another Dev | Checklist of system-level questions for the peer reviewer, ticked `[x]` once considered |
+| Architecture Review | Tech Lead / Dev (peer) | Checklist of system-level questions for the peer reviewer, ticked `[x]` once considered |
 
 - Output: `{detail}/reviews/report-{scope}-YYMMDD-HHmm.md`. Named by scope: `report-{function}`, `report-full`, `report-plan`, `report-cr-{cr}`, `report-fixbug-{bug}`.
 - "Review again" updates the same report and keeps the history of each round.

@@ -39,7 +39,7 @@ Plugin `aidlc` giúp Claude Code làm theo quy trình AI-DLC: tạo tài liệu 
 
 Plugin `aidlc` hướng đến xử lý bài toán tổng quát: một hệ thống thường gồm nhiều project nhỏ do nhiều team phụ trách. VD: từ yêu cầu xây dựng hệ thống bán hàng, team phải triển khai API, dashboard quản trị, trang bán hàng và app mobile. Một feature (VD: đặt hàng) chạm tới nhiều project cùng lúc, nên dễ xảy ra việc mỗi team hiểu yêu cầu một kiểu, tài liệu rời rạc, khó truy vết khi yêu cầu thay đổi. Plugin xử lý bằng cách:
 
-- Mỗi feature có **một** thư mục spec: SRS, BD, testcase dùng chung cho mọi team, nên Leader, Dev, Tester đọc chung một nguồn.
+- Mỗi feature có **một** thư mục spec: SRS, BD, testcase dùng chung cho mọi team, nên BrSE / BA, Tech Lead, Dev, Tester đọc chung một nguồn.
 - Phần triển khai tách theo từng project (detail), VD: `api`, `dashboard`, `shop`, `mobile`. Mỗi team có requirements / design / tasks riêng nhưng vẫn truy vết về cùng SRS.
 - Mỗi project có steering riêng (tech stack, cấu trúc code), cùng một `overview.md` mô tả quan hệ giữa các project, để Claude code đúng convention của từng project.
 
@@ -85,21 +85,20 @@ Không đạt → feedback cho AI cập nhật lại.
 
 ### 1.2. Vai trò
 
-Quy trình giả định dự án có team với các vai trò riêng: Leader, Member (Dev, Tester, ...). Dự án nhỏ, một người kiêm nhiều vai trò (thậm chí tất cả) thì bạn thực hiện mọi hoạt động mô tả trong tài liệu này ứng với các vai trò mình đảm nhận.
+Quy trình giả định dự án có team với các vai trò riêng như bảng dưới. Dự án nhỏ, một người kiêm nhiều vai trò (thậm chí tất cả) thì bạn thực hiện mọi hoạt động mô tả trong tài liệu này ứng với các vai trò mình đảm nhận.
 
-**Leader:** định hướng và là approver cuối cùng.
+| Vai trò | Trách nhiệm |
+| --- | --- |
+| **Khách hàng** | Cung cấp BRD; xác nhận HLR, Design UI; trả lời Q&A nghiệp vụ; nghiệm thu (UAT) |
+| **PM** | Phạm vi, kế hoạch, phân công; chốt phạm vi khi requirement thay đổi / CR; report; quyết định release |
+| **BrSE / BA** | Cầu nối với khách hàng: tiếp nhận BRD, viết HLR / NFR, viết SRS; làm rõ Q&A với khách hàng |
+| **Tech Lead** | Quyết định Solution Direction, Infrastructure → viết SAD, TDD (steering); approve SRS, Design DB / API, BD, DD; peer-review PR (Gate 3) |
+| **Dev** | Viết Design DB / API, BD, DD; code, self-review, self-test, fixbug; viết script autotest khi team không có Tester có kỹ năng automation |
+| **Designer** | Design UI, wireframe / HTML trong `docs/UI/` |
+| **QA Lead** | Lập test plan; xác nhận testcase, expected result, acceptance criteria, test evidence; test report |
+| **Tester** | Sinh testcase; viết script autotest (nếu có kỹ năng automation); chạy test, check evidence, exploratory test, báo bug |
 
-- Tiếp nhận BRD từ khách hàng; phân công viết HLR; review / approve HLR
-- Quyết định Solution Direction, Infrastructure → SAD, TDD
-- Review / approve các tài liệu: Design DB, Design API, Design UI, SRS, BD
-- Xác nhận testcase, expected result, test evidence, acceptance criteria
-- Review PR sprint; trả lời Q&A
-
-**Member** (Dev, Tester, ...): người thực thi.
-
-- Viết HLR, NFR dựa trên BRD (Phase02) vào `docs/specs/{spec}/HLR.md` (Phase02)
-- Phân tích yêu cầu, tạo tài liệu bằng AI: Design DB, Design API, Design UI, SRS, BD, DD, testcase
-- Coding (DD / tasks, gen code, review), test (script autotest, check evidence), report
+Peer-review không phải vai trò riêng: người review là thành viên **cùng chuyên môn, không phải tác giả** (VD: Dev khác review code của Dev, Tester khác review testcase). Trong tài liệu ghi là "Dev (peer)", "Tester (peer)", "BrSE / BA (peer)".
 
 > - SAD (Software Architecture Document), phạm vi toàn hệ thống: kiến trúc tổng thể, tương tác giữa các module, giao thức giao tiếp, hạ tầng (network, message broker, database / cache), luồng dữ liệu và xử lý lỗi liên service, bảo mật, observability.
 > - TDD (Technical Design Document), phạm vi từng module / service: tech stack, thư viện bắt buộc, cấu trúc mã nguồn, naming, cross-cutting, coding convention, NFR, unit test. Trong plugin, nội dung này nằm ở steering `tech.md`, `structure.md` của `{project}` (mục 5.1).
@@ -111,22 +110,22 @@ Một feature đi qua 4 phase, mỗi phase kết thúc bằng output đã đư�
 
 | Phase | Nội dung | Output | Thực hiện |
 | --- | --- | --- | --- |
-| **Phase01:** Định hướng | BRD, SAD, TDD | Tài liệu đã duyệt | Khách hàng cung cấp BRD; Leader viết SAD, TDD (steering) |
-| **Phase02:** Phân tích & Thiết kế | Design DB / API, HLR + NFR -> SRS, BD, Design UI, Testcase | Tài liệu đã approve | Member + AI, Leader approve |
-| **Phase03:** Develop | DD → code, script autotest | PR merged | Member + AI |
-| **Phase04:** Kiểm thử & Bàn giao | Autotest, evidence, fixbug, report, PR sprint | Release | Member, Leader review PR |
+| **Phase01:** Định hướng | BRD, SAD, TDD | Tài liệu đã duyệt | Khách hàng cung cấp BRD; Tech Lead viết SAD, TDD (steering); PM lập kế hoạch |
+| **Phase02:** Phân tích & Thiết kế | Design DB / API, HLR + NFR -> SRS, BD, Design UI, Testcase | Tài liệu đã approve | BrSE / BA: HLR, SRS; Dev: Design DB / API, BD; Designer: Design UI; Tester: testcase. Tech Lead, QA Lead approve |
+| **Phase03:** Develop | DD → code, script autotest | PR merged | Dev + AI; script autotest: Tester hoặc Dev (mục 1.2). Tech Lead review |
+| **Phase04:** Kiểm thử & Bàn giao | Autotest, evidence, fixbug, report, PR sprint | Release | Tester test, Dev fixbug, QA Lead xác nhận; Tech Lead review PR; PM release; khách hàng nghiệm thu |
 
 **Phase02** (`aidlc:spec`):
 
 ```mermaid
 flowchart LR
   N0["BRD, SAD, TDD đã duyệt"]
-  N1["Member: Viết HLR, NFR, study, làm rõ"]
-  N2["AI skill: Gen tài liệu"]
+  N1["BrSE / BA: Viết HLR, NFR, study, làm rõ"]
+  N2["AI skill: Gen tài liệu (SRS: BrSE / BA, BD: Dev)"]
   N3["Q&A (nếu cần)"]
   N4["Gate 1: Self-review"]
   N5["Gate 2: Peer-review nội bộ"]
-  N6["Gate 3 (Leader): Approve"]
+  N6["Gate 3 (Tech Lead): Approve"]
   N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6
 ```
 
@@ -137,8 +136,8 @@ flowchart LR
   N0["Approved SRS / BD"]
   N1["AI: Gen testcase"]
   N2["Q&A (nếu cần)"]
-  N3["Gate: Self + Peer review"]
-  N4["Gate (Leader): Xác nhận testcase, expected result, acceptance criteria"]
+  N3["Gate: Self-review + Tester (peer)"]
+  N4["Gate (QA Lead): Xác nhận testcase, expected result, acceptance criteria"]
   N0 --> N1 --> N2 --> N3 --> N4
 ```
 
@@ -149,7 +148,7 @@ flowchart LR
   N0["Approved docs"]
   N1["AI: Gen DD + tasks"]
   N2["Q&A (nếu cần)"]
-  N3["Gate: Review DD"]
+  N3["Gate (Tech Lead): Review DD"]
   N4["AI: Gen code + script autotest"]
   N5["Review code (3 gate)"]
   N6["Dev: Self-test"]
@@ -157,7 +156,7 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4 --> N5 --> N6 --> N7
 ```
 
-**Phase04:** chạy autotest → Tester check evidence → Leader xác nhận → fixbug (`aidlc:develop` quick flow) → report → PR sprint → Leader review. Không hoàn toàn tin kết quả autotest: Tester vẫn test thêm (exploratory, manual cho case quan trọng).
+**Phase04:** chạy autotest → Tester check evidence → QA Lead xác nhận → Dev fixbug (`aidlc:develop` quick flow) → QA Lead test report → PR sprint → Tech Lead review → PM release → khách hàng nghiệm thu. Không hoàn toàn tin kết quả autotest: Tester vẫn test thêm (exploratory, manual cho case quan trọng).
 
 ### 1.4. Kiểm soát chất lượng code: 3 gate
 
@@ -177,11 +176,11 @@ flowchart LR
 | --- | --- | --- |
 | AI review | AI agent độc lập (`aidlc:review`) | Convention, style, lỗi phổ biến → báo cáo và tự fix |
 | Dev self-review | Developer | Checklist các điểm AI không tự xác nhận được: tích hợp thực tế, nghiệp vụ ngầm, cross-team |
-| Peer-review | Leader / Dev khác | Dev làm đúng quy trình chưa, DD và code đã xử lý rủi ro ở mức hệ thống chưa |
+| Peer-review | Tech Lead / Dev (peer) | Dev làm đúng quy trình chưa, DD và code đã xử lý rủi ro ở mức hệ thống chưa |
 
 ### 1.5. Q&A
 
-Giải quyết ở mức thấp nhất: tự tra cứu (docs, AI) → hỏi member khác → hỏi Leader. Mọi câu hỏi và câu trả lời lưu ở `docs/QAs/{feature}.md` để truy vết và làm input cho AI.
+Giải quyết ở mức thấp nhất: tự tra cứu (docs, AI) → hỏi thành viên khác → hỏi Lead của chuyên môn (Tech Lead / QA Lead) → câu hỏi nghiệp vụ hỏi BrSE / BA, BrSE / BA hỏi khách hàng khi cần. Mọi câu hỏi và câu trả lời lưu ở `docs/QAs/{feature}.md` để truy vết và làm input cho AI.
 
 ### 1.6. Truy vết và quản lý thay đổi
 
@@ -217,8 +216,8 @@ flowchart LR
   N0 --> N1 --> N2 --> N3 --> N4
 ```
 
-- **Requirement thay đổi:** cập nhật `HLR.md` → thông báo team (file thay đổi, tóm tắt) → AI phân tích ảnh hưởng dựa vào chuỗi `based-on` + version → Leader xác nhận phạm vi. Chức năng chưa xong thì cập nhật tài liệu rồi làm tiếp; đã xong thì tạo CR (`aidlc:develop`).
-- **Phát hiện vấn đề muộn** (code / testcase lệch tài liệu): báo Leader → AI + người review cập nhật tài liệu và `CHANGELOG.md`. Tài liệu luôn phải phản ánh đúng hệ thống.
+- **Requirement thay đổi:** BrSE / BA cập nhật `HLR.md` → thông báo team (file thay đổi, tóm tắt) → AI phân tích ảnh hưởng dựa vào chuỗi `based-on` + version → Tech Lead đánh giá ảnh hưởng → PM chốt phạm vi. Chức năng chưa xong thì cập nhật tài liệu rồi làm tiếp; đã xong thì tạo CR (`aidlc:develop`).
+- **Phát hiện vấn đề muộn** (code / testcase lệch tài liệu): báo Tech Lead (code) / QA Lead (testcase) → AI + người review cập nhật tài liệu và `CHANGELOG.md`. Tài liệu luôn phải phản ánh đúng hệ thống.
 
 ---
 
@@ -237,7 +236,7 @@ Thực hiện lần lượt: kiểm tra yêu cầu (2.1) → cài plugin (2.2) �
 
 ### 2.2. Cài plugin
 
-Repo này đã được setup như một Claude marketplace. Hướng dẫn dưới đây cài plugin ở scope user, dùng được ở mọi dự án trên máy. Bạn có thể chọn scope khác khi cài. Mỗi member tự cài trên máy mình. Chọn **một** trong ba cách sau:
+Repo này đã được setup như một Claude marketplace. Hướng dẫn dưới đây cài plugin ở scope user, dùng được ở mọi dự án trên máy. Bạn có thể chọn scope khác khi cài. Mỗi thành viên tự cài trên máy mình. Chọn **một** trong ba cách sau:
 
 #### Cách 1: Command line
 
@@ -347,7 +346,7 @@ project-root/
     │
     ├── specs/                             # specs_dir
     │   └── {spec}/                        # mỗi feature một spec
-    │       ├── HLR.md                     # [ngoài aidlc] member viết (Phase02)
+    │       ├── HLR.md                     # [ngoài aidlc] BrSE / BA viết (Phase02)
     │       ├── SRS.md                     # aidlc:spec
     │       ├── BD.md                      # aidlc:spec
     │       ├── wireframes/                # aidlc:spec
@@ -415,10 +414,10 @@ Mọi output của AI phải qua gate review của người. Các skill luôn d�
 
 | Phase | Skill | Người chạy skill | Gate review |
 | --- | --- | --- | --- |
-| Phase01: Steering (TDD) | `aidlc:develop` (steering) | Leader | Leader duyệt từng file |
-| Phase02: Tạo tài liệu | `aidlc:spec` | Member | Self-review → Peer-review nội bộ → Leader approve |
-| Phase02: Tạo testcase | `aidlc:testcase` | Tester | Self + Peer review → Leader xác nhận |
-| Phase03: Develop | `aidlc:develop` | Dev | Review DD → review code (mục 5.5) |
+| Phase01: Steering (TDD) | `aidlc:develop` (steering) | Tech Lead | Tech Lead duyệt từng file |
+| Phase02: Tạo tài liệu | `aidlc:spec` | SRS: BrSE / BA; BD: Dev | Self-review → Peer-review nội bộ → Tech Lead approve |
+| Phase02: Tạo testcase | `aidlc:testcase` | Tester | Self-review → Tester (peer) → QA Lead xác nhận |
+| Phase03: Develop | `aidlc:develop` | Dev | Tech Lead review DD → review code (mục 5.5) |
 | Phase03–04: Review | `aidlc:review` | Dev | AI review → Dev self-review → Peer-review |
 
 ### 5.1. Steering (Phase01, một lần cho dự án)
@@ -434,7 +433,7 @@ Khi làm việc trên một detail, Claude đọc `overview.md` và steering c�
 /aidlc:develop tạo steering cho dự án này
 ```
 
-Claude phân tích code / README, soạn `overview.md` trước và dừng để Leader duyệt danh sách project. Sau đó với từng project lần lượt soạn `product.md` → `tech.md` → `structure.md`, dừng ở mỗi file để duyệt.
+Claude phân tích code / README, soạn `overview.md` trước và dừng để Tech Lead duyệt danh sách project. Sau đó với từng project lần lượt soạn `product.md` → `tech.md` → `structure.md`, dừng ở mỗi file để duyệt.
 
 - Thêm project mới: `/aidlc:develop tạo steering cho project {project}`
 - Dự án thay đổi (thêm stack, đổi kiến trúc): `/aidlc:develop cập nhật tech.md của {project} ...`
@@ -445,9 +444,10 @@ Phân công:
 
 | Người | Hành động |
 | --- | --- |
-| Member | Study, làm rõ HLR; chạy skill; tự review (Gate 1) |
-| Thành viên khác | Peer-review nội bộ (Gate 2) |
-| Leader | Approve (Gate 3), trả lời Q&A |
+| BrSE / BA | SRS: study, làm rõ HLR; chạy skill; tự review (Gate 1); trả lời Q&A nghiệp vụ |
+| Dev | BD: chạy skill sau khi SRS đã duyệt; tự review (Gate 1) |
+| BrSE / BA (peer), Dev (peer) | Peer-review nội bộ SRS / BD (Gate 2) |
+| Tech Lead | Approve (Gate 3), trả lời Q&A kỹ thuật |
 
 Input: `docs/specs/{spec}/HLR.md`, Q&A trong `docs/QAs/`, wireframe / HTML trong `docs/UI/`.
 
@@ -470,8 +470,8 @@ Phân công:
 | Người | Hành động |
 | --- | --- |
 | Tester | Chạy skill, tự review, đưa Open Questions vào Q&A, xuất Excel |
-| Tester khác / Leader | Peer-review testcase |
-| Leader | Xác nhận testcase, expected result, acceptance criteria |
+| Tester (peer) | Peer-review testcase |
+| QA Lead | Xác nhận testcase, expected result, acceptance criteria |
 
 Input: SRS / BD đã duyệt. Claude đọc theo thứ tự `SRS.md` → `BD.md` → `details/*/requirements.md`.
 
@@ -495,7 +495,7 @@ Phân công:
 | Người | Hành động |
 | --- | --- |
 | Dev | Chạy skill, duyệt `requirements.md` → `design.md` → `tasks.md`, cho AI code, self-test |
-| Leader / Dev khác | Review `requirements.md`, DD (`design.md`), code trước khi merge |
+| Tech Lead / Dev (peer) | Review `requirements.md`, DD (`design.md`), code trước khi merge |
 
 **Feature mới (spec flow).** Input: SRS / BD đã duyệt.
 
@@ -529,7 +529,7 @@ Phân công:
 | Người | Hành động |
 | --- | --- |
 | Dev | Chạy skill trong session mới (Gate 1: AI review), sửa theo report, làm checklist Domain Review (Gate 2) |
-| Leader / Dev khác | Peer-review PR (Gate 3), dùng phần Architecture Review của report |
+| Tech Lead / Dev (peer) | Peer-review PR (Gate 3), dùng phần Architecture Review của report |
 
 Nên review trong **session mới**: session vừa viết code khó thấy lỗi của chính nó.
 
@@ -545,7 +545,7 @@ Report có 3 phần, mỗi phần dành cho một người đọc:
 | --- | --- | --- |
 | Code Review | Dev | Lỗi AI tìm thấy và đã xác minh, phân loại Critical / Required / Consider / Nit / FYI |
 | Domain Review | Dev | Checklist các điểm AI hay bỏ sót, dev tự kiểm tra |
-| Architecture Review | Leader / Dev khác | Checklist câu hỏi ở góc nhìn hệ thống cho người peer-review, tick `[x]` khi đã xem xét |
+| Architecture Review | Tech Lead / Dev (peer) | Checklist câu hỏi ở góc nhìn hệ thống cho người peer-review, tick `[x]` khi đã xem xét |
 
 - Output: `{detail}/reviews/report-{scope}-YYMMDD-HHmm.md`. Tên theo phạm vi: `report-{function}`, `report-full`, `report-plan`, `report-cr-{cr}`, `report-fixbug-{bug}`.
 - "Review lại" cập nhật chính report đó và giữ lịch sử từng vòng.
