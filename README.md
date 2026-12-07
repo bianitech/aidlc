@@ -2,6 +2,34 @@
 
 English | [Tiếng Việt](README.vi.md)
 
+## Table of contents
+
+- [1. The AI-DLC process](#1-the-ai-dlc-process)
+  - [1.1. How we use AI](#11-how-we-use-ai)
+  - [1.2. Roles](#12-roles)
+  - [1.3. Four phases](#13-four-phases)
+  - [1.4. Code quality control: 3 gates](#14-code-quality-control-3-gates)
+  - [1.5. Q&A](#15-qa)
+  - [1.6. Traceability and change management](#16-traceability-and-change-management)
+- [2. Installation](#2-installation)
+  - [2.1. Requirements](#21-requirements)
+  - [2.2. Install from the command line](#22-install-from-the-command-line)
+  - [2.3. Install from the UI (VS Code extension)](#23-install-from-the-ui-vs-code-extension)
+  - [2.4. Install with a prompt](#24-install-with-a-prompt)
+  - [2.5. Verify and update](#25-verify-and-update)
+  - [2.6. Install recommended rules](#26-install-recommended-rules)
+- [3. Project configuration](#3-project-configuration)
+- [4. Recommended directory structure](#4-recommended-directory-structure)
+- [5. Using the skills](#5-using-the-skills)
+  - [5.1. Steering (Phase01, once per project)](#51-steering-phase01-once-per-project)
+  - [5.2. Create documents (Phase02): aidlc:spec](#52-create-documents-phase02-aidlcspec)
+  - [5.3. Create test cases (Phase02, Tester): aidlc:testcase](#53-create-test-cases-phase02-tester-aidlctestcase)
+  - [5.4. Develop (Phase03): aidlc:develop](#54-develop-phase03-aidlcdevelop)
+  - [5.5. Review (Phase03–04): aidlc:review](#55-review-phase0304-aidlcreview)
+- [6. Automatic behavior (hooks)](#6-automatic-behavior-hooks)
+- [7. Perspective and retro](#7-perspective-and-retro)
+- [8. FAQ](#8-faq)
+
 The `aidlc` plugin helps Claude Code follow the AI-DLC process: create documents → create test cases → develop → review. All documents of a feature live in one spec directory, so Leaders, Devs and Testers read from the same source.
 
 | Skill | Command | Phase |
@@ -184,14 +212,14 @@ flowchart LR
 
 ### 2.2. Install from the command line
 
-This repo is the `biani-aidlc` marketplace (declared in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Run at the root of the project that will use the plugin:
+This repo is the `biani-aidlc` marketplace (declared in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Run from any directory:
 
 ```bash
-claude plugin marketplace add https://github.com/bianitech/aidlc.git --scope project
-claude plugin install aidlc@biani-aidlc --scope project
+claude plugin marketplace add https://github.com/bianitech/aidlc.git
+claude plugin install aidlc@biani-aidlc
 ```
 
-- The configuration is written to the project's `.claude/settings.json`. Commit this file so the whole team shares it.
+- The plugin is installed in the user scope: written to `~/.claude/settings.json` and available in every project on the machine. Each member installs it on their own machine.
 - Use the git URL, not a local path: an absolute path only works on machines with that exact path.
 - With a Claude session open, type `/reload-plugins` to load the plugin, no restart needed.
 
@@ -199,13 +227,44 @@ claude plugin install aidlc@biani-aidlc --scope project
 
 1. Open the project in VS Code, open Claude, type `/plugins`.
 2. **Marketplaces** tab: add the marketplace `https://github.com/bianitech/aidlc.git`.
-3. **Plugins** tab: select `aidlc`, click **Install**, choose the **project** scope.
+3. **Plugins** tab: select `aidlc`, click **Install**, then choose a scope.
 
-### 2.4. Verify and update
+### 2.4. Install with a prompt
+
+Open Claude and send the prompt; the AI agent runs the commands in section 2.2 itself:
+
+```text
+Install the aidlc plugin: add the marketplace https://github.com/bianitech/aidlc.git and install the plugin aidlc@biani-aidlc, both in the user scope.
+```
+
+Once installed, type `/reload-plugins` to load the plugin.
+
+### 2.5. Verify and update
 
 - Type `/aidlc:` to see the 5 commands `develop`, `spec`, `testcase`, `review`, `retro`.
 - Type `/hooks` to see the plugin's hooks (SessionStart, PostToolUse, Stop).
 - Update when the plugin has a new release: `claude plugin marketplace update biani-aidlc`, then `/reload-plugins` or open a new session.
+- Or send the prompt `update aidlc plugin` so the AI agent runs the update command itself, then type `/reload-plugins`.
+
+### 2.6. Install recommended rules
+
+The [rules/](rules/) directory contains shared rules that are not bundled with the plugin. Claude Code loads every `.md` file in the rules directory automatically, no extra declaration needed.
+
+| Rule | Content |
+| --- | --- |
+| [communication.md](rules/communication.md) | Reply and write documents in the user's language; file names and identifiers in English; concise answers |
+| [coding-principles.md](rules/coding-principles.md) | Coding principles: follow the project structure, KISS, DRY, SRP, YAGNI, conventions |
+| [context-optimization.md](rules/context-optimization.md) | Do not re-invoke a skill already loaded in the conversation |
+
+Run from any directory:
+
+```bash
+git clone --depth 1 https://github.com/bianitech/aidlc.git /tmp/aidlc
+mkdir -p ~/.claude/rules && cp /tmp/aidlc/rules/*.md ~/.claude/rules/
+```
+
+- The rules are installed in the user scope (`~/.claude/rules/`) and apply to every project on the machine.
+- Copy only the rules you need.
 
 ---
 

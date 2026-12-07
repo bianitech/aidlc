@@ -2,6 +2,34 @@
 
 [English](README.md) | Tiếng Việt
 
+## Mục lục
+
+- [1. Quy trình AI-DLC](#1-quy-trình-ai-dlc)
+  - [1.1. Quan điểm sử dụng AI](#11-quan-điểm-sử-dụng-ai)
+  - [1.2. Vai trò](#12-vai-trò)
+  - [1.3. Bốn phase](#13-bốn-phase)
+  - [1.4. Kiểm soát chất lượng code: 3 gate](#14-kiểm-soát-chất-lượng-code-3-gate)
+  - [1.5. Q&A](#15-qa)
+  - [1.6. Truy vết và quản lý thay đổi](#16-truy-vết-và-quản-lý-thay-đổi)
+- [2. Cài đặt](#2-cài-đặt)
+  - [2.1. Yêu cầu](#21-yêu-cầu)
+  - [2.2. Cài bằng command line](#22-cài-bằng-command-line)
+  - [2.3. Cài bằng UI (VS Code extension)](#23-cài-bằng-ui-vs-code-extension)
+  - [2.4. Cài bằng prompt](#24-cài-bằng-prompt)
+  - [2.5. Kiểm tra và cập nhật](#25-kiểm-tra-và-cập-nhật)
+  - [2.6. Cài rule khuyến nghị](#26-cài-rule-khuyến-nghị)
+- [3. Cấu hình cho dự án](#3-cấu-hình-cho-dự-án)
+- [4. Cấu trúc thư mục khuyến nghị](#4-cấu-trúc-thư-mục-khuyến-nghị)
+- [5. Hướng dẫn sử dụng skill](#5-hướng-dẫn-sử-dụng-skill)
+  - [5.1. Steering (Phase01, một lần cho dự án)](#51-steering-phase01-một-lần-cho-dự-án)
+  - [5.2. Tạo tài liệu (Phase02): aidlc:spec](#52-tạo-tài-liệu-phase02-aidlcspec)
+  - [5.3. Tạo testcase (Phase02, Tester): aidlc:testcase](#53-tạo-testcase-phase02-tester-aidlctestcase)
+  - [5.4. Develop (Phase03): aidlc:develop](#54-develop-phase03-aidlcdevelop)
+  - [5.5. Review (Phase03–04): aidlc:review](#55-review-phase0304-aidlcreview)
+- [6. Hành vi tự động (hook)](#6-hành-vi-tự-động-hook)
+- [7. Perspective và retro](#7-perspective-và-retro)
+- [8. FAQ](#8-faq)
+
 Plugin `aidlc` giúp Claude Code làm theo quy trình AI-DLC: tạo tài liệu → tạo testcase → develop → review. Mọi tài liệu của một feature nằm trong một thư mục spec, nên Leader, Dev, Tester đọc chung một nguồn.
 
 | Skill | Lệnh | Dùng ở phase |
@@ -184,14 +212,14 @@ flowchart LR
 
 ### 2.2. Cài bằng command line
 
-Repo này là marketplace `biani-aidlc` (khai báo ở [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Chạy ở thư mục gốc của dự án sẽ dùng plugin:
+Repo này là marketplace `biani-aidlc` (khai báo ở [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Chạy ở thư mục bất kỳ:
 
 ```bash
-claude plugin marketplace add https://github.com/bianitech/aidlc.git --scope project
-claude plugin install aidlc@biani-aidlc --scope project
+claude plugin marketplace add https://github.com/bianitech/aidlc.git
+claude plugin install aidlc@biani-aidlc
 ```
 
-- Cấu hình được ghi vào `.claude/settings.json` của dự án. Commit file này để cả team dùng chung.
+- Plugin cài ở scope user: ghi vào `~/.claude/settings.json`, dùng được ở mọi dự án trên máy. Mỗi member tự cài trên máy mình.
 - Dùng git URL, không dùng đường dẫn local: đường dẫn tuyệt đối chỉ chạy được trên máy có đúng đường dẫn đó.
 - Đang mở session Claude thì gõ `/reload-plugins` để nạp plugin, không cần khởi động lại.
 
@@ -199,13 +227,44 @@ claude plugin install aidlc@biani-aidlc --scope project
 
 1. Mở dự án trong VS Code, mở Claude, gõ `/plugins`.
 2. Tab **Marketplaces**: thêm marketplace `https://github.com/bianitech/aidlc.git`.
-3. Tab **Plugins**: chọn `aidlc`, bấm **Install**, chọn scope **project**.
+3. Tab **Plugins**: chọn `aidlc`, bấm **Install**, rồi chọn scope.
 
-### 2.4. Kiểm tra và cập nhật
+### 2.4. Cài bằng prompt
+
+Mở Claude và gửi prompt, AI agent sẽ tự chạy các lệnh ở mục 2.2:
+
+```text
+Cài plugin aidlc: thêm marketplace https://github.com/bianitech/aidlc.git và cài plugin aidlc@biani-aidlc, đều với scope user.
+```
+
+Cài xong, gõ `/reload-plugins` để nạp plugin.
+
+### 2.5. Kiểm tra và cập nhật
 
 - Gõ `/aidlc:` thấy 5 lệnh `develop`, `spec`, `testcase`, `review`, `retro`.
 - Gõ `/hooks` thấy hook của plugin (SessionStart, PostToolUse, Stop).
 - Cập nhật khi plugin có bản mới: `claude plugin marketplace update biani-aidlc`, rồi `/reload-plugins` hoặc mở session mới.
+- Hoặc gửi prompt `update aidlc plugin` để AI agent tự chạy lệnh cập nhật, rồi gõ `/reload-plugins`.
+
+### 2.6. Cài rule khuyến nghị
+
+Thư mục [rules/](rules/) chứa các rule dùng chung, không đi kèm plugin. Claude Code tự nạp mọi file `.md` trong thư mục rules, không cần khai báo thêm.
+
+| Rule | Nội dung |
+| --- | --- |
+| [communication.md](rules/communication.md) | Trả lời và viết tài liệu cùng ngôn ngữ với người dùng; tên file, identifier dùng tiếng Anh; trả lời ngắn gọn |
+| [coding-principles.md](rules/coding-principles.md) | Nguyên tắc code: theo cấu trúc dự án, KISS, DRY, SRP, YAGNI, convention |
+| [context-optimization.md](rules/context-optimization.md) | Không gọi lại skill đã nạp trong hội thoại |
+
+Chạy ở thư mục bất kỳ:
+
+```bash
+git clone --depth 1 https://github.com/bianitech/aidlc.git /tmp/aidlc
+mkdir -p ~/.claude/rules && cp /tmp/aidlc/rules/*.md ~/.claude/rules/
+```
+
+- Rule cài ở scope user (`~/.claude/rules/`), áp dụng cho mọi dự án trên máy.
+- Chỉ copy rule cần dùng.
 
 ---
 
