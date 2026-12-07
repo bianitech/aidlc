@@ -4,6 +4,9 @@
 
 ## Mục lục
 
+- [Giới thiệu](#giới-thiệu)
+  - [Bài toán](#bài-toán)
+  - [Các skill](#các-skill)
 - [1. Quy trình AI-DLC](#1-quy-trình-ai-dlc)
   - [1.1. Quan điểm sử dụng AI](#11-quan-điểm-sử-dụng-ai)
   - [1.2. Vai trò](#12-vai-trò)
@@ -13,11 +16,9 @@
   - [1.6. Truy vết và quản lý thay đổi](#16-truy-vết-và-quản-lý-thay-đổi)
 - [2. Cài đặt](#2-cài-đặt)
   - [2.1. Yêu cầu](#21-yêu-cầu)
-  - [2.2. Cài bằng command line](#22-cài-bằng-command-line)
-  - [2.3. Cài bằng UI (VS Code extension)](#23-cài-bằng-ui-vs-code-extension)
-  - [2.4. Cài bằng prompt](#24-cài-bằng-prompt)
-  - [2.5. Kiểm tra và cập nhật](#25-kiểm-tra-và-cập-nhật)
-  - [2.6. Cài rule khuyến nghị](#26-cài-rule-khuyến-nghị)
+  - [2.2. Cài plugin](#22-cài-plugin)
+  - [2.3. Kiểm tra và cập nhật](#23-kiểm-tra-và-cập-nhật)
+  - [2.4. Cài rule khuyến nghị](#24-cài-rule-khuyến-nghị)
 - [3. Cấu hình cho dự án](#3-cấu-hình-cho-dự-án)
 - [4. Cấu trúc thư mục khuyến nghị](#4-cấu-trúc-thư-mục-khuyến-nghị)
 - [5. Hướng dẫn sử dụng skill](#5-hướng-dẫn-sử-dụng-skill)
@@ -30,7 +31,23 @@
 - [7. Perspective và retro](#7-perspective-và-retro)
 - [8. FAQ](#8-faq)
 
-Plugin `aidlc` giúp Claude Code làm theo quy trình AI-DLC: tạo tài liệu → tạo testcase → develop → review. Mọi tài liệu của một feature nằm trong một thư mục spec, nên Leader, Dev, Tester đọc chung một nguồn.
+## Giới thiệu
+
+Plugin `aidlc` giúp Claude Code làm theo quy trình AI-DLC: tạo tài liệu → tạo testcase → develop → review.
+
+### Bài toán
+
+Plugin `aidlc` hướng đến xử lý bài toán tổng quát: một hệ thống thường gồm nhiều project nhỏ do nhiều team phụ trách. VD: từ yêu cầu xây dựng hệ thống bán hàng, team phải triển khai API, dashboard quản trị, trang bán hàng và app mobile. Một feature (VD: đặt hàng) chạm tới nhiều project cùng lúc, nên dễ xảy ra việc mỗi team hiểu yêu cầu một kiểu, tài liệu rời rạc, khó truy vết khi yêu cầu thay đổi. Plugin xử lý bằng cách:
+
+- Mỗi feature có **một** thư mục spec: SRS, BD, testcase dùng chung cho mọi team, nên Leader, Dev, Tester đọc chung một nguồn.
+- Phần triển khai tách theo từng project (detail), VD: `api`, `dashboard`, `shop`, `mobile`. Mỗi team có requirements / design / tasks riêng nhưng vẫn truy vết về cùng SRS.
+- Mỗi project có steering riêng (tech stack, cấu trúc code), cùng một `overview.md` mô tả quan hệ giữa các project, để Claude code đúng convention của từng project.
+
+> Lưu ý: plugin vẫn hoạt động bình thường với dự án đơn lẻ (chỉ một project). Khi đó `overview.md` chỉ liệt kê một project và mỗi spec chỉ có một detail.
+
+### Các skill
+
+Plugin gồm 5 skill, mỗi skill phụ trách một nhóm công việc trong quy trình (chi tiết phase ở mục 1.3, cách dùng ở mục 5):
 
 | Skill | Lệnh | Dùng ở phase |
 | --- | --- | --- |
@@ -68,6 +85,8 @@ Không đạt → feedback cho AI cập nhật lại.
 
 ### 1.2. Vai trò
 
+Quy trình giả định dự án có team với các vai trò riêng: Leader, Member (Dev, Tester, ...). Dự án nhỏ, một người kiêm nhiều vai trò (thậm chí tất cả) thì bạn thực hiện mọi hoạt động mô tả trong tài liệu này ứng với các vai trò mình đảm nhận.
+
 **Leader:** định hướng và là approver cuối cùng.
 
 - Tiếp nhận BRD từ khách hàng; phân công viết HLR; review / approve HLR
@@ -76,7 +95,7 @@ Không đạt → feedback cho AI cập nhật lại.
 - Xác nhận testcase, expected result, test evidence, acceptance criteria
 - Review PR sprint; trả lời Q&A
 
-**Member:** người thực thi.
+**Member** (Dev, Tester, ...): người thực thi.
 
 - Viết HLR, NFR dựa trên BRD (Phase02) vào `docs/specs/{spec}/HLR.md` (Phase02)
 - Phân tích yêu cầu, tạo tài liệu bằng AI: Design DB, Design API, Design UI, SRS, BD, DD, testcase
@@ -87,6 +106,8 @@ Không đạt → feedback cho AI cập nhật lại.
 > - DD (Detail Design), phạm vi class / function: chi tiết hóa giải pháp từ BD xuống class diagram, sequence mức hàm, pseudocode / thuật toán, tối ưu query / cache, danh sách unit test. Trong plugin tương ứng `design.md` của detail.
 
 ### 1.3. Bốn phase
+
+Một feature đi qua 4 phase, mỗi phase kết thúc bằng output đã được người duyệt:
 
 | Phase | Nội dung | Output | Thực hiện |
 | --- | --- | --- | --- |
@@ -139,6 +160,8 @@ flowchart LR
 **Phase04:** chạy autotest → Tester check evidence → Leader xác nhận → fixbug (`aidlc:develop` quick flow) → report → PR sprint → Leader review. Không hoàn toàn tin kết quả autotest: Tester vẫn test thêm (exploratory, manual cho case quan trọng).
 
 ### 1.4. Kiểm soát chất lượng code: 3 gate
+
+Code do AI sinh phải qua 3 gate review trước khi merge, mỗi gate bắt một loại lỗi khác nhau:
 
 ```mermaid
 flowchart LR
@@ -201,6 +224,8 @@ flowchart LR
 
 ## 2. Cài đặt
 
+Thực hiện lần lượt: kiểm tra yêu cầu (2.1) → cài plugin (2.2) → kiểm tra (2.3). Mục 2.4 là bước tùy chọn nhưng nên làm.
+
 ### 2.1. Yêu cầu
 
 - Claude Code hoặc Claude VS Code extension
@@ -210,28 +235,30 @@ flowchart LR
   - Excel (testcase): `pip install openpyxl`
   - Đánh dấu wireframe HTML: `pip install beautifulsoup4`
 
-### 2.2. Cài bằng command line
+### 2.2. Cài plugin
 
-Repo này là marketplace `biani-aidlc` (khai báo ở [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Chạy ở thư mục bất kỳ:
+Repo này đã được setup như một Claude marketplace. Hướng dẫn dưới đây cài plugin ở scope user, dùng được ở mọi dự án trên máy. Bạn có thể chọn scope khác khi cài. Mỗi member tự cài trên máy mình. Chọn **một** trong ba cách sau:
+
+#### Cách 1: Command line
+
+Chạy hai lệnh sau ở thư mục bất kỳ:
 
 ```bash
 claude plugin marketplace add https://github.com/bianitech/aidlc.git
 claude plugin install aidlc@biani-aidlc
 ```
 
-- Plugin cài ở scope user: ghi vào `~/.claude/settings.json`, dùng được ở mọi dự án trên máy. Mỗi member tự cài trên máy mình.
-- Dùng git URL, không dùng đường dẫn local: đường dẫn tuyệt đối chỉ chạy được trên máy có đúng đường dẫn đó.
-- Đang mở session Claude thì gõ `/reload-plugins` để nạp plugin, không cần khởi động lại.
+Đang mở session Claude thì gõ `/reload-plugins` để nạp plugin, không cần khởi động lại.
 
-### 2.3. Cài bằng UI (VS Code extension)
+#### Cách 2: UI của VS Code extension
 
 1. Mở dự án trong VS Code, mở Claude, gõ `/plugins`.
 2. Tab **Marketplaces**: thêm marketplace `https://github.com/bianitech/aidlc.git`.
 3. Tab **Plugins**: chọn `aidlc`, bấm **Install**, rồi chọn scope.
 
-### 2.4. Cài bằng prompt
+#### Cách 3: Nhờ Claude cài bằng prompt
 
-Mở Claude và gửi prompt, AI agent sẽ tự chạy các lệnh ở mục 2.2:
+Gửi prompt sau cho Claude, Claude sẽ tự chạy các lệnh ở cách 1:
 
 ```text
 Cài plugin aidlc: thêm marketplace https://github.com/bianitech/aidlc.git và cài plugin aidlc@biani-aidlc, đều với scope user.
@@ -239,16 +266,21 @@ Cài plugin aidlc: thêm marketplace https://github.com/bianitech/aidlc.git và 
 
 Cài xong, gõ `/reload-plugins` để nạp plugin.
 
-### 2.5. Kiểm tra và cập nhật
+### 2.3. Kiểm tra và cập nhật
+
+Cài thành công khi:
 
 - Gõ `/aidlc:` thấy 5 lệnh `develop`, `spec`, `testcase`, `review`, `retro`.
-- Gõ `/hooks` thấy hook của plugin (SessionStart, PostToolUse, Stop).
-- Cập nhật khi plugin có bản mới: `claude plugin marketplace update biani-aidlc`, rồi `/reload-plugins` hoặc mở session mới.
+- Gõ `/hooks` thấy các hook của plugin.
+
+Khi plugin có bản mới:
+
+- Chạy `claude plugin marketplace update biani-aidlc`, rồi `/reload-plugins` hoặc mở session mới.
 - Hoặc gửi prompt `update aidlc plugin` để AI agent tự chạy lệnh cập nhật, rồi gõ `/reload-plugins`.
 
-### 2.6. Cài rule khuyến nghị
+### 2.4. Cài rule khuyến nghị
 
-Thư mục [rules/](rules/) chứa các rule dùng chung, không đi kèm plugin. Claude Code tự nạp mọi file `.md` trong thư mục rules, không cần khai báo thêm.
+Rule là chỉ dẫn Claude luôn tuân theo trong mọi hội thoại. Plugin không kèm rule, nhưng nên cài thêm các rule dưới đây: chúng giúp Claude trả lời đúng ngôn ngữ, ngắn gọn, viết code gọn theo cấu trúc dự án và tiết kiệm context khi dùng skill.
 
 | Rule | Nội dung |
 | --- | --- |
@@ -256,21 +288,25 @@ Thư mục [rules/](rules/) chứa các rule dùng chung, không đi kèm plugin
 | [coding-principles.md](rules/coding-principles.md) | Nguyên tắc code: theo cấu trúc dự án, KISS, DRY, SRP, YAGNI, convention |
 | [context-optimization.md](rules/context-optimization.md) | Không gọi lại skill đã nạp trong hội thoại |
 
-Chạy ở thư mục bất kỳ:
+Để cài, chạy ở thư mục bất kỳ:
 
 ```bash
 git clone --depth 1 https://github.com/bianitech/aidlc.git /tmp/aidlc
 mkdir -p ~/.claude/rules && cp /tmp/aidlc/rules/*.md ~/.claude/rules/
 ```
 
-- Rule cài ở scope user (`~/.claude/rules/`), áp dụng cho mọi dự án trên máy.
-- Chỉ copy rule cần dùng.
+- Rule cài ở scope user, áp dụng cho mọi dự án trên máy.
+- Không cần rule nào thì xoá file đó khỏi `~/.claude/rules/`.
 
 ---
 
 ## 3. Cấu hình cho dự án
 
-Copy [plugins/aidlc/shared/aidlc.config.yml](plugins/aidlc/shared/aidlc.config.yml) vào thư mục gốc dự án, chỉ giữ các key cần đổi. Không có file thì plugin dùng giá trị mặc định.
+`aidlc.config.yml` là file cấu hình tùy chọn của plugin, dùng để khai báo nơi plugin đọc / ghi tài liệu (steering, spec, template, perspective, retro) và bật / tắt một số tính năng. Chỉ cần cấu hình khi dự án đã có cấu trúc thư mục riêng, khác cấu trúc khuyến nghị ở mục 4.
+
+Không có file này thì plugin dùng giá trị mặc định trong bảng dưới. Dự án mới nên giữ mặc định, không cần tạo file.
+
+Để cấu hình, copy [plugins/aidlc/shared/aidlc.config.yml](plugins/aidlc/shared/aidlc.config.yml) vào thư mục gốc dự án và chỉ giữ các key cần đổi:
 
 | Key | Mặc định | Nội dung |
 | --- | --- | --- |
@@ -405,6 +441,8 @@ Claude phân tích code / README, soạn `overview.md` trước và dừng để
 
 ### 5.2. Tạo tài liệu (Phase02): `aidlc:spec`
 
+Phân công:
+
 | Người | Hành động |
 | --- | --- |
 | Member | Study, làm rõ HLR; chạy skill; tự review (Gate 1) |
@@ -426,6 +464,8 @@ Input: `docs/specs/{spec}/HLR.md`, Q&A trong `docs/QAs/`, wireframe / HTML trong
 - Chỉ xuất DOCX sau khi tài liệu đã duyệt.
 
 ### 5.3. Tạo testcase (Phase02, Tester): `aidlc:testcase`
+
+Phân công:
 
 | Người | Hành động |
 | --- | --- |
@@ -449,6 +489,8 @@ Input: SRS / BD đã duyệt. Claude đọc theo thứ tự `SRS.md` → `BD.md`
 - Sau khi fix bug: "tạo testcase cho bug vừa fix" để bổ sung testcase.
 
 ### 5.4. Develop (Phase03): `aidlc:develop`
+
+Phân công:
 
 | Người | Hành động |
 | --- | --- |
@@ -482,6 +524,8 @@ Claude soạn một file (`fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`) tron
 
 ### 5.5. Review (Phase03–04): `aidlc:review`
 
+Phân công:
+
 | Người | Hành động |
 | --- | --- |
 | Dev | Chạy skill trong session mới (Gate 1: AI review), sửa theo report, làm checklist Domain Review (Gate 2) |
@@ -495,7 +539,7 @@ Nên review trong **session mới**: session vừa viết code khó thấy lỗi
 review lại          # sau khi đã sửa theo report
 ```
 
-Report có 3 phần:
+Report có 3 phần, mỗi phần dành cho một người đọc:
 
 | Phần | Người dùng | Nội dung |
 | --- | --- | --- |
@@ -511,9 +555,11 @@ Report có 3 phần:
 
 ## 6. Hành vi tự động (hook)
 
+Ngoài các skill gọi bằng lệnh, plugin tự chạy một số hành vi tại các thời điểm sau:
+
 | Khi nào | Plugin làm gì |
 | --- | --- |
-| Bắt đầu session | Nạp quy tắc AIDLC, coi steering là rule của dự án (CLAUDE.md và `.claude/rules/` vẫn ưu tiên hơn khi mâu thuẫn) |
+| Bắt đầu session | Nạp quy tắc AIDLC, coi steering là rule của dự án |
 | Claude vừa tạo `details/*/tasks.md` | Hỏi một lần: có muốn tạo testcase không |
 | Cuối lượt có sửa code | Thay đổi đáng kể thì đề xuất review và testcase |
 | Cuối lượt, session có dùng skill aidlc | Bạn vừa sửa / chê output của skill thì Claude tự ghi retro log |
@@ -540,7 +586,7 @@ Claude đưa bài học vào perspective và ghi feedback cho người phụ tr�
 
 **Claude không gọi đúng skill?** Gõ lệnh trực tiếp (`/aidlc:spec`, ...) hoặc nói rõ "dùng skill aidlc:spec".
 
-**Không thấy lệnh `/aidlc:`?** Kiểm tra đã cài theo mục 2.2 và gõ `/reload-plugins`.
+**Không thấy lệnh `/aidlc:`?** Kiểm tra đã cài plugin (mục 2.2) và gõ `/reload-plugins`.
 
 **Muốn dừng ở bản nháp, chưa code?** Spec flow và quick flow luôn dừng chờ duyệt. Không xác nhận bước tiếp theo là được.
 

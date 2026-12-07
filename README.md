@@ -4,6 +4,9 @@ English | [Tiếng Việt](README.vi.md)
 
 ## Table of contents
 
+- [Introduction](#introduction)
+  - [The problem](#the-problem)
+  - [Skills](#skills)
 - [1. The AI-DLC process](#1-the-ai-dlc-process)
   - [1.1. How we use AI](#11-how-we-use-ai)
   - [1.2. Roles](#12-roles)
@@ -13,11 +16,9 @@ English | [Tiếng Việt](README.vi.md)
   - [1.6. Traceability and change management](#16-traceability-and-change-management)
 - [2. Installation](#2-installation)
   - [2.1. Requirements](#21-requirements)
-  - [2.2. Install from the command line](#22-install-from-the-command-line)
-  - [2.3. Install from the UI (VS Code extension)](#23-install-from-the-ui-vs-code-extension)
-  - [2.4. Install with a prompt](#24-install-with-a-prompt)
-  - [2.5. Verify and update](#25-verify-and-update)
-  - [2.6. Install recommended rules](#26-install-recommended-rules)
+  - [2.2. Install the plugin](#22-install-the-plugin)
+  - [2.3. Verify and update](#23-verify-and-update)
+  - [2.4. Install recommended rules](#24-install-recommended-rules)
 - [3. Project configuration](#3-project-configuration)
 - [4. Recommended directory structure](#4-recommended-directory-structure)
 - [5. Using the skills](#5-using-the-skills)
@@ -30,7 +31,23 @@ English | [Tiếng Việt](README.vi.md)
 - [7. Perspective and retro](#7-perspective-and-retro)
 - [8. FAQ](#8-faq)
 
-The `aidlc` plugin helps Claude Code follow the AI-DLC process: create documents → create test cases → develop → review. All documents of a feature live in one spec directory, so Leaders, Devs and Testers read from the same source.
+## Introduction
+
+The `aidlc` plugin helps Claude Code follow the AI-DLC process: create documents → create test cases → develop → review.
+
+### The problem
+
+The `aidlc` plugin targets a general problem: a system usually consists of several smaller projects owned by several teams. E.g. starting from the requirements for a sales system, the team may have to build an API, an admin dashboard, a storefront and a mobile app. One feature (e.g. ordering) touches several projects at once, so each team easily understands the requirements differently, documents end up scattered, and changes are hard to trace. The plugin handles this as follows:
+
+- Each feature has **one** spec directory: the SRS, BD and test cases are shared by all teams, so Leaders, Devs and Testers read from the same source.
+- Implementation is split per project (detail), e.g. `api`, `dashboard`, `shop`, `mobile`. Each team has its own requirements / design / tasks, all traced back to the same SRS.
+- Each project has its own steering (tech stack, code structure), plus one `overview.md` describing how the projects relate, so Claude codes according to each project's conventions.
+
+> Note: the plugin works just as well for a single-project system. In that case `overview.md` lists only one project and each spec has only one detail.
+
+### Skills
+
+The plugin has 5 skills, each covering one group of work in the process (phases in section 1.3, usage in section 5):
 
 | Skill | Command | Phase |
 | --- | --- | --- |
@@ -68,6 +85,8 @@ Not accepted → feedback to AI to update.
 
 ### 1.2. Roles
 
+The process assumes a project team with separate roles: Leader, Member (Dev, Tester, ...). In a small project where one person holds several roles (or even all of them), you carry out every activity described in this document for the roles you hold.
+
 **Leader:** sets direction and is the final approver.
 
 - Receives the BRD from the customer; assigns HLR writing; reviews / approves HLR
@@ -76,7 +95,7 @@ Not accepted → feedback to AI to update.
 - Confirms test cases, expected results, test evidence, acceptance criteria
 - Reviews sprint PRs; answers Q&A
 
-**Member:** executes.
+**Member** (Dev, Tester, ...): executes.
 
 - Writes HLR, NFR based on the BRD (Phase02) in `docs/specs/{spec}/HLR.md` (Phase02)
 - Analyzes requirements, creates documents with AI: Design DB, Design API, Design UI, SRS, BD, DD, test cases
@@ -87,6 +106,8 @@ Not accepted → feedback to AI to update.
 > - DD (Detail Design), class / function scope: details the BD solution down to class diagrams, function-level sequences, pseudocode / algorithms, query / cache optimization, unit test list. In the plugin it corresponds to the detail's `design.md`.
 
 ### 1.3. Four phases
+
+A feature goes through 4 phases; each phase ends with output approved by a human:
 
 | Phase | Content | Output | Done by |
 | --- | --- | --- | --- |
@@ -139,6 +160,8 @@ flowchart LR
 **Phase04:** run autotests → Tester checks evidence → Leader confirms → fixbug (`aidlc:develop` quick flow) → report → sprint PR → Leader reviews. Do not fully trust autotest results: Testers still apply other strategies (exploratory, manual for important cases).
 
 ### 1.4. Code quality control: 3 gates
+
+AI-generated code must pass 3 review gates before merging; each gate catches a different kind of issue:
 
 ```mermaid
 flowchart LR
@@ -201,6 +224,8 @@ flowchart LR
 
 ## 2. Installation
 
+Follow these steps in order: check the requirements (2.1) → install the plugin (2.2) → verify (2.3). Section 2.4 is optional but recommended.
+
 ### 2.1. Requirements
 
 - Claude Code or the Claude VS Code extension
@@ -210,28 +235,30 @@ flowchart LR
   - Excel (test cases): `pip install openpyxl`
   - Marking HTML wireframes: `pip install beautifulsoup4`
 
-### 2.2. Install from the command line
+### 2.2. Install the plugin
 
-This repo is the `biani-aidlc` marketplace (declared in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)). Run from any directory:
+This repo is set up as a Claude marketplace. The instructions below install the plugin in the user scope, available in every project on the machine. You can choose another scope when installing. Each member installs it on their own machine. Choose **one** of the following three options:
+
+#### Option 1: Command line
+
+Run these two commands from any directory:
 
 ```bash
 claude plugin marketplace add https://github.com/bianitech/aidlc.git
 claude plugin install aidlc@biani-aidlc
 ```
 
-- The plugin is installed in the user scope: written to `~/.claude/settings.json` and available in every project on the machine. Each member installs it on their own machine.
-- Use the git URL, not a local path: an absolute path only works on machines with that exact path.
-- With a Claude session open, type `/reload-plugins` to load the plugin, no restart needed.
+With a Claude session open, type `/reload-plugins` to load the plugin, no restart needed.
 
-### 2.3. Install from the UI (VS Code extension)
+#### Option 2: VS Code extension UI
 
 1. Open the project in VS Code, open Claude, type `/plugins`.
 2. **Marketplaces** tab: add the marketplace `https://github.com/bianitech/aidlc.git`.
 3. **Plugins** tab: select `aidlc`, click **Install**, then choose a scope.
 
-### 2.4. Install with a prompt
+#### Option 3: Ask Claude to install it with a prompt
 
-Open Claude and send the prompt; the AI agent runs the commands in section 2.2 itself:
+Send the following prompt to Claude; Claude runs the commands of option 1 itself:
 
 ```text
 Install the aidlc plugin: add the marketplace https://github.com/bianitech/aidlc.git and install the plugin aidlc@biani-aidlc, both in the user scope.
@@ -239,16 +266,21 @@ Install the aidlc plugin: add the marketplace https://github.com/bianitech/aidlc
 
 Once installed, type `/reload-plugins` to load the plugin.
 
-### 2.5. Verify and update
+### 2.3. Verify and update
 
-- Type `/aidlc:` to see the 5 commands `develop`, `spec`, `testcase`, `review`, `retro`.
-- Type `/hooks` to see the plugin's hooks (SessionStart, PostToolUse, Stop).
-- Update when the plugin has a new release: `claude plugin marketplace update biani-aidlc`, then `/reload-plugins` or open a new session.
+The installation succeeded when:
+
+- Typing `/aidlc:` shows the 5 commands `develop`, `spec`, `testcase`, `review`, `retro`.
+- Typing `/hooks` shows the plugin's hooks.
+
+When the plugin has a new release:
+
+- Run `claude plugin marketplace update biani-aidlc`, then `/reload-plugins` or open a new session.
 - Or send the prompt `update aidlc plugin` so the AI agent runs the update command itself, then type `/reload-plugins`.
 
-### 2.6. Install recommended rules
+### 2.4. Install recommended rules
 
-The [rules/](rules/) directory contains shared rules that are not bundled with the plugin. Claude Code loads every `.md` file in the rules directory automatically, no extra declaration needed.
+Rules are instructions Claude always follows in every conversation. The plugin does not bundle any rules, but installing the rules below is recommended: they help Claude reply in the right language and concisely, write lean code that follows the project structure, and save context when using skills.
 
 | Rule | Content |
 | --- | --- |
@@ -256,21 +288,25 @@ The [rules/](rules/) directory contains shared rules that are not bundled with t
 | [coding-principles.md](rules/coding-principles.md) | Coding principles: follow the project structure, KISS, DRY, SRP, YAGNI, conventions |
 | [context-optimization.md](rules/context-optimization.md) | Do not re-invoke a skill already loaded in the conversation |
 
-Run from any directory:
+To install them, run from any directory:
 
 ```bash
 git clone --depth 1 https://github.com/bianitech/aidlc.git /tmp/aidlc
 mkdir -p ~/.claude/rules && cp /tmp/aidlc/rules/*.md ~/.claude/rules/
 ```
 
-- The rules are installed in the user scope (`~/.claude/rules/`) and apply to every project on the machine.
-- Copy only the rules you need.
+- The rules are installed in the user scope and apply to every project on the machine.
+- To drop a rule you do not need, delete its file from `~/.claude/rules/`.
 
 ---
 
 ## 3. Project configuration
 
-Copy [plugins/aidlc/shared/aidlc.config.yml](plugins/aidlc/shared/aidlc.config.yml) to the project root and keep only the keys you need to change. No file → the plugin uses the defaults.
+`aidlc.config.yml` is the plugin's optional configuration file. It declares where the plugin reads / writes documents (steering, specs, templates, perspectives, retro) and turns some features on / off. You only need it when the project already has its own directory layout, different from the recommended structure in section 4.
+
+Without this file, the plugin uses the defaults in the table below. New projects should keep the defaults and do not need the file.
+
+To configure, copy [plugins/aidlc/shared/aidlc.config.yml](plugins/aidlc/shared/aidlc.config.yml) to the project root and keep only the keys you need to change:
 
 | Key | Default | Meaning |
 | --- | --- | --- |
@@ -405,6 +441,8 @@ Claude analyzes the code / README, drafts `overview.md` first and stops for the 
 
 ### 5.2. Create documents (Phase02): `aidlc:spec`
 
+Responsibilities:
+
 | Who | Action |
 | --- | --- |
 | Member | Study, clarify the HLR; run the skill; self-review (Gate 1) |
@@ -426,6 +464,8 @@ Input: `docs/specs/{spec}/HLR.md`, Q&A in `docs/QAs/`, wireframes / HTML in `doc
 - Export DOCX only after the document is approved.
 
 ### 5.3. Create test cases (Phase02, Tester): `aidlc:testcase`
+
+Responsibilities:
 
 | Who | Action |
 | --- | --- |
@@ -449,6 +489,8 @@ Input: approved SRS / BD. Claude reads in the order `SRS.md` → `BD.md` → `de
 - After a bug fix: "create test cases for the bug just fixed" to add test cases.
 
 ### 5.4. Develop (Phase03): `aidlc:develop`
+
+Responsibilities:
 
 | Who | Action |
 | --- | --- |
@@ -482,6 +524,8 @@ Claude drafts one file (`fixbug_{bug}.md`, `cr_{cr}.md` or `plan.md`) in the mat
 
 ### 5.5. Review (Phase03–04): `aidlc:review`
 
+Responsibilities:
+
 | Who | Action |
 | --- | --- |
 | Dev | Run the skill in a new session (Gate 1: AI review), fix per the report, go through the Domain Review checklist (Gate 2) |
@@ -495,7 +539,7 @@ Review in a **new session**: the session that wrote the code has a hard time see
 review again        # after fixing per the report
 ```
 
-The report has 3 sections:
+The report has 3 sections, each for a different reader:
 
 | Section | Used by | Content |
 | --- | --- | --- |
@@ -511,9 +555,11 @@ The report has 3 sections:
 
 ## 6. Automatic behavior (hooks)
 
+Besides the skills you invoke, the plugin runs some behaviors automatically at these points:
+
 | When | What the plugin does |
 | --- | --- |
-| Session start | Loads the AIDLC rules, treats steering as project rules (CLAUDE.md and `.claude/rules/` still win on conflict) |
+| Session start | Loads the AIDLC rules, treats steering as project rules |
 | Claude just created `details/*/tasks.md` | Asks once: do you want to create test cases |
 | End of a turn with code changes | For significant changes, suggests review and test cases |
 | End of a turn, session used an aidlc skill | If you just corrected / criticized a skill's output, Claude writes a retro log |
@@ -540,7 +586,7 @@ Claude folds the lessons into perspectives and writes feedback for the plugin ow
 
 **Claude does not call the right skill?** Type the command directly (`/aidlc:spec`, ...) or say explicitly "use the aidlc:spec skill".
 
-**No `/aidlc:` commands?** Check the installation per section 2.2 and type `/reload-plugins`.
+**No `/aidlc:` commands?** Check that the plugin is installed (section 2.2) and type `/reload-plugins`.
 
 **Want to stop at a draft, no coding yet?** Spec flow and quick flow always stop for approval. Just do not confirm the next step.
 
