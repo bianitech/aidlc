@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-develop` (trước 5.0.0: `aidlc-workflow`), bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [9.0.0]
+
+### Changed
+
+- **BREAKING — File plan Quick Flow có tên riêng** (`quick-flow.md`, `SKILL.md`, `README.md`, `shared/conventions.md`): `{detail_dir}/plan.md` → `{detail_dir}/plan_{plan}.md`. Tên `{plan}` / `{cr}` / `{bug}` duy nhất trong cả spec (kiểm tra `{spec_dir}/details/*/` trước khi tạo). File `plan.md` cũ: đổi tên thành `plan_{plan}.md` để Mode Cập nhật, `aidlc:review`, `aidlc:testcase` tìm thấy.
+
+### Added
+
+- **Tài liệu xuyên project** (`shared/conventions.md` § Tài liệu xuyên project, `templates/ref.md`): bộ spec, plan, CR, fixbug đụng nhiều project vẫn là một tài liệu, đặt ở detail của project chính. Mỗi bước/subtask gắn nhãn `[{project}]`. Mỗi project khác bị đụng có file trỏ cùng spec, cùng subspec, tên là `ref_` + tên file tài liệu chính (`pwa/plan_export-csv.md` → `desktop/ref_plan_export-csv.md`; bộ spec → `ref_spec.md`), chỉ gồm frontmatter `name`, `ref` và link; `ref` luôn là list để một file trỏ dùng chung cho mọi tài liệu chính cùng tên file (vd. `ref_spec.md` khi hai bộ spec ở hai detail cùng đụng một project). Tài liệu chính liệt kê file trỏ ở field `pointers` (bộ spec khai báo ở `design.md`); mỗi lần tạo/cập nhật thì đồng bộ file trỏ với các project bị đụng (tạo file trỏ / thêm vào `ref` / bỏ khỏi `ref`, `ref` rỗng thì xoá file); đọc steering của mọi project bị đụng (thêm vào `hooks/session-context.md`). § Xác định `{detail}`: việc thuộc tài liệu được trỏ → dùng detail của tài liệu chính, bỏ qua thư mục chỉ chứa file trỏ. Cập nhật `quick-flow.md` (Q1, Mode Cập nhật, Q5), `spec-flow.md` (Tên spec và detail, Mode Cập nhật, Thông báo kết quả), `references/output-conventions.md` (field `pointers`, ngoại lệ frontmatter file trỏ), `references/plan-quality-checklist.md`, `references/spec-quality-checklist.md`, `SKILL.md`, `README.md`.
+
 ## [8.0.1]
 
 ### Changed

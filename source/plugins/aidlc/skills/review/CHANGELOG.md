@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-review`. Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [8.0.0]
+
+### Changed
+
+- **BREAKING — Tên report theo plan Quick Flow có tên plan** (`SKILL.md` § Xác định `{task}`): file plan đổi `plan.md` → `plan_{plan}.md` (skill `develop` 9.0.0) nên `{task}` đổi `plan` → `plan-{plan}` (vd. `plan-export-csv-260920-1435.md`). Report `plan-YYMMDD-HHmm.md` cũ không còn được tìm thấy khi re-review.
+
+### Added
+
+- **Tài liệu xuyên project** (`shared/conventions.md` § Xác định `{detail}`, § Tài liệu xuyên project): code thuộc tài liệu mà một file trỏ `ref_*.md` trỏ tới → report đặt ở `reviews/` của detail chứa tài liệu chính (theo field `ref`; nhiều tài liệu → chọn tài liệu khớp việc đang review, không rõ → hỏi user), tài liệu spec cũng đọc từ detail đó. Thư mục chỉ chứa file trỏ không được chọn làm detail.
+
 ## [7.0.0]
 
 ### Changed

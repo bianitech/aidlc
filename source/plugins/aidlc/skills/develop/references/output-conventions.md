@@ -37,6 +37,9 @@ status: draft
   - `draft` — mặc định khi tạo mới
   - `reviewed` — sau khi user self-review hoàn thành
   - `approved` — sau khi user peer-review xác nhận artifact
+- **pointers** (chỉ khi tài liệu xuyên project): danh sách file trỏ, đặt sau `status` — xem `shared/conventions.md` § Tài liệu xuyên project. Tài liệu một project không có field này.
+
+**Ngoại lệ — file trỏ (`ref_*.md`):** frontmatter chỉ có `name` và `ref` (luôn là list) theo `templates/ref.md`; không có version, status.
 
 ## 2. Output Versioning (semver)
 

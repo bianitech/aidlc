@@ -37,6 +37,7 @@ cả 3 loại: fixbug, cr, plan.
 - [ ] Liệt kê đủ tất cả file sẽ bị tác động — không bỏ sót
 - [ ] Mô tả thay đổi đủ cụ thể để developer hiểu scope (không ghi chung chung)
 - [ ] Đã xét downstream dependency — không chỉ liệt kê file trực tiếp
+- [ ] Plan đụng nhiều project: mỗi bước có nhãn `[{project}]`; `pointers` khớp các project khác bị đụng, file trỏ đã tạo/sửa/xoá tương ứng (`shared/conventions.md` § Tài liệu xuyên project)
 
 ---
 

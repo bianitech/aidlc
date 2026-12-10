@@ -66,9 +66,10 @@ Khi skill/flow ghi "đọc steering": đọc `{steering_dir}/overview.md` và `{
             ├── requirements.md          # skill develop — spec flow
             ├── design.md                # tương đương TDD / Detailed Design
             ├── tasks.md
-            ├── plan.md                  # skill develop — quick flow plan
+            ├── plan_{plan}.md           # skill develop — quick flow plan
             ├── fixbug_{bug}.md          # skill develop — quick flow fixbug
             ├── cr_{cr}.md               # skill develop — quick flow cr
+            ├── ref_{file}.md            # file trỏ tới tài liệu xuyên project ở detail khác
             └── reviews/
                 └── {task}-YYMMDD-HHmm.md          # skill review
 ```
@@ -83,6 +84,7 @@ Khi skill/flow ghi "đọc steering": đọc `{steering_dir}/overview.md` và `{
 | `{spec_dir}` | `{specs_dir}/{spec}` |
 | `{detail}` | Tên detail: `{project}` hoặc `{project}_{subspec}` (vd. `web-admin`, `android-app`, `api_comment`) |
 | `{detail_dir}` | `{spec_dir}/details/{detail}` |
+| `{plan}` / `{cr}` / `{bug}` | Tên file Quick Flow (kebab-case, vd. `export-csv`, `login-timeout`). **Duy nhất trong cả `{spec_dir}`** (mọi detail) để tham chiếu bằng tên file không mơ hồ trong cả spec (file trỏ, requirement ID của test case, tên review report) |
 
 ### Xác định `{spec}`
 
@@ -94,15 +96,37 @@ Mọi artifact (kể cả review, test case, fix bug, CR) luôn gắn với mộ
 ### Xác định `{detail}`
 
 Chỉ áp dụng cho artifact nằm trong `details/` (requirements, design, tasks, plan, fixbug, CR, review):
-1. User nêu tên detail → dùng.
-2. Không nêu → liệt kê các thư mục trong `{spec_dir}/details/`. Chỉ có một và phù hợp → dùng; nhiều → hỏi user chọn.
-3. Chưa có detail phù hợp → đề xuất tên mới theo `{project}[_{subspec}]` (tên project lấy từ `overview.md`) và hỏi user xác nhận. Chỉ thêm `_{subspec}` khi project đó được chia thành nhiều bộ detail.
+1. Việc đang làm thuộc tài liệu mà một file trỏ `ref_*.md` trỏ tới → dùng detail của tài liệu chính (theo field `ref`; nhiều tài liệu → chọn tài liệu khớp việc đang làm, không rõ → hỏi user), không dùng thư mục chứa file trỏ — kể cả khi user nêu tên thư mục đó (§ Tài liệu xuyên project).
+2. User nêu tên detail → dùng.
+3. Không nêu → liệt kê các thư mục trong `{spec_dir}/details/`, bỏ qua thư mục chỉ chứa file trỏ. Chỉ có một và phù hợp → dùng; nhiều → hỏi user chọn.
+4. Chưa có detail phù hợp → đề xuất tên mới theo `{project}[_{subspec}]` (tên project lấy từ `overview.md`) và hỏi user xác nhận. Chỉ thêm `_{subspec}` khi project đó được chia thành nhiều bộ detail.
 
 ### Quan hệ SRS/BD ↔ detail
 
 - SRS, BD là tài liệu chung cho mọi team. Một spec có thể có nhiều detail: chia theo project, hoặc một project chia thành nhiều bộ để triển khai dần.
 - Có SRS/BD → `requirements.md` của detail trích BR/FR từ SRS (giữ trace ID) cho phạm vi detail đó. Được thêm yêu cầu kỹ thuật riêng của project; khi đó đánh dấu rõ là yêu cầu chưa có trong SRS và nhắc dev báo team cập nhật SRS.
 - Không có SRS/BD (không phải dự án nào cũng làm) → tạo thẳng `requirements.md` trong detail.
+
+### Tài liệu xuyên project
+
+Một tài liệu (bộ `requirements.md` / `design.md` / `tasks.md`, plan, CR, fixbug) thay đổi code của nhiều project → vẫn viết **một** tài liệu, để review một lần và giữ thứ tự bước ở một chỗ:
+
+1. **Tài liệu chính** đặt ở detail của project chính — project chứa phần lớn thay đổi hoặc sở hữu tính năng. Không rõ → hỏi user. Phần của project khác đủ lớn để giao/triển khai riêng (vd. người/team khác làm, hoặc merge/release tách khỏi project chính) → tạo detail riêng cho project đó như bình thường, không dùng file trỏ. Không chắc nên tách hay gộp → hỏi user.
+2. **Nhãn project:** mỗi bước (plan, CR, fixbug) và mỗi subtask (`tasks.md`) mở đầu tên bằng `[{project}]`.
+3. **File trỏ:** mỗi project khác bị ảnh hưởng có một file trỏ cùng spec, cùng subspec với tài liệu chính, tên là `ref_` + tên file tài liệu chính (template `skills/develop/templates/ref.md`):
+   - `{spec_dir}/details/{main-project}[_{subspec}]/{file}` → `{spec_dir}/details/{project}[_{subspec}]/ref_{file}`.
+   - Bộ 3 → một file `ref_spec.md`.
+   - Vd. `pwa/plan_export-csv.md` → `desktop/ref_plan_export-csv.md`; `pwa_subfeat01/design.md` → `desktop_subfeat01/ref_spec.md`.
+   - Chưa có thư mục → tạo thư mục chỉ chứa file trỏ.
+   - Field `ref` luôn là list: một file trỏ dùng chung cho mọi tài liệu chính cùng tên file (vd. `desktop_subfeat01/ref_spec.md` trỏ tới cả `pwa_subfeat01/design.md` và `api_subfeat01/design.md`).
+   - Chỉ chứa frontmatter và link tới tài liệu chính — không chép nội dung, kể cả danh sách bước.
+4. **Danh sách file trỏ:** tài liệu chính khai báo `pointers` trong frontmatter — đường dẫn file trỏ tính từ `{spec_dir}/details/` (vd. `desktop/ref_plan_export-csv.md`). Bộ 3 chỉ khai báo ở `design.md`.
+5. **Đồng bộ:** mỗi lần tạo/cập nhật tài liệu chính, so các project bị đụng (nhãn `[{project}]`, bảng file thay đổi) với `pointers`, rồi cập nhật `pointers` và báo user các file trỏ đã tạo/sửa/xoá:
+   - Project mới bị đụng, chưa có file trỏ → tạo file trỏ, `ref` chỉ có tài liệu này.
+   - File trỏ đã có nhưng `ref` chưa có tài liệu này → thêm đường dẫn vào `ref` và link vào nội dung.
+   - Project không còn bị đụng → bỏ tài liệu này khỏi `ref` và link; `ref` rỗng → xoá file trỏ.
+6. **Đọc steering:** đọc steering của project chính và của mọi project bị đụng (§ Đọc steering) — kể cả khi `pointers` chưa có (lúc soạn `requirements.md`); bước nào sửa code project nào thì đọc `tech.md`, `structure.md` của project đó.
+7. **Skill khác** gặp `ref_*.md` → đi theo `ref` tới tài liệu chính, không coi file trỏ là artifact. `ref` có nhiều tài liệu → chọn tài liệu khớp việc đang làm; không rõ → hỏi user. Review report đặt ở detail của tài liệu chính, không cần file trỏ.
 
 ## Perspective (quan điểm dự án)
 

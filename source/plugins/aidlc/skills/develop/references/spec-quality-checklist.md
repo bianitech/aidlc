@@ -21,6 +21,7 @@
 - [ ] Không có scope vượt quá `requirements.md` đã approved.
 - [ ] Error Handling (Section 6) là nguồn duy nhất cho Error Code — Section 3/4 chỉ reference.
 - [ ] Quyết định quan trọng dùng đúng format Bối cảnh/Phương án/Quyết định/Lý do (xem `templates/design.md` Section 1).
+- [ ] Design đụng nhiều project: `pointers` khớp các project khác bị đụng, file trỏ đã tạo/sửa/xoá tương ứng (`shared/conventions.md` § Tài liệu xuyên project).
 
 ## 4. Exit criteria — tasks.md
 
@@ -28,6 +29,7 @@
 - [ ] Final Verification Checklist copy đủ acceptance criteria từ `requirements.md`, không tự diễn giải lại; ID base-on trong scope slice mỗi ID một dòng, không chép criteria từ base-on.
 - [ ] Task được sắp theo đúng dependency (xem `references/task-sequencing.md`).
 - [ ] Không có task ngoài phạm vi `design.md` đã approved.
+- [ ] Spec đụng nhiều project: mỗi subtask có nhãn `[{project}]`.
 
 ## 5. Soạn thảo Spec — checklist thao tác
 

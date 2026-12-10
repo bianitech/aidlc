@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 8.0.1
+version: 9.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -47,7 +47,7 @@ steering → requirements → design → tasks → triển khai
 
 ### Cấu hình đường dẫn
 
-Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{project_steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`. Đọc steering theo `shared/conventions.md` § Đọc steering (`overview.md` + steering của `{project}`).
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{steering_dir}`, `{project_steering_dir}` (steering flow) và `{detail_dir}` (spec flow, quick flow). Trước khi tạo artifact trong `details/`, xác định `{spec}` và `{detail}` theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`. Đọc steering theo `shared/conventions.md` § Đọc steering (`overview.md` + steering của `{project}`). Spec/plan thay đổi code của nhiều project → `shared/conventions.md` § Tài liệu xuyên project (một tài liệu ở project chính + file trỏ ở project khác).
 
 File perspective được đọc tại bước ghi trong từng flow file (theo `shared/conventions.md` § Perspective).
 
@@ -287,7 +287,10 @@ Tuân theo toàn bộ nguyên tắc tại `references/writing-principles.md`.
 **Quick Flow** (trong `templates/`):
 - `fixbug.md` → `{detail_dir}/fixbug_{bug}.md`
 - `cr.md` → `{detail_dir}/cr_{cr}.md`
-- `plan.md` → `{detail_dir}/plan.md`
+- `plan.md` → `{detail_dir}/plan_{plan}.md`
+
+**Tài liệu xuyên project** (trong `templates/`):
+- `ref.md` → `{spec_dir}/details/{project}[_{subspec}]/ref_{file}` (bộ 3 → `ref_spec.md`)
 
 **Flow files:**
 - `steering-flow.md` — quy trình Steering Flow

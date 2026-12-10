@@ -1,6 +1,6 @@
 ---
 name: review
-version: 7.0.0
+version: 8.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -69,7 +69,7 @@ Xác định `{spec}`, `{detail}` (bước 1.2) và `{task}` (bước 1.3) trư�
 
 Hỏi user một câu ngắn nếu thiếu thông tin không tự xác định được. Mục đã xác định ở bước 0 (spec, detail, `{task}`) → dùng lại, không xác định lại.
 
-1. **Scope review:** file/module/PR/feature cần review. Detail có `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` tương ứng → đọc để lấy danh sách file. Ghi lại commit HEAD hiện tại (dòng **Commit** trong report — dùng khi re-review).
+1. **Scope review:** file/module/PR/feature cần review. Detail có `tasks.md` / `plan_*.md` / `cr_*.md` / `fixbug_*.md` tương ứng → đọc để lấy danh sách file. Ghi lại commit HEAD hiện tại (dòng **Commit** trong report — dùng khi re-review).
 2. **Spec và detail** (quyết định nơi lưu report): theo `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
 3. **`{task}`:** theo § Tạo file report.
 4. **Steering** (nếu có): đọc theo `shared/conventions.md` § Đọc steering (`overview.md` + steering của `{project}`) để nắm convention, kiến trúc, lệnh test/lint. Không có → áp dụng best practice của tech stack.
@@ -288,7 +288,7 @@ Thông báo ngắn, một lần cuối lượt chạy:
 |----------------|----------|----------------|
 | Một chức năng cụ thể | Tên chức năng | `comment-moderation-260920-1435.md` |
 | Toàn bộ detail | `full` | `full-260920-1435.md` |
-| Code theo `plan.md` | `plan` | `plan-260920-1435.md` |
+| Code theo `plan_{plan}.md` | `plan-{plan}` | `plan-export-csv-260920-1435.md` |
 | Code theo `cr_{cr}.md` | `cr-{cr}` | `cr-add-tag-filter-260920-1435.md` |
 | Code theo `fixbug_{bug}.md` | `fixbug-{bug}` | `fixbug-login-timeout-260920-1435.md` |
 

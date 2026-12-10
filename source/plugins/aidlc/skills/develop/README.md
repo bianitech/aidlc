@@ -43,6 +43,8 @@ docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {project}[_{subspe
 └── tasks.md          # Thứ tự triển khai
 ```
 
+Tài liệu (bộ spec, plan, CR, fixbug) đụng nhiều project vẫn là một tài liệu, đặt ở detail của project chính; mỗi project khác có file trỏ `details/{project}[_{subspec}]/ref_{file}` (cùng subspec với tài liệu chính) để nhìn thư mục là thấy phạm vi. Chi tiết: `shared/conventions.md` § Tài liệu xuyên project.
+
 ### Triển khai
 
 Code được viết theo `tasks.md`, checkbox được tick `[x]` khi hoàn thành từng task. Sau khi coding, AI tự chạy **Quality Gate** theo `references/code-criteria.md` — sửa code đến khi checklist pass rồi mới báo hoàn thành.
@@ -109,7 +111,7 @@ AI đọc steering + spec rồi code theo `tasks.md` từ trên xuống.
 
 ### Quick Flow (task nhỏ)
 
-Cho bug, change request nhỏ, hoặc tính năng mới nhỏ chưa có spec. AI soạn **một file plan duy nhất** (`fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md`) trong thư mục detail của spec, dừng chờ bạn duyệt rồi mới code.
+Cho bug, change request nhỏ, hoặc tính năng mới nhỏ chưa có spec. AI soạn **một file plan duy nhất** (`fixbug_{bug}.md` / `cr_{cr}.md` / `plan_{plan}.md`) trong thư mục detail của spec, dừng chờ bạn duyệt rồi mới code.
 
 ```text
 Fix bug: nút "Lưu" ở màn hình profile không hoạt động khi email rỗng.

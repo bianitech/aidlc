@@ -10,7 +10,9 @@ Quick Flow thay thế luồng đầy đủ `requirements.md` + `design.md` + `ta
 | --- | --- | --- | --- |
 | **fixbug** | Bug/lỗi/crash trong chức năng hiện có | `{detail_dir}/fixbug_{bug}.md` | `templates/fixbug.md` |
 | **cr** | Change request nhỏ (≤ ~30% logic chức năng đã có) | `{detail_dir}/cr_{cr}.md` | `templates/cr.md` |
-| **plan** | Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ | `{detail_dir}/plan.md` | `templates/plan.md` |
+| **plan** | Tính năng mới nhỏ, chưa có spec, không cần luồng đầy đủ | `{detail_dir}/plan_{plan}.md` | `templates/plan.md` |
+
+Tên `{plan}` / `{cr}` / `{bug}` (kebab-case) duy nhất trong cả spec: trước khi tạo, kiểm tra `{spec_dir}/details/*/` chưa có file cùng tên (`shared/conventions.md` § Biến dẫn xuất).
 
 AI dừng lại sau khi tạo file plan, chờ người dùng duyệt trước khi code (approval gate ở Q2).
 
@@ -41,6 +43,8 @@ Trước khi soạn, đọc perspective của luồng đang chạy (nếu có): 
 - `cr`: viết ở góc nhìn BA / dev mô tả thay đổi so với bản gốc. Người đọc chính: người duyệt CR — PM, khách hàng (phụ: dev, QA) — dùng để quyết định duyệt; dev, QA biết cái gì đổi. Họ biết spec gốc, chưa biết nội dung thay đổi.
 
 Điền đầy đủ template tương ứng với luồng. Không để placeholder chưa điền.
+
+Plan thay đổi code của nhiều project → theo `shared/conventions.md` § Tài liệu xuyên project: một file plan ở detail của project chính, nhãn `[{project}]` cho từng bước, `pointers` trong frontmatter, tạo file trỏ trong cùng lượt.
 
 Trước khi trình cho người dùng, tự đối chiếu file plan với `references/plan-quality-checklist.md` ngay trong session — không spawn sub-agent (file plan nhỏ, chạy thường xuyên). Nếu có mục không pass — sửa file plan trước, không trình khi chưa sạch.
 
@@ -86,7 +90,7 @@ Sau khi tất cả bước xong, trước khi báo hoàn thành:
 
 Thông báo ngắn, một lần cuối lượt chạy — sau Q4, hoặc sau Q2 nếu người dùng chưa cho triển khai:
 
-1. File plan và các file code đã sửa.
+1. File plan, file trỏ đã tạo/sửa/xoá (nếu có) và các file code đã sửa.
 2. Kết quả verify ở Q4 (lint, test, build); điểm lệch khỏi plan đã approved (nếu có).
 3. Gợi ý bước tiếp (nếu skill có trong project), chỉ nêu bước chưa làm:
    - Review bằng `aidlc:review` ở **phiên mới** để có lượt kiểm độc lập.
@@ -96,9 +100,9 @@ Thông báo ngắn, một lần cuối lượt chạy — sau Q4, hoặc sau Q2 
 
 ## Mode Cập nhật — sửa file plan đã có
 
-Dùng khi `fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md` đã tồn tại và người dùng muốn sửa plan, đổi yêu cầu, hoặc báo fix chưa đạt. Sửa tại chỗ — không tạo file plan mới cho cùng bug/CR, để lịch sử quyết định nằm ở một chỗ.
+Dùng khi `fixbug_{bug}.md` / `cr_{cr}.md` / `plan_{plan}.md` đã tồn tại và người dùng muốn sửa plan, đổi yêu cầu, hoặc báo fix chưa đạt. Sửa tại chỗ — không tạo file plan mới cho cùng bug/CR, để lịch sử quyết định nằm ở một chỗ.
 
 1. **Đọc file plan hiện tại** — các bước đã `[x]`, `Ghi chú`, `status`.
 2. **Kiểm tra ngưỡng** — thay đổi chạm § Tiêu chí phân loại tính năng mới (SKILL.md), hoặc CR vượt ~30% logic chức năng hiện có (không tính code test) → dừng, hỏi có chuyển sang Spec Flow không.
-3. **Sửa plan** — bước đã `[x]` bị ảnh hưởng → bỏ tick, ghi lý do vào `Ghi chú`. Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
+3. **Sửa plan** — bước đã `[x]` bị ảnh hưởng → bỏ tick, ghi lý do vào `Ghi chú`. Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`. Plan xuyên project, hoặc thay đổi làm plan đụng thêm/bớt project → đồng bộ file trỏ (`shared/conventions.md` § Tài liệu xuyên project, bước 5).
 4. **Tiếp tục quy trình chung** — self-review như Q1 → Q2 (approval gate) → Q3 từ bước chưa tick đầu tiên → Q4 → Q5.

@@ -1,6 +1,6 @@
 ---
 name: testcase
-version: 5.3.1
+version: 6.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -17,7 +17,7 @@ Dùng khi người dùng đề cập: viết test case, tạo test, sinh test sc
 
 ## Đọc config
 
-Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{detail_dir}` (đọc file Quick Flow: `fixbug_*.md`, `cr_*.md`, `plan.md`), `{template_dir}` và `{perspective_dir}`.
+Đọc `../../shared/conventions.md` (tính từ thư mục skill này) trước. Skill này dùng `{spec_dir}` (đọc SRS/BD, `details/*/requirements.md`; ghi `testcases/`), `{detail_dir}` (đọc file Quick Flow: `fixbug_*.md`, `cr_*.md`, `plan_*.md`), `{template_dir}` và `{perspective_dir}`.
 
 ---
 
@@ -129,9 +129,9 @@ User yêu cầu cả sinh/cập nhật lẫn xuất Excel trong cùng lượt �
 Thực hiện trước khi sinh bất kỳ test case nào:
 
 1. Đọc **mọi** nguồn requirement có sẵn, theo thứ tự ưu tiên:
-   `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` (test cho detail cụ thể, hoặc spec không có SRS/BD) → input trực tiếp từ user.
+   `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` (test cho detail cụ thể, hoặc spec không có SRS/BD; detail chỉ có file trỏ `ref_*.md` → đọc ở detail của tài liệu chính theo `shared/conventions.md` § Tài liệu xuyên project) → input trực tiếp từ user.
    Các nguồn mâu thuẫn → nguồn đứng trước thắng; ghi điểm mâu thuẫn vào `## Open Questions`. Ngoại lệ: `requirements.md` có tài liệu base-on chỉ ghi phần bổ sung/khác base-on — requirement đánh dấu `Khác {ID}` thắng base-on cho detail đó (không phải mâu thuẫn); base-on không phải SRS/BD → đọc thêm phần base-on trong scope slice.
-2. **Test cho bug vừa fix / CR / plan nhỏ** (skill `develop` — Quick Flow): đọc thêm `{detail_dir}/fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`. Lấy **hành vi mong đợi**, cách tái hiện và phạm vi ảnh hưởng ghi trong file (fixbug: § Triệu chứng, § Kiểm tra sau fix; cr: § Yêu cầu thay đổi, § Phân tích ảnh hưởng) — không lấy từ code đã sửa (§ Độc lập với code). Requirement ID theo dạng tài liệu không có mã, VD: `"fixbug_login-timeout.md" > "Triệu chứng"`. Sinh TC tái hiện bug (regression) + TC cho phạm vi ảnh hưởng; ghi vào file test case của phạm vi chứa chức năng đó (thường là bước U).
+2. **Test cho bug vừa fix / CR / plan nhỏ** (skill `develop` — Quick Flow): đọc thêm `{detail_dir}/fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan_{plan}.md`. Lấy **hành vi mong đợi**, cách tái hiện và phạm vi ảnh hưởng ghi trong file (fixbug: § Triệu chứng, § Kiểm tra sau fix; cr: § Yêu cầu thay đổi, § Phân tích ảnh hưởng) — không lấy từ code đã sửa (§ Độc lập với code). Requirement ID theo dạng tài liệu không có mã, VD: `"fixbug_login-timeout.md" > "Triệu chứng"`. Sinh TC tái hiện bug (regression) + TC cho phạm vi ảnh hưởng; ghi vào file test case của phạm vi chứa chức năng đó (thường là bước U).
 3. Nếu `{perspective_dir}/testcase.md` tồn tại → đọc ngay trước bước 2 và áp dụng theo `shared/conventions.md` § Perspective (quan điểm test của dự án: nhóm case ưu tiên, mức chi tiết step, quy ước dữ liệu test)
 4. Nếu có mockup URL / screenshot / wireframe → xem qua để hiểu UI flow và trạng thái màn hình
 5. Áp dụng Gap Policy: phân loại gap nhỏ (ghi Open Questions, tiếp tục) vs gap lớn (dừng, hỏi user)

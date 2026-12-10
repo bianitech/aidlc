@@ -113,7 +113,7 @@ Mỗi tính năng là một thư mục spec. Tài liệu nghiệp vụ dùng chu
         │   ├── requirements.md          #                            (aidlc:develop)
         │   ├── design.md                # tương đương TDD / Detailed Design
         │   ├── tasks.md
-        │   ├── plan.md                  # quick flow: tính năng nhỏ
+        │   ├── plan_{plan}.md           # quick flow: tính năng nhỏ
         │   ├── fixbug_{bug}.md          # quick flow: fix bug
         │   ├── cr_{cr}.md               # quick flow: change request
         │   └── reviews/
@@ -163,7 +163,7 @@ Claude soạn `requirements.md` → `design.md` → `tasks.md`, **dừng ở m�
 fix bug: không lưu được bài viết khi tiêu đề có emoji
 ```
 
-Claude soạn một file duy nhất (`fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan.md`) trong detail tương ứng, chờ bạn duyệt rồi mới code. Nếu phạm vi thực tế lớn hơn dự kiến, Claude đề xuất chuyển sang luồng spec đầy đủ.
+Claude soạn một file duy nhất (`fixbug_{bug}.md`, `cr_{cr}.md` hoặc `plan_{plan}.md`) trong detail tương ứng, chờ bạn duyệt rồi mới code. Nếu phạm vi thực tế lớn hơn dự kiến, Claude đề xuất chuyển sang luồng spec đầy đủ.
 
 Thay đổi rất nhỏ (đổi text, sửa một điều kiện rõ ràng) → Claude sửa thẳng, không tạo file.
 
@@ -188,7 +188,7 @@ Report gồm 3 phần: **Code Review** (lỗi AI tìm thấy), **Domain Review**
 |---------|----------|
 | Một chức năng | `{tên-chức-năng}-YYMMDD-HHmm.md` |
 | Toàn bộ detail | `full-...` |
-| Theo `plan.md` | `plan-...` |
+| Theo `plan_{plan}.md` | `plan-{plan}-...` |
 | Theo CR / fix bug | `cr-{cr}-...` / `fixbug-{bug}-...` |
 
 Nên review trong **một phiên mới**: phiên vừa viết code thường khó thấy lỗi của chính nó.
@@ -254,7 +254,7 @@ Mỗi tài liệu được viết từ một góc nhìn, cho một nhóm ngườ
 | `requirements.md` | BA của một project; mô tả hành vi quan sát được | Dev / AI thực hiện | QA | Biết chính xác phải làm gì và tiêu chí chấp nhận | Đã đọc steering; chưa biết yêu cầu của feature |
 | `design.md` | Senior dev của project | Dev / AI implement | Tech lead review | Implement đúng thiết kế; tech lead duyệt hướng kỹ thuật | Đã đọc steering và `requirements.md`; biết codebase |
 | `tasks.md` | Tech lead giao việc | AI agent / dev thực thi | — | Làm từng task theo thứ tự, biết khi nào xong | Không có context của phiên soạn; chỉ có steering, `requirements.md`, `design.md` |
-| `plan.md` | Dev đề xuất cách làm | Người duyệt plan | AI thực thi | Duyệt cách làm, sau đó thực thi | Biết codebase và yêu cầu; chưa biết cách làm được chọn |
+| `plan_{plan}.md` | Dev đề xuất cách làm | Người duyệt plan | AI thực thi | Duyệt cách làm, sau đó thực thi | Biết codebase và yêu cầu; chưa biết cách làm được chọn |
 | `fixbug_*.md` | Dev điều tra: hiện tượng → nguyên nhân → cách sửa | Tech lead review | QA retest | Duyệt cách sửa; QA biết retest gì và vùng ảnh hưởng | Biết hệ thống; chưa biết bug này và nguyên nhân |
 | `cr_*.md` | BA / dev mô tả thay đổi so với bản gốc | Người duyệt CR (PM, khách hàng) | Dev, QA | Quyết định duyệt; dev, QA biết cái gì đổi | Biết spec gốc; chưa biết nội dung thay đổi |
 | Test case | QA designer; thao tác như người dùng cuối | Tester thực thi | Dev, khách hàng nghiệm thu | Làm từng bước và so kết quả pass/fail | Biết dùng ứng dụng; không biết code |

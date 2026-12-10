@@ -20,6 +20,7 @@ Mỗi bộ triển khai (detail) của một spec nằm trong:
 - `{spec}`: chữ thường nối gạch ngang (`user-auth`, `article-management`), khớp với tên trong `{specs_dir}/` hiện có.
 - `{detail}`: `{project}` hoặc `{project}_{subspec}` (`web-admin`, `android-app`, `api_comment`).
 - Cách xác định: `shared/conventions.md` § Xác định `{spec}` / § Xác định `{detail}`.
+- Spec thay đổi code của nhiều project: một bộ 3 ở detail của project chính, file trỏ ở project khác — `shared/conventions.md` § Tài liệu xuyên project. Danh sách project bị đụng chốt ở `design.md` (field `pointers`, tạo file trỏ trong cùng bước); `tasks.md` gắn nhãn `[{project}]` cho từng subtask.
 
 ---
 
@@ -144,7 +145,7 @@ Dùng khi `requirements.md` / `design.md` / `tasks.md` đã tồn tại và ngư
 3. **Sửa file sớm nhất bị chạm** — perspective và tiêu chuẩn chất lượng như Phase A của file đó.
    - Giữ nguyên số `Requirement N` / `N.M`, `GBR-XXX`; item mới đánh số nối tiếp; item bỏ giữ số, ghi `[REMOVED] — {lý do}`, không đánh số lại item phía sau.
    - Tăng `version` theo `references/output-conventions.md` §2; `status` về `draft`.
-4. **Lan sang file phía sau** — phần nào của `design.md` / `tasks.md` trỏ tới item đã đổi → sửa phần đó, file đó cũng tăng version và về `draft`. Task đã `[x]` bị ảnh hưởng → bỏ tick, thêm ghi chú `Cần làm lại — {thay đổi}`. File phía sau không bị chạm → giữ nguyên.
+4. **Lan sang file phía sau** — phần nào của `design.md` / `tasks.md` trỏ tới item đã đổi → sửa phần đó, file đó cũng tăng version và về `draft`. Task đã `[x]` bị ảnh hưởng → bỏ tick, thêm ghi chú `Cần làm lại — {thay đổi}`. File phía sau không bị chạm → giữ nguyên. Thay đổi làm spec đụng thêm/bớt project → đồng bộ file trỏ (`shared/conventions.md` § Tài liệu xuyên project, bước 5).
 5. **Gate** — trình lần lượt từng file đã sửa (chỉ nêu phần thay đổi), dừng ở gate như Phase A; chạy cổng chất lượng Phase A cho phần đã sửa.
 6. **Đang ở Phase B** (code dở dang) mà người dùng đổi yêu cầu → dừng code, chạy mode này, qua gate, rồi tiếp Phase B từ task chưa tick đầu tiên.
 
@@ -156,7 +157,7 @@ Kết thúc bằng § Thông báo kết quả.
 
 Thông báo ngắn, một lần cuối lượt chạy — sau gate cuối của lượt (Phase A, Mode Cập nhật) hoặc sau Phase B — B5:
 
-1. File đã tạo/sửa kèm `status`. Mode Cập nhật: version mới, file phía sau đã chuyển về `draft`, task bị bỏ tick.
+1. File đã tạo/sửa kèm `status`; file trỏ đã tạo/sửa/xoá (nếu có). Mode Cập nhật: version mới, file phía sau đã chuyển về `draft`, task bị bỏ tick.
 2. Phase B: task đã xong / còn lại, kết quả lint/test, điểm lệch khỏi spec (nếu có).
 3. Open Questions còn mở.
 4. Gợi ý bước tiếp, chỉ nêu bước chưa làm:

@@ -2,6 +2,16 @@
 
 Ghi lại các thay đổi đáng chú ý của skill `aidlc-testcase`, bắt đầu từ version hiện tại (`version` trong frontmatter `SKILL.md`). Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/), version theo [Semantic Versioning](https://semver.org/).
 
+## [6.0.0]
+
+### Changed
+
+- **BREAKING — Đọc file plan Quick Flow theo tên mới** (`SKILL.md`, `README.md`): `plan.md` → `plan_{plan}.md` (skill `develop` 9.0.0). File `plan.md` cũ không còn được đọc.
+
+### Added
+
+- **Tài liệu xuyên project** (`SKILL.md` bước 1, `shared/conventions.md` § Tài liệu xuyên project): detail chỉ có file trỏ `ref_*.md` → đọc `requirements.md` ở detail của tài liệu chính (theo field `ref`).
+
 ## [5.3.0]
 
 ### Added

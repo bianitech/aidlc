@@ -77,7 +77,7 @@ U. Cập nhật file đã có → 5 → 6 → 7 → 8
 ```
 
 0. **Xác định mode** — Tạo mới, Cập nhật (file đã có, requirement đổi, trả lời Open Questions, thêm TC cho bug vừa fix), hoặc chỉ xuất Excel
-1. **Chuẩn bị** — Đọc requirement theo thứ tự ưu tiên (kèm `fixbug_*.md` / `cr_*.md` / `plan.md` khi test cho Quick Flow), xem mockup, áp dụng Gap Policy
+1. **Chuẩn bị** — Đọc requirement theo thứ tự ưu tiên (kèm `fixbug_*.md` / `cr_*.md` / `plan_*.md` khi test cho Quick Flow), xem mockup, áp dụng Gap Policy
 2. **Sinh TC** — 8 nhóm với 4 design method (EP/BVA/ST/EG)
 3. **Priority** — Gán P0–P3 theo impact và frequency
 4. **Loại trùng** — Kiểm tra 5 câu hỏi chất lượng
