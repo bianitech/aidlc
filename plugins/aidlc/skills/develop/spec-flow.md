@@ -20,6 +20,7 @@ Each implementation set (detail) of a spec lives in:
 - `{spec}`: lowercase, hyphenated (`user-auth`, `article-management`), matching the names in the existing `{specs_dir}/`.
 - `{detail}`: `{project}` or `{project}_{subspec}` (`web-admin`, `android-app`, `api_comment`).
 - How to determine them: `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`.
+- Spec changing code in several projects: one 3-file set in the main project's detail, pointer files in the other projects — `shared/conventions.md` § Cross-project documents. The list of affected projects is finalized in `design.md` (`pointers` field, create pointer files in the same step); `tasks.md` labels each subtask with `[{project}]`.
 
 ---
 
@@ -144,7 +145,7 @@ Use when `requirements.md` / `design.md` / `tasks.md` already exist and the user
 3. **Edit the earliest file touched** — perspective and quality standards as in Phase A for that file.
    - Keep `Requirement N` / `N.M`, `GBR-XXX` numbers unchanged; new items continue the numbering; removed items keep their number, marked `[REMOVED] — {reason}`, without renumbering the items after them.
    - Bump `version` per `references/output-conventions.md` §2; set `status` back to `draft`.
-4. **Propagate to later files** — any part of `design.md` / `tasks.md` that points to a changed item → edit that part; that file also gets a version bump and goes back to `draft`. Affected tasks already `[x]` → untick them and add the note `Needs redo — {change}`. Later files not touched → leave unchanged.
+4. **Propagate to later files** — any part of `design.md` / `tasks.md` that points to a changed item → edit that part; that file also gets a version bump and goes back to `draft`. Affected tasks already `[x]` → untick them and add the note `Needs redo — {change}`. Later files not touched → leave unchanged. A change that makes the spec touch more/fewer projects → sync pointer files (`shared/conventions.md` § Cross-project documents, step 5).
 5. **Gate** — present each edited file in turn (only the changed parts), stopping at the gate as in Phase A; run the Phase A quality gate on the edited parts.
 6. **In the middle of Phase B** (code half done) and the user changes the requirements → stop coding, run this mode, pass the gate, then resume Phase B from the first unticked task.
 
@@ -156,7 +157,7 @@ Finish with § Report results.
 
 A short report, once at the end of the run — after the run's final gate (Phase A, Update mode) or after Phase B — B5:
 
-1. Files created/edited with their `status`. Update mode: new version, later files moved back to `draft`, tasks unticked.
+1. Files created/edited with their `status`; pointer files created/edited/deleted (if any). Update mode: new version, later files moved back to `draft`, tasks unticked.
 2. Phase B: tasks done / remaining, lint/test results, deviations from the spec (if any).
 3. Open Questions still open.
 4. Suggested next steps, listing only steps not yet done:

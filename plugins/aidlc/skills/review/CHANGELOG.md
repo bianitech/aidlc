@@ -2,6 +2,16 @@
 
 Notable changes to the `aidlc-review` skill. Format based on [Keep a Changelog](https://keepachangelog.com/), versioned with [Semantic Versioning](https://semver.org/).
 
+## [8.0.0]
+
+### Changed
+
+- **BREAKING — Report name for a Quick Flow plan includes the plan name** (`SKILL.md` § Determine `{task}`): the plan file changed `plan.md` → `plan_{plan}.md` (skill `develop` 9.0.0), so `{task}` changes `plan` → `plan-{plan}` (e.g. `plan-export-csv-260920-1435.md`). Old `plan-YYMMDD-HHmm.md` reports are no longer found on re-review.
+
+### Added
+
+- **Cross-project documents** (`shared/conventions.md` § Determine `{detail}`, § Cross-project documents): code belonging to a document that a pointer file `ref_*.md` points to → the report goes in `reviews/` of the detail containing the main document (per the `ref` field; several documents → pick the one matching the code under review, unclear → ask the user), and spec documents are also read from that detail. Directories containing only pointer files are not chosen as the detail.
+
 ## [7.0.0]
 
 ### Changed

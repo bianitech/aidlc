@@ -1,6 +1,6 @@
 ---
 name: review
-version: 7.0.0
+version: 8.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -69,7 +69,7 @@ Determine `{spec}`, `{detail}` (step 1.2) and `{task}` (step 1.3) first, then fi
 
 Ask the user one short question if information that cannot be determined on your own is missing. Items already determined in step 0 (spec, detail, `{task}`) → reuse them, do not determine them again.
 
-1. **Review scope:** the file/module/PR/feature to review. If the detail has a matching `tasks.md` / `plan.md` / `cr_*.md` / `fixbug_*.md` → read it to get the file list. Record the current HEAD commit (the **Commit** line in the report — used when re-reviewing).
+1. **Review scope:** the file/module/PR/feature to review. If the detail has a matching `tasks.md` / `plan_*.md` / `cr_*.md` / `fixbug_*.md` → read it to get the file list. Record the current HEAD commit (the **Commit** line in the report — used when re-reviewing).
 2. **Spec and detail** (decide where the report is stored): per `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`.
 3. **`{task}`:** per § Creating the report file.
 4. **Steering** (if any): read per `shared/conventions.md` § Read steering (`overview.md` + the steering of `{project}`) to learn conventions, architecture, test/lint commands. None → apply the tech stack's best practices.
@@ -288,7 +288,7 @@ Applies to all content in the report — Code Review findings, the Domain Review
 |--------------|----------|-------------------|
 | One specific feature | Feature name | `comment-moderation-260920-1435.md` |
 | The whole detail | `full` | `full-260920-1435.md` |
-| Code per `plan.md` | `plan` | `plan-260920-1435.md` |
+| Code per `plan_{plan}.md` | `plan-{plan}` | `plan-export-csv-260920-1435.md` |
 | Code per `cr_{cr}.md` | `cr-{cr}` | `cr-add-tag-filter-260920-1435.md` |
 | Code per `fixbug_{bug}.md` | `fixbug-{bug}` | `fixbug-login-timeout-260920-1435.md` |
 

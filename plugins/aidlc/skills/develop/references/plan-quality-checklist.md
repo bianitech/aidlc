@@ -37,6 +37,7 @@ all 3 types: fixbug, cr, plan.
 - [ ] All files that will be affected are listed — none missed
 - [ ] Change descriptions are specific enough for a developer to understand the scope (not generic)
 - [ ] Downstream dependencies considered — not just the directly changed files
+- [ ] Plan touching several projects: every step has a `[{project}]` label; `pointers` matches the other affected projects, pointer files created/edited/deleted accordingly (`shared/conventions.md` § Cross-project documents)
 
 ---
 

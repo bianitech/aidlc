@@ -1,6 +1,6 @@
 ---
 name: develop
-version: 8.0.1
+version: 9.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -47,7 +47,7 @@ steering → requirements → design → tasks → implementation
 
 ### Path configuration
 
-Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{steering_dir}`, `{project_steering_dir}` (steering flow) and `{detail_dir}` (spec flow, quick flow). Before creating an artifact in `details/`, determine `{spec}` and `{detail}` per `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`. Read steering per `shared/conventions.md` § Read steering (`overview.md` + the steering of `{project}`).
+Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{steering_dir}`, `{project_steering_dir}` (steering flow) and `{detail_dir}` (spec flow, quick flow). Before creating an artifact in `details/`, determine `{spec}` and `{detail}` per `shared/conventions.md` § Determine `{spec}` / § Determine `{detail}`. Read steering per `shared/conventions.md` § Read steering (`overview.md` + the steering of `{project}`). Spec/plan changing code in several projects → `shared/conventions.md` § Cross-project documents (one document in the main project + pointer files in the other projects).
 
 Perspective files are read at the writing step of each flow file (per `shared/conventions.md` § Perspective).
 
@@ -287,7 +287,10 @@ Follow all principles in `references/writing-principles.md`.
 **Quick Flow** (in `templates/`):
 - `fixbug.md` → `{detail_dir}/fixbug_{bug}.md`
 - `cr.md` → `{detail_dir}/cr_{cr}.md`
-- `plan.md` → `{detail_dir}/plan.md`
+- `plan.md` → `{detail_dir}/plan_{plan}.md`
+
+**Cross-project documents** (in `templates/`):
+- `ref.md` → `{spec_dir}/details/{project}[_{subspec}]/ref_{file}` (3-file set → `ref_spec.md`)
 
 **Flow files:**
 - `steering-flow.md` — Steering Flow process

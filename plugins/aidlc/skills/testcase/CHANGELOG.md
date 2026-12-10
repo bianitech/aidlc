@@ -2,6 +2,16 @@
 
 Records notable changes to the `aidlc-testcase` skill, starting from the current version (`version` in the `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning per [Semantic Versioning](https://semver.org/).
 
+## [6.0.0]
+
+### Changed
+
+- **BREAKING — Read the Quick Flow plan file by its new name** (`SKILL.md`, `README.md`): `plan.md` → `plan_{plan}.md` (skill `develop` 9.0.0). Old `plan.md` files are no longer read.
+
+### Added
+
+- **Cross-project documents** (`SKILL.md` step 1, `shared/conventions.md` § Cross-project documents): a detail with only a pointer file `ref_*.md` → read `requirements.md` in the main document's detail (per the `ref` field).
+
 ## [5.3.0]
 
 ### Added

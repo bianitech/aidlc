@@ -66,9 +66,10 @@ When a skill/flow says "read steering": read `{steering_dir}/overview.md` and `{
             ├── requirements.md          # skill develop — spec flow
             ├── design.md                # equivalent to TDD / Detailed Design
             ├── tasks.md
-            ├── plan.md                  # skill develop — quick flow plan
+            ├── plan_{plan}.md           # skill develop — quick flow plan
             ├── fixbug_{bug}.md          # skill develop — quick flow fixbug
             ├── cr_{cr}.md               # skill develop — quick flow cr
+            ├── ref_{file}.md            # pointer file to a cross-project document in another detail
             └── reviews/
                 └── {task}-YYMMDD-HHmm.md          # skill review
 ```
@@ -83,6 +84,7 @@ When a skill/flow says "read steering": read `{steering_dir}/overview.md` and `{
 | `{spec_dir}` | `{specs_dir}/{spec}` |
 | `{detail}` | Detail name: `{project}` or `{project}_{subspec}` (e.g. `web-admin`, `android-app`, `api_comment`) |
 | `{detail_dir}` | `{spec_dir}/details/{detail}` |
+| `{plan}` / `{cr}` / `{bug}` | Quick Flow file name (kebab-case, e.g. `export-csv`, `login-timeout`). **Unique across the whole `{spec_dir}`** (all details) so that referencing by file name is unambiguous across the spec (pointer files, test case requirement IDs, review report names) |
 
 ### Determine `{spec}`
 
@@ -94,15 +96,37 @@ Every artifact (including review, test case, fix bug, CR) is always tied to a sp
 ### Determine `{detail}`
 
 Applies only to artifacts inside `details/` (requirements, design, tasks, plan, fixbug, CR, review):
-1. The user names the detail → use it.
-2. Not named → list the directories in `{spec_dir}/details/`. Only one and it matches → use it; several → ask the user to choose.
-3. No matching detail yet → propose a new name following `{project}[_{subspec}]` (project name taken from `overview.md`) and ask the user to confirm. Only add `_{subspec}` when that project is split into several detail sets.
+1. The current work belongs to a document that a pointer file `ref_*.md` points to → use the detail of the main document (per the `ref` field; several documents → pick the one matching the current work, unclear → ask the user), not the directory containing the pointer file — even if the user names that directory (§ Cross-project documents).
+2. The user names the detail → use it.
+3. Not named → list the directories in `{spec_dir}/details/`, skipping directories that contain only pointer files. Only one and it matches → use it; several → ask the user to choose.
+4. No matching detail yet → propose a new name following `{project}[_{subspec}]` (project name taken from `overview.md`) and ask the user to confirm. Only add `_{subspec}` when that project is split into several detail sets.
 
 ### SRS/BD ↔ detail relationship
 
 - SRS and BD are shared documents for all teams. A spec can have several details: split by project, or one project split into several sets for incremental delivery.
 - SRS/BD exist → the detail's `requirements.md` extracts BR/FR from the SRS (keeping trace IDs) for that detail's scope. Project-specific technical requirements may be added; in that case, mark them clearly as requirements not yet in the SRS and remind the dev to ask the team to update the SRS.
 - No SRS/BD (not every project has them) → create `requirements.md` directly in the detail.
+
+### Cross-project documents
+
+A document (a `requirements.md` / `design.md` / `tasks.md` set, plan, CR, fixbug) that changes code in several projects → still write **one** document, so it is reviewed once and the step order stays in one place:
+
+1. **Main document** lives in the detail of the main project — the project containing most of the changes or owning the feature. Unclear → ask the user. If another project's part is large enough to be assigned/implemented separately (e.g. done by another person/team, or merged/released separately from the main project) → create a separate detail for that project as usual, without a pointer file. Not sure whether to split or merge → ask the user.
+2. **Project label:** every step (plan, CR, fixbug) and every subtask (`tasks.md`) starts its name with `[{project}]`.
+3. **Pointer file:** each other affected project has a pointer file in the same spec and same subspec as the main document, named `ref_` + the main document's file name (template `skills/develop/templates/ref.md`):
+   - `{spec_dir}/details/{main-project}[_{subspec}]/{file}` → `{spec_dir}/details/{project}[_{subspec}]/ref_{file}`.
+   - The 3-file set → a single `ref_spec.md` file.
+   - E.g. `pwa/plan_export-csv.md` → `desktop/ref_plan_export-csv.md`; `pwa_subfeat01/design.md` → `desktop_subfeat01/ref_spec.md`.
+   - Directory does not exist yet → create a directory containing only the pointer file.
+   - The `ref` field is always a list: one pointer file is shared by every main document with the same file name (e.g. `desktop_subfeat01/ref_spec.md` points to both `pwa_subfeat01/design.md` and `api_subfeat01/design.md`).
+   - Contains only frontmatter and links to the main document — do not copy content, not even the step list.
+4. **Pointer list:** the main document declares `pointers` in its frontmatter — pointer file paths relative to `{spec_dir}/details/` (e.g. `desktop/ref_plan_export-csv.md`). The 3-file set declares it only in `design.md`.
+5. **Sync:** each time the main document is created/updated, compare the affected projects (`[{project}]` labels, changed-files table) with `pointers`, then update `pointers` and tell the user which pointer files were created/edited/deleted:
+   - Newly affected project without a pointer file → create the pointer file, with `ref` containing only this document.
+   - Pointer file exists but `ref` does not include this document → add the path to `ref` and the link to the content.
+   - Project no longer affected → remove this document from `ref` and the link; `ref` empty → delete the pointer file.
+6. **Read steering:** read the steering of the main project and of every affected project (§ Read steering) — even when `pointers` does not exist yet (while drafting `requirements.md`); for each step that edits a project's code, read that project's `tech.md` and `structure.md`.
+7. **Other skills** encountering `ref_*.md` → follow `ref` to the main document; do not treat the pointer file as an artifact. `ref` has several documents → pick the one matching the current work; unclear → ask the user. Review reports go in the main document's detail; no pointer file is needed.
 
 ## Perspective (project viewpoint)
 

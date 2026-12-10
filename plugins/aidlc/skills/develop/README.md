@@ -43,6 +43,8 @@ docs/specs/{spec}/details/{detail}/   (= detail_dir; detail = {project}[_{subspe
 └── tasks.md          # Implementation order
 ```
 
+A document (spec set, plan, CR, fixbug) touching several projects is still one document, placed in the main project's detail; each other project has a pointer file `details/{project}[_{subspec}]/ref_{file}` (same subspec as the main document) so the scope is visible from the directory. Details: `shared/conventions.md` § Cross-project documents.
+
 ### Implementation
 
 Code is written following `tasks.md`, with checkboxes ticked `[x]` as each task is completed. After coding, the AI runs a **Quality Gate** per `references/code-criteria.md` — fixing code until the checklist passes before reporting completion.
@@ -109,7 +111,7 @@ The AI reads steering + spec, then codes following `tasks.md` from top to bottom
 
 ### Quick Flow (small tasks)
 
-For bugs, small change requests, or small new features without a spec. The AI drafts **a single plan file** (`fixbug_{bug}.md` / `cr_{cr}.md` / `plan.md`) in the spec's detail directory, then pauses for your approval before coding.
+For bugs, small change requests, or small new features without a spec. The AI drafts **a single plan file** (`fixbug_{bug}.md` / `cr_{cr}.md` / `plan_{plan}.md`) in the spec's detail directory, then pauses for your approval before coding.
 
 ```text
 Fix bug: the "Save" button on the profile screen doesn't work when email is empty.

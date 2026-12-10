@@ -1,6 +1,6 @@
 ---
 name: testcase
-version: 5.3.1
+version: 6.0.0
 license: Apache-2.0
 author: TuyenNV <tuyennv.se@gmail.com>
 description: >-
@@ -17,7 +17,7 @@ Use when the user mentions: writing test cases, creating tests, generating test 
 
 ## Read config
 
-Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{spec_dir}` (reads SRS/BD, `details/*/requirements.md`; writes `testcases/`), `{detail_dir}` (reads Quick Flow files: `fixbug_*.md`, `cr_*.md`, `plan.md`), `{template_dir}` and `{perspective_dir}`.
+Read `../../shared/conventions.md` (relative to this skill's directory) first. This skill uses `{spec_dir}` (reads SRS/BD, `details/*/requirements.md`; writes `testcases/`), `{detail_dir}` (reads Quick Flow files: `fixbug_*.md`, `cr_*.md`, `plan_*.md`), `{template_dir}` and `{perspective_dir}`.
 
 ---
 
@@ -131,7 +131,7 @@ Perform before generating any test case:
 1. Read **all** available requirement sources, in priority order:
    `{spec_dir}/SRS.md` → `{spec_dir}/BD.md` → `{spec_dir}/details/{detail}/requirements.md` (testing a specific detail, or a spec without SRS/BD) → direct input from the user.
    Conflicting sources → the earlier source wins; record the conflict in `## Open Questions`. Exception: a `requirements.md` with a base-on document only records what is added/different from the base-on — a requirement marked `Differs {ID}` wins over the base-on for that detail (not a conflict); base-on is not SRS/BD → also read the base-on part within the scope slice.
-2. **Testing a just-fixed bug / CR / small plan** (skill `develop` — Quick Flow): also read `{detail_dir}/fixbug_{bug}.md`, `cr_{cr}.md` or `plan.md`. Take the **expected behavior**, reproduction steps and impact scope recorded in the file (fixbug: § Symptoms, § Post-Fix Verification; cr: § Change Request, § Impact Analysis) — not from the fixed code (§ Independent from Code). Requirement ID uses the no-code document form, e.g.: `"fixbug_login-timeout.md" > "Symptoms"`. Generate TCs reproducing the bug (regression) + TCs for the impact scope; write them into the test case file of the scope containing that function (usually step U).
+2. **Testing a just-fixed bug / CR / small plan** (skill `develop` — Quick Flow): also read `{detail_dir}/fixbug_{bug}.md`, `cr_{cr}.md` or `plan_{plan}.md`. Take the **expected behavior**, reproduction steps and impact scope recorded in the file (fixbug: § Symptoms, § Post-Fix Verification; cr: § Change Request, § Impact Analysis) — not from the fixed code (§ Independent from Code). Requirement ID uses the no-code document form, e.g.: `"fixbug_login-timeout.md" > "Symptoms"`. Generate TCs reproducing the bug (regression) + TCs for the impact scope; write them into the test case file of the scope containing that function (usually step U).
 3. If `{perspective_dir}/testcase.md` exists → read it right before step 2 and apply it per `shared/conventions.md` § Perspective (the project's test perspective: prioritized case groups, step detail level, test data conventions)
 4. If there is a mockup URL / screenshot / wireframe → review it to understand the UI flow and screen states
 5. Apply Gap Policy: classify small gaps (record in Open Questions, continue) vs large gaps (stop, ask the user)

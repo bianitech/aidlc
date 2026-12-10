@@ -113,7 +113,7 @@ Each feature is one spec directory. Shared business documents sit at the spec le
         │   ├── requirements.md          #                            (aidlc:develop)
         │   ├── design.md                # equivalent to TDD / Detailed Design
         │   ├── tasks.md
-        │   ├── plan.md                  # quick flow: small feature
+        │   ├── plan_{plan}.md           # quick flow: small feature
         │   ├── fixbug_{bug}.md          # quick flow: fix bug
         │   ├── cr_{cr}.md               # quick flow: change request
         │   └── reviews/
@@ -163,7 +163,7 @@ Claude drafts `requirements.md` → `design.md` → `tasks.md`, **stopping at ea
 fix bug: cannot save an article when the title contains emoji
 ```
 
-Claude drafts a single file (`fixbug_{bug}.md`, `cr_{cr}.md` or `plan.md`) in the corresponding detail and waits for your approval before coding. If the actual scope turns out larger than expected, Claude proposes switching to the full spec flow.
+Claude drafts a single file (`fixbug_{bug}.md`, `cr_{cr}.md` or `plan_{plan}.md`) in the corresponding detail and waits for your approval before coding. If the actual scope turns out larger than expected, Claude proposes switching to the full spec flow.
 
 Very small changes (changing text, fixing one obvious condition) → Claude edits directly without creating a file.
 
@@ -188,7 +188,7 @@ The report has 3 parts: **Code Review** (issues the AI found), **Domain Review**
 |-------|-----------|
 | One function | `{function-name}-YYMMDD-HHmm.md` |
 | Whole detail | `full-...` |
-| Per `plan.md` | `plan-...` |
+| Per `plan_{plan}.md` | `plan-{plan}-...` |
 | Per CR / fix bug | `cr-{cr}-...` / `fixbug-{bug}-...` |
 
 It is best to review in **a new session**: the session that just wrote the code usually has a hard time seeing its own mistakes.
@@ -254,7 +254,7 @@ Each document is written from one viewpoint, for one group of readers, so they c
 | `requirements.md` | BA of one project; describes observable behavior | Dev / AI implementing | QA | Know exactly what to build and the acceptance criteria | Have read steering; do not know the feature's requirements |
 | `design.md` | Senior dev of the project | Dev / AI implementing | Tech lead reviewing | Implement to the design; tech lead approves the technical direction | Have read steering and `requirements.md`; know the codebase |
 | `tasks.md` | Tech lead assigning work | AI agent / dev executing | — | Do each task in order and know when it is done | Have no context from the drafting session; only steering, `requirements.md`, `design.md` |
-| `plan.md` | Dev proposing an approach | Plan approver | AI executing | Approve the approach, then execute it | Know the codebase and the request; do not know the chosen approach |
+| `plan_{plan}.md` | Dev proposing an approach | Plan approver | AI executing | Approve the approach, then execute it | Know the codebase and the request; do not know the chosen approach |
 | `fixbug_*.md` | Dev investigating: symptom → cause → fix | Tech lead reviewing | QA retesting | Approve the fix; QA knows what to retest and the affected area | Know the system; do not know this bug and its cause |
 | `cr_*.md` | BA / dev describing the change against the original | CR approver (PM, customer) | Dev, QA | Decide on approval; dev and QA know what changes | Know the original spec; do not know the change |
 | Test case | QA designer; acts as an end user | Tester executing | Dev, customer doing acceptance | Follow each step and compare the result pass/fail | Know how to use the application; do not know the code |

@@ -37,6 +37,9 @@ status: draft
   - `draft` — default on creation
   - `reviewed` — after the user completes a self-review
   - `approved` — after the user's peer review confirms the artifact
+- **pointers** (cross-project documents only): list of pointer files, placed after `status` — see `shared/conventions.md` § Cross-project documents. Single-project documents do not have this field.
+
+**Exception — pointer files (`ref_*.md`):** frontmatter has only `name` and `ref` (always a list) per `templates/ref.md`; no version, status.
 
 ## 2. Output Versioning (semver)
 

@@ -77,7 +77,7 @@ U. Update existing file → 5 → 6 → 7 → 8
 ```
 
 0. **Determine mode** — Create new, Update (file exists, requirement changed, Open Questions answered, add TCs for a just-fixed bug), or Excel export only
-1. **Prepare** — Read requirements in priority order (plus `fixbug_*.md` / `cr_*.md` / `plan.md` when testing for Quick Flow), review mockups, apply the Gap Policy
+1. **Prepare** — Read requirements in priority order (plus `fixbug_*.md` / `cr_*.md` / `plan_*.md` when testing for Quick Flow), review mockups, apply the Gap Policy
 2. **Generate TCs** — 8 groups with 4 design methods (EP/BVA/ST/EG)
 3. **Priority** — Assign P0–P3 by impact and frequency
 4. **Deduplicate** — Check the 5 quality questions

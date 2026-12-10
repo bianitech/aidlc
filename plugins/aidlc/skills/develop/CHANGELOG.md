@@ -2,6 +2,16 @@
 
 Records notable changes to the `aidlc-develop` skill (before 5.0.0: `aidlc-workflow`), starting from the current version (`version` in `SKILL.md` frontmatter). Format based on [Keep a Changelog](https://keepachangelog.com/), versioning follows [Semantic Versioning](https://semver.org/).
 
+## [9.0.0]
+
+### Changed
+
+- **BREAKING — Quick Flow plan file has its own name** (`quick-flow.md`, `SKILL.md`, `README.md`, `shared/conventions.md`): `{detail_dir}/plan.md` → `{detail_dir}/plan_{plan}.md`. Names `{plan}` / `{cr}` / `{bug}` are unique across the whole spec (check `{spec_dir}/details/*/` before creating). Old `plan.md` files: rename to `plan_{plan}.md` so Update Mode, `aidlc:review`, `aidlc:testcase` can find them.
+
+### Added
+
+- **Cross-project documents** (`shared/conventions.md` § Cross-project documents, `templates/ref.md`): a spec set, plan, CR or fixbug touching several projects is still one document, placed in the main project's detail. Every step/subtask is labeled `[{project}]`. Each other affected project has a pointer file in the same spec and subspec, named `ref_` + the main document's file name (`pwa/plan_export-csv.md` → `desktop/ref_plan_export-csv.md`; spec set → `ref_spec.md`), containing only `name`, `ref` frontmatter and links; `ref` is always a list so one pointer file is shared by every main document with the same file name (e.g. `ref_spec.md` when two spec sets in two details touch the same project). The main document lists pointer files in the `pointers` field (the spec set declares it in `design.md`); each create/update syncs pointer files with the affected projects (create pointer file / add to `ref` / remove from `ref`, delete the file when `ref` is empty); read the steering of every affected project (added to `hooks/session-context.md`). § Determine `{detail}`: work belonging to a pointed-to document → use the main document's detail, skip directories containing only pointer files. Updated `quick-flow.md` (Q1, Update Mode, Q5), `spec-flow.md` (Spec and detail names, Update Mode, Result notification), `references/output-conventions.md` (`pointers` field, pointer file frontmatter exception), `references/plan-quality-checklist.md`, `references/spec-quality-checklist.md`, `SKILL.md`, `README.md`.
+
 ## [8.0.1]
 
 ### Changed
